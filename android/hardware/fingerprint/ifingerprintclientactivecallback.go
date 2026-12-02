@@ -150,13 +150,10 @@ func (s *FingerprintClientActiveCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIFingerprintClientActiveCallbackOnClientActiveChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isActive, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnClientActiveChanged(ctx, _arg_isActive)
 		return nil, _err
 	default:

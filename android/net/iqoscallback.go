@@ -477,13 +477,10 @@ func (s *QosCallbackStub) OnTransaction(
 		_err = s.Impl.OnQosSessionLost(ctx, _arg_session)
 		return nil, _err
 	case TransactionIQosCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_type_)
 		return nil, _err
 	default:

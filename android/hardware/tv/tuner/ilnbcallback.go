@@ -227,8 +227,6 @@ func (s *LnbCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionILnbCallbackOnDiseqcMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_diseqcMessage []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -238,7 +236,6 @@ func (s *LnbCallbackStub) OnTransaction(
 			_arg_diseqcMessage = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDiseqcMessage(ctx, _arg_diseqcMessage)
 		return nil, _err
 	case TransactionILnbCallbackOnEvent:

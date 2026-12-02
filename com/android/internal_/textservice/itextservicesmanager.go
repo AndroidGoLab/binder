@@ -63,19 +63,20 @@ var _ ITextServicesManager = (*TextServicesManagerProxy)(nil)
 func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	ctx context.Context,
 	locale string,
-) (_result viewTextservice.SpellCheckerInfo, _err error) {
+) (_published_result viewTextservice.SpellCheckerInfo, _err error) {
+	var _result viewTextservice.SpellCheckerInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -101,7 +102,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -123,10 +124,10 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -138,28 +139,18 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result viewTextservice.SpellCheckerInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -173,20 +164,21 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	ctx context.Context,
 	allowImplicitlySelectedSubtype bool,
-) (_result viewTextservice.SpellCheckerSubtype, _err error) {
+) (_published_result viewTextservice.SpellCheckerSubtype, _err error) {
+	var _result viewTextservice.SpellCheckerSubtype
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -211,7 +203,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -233,35 +225,25 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result viewTextservice.SpellCheckerSubtype
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -514,24 +496,11 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -541,19 +510,20 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	ctx context.Context,
-) (_result []viewTextservice.SpellCheckerInfo, _err error) {
+) (_published_result []viewTextservice.SpellCheckerInfo, _err error) {
+	var _result []viewTextservice.SpellCheckerInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -578,7 +548,7 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -598,10 +568,10 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -613,27 +583,17 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []viewTextservice.SpellCheckerInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -642,11 +602,11 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -713,8 +673,6 @@ func (s *TextServicesManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionITextServicesManagerGetCurrentSpellChecker:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -723,7 +681,6 @@ func (s *TextServicesManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result viewTextservice.SpellCheckerInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentSpellChecker(ctx, _arg_locale)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -749,8 +706,6 @@ func (s *TextServicesManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextServicesManagerGetCurrentSpellCheckerSubtype:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -759,7 +714,6 @@ func (s *TextServicesManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result viewTextservice.SpellCheckerSubtype
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentSpellCheckerSubtype(ctx, _arg_allowImplicitlySelectedSubtype)
 		_reply := parcel.New()
 		if _err != nil {
@@ -846,14 +800,11 @@ func (s *TextServicesManagerStub) OnTransaction(
 		_err = s.Impl.FinishSpellCheckerService(ctx, _arg_listener)
 		return nil, _err
 	case TransactionITextServicesManagerIsSpellCheckerEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSpellCheckerEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -864,14 +815,11 @@ func (s *TextServicesManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITextServicesManagerGetEnabledSpellCheckers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []viewTextservice.SpellCheckerInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledSpellCheckers(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

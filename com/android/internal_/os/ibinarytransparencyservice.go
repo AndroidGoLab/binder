@@ -120,24 +120,11 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -209,9 +196,6 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -222,20 +206,21 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	ctx context.Context,
 	includeTestOnly bool,
-) (_result []IBinaryTransparencyServiceApexInfo, _err error) {
+) (_published_result []IBinaryTransparencyServiceApexInfo, _err error) {
+	var _result []IBinaryTransparencyServiceApexInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -258,7 +243,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(includeTestOnly)
@@ -278,34 +263,24 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []IBinaryTransparencyServiceApexInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -314,11 +289,11 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -335,19 +310,20 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
-) (_result []IBinaryTransparencyServiceAppInfo, _err error) {
+) (_published_result []IBinaryTransparencyServiceAppInfo, _err error) {
+	var _result []IBinaryTransparencyServiceAppInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -367,19 +343,19 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -397,10 +373,10 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -412,27 +388,17 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []IBinaryTransparencyServiceAppInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -441,11 +407,11 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -462,19 +428,20 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
-) (_result []IBinaryTransparencyServiceAppInfo, _err error) {
+) (_published_result []IBinaryTransparencyServiceAppInfo, _err error) {
+	var _result []IBinaryTransparencyServiceAppInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -494,19 +461,19 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -524,10 +491,10 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -539,27 +506,17 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []IBinaryTransparencyServiceAppInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -568,11 +525,11 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -637,11 +594,8 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBinaryTransparencyServiceGetSignedImageInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSignedImageInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -652,10 +606,7 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBinaryTransparencyServiceRecordMeasurementsForAllPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RecordMeasurementsForAllPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -665,14 +616,11 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBinaryTransparencyServiceCollectAllApexInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_includeTestOnly, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []IBinaryTransparencyServiceApexInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CollectAllApexInfo(ctx, _arg_includeTestOnly)
 		_reply := parcel.New()
 		if _err != nil {

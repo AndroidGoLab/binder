@@ -160,9 +160,6 @@ func (p *GnssCallbackProxy) GnssSetCapabilitiesCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -238,9 +235,6 @@ func (p *GnssCallbackProxy) GnssStatusCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -332,9 +326,6 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -416,9 +407,6 @@ func (p *GnssCallbackProxy) GnssLocationCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -498,9 +486,6 @@ func (p *GnssCallbackProxy) GnssNmeaCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -572,9 +557,6 @@ func (p *GnssCallbackProxy) GnssAcquireWakelockCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -646,9 +628,6 @@ func (p *GnssCallbackProxy) GnssReleaseWakelockCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -730,9 +709,6 @@ func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -804,9 +780,6 @@ func (p *GnssCallbackProxy) GnssRequestTimeCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -886,9 +859,6 @@ func (p *GnssCallbackProxy) GnssRequestLocationCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -980,9 +950,6 @@ func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1053,13 +1020,10 @@ func (s *GnssCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIGnssCallbackGnssSetCapabilitiesCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capabilities, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GnssSetCapabilitiesCb(ctx, _arg_capabilities)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1150,8 +1114,6 @@ func (s *GnssCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssCallbackGnssNmeaCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timestamp, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1160,7 +1122,6 @@ func (s *GnssCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GnssNmeaCb(ctx, _arg_timestamp, _arg_nmea)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1170,10 +1131,7 @@ func (s *GnssCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssCallbackGnssAcquireWakelockCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.GnssAcquireWakelockCb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1183,10 +1141,7 @@ func (s *GnssCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssCallbackGnssReleaseWakelockCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.GnssReleaseWakelockCb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1221,10 +1176,7 @@ func (s *GnssCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssCallbackGnssRequestTimeCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.GnssRequestTimeCb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1234,8 +1186,6 @@ func (s *GnssCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssCallbackGnssRequestLocationCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_independentFromGnss, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1244,7 +1194,6 @@ func (s *GnssCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GnssRequestLocationCb(ctx, _arg_independentFromGnss, _arg_isUserEmergency)
 		_reply := parcel.New()
 		if _err != nil {

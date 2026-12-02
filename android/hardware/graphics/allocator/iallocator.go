@@ -56,20 +56,21 @@ func (p *AllocatorProxy) Allocate(
 	ctx context.Context,
 	descriptor []byte,
 	count int32,
-) (_result AllocationResult, _err error) {
+) (_published_result AllocationResult, _err error) {
+	var _result AllocationResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate, binder.MethodMetadata{Code: TransactionIAllocatorAllocate, Signature: []string{"[B", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -97,7 +98,7 @@ func (p *AllocatorProxy) Allocate(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _di, _err)
 				}
 			case 0:
 				if descriptor == nil {
@@ -123,35 +124,25 @@ func (p *AllocatorProxy) Allocate(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAllocator+"."+MethodIAllocatorAllocate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAllocator+"."+MethodIAllocatorAllocate)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AllocationResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -166,20 +157,21 @@ func (p *AllocatorProxy) Allocate2(
 	ctx context.Context,
 	descriptor BufferDescriptorInfo,
 	count int32,
-) (_result AllocationResult, _err error) {
+) (_published_result AllocationResult, _err error) {
+	var _result AllocationResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate2, binder.MethodMetadata{Code: TransactionIAllocatorAllocate2, Signature: []string{"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _err)
 		}
 	}
 	_data := parcel.New()
@@ -198,7 +190,7 @@ func (p *AllocatorProxy) Allocate2(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := descriptor.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(count)
 	} else {
@@ -206,12 +198,12 @@ func (p *AllocatorProxy) Allocate2(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := descriptor.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(count)
@@ -231,35 +223,25 @@ func (p *AllocatorProxy) Allocate2(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAllocator+"."+MethodIAllocatorAllocate2)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAllocator+"."+MethodIAllocatorAllocate2)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AllocationResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -344,24 +326,11 @@ func (p *AllocatorProxy) IsSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -433,24 +402,11 @@ func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -507,8 +463,6 @@ func (s *AllocatorStub) OnTransaction(
 
 	switch code {
 	case TransactionIAllocatorAllocate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_descriptor []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -522,7 +476,6 @@ func (s *AllocatorStub) OnTransaction(
 			return nil, _err
 		}
 		var _result AllocationResult
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Allocate(ctx, _arg_descriptor, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -596,11 +549,8 @@ func (s *AllocatorStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAllocatorGetIMapperLibrarySuffix:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIMapperLibrarySuffix(ctx)
 		_reply := parcel.New()
 		if _err != nil {

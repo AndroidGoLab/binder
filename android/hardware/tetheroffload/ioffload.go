@@ -156,9 +156,6 @@ func (p *OffloadProxy) InitOffload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -230,9 +227,6 @@ func (p *OffloadProxy) StopOffload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -318,9 +312,6 @@ func (p *OffloadProxy) SetLocalPrefixes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -331,20 +322,21 @@ func (p *OffloadProxy) SetLocalPrefixes(
 func (p *OffloadProxy) GetForwardedStats(
 	ctx context.Context,
 	upstream string,
-) (_result ForwardedStats, _err error) {
+) (_published_result ForwardedStats, _err error) {
+	var _result ForwardedStats
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadGetForwardedStats, binder.MethodMetadata{Code: TransactionIOffloadGetForwardedStats, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -367,7 +359,7 @@ func (p *OffloadProxy) GetForwardedStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(upstream)
@@ -387,35 +379,25 @@ func (p *OffloadProxy) GetForwardedStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ForwardedStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -502,9 +484,6 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -602,9 +581,6 @@ func (p *OffloadProxy) SetUpstreamParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -684,9 +660,6 @@ func (p *OffloadProxy) AddDownstream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -766,9 +739,6 @@ func (p *OffloadProxy) RemoveDownstream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -875,10 +845,7 @@ func (s *OffloadStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIOffloadStopOffload:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopOffload(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -888,8 +855,6 @@ func (s *OffloadStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOffloadSetLocalPrefixes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_prefixes []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -910,7 +875,6 @@ func (s *OffloadStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetLocalPrefixes(ctx, _arg_prefixes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -920,14 +884,11 @@ func (s *OffloadStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOffloadGetForwardedStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_upstream, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ForwardedStats
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetForwardedStats(ctx, _arg_upstream)
 		_reply := parcel.New()
 		if _err != nil {
@@ -941,8 +902,6 @@ func (s *OffloadStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOffloadSetDataWarningAndLimit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_upstream, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -955,7 +914,6 @@ func (s *OffloadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDataWarningAndLimit(ctx, _arg_upstream, _arg_warningBytes, _arg_limitBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -965,8 +923,6 @@ func (s *OffloadStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOffloadSetUpstreamParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -998,7 +954,6 @@ func (s *OffloadStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUpstreamParameters(ctx, _arg_iface, _arg_v4Addr, _arg_v4Gw, _arg_v6Gws)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1008,8 +963,6 @@ func (s *OffloadStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOffloadAddDownstream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1018,7 +971,6 @@ func (s *OffloadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddDownstream(ctx, _arg_iface, _arg_prefix)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1028,8 +980,6 @@ func (s *OffloadStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOffloadRemoveDownstream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1038,7 +988,6 @@ func (s *OffloadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveDownstream(ctx, _arg_iface, _arg_prefix)
 		_reply := parcel.New()
 		if _err != nil {

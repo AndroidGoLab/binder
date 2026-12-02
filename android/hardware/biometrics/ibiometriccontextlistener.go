@@ -299,23 +299,17 @@ func (s *BiometricContextListenerStub) OnTransaction(
 		_err = s.Impl.OnFoldChanged(ctx, _arg_FoldState)
 		return nil, _err
 	case TransactionIBiometricContextListenerOnDisplayStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisplayStateChanged(ctx, _arg_displayState)
 		return nil, _err
 	case TransactionIBiometricContextListenerOnHardwareIgnoreTouchesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_shouldIgnore, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnHardwareIgnoreTouchesChanged(ctx, _arg_shouldIgnore)
 		return nil, _err
 	default:

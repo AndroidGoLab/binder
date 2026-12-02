@@ -154,8 +154,6 @@ func (s *BluetoothProfileCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothProfileCallbackGetProfileReply:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_binder_ binder.IBinder
 		{
 			_binderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -165,7 +163,6 @@ func (s *BluetoothProfileCallbackStub) OnTransaction(
 			_arg_binder_ = _binderBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.GetProfileReply(ctx, _arg_binder_)
 		return nil, _err
 	default:

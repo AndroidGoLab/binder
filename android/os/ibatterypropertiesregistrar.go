@@ -49,19 +49,21 @@ var _ IBatteryPropertiesRegistrar = (*BatteryPropertiesRegistrarProxy)(nil)
 func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	ctx context.Context,
 	id int32,
-) (_result int32, _outProp BatteryProperty, _err error) {
+) (_published_result int32, _published_outProp BatteryProperty, _err error) {
+	var _result int32
+	var _outProp BatteryProperty
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty)
 	if _err != nil {
-		return _result, _outProp, fmt.Errorf("resolving %s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
+		return _published_result, _published_outProp, fmt.Errorf("resolving %s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/BatteryProperty;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outProp, fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
+		return _published_result, _published_outProp, fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outProp, fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
+			return _published_result, _published_outProp, fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
 		}
 	}
 	_data := parcel.New()
@@ -85,7 +87,7 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outProp, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _di, _err)
+					return _published_result, _published_outProp, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(id)
@@ -106,10 +108,10 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 		}()
 	}
 	if _err != nil {
-		return _result, _outProp, _err
+		return _published_result, _published_outProp, _err
 	}
 	if !_replyOwned {
-		return _result, _outProp, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty)
+		return _published_result, _published_outProp, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -121,36 +123,24 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outProp, _err
+		return _published_result, _published_outProp, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		var _zero_outProp BatteryProperty
-		_outProp = _zero_outProp
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outProp, _err
+		return _published_result, _published_outProp, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outProp, _err
+				return _published_result, _published_outProp, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outProp.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outProp, _err
+					return _published_result, _published_outProp, _err
 				}
 			}
 		}
@@ -161,11 +151,11 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outProp, _err
+						return _published_result, _published_outProp, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outProp.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outProp, _err
+							return _published_result, _published_outProp, _err
 						}
 					}
 				}
@@ -285,15 +275,12 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 
 	switch code {
 	case TransactionIBatteryPropertiesRegistrarGetProperty:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _arg_prop BatteryProperty
-		_decodeScope.Commit()
 		_result, _arg_prop, _err = s.Impl.GetProperty(ctx, _arg_id)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -320,10 +307,7 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBatteryPropertiesRegistrarScheduleUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ScheduleUpdate(ctx)
 		return nil, _err
 	default:

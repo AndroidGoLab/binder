@@ -247,10 +247,7 @@ func (s *NetworkServiceCallbackStub) OnTransaction(
 		_err = s.Impl.OnRequestNetworkRegistrationInfoComplete(ctx, _arg_result, _arg_state)
 		return nil, _err
 	case TransactionINetworkServiceCallbackOnNetworkStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkStateChanged(ctx)
 		return nil, _err
 	default:

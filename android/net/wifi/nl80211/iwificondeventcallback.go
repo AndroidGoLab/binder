@@ -150,13 +150,10 @@ func (s *WificondEventCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIWificondEventCallbackOnRegDomainChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_countryCode, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRegDomainChanged(ctx, _arg_countryCode)
 		return nil, _err
 	default:

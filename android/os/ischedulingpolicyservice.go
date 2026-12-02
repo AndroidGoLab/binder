@@ -126,24 +126,11 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -235,24 +222,11 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -305,8 +279,6 @@ func (s *SchedulingPolicyServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionISchedulingPolicyServiceRequestPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -324,7 +296,6 @@ func (s *SchedulingPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestPriority(ctx, _arg_pid, _arg_tid, _arg_prio, _arg_isForApp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -335,8 +306,6 @@ func (s *SchedulingPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISchedulingPolicyServiceRequestCpusetBoost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -350,7 +319,6 @@ func (s *SchedulingPolicyServiceStub) OnTransaction(
 			_arg_client = _clientBinder
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestCpusetBoost(ctx, _arg_enable, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true

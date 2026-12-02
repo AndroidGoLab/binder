@@ -289,10 +289,7 @@ func (s *CallRedirectionServiceStub) OnTransaction(
 		_err = s.Impl.PlaceCall(ctx, _arg_adapter, _arg_handle, _arg_initialPhoneAccount, _arg_allowInteractiveResponse)
 		return nil, _err
 	case TransactionICallRedirectionServiceNotifyTimeout:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyTimeout(ctx)
 		return nil, _err
 	default:

@@ -5946,18 +5946,13 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.SetIcon(ctx, _arg_slot, _arg_icon)
 		return nil, _err
 	case TransactionIStatusBarRemoveIcon:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveIcon(ctx, _arg_slot)
 		return nil, _err
 	case TransactionIStatusBarDisable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5970,53 +5965,35 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Disable(ctx, _arg_displayId, _arg_state1, _arg_state2)
 		return nil, _err
 	case TransactionIStatusBarAnimateExpandNotificationsPanel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AnimateExpandNotificationsPanel(ctx)
 		return nil, _err
 	case TransactionIStatusBarAnimateExpandSettingsPanel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subPanel, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AnimateExpandSettingsPanel(ctx, _arg_subPanel)
 		return nil, _err
 	case TransactionIStatusBarAnimateCollapsePanels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AnimateCollapsePanels(ctx)
 		return nil, _err
 	case TransactionIStatusBarTogglePanel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TogglePanel(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowWirelessChargingAnimation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_batteryLevel, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowWirelessChargingAnimation(ctx, _arg_batteryLevel)
 		return nil, _err
 	case TransactionIStatusBarSetImeWindowStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6041,12 +6018,9 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetImeWindowStatus(ctx, _arg_displayId, _arg_token, _arg_vis, _arg_backDisposition, _arg_showImeSwitcher)
 		return nil, _err
 	case TransactionIStatusBarSetWindowState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6059,22 +6033,16 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWindowState(ctx, _arg_display, _arg_window, _arg_state)
 		return nil, _err
 	case TransactionIStatusBarShowRecentApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_triggeredFromAltTab, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowRecentApps(ctx, _arg_triggeredFromAltTab)
 		return nil, _err
 	case TransactionIStatusBarHideRecentApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_triggeredFromAltTab, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6083,64 +6051,40 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HideRecentApps(ctx, _arg_triggeredFromAltTab, _arg_triggeredFromHomeKey)
 		return nil, _err
 	case TransactionIStatusBarToggleRecentApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ToggleRecentApps(ctx)
 		return nil, _err
 	case TransactionIStatusBarToggleTaskbar:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ToggleTaskbar(ctx)
 		return nil, _err
 	case TransactionIStatusBarToggleSplitScreen:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ToggleSplitScreen(ctx)
 		return nil, _err
 	case TransactionIStatusBarPreloadRecentApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PreloadRecentApps(ctx)
 		return nil, _err
 	case TransactionIStatusBarCancelPreloadRecentApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CancelPreloadRecentApps(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowScreenPinningRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowScreenPinningRequest(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionIStatusBarConfirmImmersivePrompt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ConfirmImmersivePrompt(ctx)
 		return nil, _err
 	case TransactionIStatusBarImmersiveModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rootDisplayAreaId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6149,49 +6093,34 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ImmersiveModeChanged(ctx, _arg_rootDisplayAreaId, _arg_isImmersiveMode)
 		return nil, _err
 	case TransactionIStatusBarDismissKeyboardShortcutsMenu:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DismissKeyboardShortcutsMenu(ctx)
 		return nil, _err
 	case TransactionIStatusBarToggleKeyboardShortcutsMenu:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ToggleKeyboardShortcutsMenu(ctx, _arg_deviceId)
 		return nil, _err
 	case TransactionIStatusBarAppTransitionPending:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AppTransitionPending(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIStatusBarAppTransitionCancelled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AppTransitionCancelled(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIStatusBarAppTransitionStarting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6204,24 +6133,17 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AppTransitionStarting(ctx, _arg_displayId, _arg_statusBarAnimationsStartTime, _arg_statusBarAnimationsDuration)
 		return nil, _err
 	case TransactionIStatusBarAppTransitionFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AppTransitionFinished(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIStatusBarShowAssistDisclosure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ShowAssistDisclosure(ctx)
 		return nil, _err
 	case TransactionIStatusBarStartAssist:
@@ -6244,39 +6166,25 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.StartAssist(ctx, _arg_args)
 		return nil, _err
 	case TransactionIStatusBarOnCameraLaunchGestureDetected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_source, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCameraLaunchGestureDetected(ctx, _arg_source)
 		return nil, _err
 	case TransactionIStatusBarOnEmergencyActionLaunchGestureDetected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnEmergencyActionLaunchGestureDetected(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowPictureInPictureMenu:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ShowPictureInPictureMenu(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowGlobalActionsMenu:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ShowGlobalActionsMenu(ctx)
 		return nil, _err
 	case TransactionIStatusBarOnProposedRotationChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rotation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6285,17 +6193,13 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProposedRotationChanged(ctx, _arg_rotation, _arg_isValid)
 		return nil, _err
 	case TransactionIStatusBarSetTopAppHidesStatusBar:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hidesStatusBar, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTopAppHidesStatusBar(ctx, _arg_hidesStatusBar)
 		return nil, _err
 	case TransactionIStatusBarAddQsTile:
@@ -6359,8 +6263,6 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.RemQsTile(ctx, _arg_tile)
 		return nil, _err
 	case TransactionIStatusBarSetQsTiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tiles []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -6381,7 +6283,6 @@ func (s *StatusBarStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetQsTiles(ctx, _arg_tiles)
 		return nil, _err
 	case TransactionIStatusBarClickQsTile:
@@ -6423,25 +6324,17 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.HandleSystemKey(ctx, _arg_key)
 		return nil, _err
 	case TransactionIStatusBarShowPinningEnterExitToast:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_entering, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowPinningEnterExitToast(ctx, _arg_entering)
 		return nil, _err
 	case TransactionIStatusBarShowPinningEscapeToast:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ShowPinningEscapeToast(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowShutdownUi:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isReboot, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6450,7 +6343,6 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowShutdownUi(ctx, _arg_isReboot, _arg_reason)
 		return nil, _err
 	case TransactionIStatusBarShowAuthenticationDialog:
@@ -6523,18 +6415,13 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.ShowAuthenticationDialog(ctx, _arg_promptInfo, _arg_sysuiReceiver, _arg_sensorIds, _arg_credentialAllowed, _arg_requireConfirmation, _arg_operationId, _arg_requestId)
 		return nil, _err
 	case TransactionIStatusBarOnBiometricAuthenticated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBiometricAuthenticated(ctx, _arg_modality)
 		return nil, _err
 	case TransactionIStatusBarOnBiometricHelp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6543,12 +6430,9 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBiometricHelp(ctx, _arg_modality, _arg_message)
 		return nil, _err
 	case TransactionIStatusBarOnBiometricError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6561,17 +6445,13 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBiometricError(ctx, _arg_modality, _arg_error_, _arg_vendorCode)
 		return nil, _err
 	case TransactionIStatusBarHideAuthenticationDialog:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HideAuthenticationDialog(ctx, _arg_requestId)
 		return nil, _err
 	case TransactionIStatusBarSetBiometicContextListener:
@@ -6609,23 +6489,17 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.SetUdfpsRefreshRateCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIStatusBarOnDisplayReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisplayReady(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIStatusBarOnRecentsAnimationStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_running, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRecentsAnimationStateChanged(ctx, _arg_running)
 		return nil, _err
 	case TransactionIStatusBarOnSystemBarAttributesChanged:
@@ -6711,8 +6585,6 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.OnSystemBarAttributesChanged(ctx, _arg_displayId, _arg_appearance, _arg_appearanceRegions, _arg_navbarColorManagedByIme, _arg_behavior, _arg_requestedVisibleTypes, _arg_packageName, _arg_letterboxDetails)
 		return nil, _err
 	case TransactionIStatusBarShowTransient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6725,12 +6597,9 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowTransient(ctx, _arg_displayId, _arg_types, _arg_isGestureOnSystemBar)
 		return nil, _err
 	case TransactionIStatusBarAbortTransient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6739,24 +6608,17 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AbortTransient(ctx, _arg_displayId, _arg_types)
 		return nil, _err
 	case TransactionIStatusBarShowInattentiveSleepWarning:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ShowInattentiveSleepWarning(ctx)
 		return nil, _err
 	case TransactionIStatusBarDismissInattentiveSleepWarning:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_animated, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DismissInattentiveSleepWarning(ctx, _arg_animated)
 		return nil, _err
 	case TransactionIStatusBarShowToast:
@@ -6812,8 +6674,6 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.ShowToast(ctx, _arg_uid, _arg_packageName, _arg_token, _arg_text, _arg_windowToken, _arg_duration, _arg_callback, _arg_displayId)
 		return nil, _err
 	case TransactionIStatusBarHideToast:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6826,41 +6686,28 @@ func (s *StatusBarStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HideToast(ctx, _arg_packageName, _arg_token)
 		return nil, _err
 	case TransactionIStatusBarStartTracing:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StartTracing(ctx)
 		return nil, _err
 	case TransactionIStatusBarStopTracing:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopTracing(ctx)
 		return nil, _err
 	case TransactionIStatusBarSuppressAmbientDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_suppress, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SuppressAmbientDisplay(ctx, _arg_suppress)
 		return nil, _err
 	case TransactionIStatusBarRequestMagnificationConnection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connect, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RequestMagnificationConnection(ctx, _arg_connect)
 		return nil, _err
 	case TransactionIStatusBarPassThroughShellCommand:
@@ -6893,8 +6740,6 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.PassThroughShellCommand(ctx, _arg_args, _arg_pfd)
 		return nil, _err
 	case TransactionIStatusBarSetNavigationBarLumaSamplingEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6903,14 +6748,10 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNavigationBarLumaSamplingEnabled(ctx, _arg_displayId, _arg_enable)
 		return nil, _err
 	case TransactionIStatusBarRunGcForTest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RunGcForTest(ctx)
 		return nil, _err
 	case TransactionIStatusBarRequestTileServiceListeningState:
@@ -6984,13 +6825,10 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.RequestAddTile(ctx, _arg_componentName, _arg_appName, _arg_label, _arg_icon, _arg_callback)
 		return nil, _err
 	case TransactionIStatusBarCancelRequestAddTile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelRequestAddTile(ctx, _arg_packageName)
 		return nil, _err
 	case TransactionIStatusBarUpdateMediaTapToTransferSenderDisplay:
@@ -7127,53 +6965,38 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.DumpProto(ctx, _arg_args, _arg_pfd)
 		return nil, _err
 	case TransactionIStatusBarShowRearDisplayDialog:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_currentBaseState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowRearDisplayDialog(ctx, _arg_currentBaseState)
 		return nil, _err
 	case TransactionIStatusBarMoveFocusedTaskToFullscreen:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MoveFocusedTaskToFullscreen(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIStatusBarEnterStageSplitFromRunningApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_leftOrTop, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnterStageSplitFromRunningApp(ctx, _arg_leftOrTop)
 		return nil, _err
 	case TransactionIStatusBarShowMediaOutputSwitcher:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowMediaOutputSwitcher(ctx, _arg_packageName)
 		return nil, _err
 	case TransactionIStatusBarEnterDesktop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnterDesktop(ctx, _arg_displayId)
 		return nil, _err
 	default:

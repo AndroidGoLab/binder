@@ -138,9 +138,6 @@ func (p *WifiRttControllerProxy) DisableResponder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -240,9 +237,6 @@ func (p *WifiRttControllerProxy) EnableResponder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -252,19 +246,20 @@ func (p *WifiRttControllerProxy) EnableResponder(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) GetBoundIface(
 	ctx context.Context,
-) (_result IWifiStaIface, _err error) {
+) (_published_result IWifiStaIface, _err error) {
+	var _result IWifiStaIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetBoundIface, binder.MethodMetadata{Code: TransactionIWifiRttControllerGetBoundIface, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -287,7 +282,7 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, _di, _err)
 				}
 			}
 		}
@@ -305,10 +300,10 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -320,24 +315,14 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiStaIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiStaIfaceProxy(_binder)
@@ -352,20 +337,21 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) GetCapabilities(
 	ctx context.Context,
-) (_result RttCapabilities, _err error) {
+) (_published_result RttCapabilities, _err error) {
+	var _result RttCapabilities
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetCapabilities, binder.MethodMetadata{Code: TransactionIWifiRttControllerGetCapabilities, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -387,7 +373,7 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, _di, _err)
 				}
 			}
 		}
@@ -405,35 +391,25 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result RttCapabilities
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -446,20 +422,21 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) GetResponderInfo(
 	ctx context.Context,
-) (_result RttResponder, _err error) {
+) (_published_result RttResponder, _err error) {
+	var _result RttResponder
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetResponderInfo, binder.MethodMetadata{Code: TransactionIWifiRttControllerGetResponderInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -481,7 +458,7 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, _di, _err)
 				}
 			}
 		}
@@ -499,35 +476,25 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result RttResponder
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -626,9 +593,6 @@ func (p *WifiRttControllerProxy) RangeCancel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -724,9 +688,6 @@ func (p *WifiRttControllerProxy) RangeRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -814,9 +775,6 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -902,9 +860,6 @@ func (p *WifiRttControllerProxy) SetLci(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -990,9 +945,6 @@ func (p *WifiRttControllerProxy) SetLcr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1061,13 +1013,10 @@ func (s *WifiRttControllerStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiRttControllerDisableResponder:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisableResponder(ctx, _arg_cmdId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1121,11 +1070,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiRttControllerGetBoundIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiStaIface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBoundIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1150,11 +1096,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiRttControllerGetCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result RttCapabilities
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1168,11 +1111,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiRttControllerGetResponderInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result RttResponder
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetResponderInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {

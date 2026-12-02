@@ -154,8 +154,6 @@ func (s *WallpaperVisibilityListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIWallpaperVisibilityListenerOnWallpaperVisibilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -164,7 +162,6 @@ func (s *WallpaperVisibilityListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnWallpaperVisibilityChanged(ctx, _arg_visible, _arg_displayId)
 		return nil, _err
 	default:

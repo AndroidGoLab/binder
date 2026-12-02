@@ -147,24 +147,11 @@ func (p *BluetoothPanProxy) IsTetheringOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -270,9 +257,6 @@ func (p *BluetoothPanProxy) SetBluetoothTethering(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -372,24 +356,11 @@ func (p *BluetoothPanProxy) Connect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -489,24 +460,11 @@ func (p *BluetoothPanProxy) Disconnect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -517,19 +475,20 @@ func (p *BluetoothPanProxy) Disconnect(
 func (p *BluetoothPanProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (_result []BluetoothDevice, _err error) {
+) (_published_result []BluetoothDevice, _err error) {
+	var _result []BluetoothDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothPan, MethodIBluetoothPanGetConnectedDevices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -549,19 +508,19 @@ func (p *BluetoothPanProxy) GetConnectedDevices(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -579,10 +538,10 @@ func (p *BluetoothPanProxy) GetConnectedDevices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetConnectedDevices)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -594,27 +553,17 @@ func (p *BluetoothPanProxy) GetConnectedDevices(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BluetoothDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -623,11 +572,11 @@ func (p *BluetoothPanProxy) GetConnectedDevices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -645,19 +594,20 @@ func (p *BluetoothPanProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
 	attributionSource content.AttributionSource,
-) (_result []BluetoothDevice, _err error) {
+) (_published_result []BluetoothDevice, _err error) {
+	var _result []BluetoothDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothPan, MethodIBluetoothPanGetDevicesMatchingConnectionStates)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates, _err)
 		}
 	}
 	_data := parcel.New()
@@ -685,14 +635,14 @@ func (p *BluetoothPanProxy) GetDevicesMatchingConnectionStates(
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates, _di, _err)
 				}
 			case 0:
 				if states == nil {
@@ -706,7 +656,7 @@ func (p *BluetoothPanProxy) GetDevicesMatchingConnectionStates(
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -724,10 +674,10 @@ func (p *BluetoothPanProxy) GetDevicesMatchingConnectionStates(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothPan+"."+MethodIBluetoothPanGetDevicesMatchingConnectionStates)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -739,27 +689,17 @@ func (p *BluetoothPanProxy) GetDevicesMatchingConnectionStates(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BluetoothDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -768,11 +708,11 @@ func (p *BluetoothPanProxy) GetDevicesMatchingConnectionStates(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -878,24 +818,11 @@ func (p *BluetoothPanProxy) GetConnectionState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -999,24 +926,11 @@ func (p *BluetoothPanProxy) SetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }

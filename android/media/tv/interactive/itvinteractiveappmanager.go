@@ -222,19 +222,20 @@ var _ ITvInteractiveAppManager = (*TvInteractiveAppManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 	ctx context.Context,
-) (_result []TvInteractiveAppServiceInfo, _err error) {
+) (_published_result []TvInteractiveAppServiceInfo, _err error) {
+	var _result []TvInteractiveAppServiceInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -259,7 +260,7 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -279,10 +280,10 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -294,27 +295,17 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []TvInteractiveAppServiceInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -323,11 +314,11 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -343,20 +334,21 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 	ctx context.Context,
-) (_result []AppLinkInfo, _err error) {
+) (_published_result []AppLinkInfo, _err error) {
+	var _result []AppLinkInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetAppLinkInfoList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -380,7 +372,7 @@ func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -400,34 +392,24 @@ func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AppLinkInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -436,11 +418,11 @@ func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -536,9 +518,6 @@ func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -628,9 +607,6 @@ func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -728,9 +704,6 @@ func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -822,9 +795,6 @@ func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -916,9 +886,6 @@ func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1010,9 +977,6 @@ func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1124,9 +1088,6 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1222,9 +1183,6 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1320,9 +1278,6 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1424,9 +1379,6 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1528,9 +1480,6 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1626,9 +1575,6 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1724,9 +1670,6 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1842,9 +1785,6 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1940,9 +1880,6 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2038,9 +1975,6 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2150,9 +2084,6 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2252,9 +2183,6 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2364,9 +2292,6 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2468,9 +2393,6 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2586,9 +2508,6 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2694,9 +2613,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2798,9 +2714,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2900,9 +2813,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3002,9 +2912,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3104,9 +3011,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3206,9 +3110,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3308,9 +3209,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3416,9 +3314,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3518,9 +3413,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3620,9 +3512,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3726,9 +3615,6 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3820,9 +3706,6 @@ func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3924,9 +3807,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4026,9 +3906,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4144,9 +4021,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4238,9 +4112,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4336,9 +4207,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4434,9 +4302,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4528,9 +4393,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4626,9 +4488,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4724,9 +4583,6 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4826,9 +4682,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4924,9 +4777,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5032,9 +4882,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5136,9 +4983,6 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5242,9 +5086,6 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5346,9 +5187,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5450,9 +5288,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5554,9 +5389,6 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5672,9 +5504,6 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5784,9 +5613,6 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5888,9 +5714,6 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5982,9 +5805,6 @@ func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6076,9 +5896,6 @@ func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6170,9 +5987,6 @@ func (p *TvInteractiveAppManagerProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6337,14 +6151,11 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionITvInteractiveAppManagerGetTvInteractiveAppServiceList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []TvInteractiveAppServiceInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTvInteractiveAppServiceList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6377,14 +6188,11 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerGetAppLinkInfoList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []AppLinkInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppLinkInfoList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6510,8 +6318,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerStartInteractiveApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6524,7 +6330,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StartInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6546,8 +6351,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerStopInteractiveApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6560,7 +6363,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6582,8 +6384,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerResetInteractiveApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6596,7 +6396,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6678,8 +6477,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerDestroyBiInteractiveApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6695,7 +6492,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyBiInteractiveApp(ctx, _arg_sessionToken, _arg_biIAppId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6717,8 +6513,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSetTeletextAppEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6734,7 +6528,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTeletextAppEnabled(ctx, _arg_sessionToken, _arg_enable)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6852,8 +6645,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendCurrentChannelLcn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6869,7 +6660,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendCurrentChannelLcn(ctx, _arg_sessionToken, _arg_lcn)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6891,8 +6681,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendStreamVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6908,7 +6696,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendStreamVolume(ctx, _arg_sessionToken, _arg_volume)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6992,8 +6779,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendCurrentTvInputId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7009,7 +6794,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendCurrentTvInputId(ctx, _arg_sessionToken, _arg_inputId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7031,8 +6815,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendTimeShiftMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7048,7 +6830,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendTimeShiftMode(ctx, _arg_sessionToken, _arg_mode)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7070,8 +6851,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendAvailableSpeeds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7103,7 +6882,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SendAvailableSpeeds(ctx, _arg_sessionToken, _arg_speeds)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7125,8 +6903,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendSigningResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7150,7 +6926,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendSigningResult(ctx, _arg_sessionToken, _arg_signingId, _arg_result)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7436,8 +7211,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTimeShiftStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7457,7 +7230,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyTimeShiftStatusChanged(ctx, _arg_sessionToken, _arg_inputId, _arg_status)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7479,8 +7251,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7500,7 +7270,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyTimeShiftStartPositionChanged(ctx, _arg_sessionToken, _arg_inputId, _arg_timeMs)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7522,8 +7291,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7543,7 +7310,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyTimeShiftCurrentPositionChanged(ctx, _arg_sessionToken, _arg_inputId, _arg_timeMs)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7565,8 +7331,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingConnectionFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7586,7 +7350,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyRecordingConnectionFailed(ctx, _arg_sessionToken, _arg_recordingId, _arg_inputId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7608,8 +7371,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingDisconnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7629,7 +7390,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyRecordingDisconnected(ctx, _arg_sessionToken, _arg_recordingId, _arg_inputId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7702,8 +7462,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7723,7 +7481,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyRecordingError(ctx, _arg_sessionToken, _arg_recordingId, _arg_err)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7745,8 +7502,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingScheduled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7766,7 +7521,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyRecordingScheduled(ctx, _arg_sessionToken, _arg_recordingId, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7837,8 +7591,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerReleaseSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7851,7 +7603,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7921,8 +7672,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTrackSelected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7942,7 +7691,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyTrackSelected(ctx, _arg_sessionToken, _arg_type_, _arg_trackId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8026,8 +7774,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyVideoAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8040,7 +7786,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyVideoAvailable(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8062,8 +7807,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyVideoUnavailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8079,7 +7822,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyVideoUnavailable(ctx, _arg_sessionToken, _arg_reason)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8101,8 +7843,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyVideoFreezeUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8118,7 +7858,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyVideoFreezeUpdated(ctx, _arg_sessionToken, _arg_isFrozen)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8140,8 +7879,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyContentAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8154,7 +7891,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyContentAllowed(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8176,8 +7912,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyContentBlocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8193,7 +7927,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyContentBlocked(ctx, _arg_sessionToken, _arg_rating)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8215,8 +7948,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifySignalStrength:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8232,7 +7963,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySignalStrength(ctx, _arg_sessionToken, _arg_stength)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8254,8 +7984,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8275,7 +8003,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyRecordingStarted(ctx, _arg_sessionToken, _arg_recordingId, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8297,8 +8024,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8314,7 +8039,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyRecordingStopped(ctx, _arg_sessionToken, _arg_recordingId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8435,8 +8159,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerDispatchSurfaceChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8460,7 +8182,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DispatchSurfaceChanged(ctx, _arg_sessionToken, _arg_format, _arg_width, _arg_height)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8792,8 +8513,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerRemoveMediaView:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8806,7 +8525,6 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveMediaView(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true

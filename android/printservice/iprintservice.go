@@ -958,10 +958,7 @@ func (s *PrintServiceStub) OnTransaction(
 		_err = s.Impl.OnPrintJobQueued(ctx, _arg_printJobInfo)
 		return nil, _err
 	case TransactionIPrintServiceCreatePrinterDiscoverySession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CreatePrinterDiscoverySession(ctx)
 		return nil, _err
 	case TransactionIPrintServiceStartPrinterDiscovery:
@@ -998,10 +995,7 @@ func (s *PrintServiceStub) OnTransaction(
 		_err = s.Impl.StartPrinterDiscovery(ctx, _arg_priorityList)
 		return nil, _err
 	case TransactionIPrintServiceStopPrinterDiscovery:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopPrinterDiscovery(ctx)
 		return nil, _err
 	case TransactionIPrintServiceValidatePrinters:
@@ -1095,10 +1089,7 @@ func (s *PrintServiceStub) OnTransaction(
 		_err = s.Impl.StopPrinterStateTracking(ctx, _arg_printerId)
 		return nil, _err
 	case TransactionIPrintServiceDestroyPrinterDiscoverySession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyPrinterDiscoverySession(ctx)
 		return nil, _err
 	default:

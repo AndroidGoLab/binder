@@ -114,9 +114,6 @@ func (p *StopUserCallbackProxy) UserStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -192,9 +189,6 @@ func (p *StopUserCallbackProxy) UserStopAborted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -247,13 +241,10 @@ func (s *StopUserCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIStopUserCallbackUserStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UserStopped(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -263,13 +254,10 @@ func (s *StopUserCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStopUserCallbackUserStopAborted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UserStopAborted(ctx)
 		_reply := parcel.New()
 		if _err != nil {

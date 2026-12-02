@@ -57,19 +57,20 @@ func (p *HintManagerProxy) CreateHintSession(
 	token binder.IBinder,
 	tids []int32,
 	durationNanos int64,
-) (_result IHintSession, _err error) {
+) (_published_result IHintSession, _err error) {
+	var _result IHintSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintManager, MethodIHintManagerCreateHintSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[I", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -88,7 +89,7 @@ func (p *HintManagerProxy) CreateHintSession(
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if tids == nil {
 			_data.WriteInt32(-1)
@@ -104,11 +105,11 @@ func (p *HintManagerProxy) CreateHintSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if tids == nil {
@@ -137,10 +138,10 @@ func (p *HintManagerProxy) CreateHintSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -152,24 +153,14 @@ func (p *HintManagerProxy) CreateHintSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IHintSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewHintSessionProxy(_binder)
@@ -246,24 +237,11 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -369,9 +347,6 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -382,19 +357,20 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 func (p *HintManagerProxy) GetHintSessionThreadIds(
 	ctx context.Context,
 	hintSession IHintSession,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IHintSession;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -413,18 +389,18 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -442,10 +418,10 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -457,27 +433,15 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -485,11 +449,10 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -546,8 +509,6 @@ func (s *HintManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIHintManagerCreateHintSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -580,7 +541,6 @@ func (s *HintManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IHintSession
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateHintSession(ctx, _arg_token, _arg_tids, _arg_durationNanos)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -605,11 +565,8 @@ func (s *HintManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHintManagerGetHintSessionPreferredRate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHintSessionPreferredRate(ctx)
 		_reply := parcel.New()
 		if _err != nil {

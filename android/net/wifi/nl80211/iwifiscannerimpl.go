@@ -91,20 +91,21 @@ var _ IWifiScannerImpl = (*WifiScannerImplProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiScannerImplProxy) GetScanResults(
 	ctx context.Context,
-) (_result []NativeScanResult, _err error) {
+) (_published_result []NativeScanResult, _err error) {
+	var _result []NativeScanResult
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
 		}
 	}
 	_data := parcel.New()
@@ -126,7 +127,7 @@ func (p *WifiScannerImplProxy) GetScanResults(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _di, _err)
 				}
 			}
 		}
@@ -144,35 +145,25 @@ func (p *WifiScannerImplProxy) GetScanResults(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NativeScanResult
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []NativeScanResult{}
@@ -188,20 +179,21 @@ func (p *WifiScannerImplProxy) GetScanResults(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiScannerImplProxy) GetPnoScanResults(
 	ctx context.Context,
-) (_result []NativeScanResult, _err error) {
+) (_published_result []NativeScanResult, _err error) {
+	var _result []NativeScanResult
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
 		}
 	}
 	_data := parcel.New()
@@ -223,7 +215,7 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _di, _err)
 				}
 			}
 		}
@@ -241,35 +233,25 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NativeScanResult
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []NativeScanResult{}
@@ -347,24 +329,11 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -452,24 +421,11 @@ func (p *WifiScannerImplProxy) Scan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -557,24 +513,11 @@ func (p *WifiScannerImplProxy) ScanRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -918,24 +861,11 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1007,24 +937,11 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1096,9 +1013,6 @@ func (p *WifiScannerImplProxy) AbortScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1171,11 +1085,8 @@ func (s *WifiScannerImplStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiScannerImplGetScanResults:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NativeScanResult
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetScanResults(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1193,11 +1104,8 @@ func (s *WifiScannerImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiScannerImplGetPnoScanResults:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NativeScanResult
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPnoScanResults(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1215,11 +1123,8 @@ func (s *WifiScannerImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiScannerImplGetMaxSsidsPerScan:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxSsidsPerScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1307,10 +1212,7 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_err = s.Impl.SubscribeScanEvents(ctx, _arg_handler)
 		return nil, _err
 	case TransactionIWifiScannerImplUnsubscribeScanEvents:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnsubscribeScanEvents(ctx)
 		return nil, _err
 	case TransactionIWifiScannerImplSubscribePnoScanEvents:
@@ -1331,10 +1233,7 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_err = s.Impl.SubscribePnoScanEvents(ctx, _arg_handler)
 		return nil, _err
 	case TransactionIWifiScannerImplUnsubscribePnoScanEvents:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnsubscribePnoScanEvents(ctx)
 		return nil, _err
 	case TransactionIWifiScannerImplStartPnoScan:
@@ -1368,11 +1267,8 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiScannerImplStopPnoScan:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StopPnoScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1383,10 +1279,7 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWifiScannerImplAbortScan:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AbortScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {

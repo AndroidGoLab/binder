@@ -705,8 +705,6 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIContentCaptureServiceOnConnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback binder.IBinder
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -723,14 +721,10 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx, _arg_callback, _arg_verbose, _arg_debug)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnDisconnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnSessionStarted:
@@ -774,13 +768,10 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 		_err = s.Impl.OnSessionStarted(ctx, _arg_context_, _arg_sessionId, _arg_uid, _arg_clientReceiver, _arg_initialState)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnSessionFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSessionFinished(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnActivitySnapshot:

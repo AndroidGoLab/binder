@@ -302,17 +302,11 @@ func (s *CallRedirectionAdapterStub) OnTransaction(
 
 	switch code {
 	case TransactionICallRedirectionAdapterCancelCall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CancelCall(ctx)
 		return nil, _err
 	case TransactionICallRedirectionAdapterPlaceCallUnmodified:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PlaceCallUnmodified(ctx)
 		return nil, _err
 	case TransactionICallRedirectionAdapterRedirectCall:

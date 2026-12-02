@@ -118,24 +118,11 @@ func (p *PdfRendererProxy) OpenDocument(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -388,10 +375,7 @@ func (s *PdfRendererStub) OnTransaction(
 		_err = s.Impl.RenderPage(ctx, _arg_pageIndex, _arg_bitmapWidth, _arg_bitmapHeight, _arg_attributes, _arg_destination)
 		return nil, _err
 	case TransactionIPdfRendererCloseDocument:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CloseDocument(ctx)
 		return nil, _err
 	default:

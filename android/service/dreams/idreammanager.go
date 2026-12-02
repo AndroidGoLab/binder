@@ -156,9 +156,6 @@ func (p *DreamManagerProxy) Dream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -230,9 +227,6 @@ func (p *DreamManagerProxy) Awaken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -328,9 +322,6 @@ func (p *DreamManagerProxy) SetDreamComponents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -340,20 +331,21 @@ func (p *DreamManagerProxy) SetDreamComponents(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DreamManagerProxy) GetDreamComponents(
 	ctx context.Context,
-) (_result []content.ComponentName, _err error) {
+) (_published_result []content.ComponentName, _err error) {
+	var _result []content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
 		}
 	}
 	_data := parcel.New()
@@ -375,7 +367,7 @@ func (p *DreamManagerProxy) GetDreamComponents(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _di, _err)
 				}
 			}
 		}
@@ -393,34 +385,24 @@ func (p *DreamManagerProxy) GetDreamComponents(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []content.ComponentName
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -429,11 +411,11 @@ func (p *DreamManagerProxy) GetDreamComponents(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -449,20 +431,21 @@ func (p *DreamManagerProxy) GetDreamComponents(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -486,7 +469,7 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -506,35 +489,25 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -623,9 +596,6 @@ func (p *DreamManagerProxy) TestDream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -697,24 +667,11 @@ func (p *DreamManagerProxy) IsDreaming(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -786,24 +743,11 @@ func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -895,9 +839,6 @@ func (p *DreamManagerProxy) FinishSelf(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -993,9 +934,6 @@ func (p *DreamManagerProxy) StartDozing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1083,9 +1021,6 @@ func (p *DreamManagerProxy) StopDozing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1161,9 +1096,6 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1173,20 +1105,21 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	ctx context.Context,
-) (_result []content.ComponentName, _err error) {
+) (_published_result []content.ComponentName, _err error) {
+	var _result []content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1210,7 +1143,7 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1230,34 +1163,24 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []content.ComponentName
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1266,11 +1189,11 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1376,9 +1299,6 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1460,9 +1380,6 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1544,9 +1461,6 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1636,9 +1550,6 @@ func (p *DreamManagerProxy) StartDreamActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1721,10 +1632,7 @@ func (s *DreamManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDreamManagerDream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Dream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1734,10 +1642,7 @@ func (s *DreamManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDreamManagerAwaken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Awaken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1786,11 +1691,8 @@ func (s *DreamManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDreamManagerGetDreamComponents:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDreamComponents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1811,14 +1713,11 @@ func (s *DreamManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDreamManagerGetDefaultDreamComponentForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultDreamComponentForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1860,11 +1759,8 @@ func (s *DreamManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDreamManagerIsDreaming:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDreaming(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1875,11 +1771,8 @@ func (s *DreamManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDreamManagerIsDreamingOrInPreview:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDreamingOrInPreview(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1890,8 +1783,6 @@ func (s *DreamManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDreamManagerFinishSelf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1904,7 +1795,6 @@ func (s *DreamManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FinishSelf(ctx, _arg_token, _arg_immediate)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1926,8 +1816,6 @@ func (s *DreamManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDreamManagerStartDozing:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1944,7 +1832,6 @@ func (s *DreamManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartDozing(ctx, _arg_token, _arg_screenState, _arg_screenBrightness)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1966,8 +1853,6 @@ func (s *DreamManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDreamManagerStopDozing:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1977,7 +1862,6 @@ func (s *DreamManagerStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopDozing(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1999,13 +1883,10 @@ func (s *DreamManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDreamManagerForceAmbientDisplayEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ForceAmbientDisplayEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2015,14 +1896,11 @@ func (s *DreamManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDreamManagerGetDreamComponentsForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDreamComponentsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {

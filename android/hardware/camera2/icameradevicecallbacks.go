@@ -654,10 +654,7 @@ func (s *CameraDeviceCallbacksStub) OnTransaction(
 		_err = s.Impl.OnDeviceError(ctx, _arg_errorCode, _arg_resultExtras)
 		return nil, _err
 	case TransactionICameraDeviceCallbacksOnDeviceIdle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceIdle(ctx)
 		return nil, _err
 	case TransactionICameraDeviceCallbacksOnCaptureStarted:
@@ -740,18 +737,13 @@ func (s *CameraDeviceCallbacksStub) OnTransaction(
 		_err = s.Impl.OnResultReceived(ctx, _arg_result, _arg_resultExtras, _arg_physicalCaptureResultInfos)
 		return nil, _err
 	case TransactionICameraDeviceCallbacksOnPrepared:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPrepared(ctx, _arg_streamId)
 		return nil, _err
 	case TransactionICameraDeviceCallbacksOnRepeatingRequestError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lastFrameNumber, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -760,14 +752,10 @@ func (s *CameraDeviceCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRepeatingRequestError(ctx, _arg_lastFrameNumber, _arg_repeatingRequestId)
 		return nil, _err
 	case TransactionICameraDeviceCallbacksOnRequestQueueEmpty:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestQueueEmpty(ctx)
 		return nil, _err
 	default:

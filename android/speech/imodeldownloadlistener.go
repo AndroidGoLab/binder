@@ -349,37 +349,25 @@ func (s *ModelDownloadListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIModelDownloadListenerOnProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_completedPercent, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProgress(ctx, _arg_completedPercent)
 		return nil, _err
 	case TransactionIModelDownloadListenerOnSuccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSuccess(ctx)
 		return nil, _err
 	case TransactionIModelDownloadListenerOnScheduled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnScheduled(ctx)
 		return nil, _err
 	case TransactionIModelDownloadListenerOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_)
 		return nil, _err
 	default:

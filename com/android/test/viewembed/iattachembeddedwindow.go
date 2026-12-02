@@ -150,9 +150,6 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -234,9 +231,6 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -546,10 +540,7 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 		_err = s.Impl.AttachEmbeddedSurfaceControl(ctx, _arg_parentSurfaceControl, _arg_displayId, _arg_inputTransferToken)
 		return nil, _err
 	case TransactionIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TearDownEmbeddedSurfaceControl(ctx)
 		return nil, _err
 	default:

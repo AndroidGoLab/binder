@@ -164,8 +164,6 @@ func (s *VoiceActionCheckCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceActionCheckCallbackOnComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_voiceActions []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -186,7 +184,6 @@ func (s *VoiceActionCheckCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx, _arg_voiceActions)
 		return nil, _err
 	default:

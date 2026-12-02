@@ -1389,22 +1389,14 @@ func (s *NetworkAgentStub) OnTransaction(
 		_err = s.Impl.OnRegistered(ctx, _arg_registry)
 		return nil, _err
 	case TransactionINetworkAgentOnDisconnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnBandwidthUpdateRequested:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBandwidthUpdateRequested(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnValidationStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_validationStatus, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1413,17 +1405,13 @@ func (s *NetworkAgentStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnValidationStatusChanged(ctx, _arg_validationStatus, _arg_captivePortalUrl)
 		return nil, _err
 	case TransactionINetworkAgentOnSaveAcceptUnvalidated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_acceptUnvalidated, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSaveAcceptUnvalidated(ctx, _arg_acceptUnvalidated)
 		return nil, _err
 	case TransactionINetworkAgentOnStartNattSocketKeepalive:
@@ -1475,18 +1463,13 @@ func (s *NetworkAgentStub) OnTransaction(
 		_err = s.Impl.OnStartTcpSocketKeepalive(ctx, _arg_slot, _arg_intervalDurationMs, _arg_packetData)
 		return nil, _err
 	case TransactionINetworkAgentOnStopSocketKeepalive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopSocketKeepalive(ctx, _arg_slot)
 		return nil, _err
 	case TransactionINetworkAgentOnSignalStrengthThresholdsUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_thresholds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1507,14 +1490,10 @@ func (s *NetworkAgentStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSignalStrengthThresholdsUpdated(ctx, _arg_thresholds)
 		return nil, _err
 	case TransactionINetworkAgentOnPreventAutomaticReconnect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnPreventAutomaticReconnect(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnAddNattKeepalivePacketFilter:
@@ -1558,13 +1537,10 @@ func (s *NetworkAgentStub) OnTransaction(
 		_err = s.Impl.OnAddTcpKeepalivePacketFilter(ctx, _arg_slot, _arg_packetData)
 		return nil, _err
 	case TransactionINetworkAgentOnRemoveKeepalivePacketFilter:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRemoveKeepalivePacketFilter(ctx, _arg_slot)
 		return nil, _err
 	case TransactionINetworkAgentOnQosFilterCallbackRegistered:
@@ -1588,32 +1564,21 @@ func (s *NetworkAgentStub) OnTransaction(
 		_err = s.Impl.OnQosFilterCallbackRegistered(ctx, _arg_qosCallbackId, _arg_filterParcel)
 		return nil, _err
 	case TransactionINetworkAgentOnQosCallbackUnregistered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_qosCallbackId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnQosCallbackUnregistered(ctx, _arg_qosCallbackId)
 		return nil, _err
 	case TransactionINetworkAgentOnNetworkCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkCreated(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnNetworkDestroyed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkDestroyed(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnDscpPolicyStatusUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policyId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1622,7 +1587,6 @@ func (s *NetworkAgentStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDscpPolicyStatusUpdated(ctx, _arg_policyId, _arg_status)
 		return nil, _err
 	default:

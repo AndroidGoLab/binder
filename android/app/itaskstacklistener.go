@@ -1931,15 +1931,10 @@ func (s *TaskStackListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionITaskStackListenerOnTaskStackChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnTaskStackChanged(ctx)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityPinned:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1955,14 +1950,10 @@ func (s *TaskStackListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnActivityPinned(ctx, _arg_packageName, _arg_taskId, _arg_stackId)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityUnpinned:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnActivityUnpinned(ctx)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityRestartAttempt:
@@ -1996,8 +1987,6 @@ func (s *TaskStackListenerStub) OnTransaction(
 		_err = s.Impl.OnActivityRestartAttempt(ctx, _arg_task, _arg_homeTaskVisible, _arg_clearedTask, _arg_wasVisible)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityForcedResizable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2010,14 +1999,10 @@ func (s *TaskStackListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnActivityForcedResizable(ctx, _arg_packageName, _arg_taskId, _arg_reason)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityDismissingDockedTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnActivityDismissingDockedTask(ctx)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed:
@@ -2087,13 +2072,10 @@ func (s *TaskStackListenerStub) OnTransaction(
 		_err = s.Impl.OnTaskCreated(ctx, _arg_taskId, _arg_componentName)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTaskRemoved(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskMovedToFront:
@@ -2135,8 +2117,6 @@ func (s *TaskStackListenerStub) OnTransaction(
 		_err = s.Impl.OnTaskDescriptionChanged(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityRequestedOrientationChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2145,7 +2125,6 @@ func (s *TaskStackListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnActivityRequestedOrientationChanged(ctx, _arg_taskId, _arg_requestedOrientation)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskRemovalStarted:
@@ -2231,8 +2210,6 @@ func (s *TaskStackListenerStub) OnTransaction(
 		_err = s.Impl.OnBackPressedOnTaskRoot(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskDisplayChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2241,29 +2218,20 @@ func (s *TaskStackListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTaskDisplayChanged(ctx, _arg_taskId, _arg_newDisplayId)
 		return nil, _err
 	case TransactionITaskStackListenerOnRecentTaskListUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRecentTaskListUpdated(ctx)
 		return nil, _err
 	case TransactionITaskStackListenerOnRecentTaskListFrozenChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frozen, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRecentTaskListFrozenChanged(ctx, _arg_frozen)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskFocusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2272,12 +2240,9 @@ func (s *TaskStackListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTaskFocusChanged(ctx, _arg_taskId, _arg_focused)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskRequestedOrientationChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2286,17 +2251,13 @@ func (s *TaskStackListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTaskRequestedOrientationChanged(ctx, _arg_taskId, _arg_requestedOrientation)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityRotation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnActivityRotation(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskMovedToBack:
@@ -2319,13 +2280,10 @@ func (s *TaskStackListenerStub) OnTransaction(
 		_err = s.Impl.OnTaskMovedToBack(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnLockTaskModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLockTaskModeChanged(ctx, _arg_mode)
 		return nil, _err
 	default:

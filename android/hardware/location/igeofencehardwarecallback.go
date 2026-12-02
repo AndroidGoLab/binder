@@ -499,8 +499,6 @@ func (s *GeofenceHardwareCallbackStub) OnTransaction(
 		_err = s.Impl.OnGeofenceTransition(ctx, _arg_geofenceId, _arg_transition, _arg_location, _arg_timestamp, _arg_monitoringType)
 		return nil, _err
 	case TransactionIGeofenceHardwareCallbackOnGeofenceAdd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -509,12 +507,9 @@ func (s *GeofenceHardwareCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGeofenceAdd(ctx, _arg_geofenceId, _arg_status)
 		return nil, _err
 	case TransactionIGeofenceHardwareCallbackOnGeofenceRemove:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -523,12 +518,9 @@ func (s *GeofenceHardwareCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGeofenceRemove(ctx, _arg_geofenceId, _arg_status)
 		return nil, _err
 	case TransactionIGeofenceHardwareCallbackOnGeofencePause:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -537,12 +529,9 @@ func (s *GeofenceHardwareCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGeofencePause(ctx, _arg_geofenceId, _arg_status)
 		return nil, _err
 	case TransactionIGeofenceHardwareCallbackOnGeofenceResume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -551,7 +540,6 @@ func (s *GeofenceHardwareCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGeofenceResume(ctx, _arg_geofenceId, _arg_status)
 		return nil, _err
 	default:

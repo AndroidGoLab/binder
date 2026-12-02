@@ -158,8 +158,6 @@ func (s *AuthSecretStub) OnTransaction(
 
 	switch code {
 	case TransactionIAuthSecretSetPrimaryUserCredential:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_secret []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -169,7 +167,6 @@ func (s *AuthSecretStub) OnTransaction(
 			_arg_secret = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetPrimaryUserCredential(ctx, _arg_secret)
 		return nil, _err
 	default:

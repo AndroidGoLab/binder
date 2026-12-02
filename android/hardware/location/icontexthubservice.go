@@ -175,24 +175,11 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -202,20 +189,21 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubServiceProxy) GetContextHubHandles(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubHandles)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _err)
 		}
 	}
 	_data := parcel.New()
@@ -237,7 +225,7 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _di, _err)
 				}
 			}
 		}
@@ -255,34 +243,22 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -290,11 +266,10 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -305,20 +280,21 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 func (p *ContextHubServiceProxy) GetContextHubInfo(
 	ctx context.Context,
 	contextHubHandle int32,
-) (_result ContextHubInfo, _err error) {
+) (_published_result ContextHubInfo, _err error) {
+	var _result ContextHubInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -341,7 +317,7 @@ func (p *ContextHubServiceProxy) GetContextHubInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(contextHubHandle)
@@ -361,35 +337,25 @@ func (p *ContextHubServiceProxy) GetContextHubInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ContextHubInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -478,24 +444,11 @@ func (p *ContextHubServiceProxy) LoadNanoApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -571,24 +524,11 @@ func (p *ContextHubServiceProxy) UnloadNanoApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -599,20 +539,21 @@ func (p *ContextHubServiceProxy) UnloadNanoApp(
 func (p *ContextHubServiceProxy) GetNanoAppInstanceInfo(
 	ctx context.Context,
 	nanoAppHandle int32,
-) (_result NanoAppInstanceInfo, _err error) {
+) (_published_result NanoAppInstanceInfo, _err error) {
+	var _result NanoAppInstanceInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetNanoAppInstanceInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -635,7 +576,7 @@ func (p *ContextHubServiceProxy) GetNanoAppInstanceInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(nanoAppHandle)
@@ -655,35 +596,25 @@ func (p *ContextHubServiceProxy) GetNanoAppInstanceInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NanoAppInstanceInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -698,20 +629,21 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 	ctx context.Context,
 	contextHubHandle int32,
 	filter NanoAppFilter,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubService, MethodIContextHubServiceFindNanoAppOnHub)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/NanoAppFilter;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _err)
 		}
 	}
 	_data := parcel.New()
@@ -731,21 +663,21 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 		_data.WriteInt32(contextHubHandle)
 		_data.WriteInt32(1)
 		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(contextHubHandle)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -763,34 +695,22 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -798,11 +718,10 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -892,24 +811,11 @@ func (p *ContextHubServiceProxy) SendMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -922,19 +828,20 @@ func (p *ContextHubServiceProxy) CreateClient(
 	contextHubId int32,
 	client IContextHubClientCallback,
 	packageName string,
-) (_result IContextHubClient, _err error) {
+) (_published_result IContextHubClient, _err error) {
+	var _result IContextHubClient
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubService, MethodIContextHubServiceCreateClient)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/IContextHubClientCallback;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -955,7 +862,7 @@ func (p *ContextHubServiceProxy) CreateClient(
 	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(packageName)
@@ -964,13 +871,13 @@ func (p *ContextHubServiceProxy) CreateClient(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
@@ -992,10 +899,10 @@ func (p *ContextHubServiceProxy) CreateClient(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1007,24 +914,14 @@ func (p *ContextHubServiceProxy) CreateClient(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IContextHubClient
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewContextHubClientProxy(_binder)
@@ -1042,19 +939,20 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 	contextHubId int32,
 	pendingIntent app.PendingIntent,
 	nanoAppId int64,
-) (_result IContextHubClient, _err error) {
+) (_published_result IContextHubClient, _err error) {
+	var _result IContextHubClient
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubService, MethodIContextHubServiceCreatePendingIntentClient)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/PendingIntent;", "J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1076,7 +974,7 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt32(1)
 		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt64(nanoAppId)
 		_data.WriteString16(_identity.AttributionTag)
@@ -1085,14 +983,14 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt64(nanoAppId)
@@ -1114,10 +1012,10 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1129,24 +1027,14 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IContextHubClient
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewContextHubClientProxy(_binder)
@@ -1161,20 +1049,21 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubServiceProxy) GetContextHubs(
 	ctx context.Context,
-) (_result []ContextHubInfo, _err error) {
+) (_published_result []ContextHubInfo, _err error) {
+	var _result []ContextHubInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1196,7 +1085,7 @@ func (p *ContextHubServiceProxy) GetContextHubs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _di, _err)
 				}
 			}
 		}
@@ -1214,34 +1103,24 @@ func (p *ContextHubServiceProxy) GetContextHubs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ContextHubInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1250,11 +1129,11 @@ func (p *ContextHubServiceProxy) GetContextHubs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1362,9 +1241,6 @@ func (p *ContextHubServiceProxy) LoadNanoAppOnHub(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1460,9 +1336,6 @@ func (p *ContextHubServiceProxy) UnloadNanoAppFromHub(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1558,9 +1431,6 @@ func (p *ContextHubServiceProxy) EnableNanoApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1656,9 +1526,6 @@ func (p *ContextHubServiceProxy) DisableNanoApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1750,9 +1617,6 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1763,20 +1627,21 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 	ctx context.Context,
 	hubInfo ContextHubInfo,
-) (_result []int64, _err error) {
+) (_published_result []int64, _err error) {
+	var _result []int64
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetPreloadedNanoAppIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/location/ContextHubInfo;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1795,19 +1660,19 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := hubInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hubInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1825,34 +1690,22 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int64
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1860,11 +1713,10 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt64()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1940,24 +1792,11 @@ func (p *ContextHubServiceProxy) SetTestMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2079,11 +1918,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubHandles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContextHubHandles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2101,14 +1937,11 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ContextHubInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContextHubInfo(ctx, _arg_contextHubHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2152,14 +1985,11 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIContextHubServiceUnloadNanoApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.UnloadNanoApp(ctx, _arg_nanoAppHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2170,14 +2000,11 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIContextHubServiceGetNanoAppInstanceInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result NanoAppInstanceInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNanoAppInstanceInfo(ctx, _arg_nanoAppHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2362,11 +2189,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []ContextHubInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContextHubs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2635,14 +2459,11 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubServiceSetTestMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetTestMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {

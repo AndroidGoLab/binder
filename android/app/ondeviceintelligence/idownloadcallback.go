@@ -378,23 +378,17 @@ func (s *DownloadCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIDownloadCallbackOnDownloadStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bytesToDownload, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDownloadStarted(ctx, _arg_bytesToDownload)
 		return nil, _err
 	case TransactionIDownloadCallbackOnDownloadProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bytesDownloaded, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDownloadProgress(ctx, _arg_bytesDownloaded)
 		return nil, _err
 	case TransactionIDownloadCallbackOnDownloadFailed:

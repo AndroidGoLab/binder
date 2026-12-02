@@ -150,13 +150,10 @@ func (s *HomeTransitionListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIHomeTransitionListenerOnHomeVisibilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isVisible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnHomeVisibilityChanged(ctx, _arg_isVisible)
 		return nil, _err
 	default:

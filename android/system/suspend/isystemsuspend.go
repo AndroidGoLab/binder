@@ -47,19 +47,20 @@ func (p *SystemSuspendProxy) AcquireWakeLock(
 	ctx context.Context,
 	type_ WakeLockType,
 	name string,
-) (_result IWakeLock, _err error) {
+) (_published_result IWakeLock, _err error) {
+	var _result IWakeLock
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISystemSuspend, MethodISystemSuspendAcquireWakeLock, binder.MethodMetadata{Code: TransactionISystemSuspendAcquireWakeLock, Signature: []string{"I", "Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _err)
 		}
 	}
 	_data := parcel.New()
@@ -84,7 +85,7 @@ func (p *SystemSuspendProxy) AcquireWakeLock(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(type_))
@@ -106,10 +107,10 @@ func (p *SystemSuspendProxy) AcquireWakeLock(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -121,24 +122,14 @@ func (p *SystemSuspendProxy) AcquireWakeLock(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWakeLock
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWakeLockProxy(_binder)

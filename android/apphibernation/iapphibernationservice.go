@@ -133,24 +133,11 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -234,9 +221,6 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -312,24 +296,11 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -409,9 +380,6 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -421,20 +389,21 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -458,7 +427,7 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -478,34 +447,22 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -513,11 +470,10 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -528,20 +484,21 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	ctx context.Context,
 	packageNames []string,
-) (_result map[string]HibernationStats, _err error) {
+) (_published_result map[string]HibernationStats, _err error) {
+	var _result map[string]HibernationStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -573,7 +530,7 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _di, _err)
 				}
 			case 0:
 				if packageNames == nil {
@@ -602,32 +559,22 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[string]HibernationStats
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]HibernationStats, _mapCount)
@@ -636,24 +583,24 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				var _mv HibernationStats
 				{
 					_present, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					if _present != 0 {
 						if _err = _mv.UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -739,24 +686,11 @@ func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -819,8 +753,6 @@ func (s *AppHibernationServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIAppHibernationServiceIsHibernatingForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -829,7 +761,6 @@ func (s *AppHibernationServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHibernatingForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -840,8 +771,6 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppHibernationServiceSetHibernatingForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -853,7 +782,6 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetHibernatingForUser(ctx, _arg_packageName, _arg_isHibernating)
 		_reply := parcel.New()
 		if _err != nil {
@@ -863,14 +791,11 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppHibernationServiceIsHibernatingGlobally:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHibernatingGlobally(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -881,8 +806,6 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppHibernationServiceSetHibernatingGlobally:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -891,7 +814,6 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetHibernatingGlobally(ctx, _arg_packageName, _arg_isHibernating)
 		_reply := parcel.New()
 		if _err != nil {
@@ -901,14 +823,11 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppHibernationServiceGetHibernatingPackagesForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHibernatingPackagesForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -926,8 +845,6 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppHibernationServiceGetHibernationStatsForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packageNames []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -952,7 +869,6 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		}
 		var _result map[string]HibernationStats
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHibernationStatsForUser(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -974,11 +890,8 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppHibernationServiceIsOatArtifactDeletionEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsOatArtifactDeletionEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {

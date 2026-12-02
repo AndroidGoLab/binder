@@ -600,28 +600,20 @@ func (s *TextToSpeechCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITextToSpeechCallbackOnStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_utteranceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStart(ctx, _arg_utteranceId)
 		return nil, _err
 	case TransactionITextToSpeechCallbackOnSuccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_utteranceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSuccess(ctx, _arg_utteranceId)
 		return nil, _err
 	case TransactionITextToSpeechCallbackOnStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_utteranceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -630,12 +622,9 @@ func (s *TextToSpeechCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStop(ctx, _arg_utteranceId, _arg_isStarted)
 		return nil, _err
 	case TransactionITextToSpeechCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_utteranceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -644,12 +633,9 @@ func (s *TextToSpeechCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_utteranceId, _arg_errorCode)
 		return nil, _err
 	case TransactionITextToSpeechCallbackOnBeginSynthesis:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_utteranceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -666,12 +652,9 @@ func (s *TextToSpeechCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBeginSynthesis(ctx, _arg_utteranceId, _arg_sampleRateInHz, _arg_audioFormat, _arg_channelCount)
 		return nil, _err
 	case TransactionITextToSpeechCallbackOnAudioAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_utteranceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -684,12 +667,9 @@ func (s *TextToSpeechCallbackStub) OnTransaction(
 			}
 			_arg_audio = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAudioAvailable(ctx, _arg_utteranceId, _arg_audio)
 		return nil, _err
 	case TransactionITextToSpeechCallbackOnRangeStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_utteranceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -706,7 +686,6 @@ func (s *TextToSpeechCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRangeStart(ctx, _arg_utteranceId, _arg_start, _arg_end, _arg_frame)
 		return nil, _err
 	default:

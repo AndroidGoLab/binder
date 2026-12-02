@@ -47,20 +47,21 @@ var _ IApnSourceService = (*ApnSourceServiceProxy)(nil)
 func (p *ApnSourceServiceProxy) GetApns(
 	ctx context.Context,
 	subId int32,
-) (_result []content.ContentValues, _err error) {
+) (_published_result []content.ContentValues, _err error) {
+	var _result []content.ContentValues
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIApnSourceService, MethodIApnSourceServiceGetApns)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, _err)
 		}
 	}
 	_data := parcel.New()
@@ -83,7 +84,7 @@ func (p *ApnSourceServiceProxy) GetApns(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -103,34 +104,24 @@ func (p *ApnSourceServiceProxy) GetApns(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []content.ContentValues
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -139,11 +130,11 @@ func (p *ApnSourceServiceProxy) GetApns(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -200,14 +191,11 @@ func (s *ApnSourceServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIApnSourceServiceGetApns:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []content.ContentValues
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApns(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {

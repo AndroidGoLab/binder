@@ -322,8 +322,6 @@ func (s *BeginGetCredentialCallbackStub) OnTransaction(
 		_err = s.Impl.OnSuccess(ctx, _arg_response)
 		return nil, _err
 	case TransactionIBeginGetCredentialCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -332,7 +330,6 @@ func (s *BeginGetCredentialCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_errorType, _arg_message)
 		return nil, _err
 	case TransactionIBeginGetCredentialCallbackOnCancellable:

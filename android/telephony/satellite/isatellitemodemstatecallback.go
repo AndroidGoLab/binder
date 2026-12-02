@@ -150,13 +150,10 @@ func (s *SatelliteModemStateCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISatelliteModemStateCallbackOnSatelliteModemStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSatelliteModemStateChanged(ctx, _arg_state)
 		return nil, _err
 	default:

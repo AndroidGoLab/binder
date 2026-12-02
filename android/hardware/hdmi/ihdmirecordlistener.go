@@ -55,20 +55,21 @@ var _ IHdmiRecordListener = (*HdmiRecordListenerProxy)(nil)
 func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	ctx context.Context,
 	recorderAddress int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerGetOneTouchRecordSource)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
 		}
 	}
 	_data := parcel.New()
@@ -91,7 +92,7 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(recorderAddress)
@@ -111,33 +112,20 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -217,9 +205,6 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -299,9 +284,6 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -381,9 +363,6 @@ func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -440,14 +419,11 @@ func (s *HdmiRecordListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIHdmiRecordListenerGetOneTouchRecordSource:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recorderAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOneTouchRecordSource(ctx, _arg_recorderAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -458,8 +434,6 @@ func (s *HdmiRecordListenerStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIHdmiRecordListenerOnOneTouchRecordResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recorderAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -468,7 +442,6 @@ func (s *HdmiRecordListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnOneTouchRecordResult(ctx, _arg_recorderAddress, _arg_result)
 		_reply := parcel.New()
 		if _err != nil {
@@ -478,8 +451,6 @@ func (s *HdmiRecordListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiRecordListenerOnTimerRecordingResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recorderAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -488,7 +459,6 @@ func (s *HdmiRecordListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTimerRecordingResult(ctx, _arg_recorderAddress, _arg_result)
 		_reply := parcel.New()
 		if _err != nil {
@@ -498,8 +468,6 @@ func (s *HdmiRecordListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiRecordListenerOnClearTimerRecordingResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recorderAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -508,7 +476,6 @@ func (s *HdmiRecordListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnClearTimerRecordingResult(ctx, _arg_recorderAddress, _arg_result)
 		_reply := parcel.New()
 		if _err != nil {

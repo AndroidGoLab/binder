@@ -414,18 +414,13 @@ func (s *RestoreObserverStub) OnTransaction(
 		_err = s.Impl.RestoreSetsAvailable(ctx, _arg_result)
 		return nil, _err
 	case TransactionIRestoreObserverRestoreStarting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_numPackages, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreStarting(ctx, _arg_numPackages)
 		return nil, _err
 	case TransactionIRestoreObserverOnUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nowBeingRestored, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -434,17 +429,13 @@ func (s *RestoreObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUpdate(ctx, _arg_nowBeingRestored, _arg_curentPackage)
 		return nil, _err
 	case TransactionIRestoreObserverRestoreFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreFinished(ctx, _arg_error_)
 		return nil, _err
 	default:

@@ -363,13 +363,10 @@ func (s *ImsMediaStub) OnTransaction(
 		_err = s.Impl.OpenSession(ctx, _arg_sessionId, _arg_localEndPoint, _arg_config)
 		return nil, _err
 	case TransactionIImsMediaCloseSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CloseSession(ctx, _arg_sessionId)
 		return nil, _err
 	default:

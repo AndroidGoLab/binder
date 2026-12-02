@@ -49,20 +49,21 @@ var _ IPooledGraphicBufferAllocator = (*PooledGraphicBufferAllocatorProxy)(nil)
 func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 	ctx context.Context,
 	desc IPooledGraphicBufferAllocatorDescription,
-) (_result IPooledGraphicBufferAllocatorAllocation, _err error) {
+) (_published_result IPooledGraphicBufferAllocatorAllocation, _err error) {
+	var _result IPooledGraphicBufferAllocatorAllocation
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate, binder.MethodMetadata{Code: TransactionIPooledGraphicBufferAllocatorAllocate, Signature: []string{"Landroid/hardware/media/c2/IPooledGraphicBufferAllocator$Description;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/IPooledGraphicBufferAllocator$Description;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -81,19 +82,19 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := desc.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -111,35 +112,25 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IPooledGraphicBufferAllocatorAllocation
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -218,24 +209,11 @@ func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -318,14 +296,11 @@ func (s *PooledGraphicBufferAllocatorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPooledGraphicBufferAllocatorDeallocate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Deallocate(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {

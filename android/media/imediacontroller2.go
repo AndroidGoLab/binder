@@ -488,8 +488,6 @@ func (s *MediaController2Stub) OnTransaction(
 		_err = s.Impl.NotifyConnected(ctx, _arg_seq, _arg_connectionResult)
 		return nil, _err
 	case TransactionIMediaController2NotifyPlaybackActiveChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -498,7 +496,6 @@ func (s *MediaController2Stub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyPlaybackActiveChanged(ctx, _arg_seq, _arg_playbackActive)
 		return nil, _err
 	case TransactionIMediaController2SendSessionCommand:
@@ -546,13 +543,10 @@ func (s *MediaController2Stub) OnTransaction(
 		_err = s.Impl.SendSessionCommand(ctx, _arg_seq, _arg_command, _arg_args, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIMediaController2CancelSessionCommand:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelSessionCommand(ctx, _arg_seq)
 		return nil, _err
 	default:

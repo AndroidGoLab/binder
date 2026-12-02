@@ -48,20 +48,21 @@ var _ IUwb = (*UwbProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UwbProxy) GetChips(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwb, MethodIUwbGetChips, binder.MethodMetadata{Code: TransactionIUwbGetChips, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _err)
 		}
 	}
 	_data := parcel.New()
@@ -83,7 +84,7 @@ func (p *UwbProxy) GetChips(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _di, _err)
 				}
 			}
 		}
@@ -101,34 +102,22 @@ func (p *UwbProxy) GetChips(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwb+"."+MethodIUwbGetChips)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwb+"."+MethodIUwbGetChips)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -136,11 +125,10 @@ func (p *UwbProxy) GetChips(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -151,19 +139,20 @@ func (p *UwbProxy) GetChips(
 func (p *UwbProxy) GetChip(
 	ctx context.Context,
 	name string,
-) (_result IUwbChip, _err error) {
+) (_published_result IUwbChip, _err error) {
+	var _result IUwbChip
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwb, MethodIUwbGetChip, binder.MethodMetadata{Code: TransactionIUwbGetChip, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _err)
 		}
 	}
 	_data := parcel.New()
@@ -187,7 +176,7 @@ func (p *UwbProxy) GetChip(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -207,10 +196,10 @@ func (p *UwbProxy) GetChip(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwb+"."+MethodIUwbGetChip)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwb+"."+MethodIUwbGetChip)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -222,24 +211,14 @@ func (p *UwbProxy) GetChip(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IUwbChip
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewUwbChipProxy(_binder)
@@ -297,11 +276,8 @@ func (s *UwbStub) OnTransaction(
 
 	switch code {
 	case TransactionIUwbGetChips:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChips(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -317,14 +293,11 @@ func (s *UwbStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUwbGetChip:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IUwbChip
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChip(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true

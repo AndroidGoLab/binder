@@ -215,24 +215,11 @@ func (p *BluetoothHeadsetClientProxy) Connect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -332,24 +319,11 @@ func (p *BluetoothHeadsetClientProxy) Disconnect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -360,19 +334,20 @@ func (p *BluetoothHeadsetClientProxy) Disconnect(
 func (p *BluetoothHeadsetClientProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (_result []BluetoothDevice, _err error) {
+) (_published_result []BluetoothDevice, _err error) {
+	var _result []BluetoothDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectedDevices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -392,19 +367,19 @@ func (p *BluetoothHeadsetClientProxy) GetConnectedDevices(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -422,10 +397,10 @@ func (p *BluetoothHeadsetClientProxy) GetConnectedDevices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetConnectedDevices)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -437,27 +412,17 @@ func (p *BluetoothHeadsetClientProxy) GetConnectedDevices(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BluetoothDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -466,11 +431,11 @@ func (p *BluetoothHeadsetClientProxy) GetConnectedDevices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -488,19 +453,20 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
 	attributionSource content.AttributionSource,
-) (_result []BluetoothDevice, _err error) {
+) (_published_result []BluetoothDevice, _err error) {
+	var _result []BluetoothDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _err)
 		}
 	}
 	_data := parcel.New()
@@ -528,14 +494,14 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _di, _err)
 				}
 			case 0:
 				if states == nil {
@@ -549,7 +515,7 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -567,10 +533,10 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -582,27 +548,17 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BluetoothDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -611,11 +567,11 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -721,24 +677,11 @@ func (p *BluetoothHeadsetClientProxy) GetConnectionState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -842,24 +785,11 @@ func (p *BluetoothHeadsetClientProxy) SetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -959,24 +889,11 @@ func (p *BluetoothHeadsetClientProxy) GetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1076,24 +993,11 @@ func (p *BluetoothHeadsetClientProxy) StartVoiceRecognition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1193,24 +1097,11 @@ func (p *BluetoothHeadsetClientProxy) StopVoiceRecognition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1222,19 +1113,20 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentCalls(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (_result []BluetoothHeadsetClientCall, _err error) {
+) (_published_result []BluetoothHeadsetClientCall, _err error) {
+	var _result []BluetoothHeadsetClientCall
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentCalls)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1254,28 +1146,28 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentCalls(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1293,10 +1185,10 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentCalls(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentCalls)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1308,27 +1200,17 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentCalls(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BluetoothHeadsetClientCall
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1337,11 +1219,11 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentCalls(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1359,19 +1241,20 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgEvents(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentAgEvents)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1391,28 +1274,28 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgEvents(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1430,10 +1313,10 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgEvents(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgEvents)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1445,28 +1328,18 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgEvents(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1573,24 +1446,11 @@ func (p *BluetoothHeadsetClientProxy) AcceptCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1690,24 +1550,11 @@ func (p *BluetoothHeadsetClientProxy) HoldCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1807,24 +1654,11 @@ func (p *BluetoothHeadsetClientProxy) RejectCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1934,24 +1768,11 @@ func (p *BluetoothHeadsetClientProxy) TerminateCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2055,24 +1876,11 @@ func (p *BluetoothHeadsetClientProxy) EnterPrivateMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2172,24 +1980,11 @@ func (p *BluetoothHeadsetClientProxy) ExplicitCallTransfer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2202,19 +1997,20 @@ func (p *BluetoothHeadsetClientProxy) Dial(
 	device BluetoothDevice,
 	number string,
 	attributionSource content.AttributionSource,
-) (_result BluetoothHeadsetClientCall, _err error) {
+) (_published_result BluetoothHeadsetClientCall, _err error) {
+	var _result BluetoothHeadsetClientCall
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDial)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Ljava/lang/String;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2234,31 +2030,31 @@ func (p *BluetoothHeadsetClientProxy) Dial(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(number)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(number)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2276,10 +2072,10 @@ func (p *BluetoothHeadsetClientProxy) Dial(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientDial)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2291,28 +2087,18 @@ func (p *BluetoothHeadsetClientProxy) Dial(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BluetoothHeadsetClientCall
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2419,24 +2205,11 @@ func (p *BluetoothHeadsetClientProxy) SendDTMF(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2536,24 +2309,11 @@ func (p *BluetoothHeadsetClientProxy) GetLastVoiceTagNumber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2653,24 +2413,11 @@ func (p *BluetoothHeadsetClientProxy) GetAudioState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2770,24 +2517,11 @@ func (p *BluetoothHeadsetClientProxy) ConnectAudio(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2887,24 +2621,11 @@ func (p *BluetoothHeadsetClientProxy) DisconnectAudio(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3008,9 +2729,6 @@ func (p *BluetoothHeadsetClientProxy) SetAudioRouteAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3110,24 +2828,11 @@ func (p *BluetoothHeadsetClientProxy) GetAudioRouteAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3235,24 +2940,11 @@ func (p *BluetoothHeadsetClientProxy) SendVendorAtCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3264,19 +2956,20 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgFeatures(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentAgFeatures)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3296,28 +2989,28 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgFeatures(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3335,10 +3028,10 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgFeatures(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadsetClient+"."+MethodIBluetoothHeadsetClientGetCurrentAgFeatures)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3350,28 +3043,18 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgFeatures(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()

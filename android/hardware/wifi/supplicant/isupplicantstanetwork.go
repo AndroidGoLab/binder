@@ -405,9 +405,6 @@ func (p *SupplicantStaNetworkProxy) Disable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -483,9 +480,6 @@ func (p *SupplicantStaNetworkProxy) Enable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -561,9 +555,6 @@ func (p *SupplicantStaNetworkProxy) EnableSaePkOnlyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -635,9 +626,6 @@ func (p *SupplicantStaNetworkProxy) EnableSuiteBEapOpenSslCiphers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -713,9 +701,6 @@ func (p *SupplicantStaNetworkProxy) EnableTlsSuiteBEapPhase1Param(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -725,20 +710,21 @@ func (p *SupplicantStaNetworkProxy) EnableTlsSuiteBEapPhase1Param(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 	ctx context.Context,
-) (_result AuthAlgMask, _err error) {
+) (_published_result AuthAlgMask, _err error) {
+	var _result AuthAlgMask
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetAuthAlg, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetAuthAlg, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _err)
 		}
 	}
 	_data := parcel.New()
@@ -760,7 +746,7 @@ func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _di, _err)
 				}
 			}
 		}
@@ -778,31 +764,21 @@ func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AuthAlgMask
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = AuthAlgMask(_raw)
 	_decodeScope.Commit()
@@ -815,20 +791,21 @@ func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetBssid(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetBssid, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetBssid, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -850,7 +827,7 @@ func (p *SupplicantStaNetworkProxy) GetBssid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _di, _err)
 				}
 			}
 		}
@@ -868,33 +845,20 @@ func (p *SupplicantStaNetworkProxy) GetBssid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -966,24 +930,11 @@ func (p *SupplicantStaNetworkProxy) GetEapAltSubjectMatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -993,20 +944,21 @@ func (p *SupplicantStaNetworkProxy) GetEapAltSubjectMatch(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapAnonymousIdentity(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapAnonymousIdentity, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetEapAnonymousIdentity, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1028,7 +980,7 @@ func (p *SupplicantStaNetworkProxy) GetEapAnonymousIdentity(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _di, _err)
 				}
 			}
 		}
@@ -1046,33 +998,20 @@ func (p *SupplicantStaNetworkProxy) GetEapAnonymousIdentity(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1144,24 +1083,11 @@ func (p *SupplicantStaNetworkProxy) GetEapCACert(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1233,24 +1159,11 @@ func (p *SupplicantStaNetworkProxy) GetEapCAPath(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1322,24 +1235,11 @@ func (p *SupplicantStaNetworkProxy) GetEapClientCert(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1411,24 +1311,11 @@ func (p *SupplicantStaNetworkProxy) GetEapDomainSuffixMatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1500,24 +1387,11 @@ func (p *SupplicantStaNetworkProxy) GetEapEngine(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1589,24 +1463,11 @@ func (p *SupplicantStaNetworkProxy) GetEapEngineId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1616,20 +1477,21 @@ func (p *SupplicantStaNetworkProxy) GetEapEngineId(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapIdentity, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetEapIdentity, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1651,7 +1513,7 @@ func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _di, _err)
 				}
 			}
 		}
@@ -1669,33 +1531,20 @@ func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1705,20 +1554,21 @@ func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapMethod(
 	ctx context.Context,
-) (_result EapMethod, _err error) {
+) (_published_result EapMethod, _err error) {
+	var _result EapMethod
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapMethod, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetEapMethod, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1740,7 +1590,7 @@ func (p *SupplicantStaNetworkProxy) GetEapMethod(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _di, _err)
 				}
 			}
 		}
@@ -1758,31 +1608,21 @@ func (p *SupplicantStaNetworkProxy) GetEapMethod(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result EapMethod
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = EapMethod(_raw)
 	_decodeScope.Commit()
@@ -1795,20 +1635,21 @@ func (p *SupplicantStaNetworkProxy) GetEapMethod(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapPassword(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPassword, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetEapPassword, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1830,7 +1671,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPassword(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _di, _err)
 				}
 			}
 		}
@@ -1848,33 +1689,20 @@ func (p *SupplicantStaNetworkProxy) GetEapPassword(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1884,20 +1712,21 @@ func (p *SupplicantStaNetworkProxy) GetEapPassword(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapPhase2Method(
 	ctx context.Context,
-) (_result EapPhase2Method, _err error) {
+) (_published_result EapPhase2Method, _err error) {
+	var _result EapPhase2Method
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPhase2Method, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetEapPhase2Method, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1919,7 +1748,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPhase2Method(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _di, _err)
 				}
 			}
 		}
@@ -1937,31 +1766,21 @@ func (p *SupplicantStaNetworkProxy) GetEapPhase2Method(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result EapPhase2Method
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = EapPhase2Method(_raw)
 	_decodeScope.Commit()
@@ -2036,24 +1855,11 @@ func (p *SupplicantStaNetworkProxy) GetEapPrivateKeyId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2125,24 +1931,11 @@ func (p *SupplicantStaNetworkProxy) GetEapSubjectMatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2214,24 +2007,11 @@ func (p *SupplicantStaNetworkProxy) GetEdmg(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2241,20 +2021,21 @@ func (p *SupplicantStaNetworkProxy) GetEdmg(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 	ctx context.Context,
-) (_result GroupCipherMask, _err error) {
+) (_published_result GroupCipherMask, _err error) {
+	var _result GroupCipherMask
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetGroupCipher, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetGroupCipher, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2276,7 +2057,7 @@ func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _di, _err)
 				}
 			}
 		}
@@ -2294,31 +2075,21 @@ func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result GroupCipherMask
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = GroupCipherMask(_raw)
 	_decodeScope.Commit()
@@ -2331,20 +2102,21 @@ func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetGroupMgmtCipher(
 	ctx context.Context,
-) (_result GroupMgmtCipherMask, _err error) {
+) (_published_result GroupMgmtCipherMask, _err error) {
+	var _result GroupMgmtCipherMask
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetGroupMgmtCipher, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetGroupMgmtCipher, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2366,7 +2138,7 @@ func (p *SupplicantStaNetworkProxy) GetGroupMgmtCipher(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _di, _err)
 				}
 			}
 		}
@@ -2384,31 +2156,21 @@ func (p *SupplicantStaNetworkProxy) GetGroupMgmtCipher(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result GroupMgmtCipherMask
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = GroupMgmtCipherMask(_raw)
 	_decodeScope.Commit()
@@ -2483,24 +2245,11 @@ func (p *SupplicantStaNetworkProxy) GetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2572,24 +2321,11 @@ func (p *SupplicantStaNetworkProxy) GetIdStr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2661,24 +2397,11 @@ func (p *SupplicantStaNetworkProxy) GetInterfaceName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2688,20 +2411,21 @@ func (p *SupplicantStaNetworkProxy) GetInterfaceName(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 	ctx context.Context,
-) (_result KeyMgmtMask, _err error) {
+) (_published_result KeyMgmtMask, _err error) {
+	var _result KeyMgmtMask
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetKeyMgmt, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetKeyMgmt, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2723,7 +2447,7 @@ func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _di, _err)
 				}
 			}
 		}
@@ -2741,31 +2465,21 @@ func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyMgmtMask
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = KeyMgmtMask(_raw)
 	_decodeScope.Commit()
@@ -2778,20 +2492,21 @@ func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetOcsp(
 	ctx context.Context,
-) (_result OcspType, _err error) {
+) (_published_result OcspType, _err error) {
+	var _result OcspType
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetOcsp, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetOcsp, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2813,7 +2528,7 @@ func (p *SupplicantStaNetworkProxy) GetOcsp(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _di, _err)
 				}
 			}
 		}
@@ -2831,31 +2546,21 @@ func (p *SupplicantStaNetworkProxy) GetOcsp(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OcspType
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = OcspType(_raw)
 	_decodeScope.Commit()
@@ -2868,20 +2573,21 @@ func (p *SupplicantStaNetworkProxy) GetOcsp(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 	ctx context.Context,
-) (_result PairwiseCipherMask, _err error) {
+) (_published_result PairwiseCipherMask, _err error) {
+	var _result PairwiseCipherMask
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPairwiseCipher, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetPairwiseCipher, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2903,7 +2609,7 @@ func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _di, _err)
 				}
 			}
 		}
@@ -2921,31 +2627,21 @@ func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result PairwiseCipherMask
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = PairwiseCipherMask(_raw)
 	_decodeScope.Commit()
@@ -2958,20 +2654,21 @@ func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetProto(
 	ctx context.Context,
-) (_result ProtoMask, _err error) {
+) (_published_result ProtoMask, _err error) {
+	var _result ProtoMask
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetProto, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetProto, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2993,7 +2690,7 @@ func (p *SupplicantStaNetworkProxy) GetProto(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _di, _err)
 				}
 			}
 		}
@@ -3011,31 +2708,21 @@ func (p *SupplicantStaNetworkProxy) GetProto(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ProtoMask
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = ProtoMask(_raw)
 	_decodeScope.Commit()
@@ -3048,20 +2735,21 @@ func (p *SupplicantStaNetworkProxy) GetProto(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetPsk(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPsk, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetPsk, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3083,7 +2771,7 @@ func (p *SupplicantStaNetworkProxy) GetPsk(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _di, _err)
 				}
 			}
 		}
@@ -3101,33 +2789,20 @@ func (p *SupplicantStaNetworkProxy) GetPsk(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3199,24 +2874,11 @@ func (p *SupplicantStaNetworkProxy) GetPskPassphrase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3288,24 +2950,11 @@ func (p *SupplicantStaNetworkProxy) GetRequirePmf(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3377,24 +3026,11 @@ func (p *SupplicantStaNetworkProxy) GetSaePassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3466,24 +3102,11 @@ func (p *SupplicantStaNetworkProxy) GetSaePasswordId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3555,24 +3178,11 @@ func (p *SupplicantStaNetworkProxy) GetScanSsid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3582,20 +3192,21 @@ func (p *SupplicantStaNetworkProxy) GetScanSsid(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetSsid(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSsid, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetSsid, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3617,7 +3228,7 @@ func (p *SupplicantStaNetworkProxy) GetSsid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _di, _err)
 				}
 			}
 		}
@@ -3635,33 +3246,20 @@ func (p *SupplicantStaNetworkProxy) GetSsid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3671,20 +3269,21 @@ func (p *SupplicantStaNetworkProxy) GetSsid(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetType(
 	ctx context.Context,
-) (_result IfaceType, _err error) {
+) (_published_result IfaceType, _err error) {
+	var _result IfaceType
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetType, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetType, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3706,7 +3305,7 @@ func (p *SupplicantStaNetworkProxy) GetType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _di, _err)
 				}
 			}
 		}
@@ -3724,31 +3323,21 @@ func (p *SupplicantStaNetworkProxy) GetType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IfaceType
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = IfaceType(_raw)
 	_decodeScope.Commit()
@@ -3823,24 +3412,11 @@ func (p *SupplicantStaNetworkProxy) GetWapiCertSuite(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3851,20 +3427,21 @@ func (p *SupplicantStaNetworkProxy) GetWapiCertSuite(
 func (p *SupplicantStaNetworkProxy) GetWepKey(
 	ctx context.Context,
 	keyIdx int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWepKey, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetWepKey, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3887,7 +3464,7 @@ func (p *SupplicantStaNetworkProxy) GetWepKey(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(keyIdx)
@@ -3907,33 +3484,20 @@ func (p *SupplicantStaNetworkProxy) GetWepKey(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4005,24 +3569,11 @@ func (p *SupplicantStaNetworkProxy) GetWepTxKeyIdx(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4032,20 +3583,21 @@ func (p *SupplicantStaNetworkProxy) GetWepTxKeyIdx(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetWpsNfcConfigurationToken(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkGetWpsNfcConfigurationToken, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4067,7 +3619,7 @@ func (p *SupplicantStaNetworkProxy) GetWpsNfcConfigurationToken(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _di, _err)
 				}
 			}
 		}
@@ -4085,33 +3637,20 @@ func (p *SupplicantStaNetworkProxy) GetWpsNfcConfigurationToken(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4199,9 +3738,6 @@ func (p *SupplicantStaNetworkProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4273,9 +3809,6 @@ func (p *SupplicantStaNetworkProxy) Select(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4371,9 +3904,6 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapIdentityResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4445,9 +3975,6 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthFailure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4539,9 +4066,6 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4613,9 +4137,6 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthFailure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4697,9 +4218,6 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4783,9 +4301,6 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAutsResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4861,9 +4376,6 @@ func (p *SupplicantStaNetworkProxy) SetAuthAlg(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4947,9 +4459,6 @@ func (p *SupplicantStaNetworkProxy) SetBssid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5031,9 +4540,6 @@ func (p *SupplicantStaNetworkProxy) SetDppKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5109,9 +4615,6 @@ func (p *SupplicantStaNetworkProxy) SetEapAltSubjectMatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5195,9 +4698,6 @@ func (p *SupplicantStaNetworkProxy) SetEapAnonymousIdentity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5273,9 +4773,6 @@ func (p *SupplicantStaNetworkProxy) SetEapCACert(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5351,9 +4848,6 @@ func (p *SupplicantStaNetworkProxy) SetEapCAPath(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5429,9 +4923,6 @@ func (p *SupplicantStaNetworkProxy) SetEapClientCert(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5507,9 +4998,6 @@ func (p *SupplicantStaNetworkProxy) SetEapDomainSuffixMatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5593,9 +5081,6 @@ func (p *SupplicantStaNetworkProxy) SetEapEncryptedImsiIdentity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5671,9 +5156,6 @@ func (p *SupplicantStaNetworkProxy) SetEapEngine(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5749,9 +5231,6 @@ func (p *SupplicantStaNetworkProxy) SetEapEngineID(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5827,9 +5306,6 @@ func (p *SupplicantStaNetworkProxy) SetEapErp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5913,9 +5389,6 @@ func (p *SupplicantStaNetworkProxy) SetEapIdentity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5991,9 +5464,6 @@ func (p *SupplicantStaNetworkProxy) SetEapMethod(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6077,9 +5547,6 @@ func (p *SupplicantStaNetworkProxy) SetEapPassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6155,9 +5622,6 @@ func (p *SupplicantStaNetworkProxy) SetEapPhase2Method(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6233,9 +5697,6 @@ func (p *SupplicantStaNetworkProxy) SetEapPrivateKeyId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6311,9 +5772,6 @@ func (p *SupplicantStaNetworkProxy) SetEapSubjectMatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6389,9 +5847,6 @@ func (p *SupplicantStaNetworkProxy) SetEdmg(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6467,9 +5922,6 @@ func (p *SupplicantStaNetworkProxy) SetGroupCipher(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6545,9 +5997,6 @@ func (p *SupplicantStaNetworkProxy) SetGroupMgmtCipher(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6623,9 +6072,6 @@ func (p *SupplicantStaNetworkProxy) SetIdStr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6701,9 +6147,6 @@ func (p *SupplicantStaNetworkProxy) SetKeyMgmt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6779,9 +6222,6 @@ func (p *SupplicantStaNetworkProxy) SetOcsp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6857,9 +6297,6 @@ func (p *SupplicantStaNetworkProxy) SetPairwiseCipher(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6943,9 +6380,6 @@ func (p *SupplicantStaNetworkProxy) SetPmkCache(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7021,9 +6455,6 @@ func (p *SupplicantStaNetworkProxy) SetProactiveKeyCaching(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7099,9 +6530,6 @@ func (p *SupplicantStaNetworkProxy) SetProto(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7185,9 +6613,6 @@ func (p *SupplicantStaNetworkProxy) SetPsk(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7263,9 +6688,6 @@ func (p *SupplicantStaNetworkProxy) SetPskPassphrase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7341,9 +6763,6 @@ func (p *SupplicantStaNetworkProxy) SetRequirePmf(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7419,9 +6838,6 @@ func (p *SupplicantStaNetworkProxy) SetSaeH2eMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7497,9 +6913,6 @@ func (p *SupplicantStaNetworkProxy) SetSaePassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7575,9 +6988,6 @@ func (p *SupplicantStaNetworkProxy) SetSaePasswordId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7653,9 +7063,6 @@ func (p *SupplicantStaNetworkProxy) SetScanSsid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7739,9 +7146,6 @@ func (p *SupplicantStaNetworkProxy) SetSsid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7817,9 +7221,6 @@ func (p *SupplicantStaNetworkProxy) SetUpdateIdentifier(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7895,9 +7296,6 @@ func (p *SupplicantStaNetworkProxy) SetWapiCertSuite(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7985,9 +7383,6 @@ func (p *SupplicantStaNetworkProxy) SetWepKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8063,9 +7458,6 @@ func (p *SupplicantStaNetworkProxy) SetWepTxKeyIdx(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8149,9 +7541,6 @@ func (p *SupplicantStaNetworkProxy) SetRoamingConsortiumSelection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8227,9 +7616,6 @@ func (p *SupplicantStaNetworkProxy) SetMinimumTlsVersionEapPhase1Param(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8305,9 +7691,6 @@ func (p *SupplicantStaNetworkProxy) SetStrictConservativePeerMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8379,9 +7762,6 @@ func (p *SupplicantStaNetworkProxy) DisableEht(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8473,9 +7853,6 @@ func (p *SupplicantStaNetworkProxy) SetVendorData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8718,10 +8095,7 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 
 	switch code {
 	case TransactionISupplicantStaNetworkDisable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Disable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8731,13 +8105,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkEnable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_noConnect, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Enable(ctx, _arg_noConnect)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8747,13 +8118,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkEnableSaePkOnlyMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableSaePkOnlyMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8763,10 +8131,7 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.EnableSuiteBEapOpenSslCiphers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8776,13 +8141,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableTlsSuiteBEapPhase1Param(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8792,11 +8154,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetAuthAlg:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result AuthAlgMask
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthAlg(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8807,11 +8166,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetBssid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBssid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8826,11 +8182,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapAltSubjectMatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapAltSubjectMatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8841,11 +8194,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapAnonymousIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapAnonymousIdentity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8860,11 +8210,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapCACert:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapCACert(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8875,11 +8222,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapCAPath:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapCAPath(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8890,11 +8234,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapClientCert:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapClientCert(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8905,11 +8246,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapDomainSuffixMatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapDomainSuffixMatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8920,11 +8258,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapEngine:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapEngine(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8935,11 +8270,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapEngineId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapEngineId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8950,11 +8282,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapIdentity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8969,11 +8298,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapMethod:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result EapMethod
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapMethod(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8984,11 +8310,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapPassword:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapPassword(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9003,11 +8326,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapPhase2Method:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result EapPhase2Method
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapPhase2Method(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9018,11 +8338,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapPrivateKeyId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapPrivateKeyId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9033,11 +8350,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapSubjectMatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEapSubjectMatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9048,11 +8362,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEdmg:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEdmg(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9063,11 +8374,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetGroupCipher:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result GroupCipherMask
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGroupCipher(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9078,11 +8386,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetGroupMgmtCipher:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result GroupMgmtCipherMask
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGroupMgmtCipher(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9093,11 +8398,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9108,11 +8410,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetIdStr:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIdStr(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9123,11 +8422,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetInterfaceName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInterfaceName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9138,11 +8434,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetKeyMgmt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result KeyMgmtMask
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyMgmt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9153,11 +8446,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetOcsp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OcspType
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOcsp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9168,11 +8458,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetPairwiseCipher:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result PairwiseCipherMask
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPairwiseCipher(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9183,11 +8470,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetProto:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ProtoMask
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProto(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9198,11 +8482,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetPsk:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPsk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9217,11 +8498,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetPskPassphrase:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPskPassphrase(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9232,11 +8510,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetRequirePmf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRequirePmf(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9247,11 +8522,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetSaePassword:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSaePassword(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9262,11 +8534,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetSaePasswordId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSaePasswordId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9277,11 +8546,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetScanSsid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetScanSsid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9292,11 +8558,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetSsid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSsid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9311,11 +8574,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IfaceType
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9326,11 +8586,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetWapiCertSuite:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWapiCertSuite(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9341,14 +8598,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetWepKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyIdx, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWepKey(ctx, _arg_keyIdx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9363,11 +8617,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetWepTxKeyIdx:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWepTxKeyIdx(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9378,11 +8629,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetWpsNfcConfigurationToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWpsNfcConfigurationToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9432,10 +8680,7 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSelect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Select(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9445,8 +8690,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSendNetworkEapIdentityResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identity []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -9464,7 +8707,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_encryptedIdentity = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SendNetworkEapIdentityResponse(ctx, _arg_identity, _arg_encryptedIdentity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9474,10 +8716,7 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SendNetworkEapSimGsmAuthFailure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9526,10 +8765,7 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SendNetworkEapSimUmtsAuthFailure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9564,8 +8800,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_auts []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -9575,7 +8809,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_auts = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SendNetworkEapSimUmtsAutsResponse(ctx, _arg_auts)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9602,8 +8835,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetBssid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -9613,7 +8844,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_bssid = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetBssid(ctx, _arg_bssid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9648,13 +8878,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapAltSubjectMatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_match, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapAltSubjectMatch(ctx, _arg_match)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9664,8 +8891,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapAnonymousIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identity []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -9675,7 +8900,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_identity = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapAnonymousIdentity(ctx, _arg_identity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9685,13 +8909,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapCACert:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapCACert(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9701,13 +8922,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapCAPath:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapCAPath(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9717,13 +8935,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapClientCert:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapClientCert(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9733,13 +8948,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapDomainSuffixMatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_match, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapDomainSuffixMatch(ctx, _arg_match)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9749,8 +8961,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapEncryptedImsiIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identity []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -9760,7 +8970,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_identity = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapEncryptedImsiIdentity(ctx, _arg_identity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9770,13 +8979,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapEngine:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapEngine(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9786,13 +8992,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapEngineID:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapEngineID(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9802,13 +9005,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapErp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapErp(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9818,8 +9018,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identity []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -9829,7 +9027,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_identity = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapIdentity(ctx, _arg_identity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9856,8 +9053,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapPassword:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_password []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -9867,7 +9062,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_password = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapPassword(ctx, _arg_password)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9894,13 +9088,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapPrivateKeyId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapPrivateKeyId(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9910,13 +9101,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEapSubjectMatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_match, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEapSubjectMatch(ctx, _arg_match)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9926,13 +9114,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetEdmg:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEdmg(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9976,13 +9161,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetIdStr:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_idStr, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetIdStr(ctx, _arg_idStr)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10043,8 +9225,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetPmkCache:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_serializedEntry []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -10054,7 +9234,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_serializedEntry = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetPmkCache(ctx, _arg_serializedEntry)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10064,13 +9243,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetProactiveKeyCaching:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetProactiveKeyCaching(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10097,8 +9273,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetPsk:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_psk []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -10108,7 +9282,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_psk = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetPsk(ctx, _arg_psk)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10118,13 +9291,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetPskPassphrase:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_psk, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPskPassphrase(ctx, _arg_psk)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10134,13 +9304,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetRequirePmf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRequirePmf(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10167,13 +9334,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetSaePassword:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_saePassword, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSaePassword(ctx, _arg_saePassword)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10183,13 +9347,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetSaePasswordId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_saePasswordId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSaePasswordId(ctx, _arg_saePasswordId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10199,13 +9360,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetScanSsid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetScanSsid(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10215,8 +9373,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetSsid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -10226,7 +9382,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_ssid = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetSsid(ctx, _arg_ssid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10236,13 +9391,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetUpdateIdentifier:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUpdateIdentifier(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10252,13 +9404,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetWapiCertSuite:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_suite, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWapiCertSuite(ctx, _arg_suite)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10268,8 +9417,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetWepKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyIdx, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10282,7 +9429,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_wepKey = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWepKey(ctx, _arg_keyIdx, _arg_wepKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10292,13 +9438,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetWepTxKeyIdx:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyIdx, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWepTxKeyIdx(ctx, _arg_keyIdx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10308,8 +9451,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetRoamingConsortiumSelection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_selectedRcoi []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -10319,7 +9460,6 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			_arg_selectedRcoi = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetRoamingConsortiumSelection(ctx, _arg_selectedRcoi)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10346,13 +9486,10 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSetStrictConservativePeerMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetStrictConservativePeerMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10362,10 +9499,7 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkDisableEht:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DisableEht(ctx)
 		_reply := parcel.New()
 		if _err != nil {

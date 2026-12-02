@@ -154,8 +154,6 @@ func (s *MediaResourceMonitorStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaResourceMonitorNotifyResourceGranted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -164,7 +162,6 @@ func (s *MediaResourceMonitorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyResourceGranted(ctx, _arg_pid, _arg_type_)
 		return nil, _err
 	default:

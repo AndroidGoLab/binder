@@ -361,38 +361,27 @@ func (s *AccessibilityManagerClientStub) OnTransaction(
 
 	switch code {
 	case TransactionIAccessibilityManagerClientSetState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_stateFlags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetState(ctx, _arg_stateFlags)
 		return nil, _err
 	case TransactionIAccessibilityManagerClientNotifyServicesStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_updatedUiTimeout, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyServicesStateChanged(ctx, _arg_updatedUiTimeout)
 		return nil, _err
 	case TransactionIAccessibilityManagerClientSetRelevantEventTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_eventTypes, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRelevantEventTypes(ctx, _arg_eventTypes)
 		return nil, _err
 	case TransactionIAccessibilityManagerClientSetFocusAppearance:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strokeWidth, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -401,7 +390,6 @@ func (s *AccessibilityManagerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetFocusAppearance(ctx, _arg_strokeWidth, _arg_color)
 		return nil, _err
 	default:

@@ -158,9 +158,6 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -246,9 +243,6 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -328,9 +322,6 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -410,9 +401,6 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -492,9 +480,6 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -574,9 +559,6 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceResumeCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -701,8 +683,6 @@ func (s *GnssGeofenceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGeofenceCallbackGnssGeofenceAddCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -711,7 +691,6 @@ func (s *GnssGeofenceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GnssGeofenceAddCb(ctx, _arg_geofenceId, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
@@ -721,8 +700,6 @@ func (s *GnssGeofenceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGeofenceCallbackGnssGeofenceRemoveCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -731,7 +708,6 @@ func (s *GnssGeofenceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GnssGeofenceRemoveCb(ctx, _arg_geofenceId, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
@@ -741,8 +717,6 @@ func (s *GnssGeofenceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGeofenceCallbackGnssGeofencePauseCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -751,7 +725,6 @@ func (s *GnssGeofenceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GnssGeofencePauseCb(ctx, _arg_geofenceId, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
@@ -761,8 +734,6 @@ func (s *GnssGeofenceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGeofenceCallbackGnssGeofenceResumeCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -771,7 +742,6 @@ func (s *GnssGeofenceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GnssGeofenceResumeCb(ctx, _arg_geofenceId, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {

@@ -157,9 +157,6 @@ func (p *GraphicBufferSourceProxy) Configure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -239,9 +236,6 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -317,9 +311,6 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -395,9 +386,6 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -477,9 +465,6 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -555,9 +540,6 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -633,9 +615,6 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -707,24 +686,11 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -800,9 +766,6 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -878,9 +841,6 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -952,9 +912,6 @@ func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1063,8 +1020,6 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetSuspend:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_suspend, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1073,7 +1028,6 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSuspend(ctx, _arg_suspend, _arg_suspendTimeUs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1083,13 +1037,10 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetRepeatPreviousFrameDelayUs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_repeatAfterUs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRepeatPreviousFrameDelayUs(ctx, _arg_repeatAfterUs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1099,13 +1050,10 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetMaxFps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxFps, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMaxFps(ctx, _arg_maxFps)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1115,8 +1063,6 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetTimeLapseConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fps, _err := _data.ReadFloat64()
 		if _err != nil {
 			return nil, _err
@@ -1125,7 +1071,6 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTimeLapseConfig(ctx, _arg_fps, _arg_captureFps)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1135,13 +1080,10 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetStartTimeUs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_startTimeUs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetStartTimeUs(ctx, _arg_startTimeUs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1151,13 +1093,10 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetStopTimeUs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_stopTimeUs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetStopTimeUs(ctx, _arg_stopTimeUs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1167,11 +1106,8 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceGetStopTimeOffsetUs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStopTimeOffsetUs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1182,13 +1118,10 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetColorAspects:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_aspects, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetColorAspects(ctx, _arg_aspects)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1198,13 +1131,10 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetTimeOffsetUs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeOffsetsUs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTimeOffsetUs(ctx, _arg_timeOffsetsUs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1214,10 +1144,7 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSignalEndOfInputStream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SignalEndOfInputStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {

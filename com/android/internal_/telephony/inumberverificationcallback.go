@@ -219,23 +219,17 @@ func (s *NumberVerificationCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionINumberVerificationCallbackOnCallReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneNumber, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallReceived(ctx, _arg_phoneNumber)
 		return nil, _err
 	case TransactionINumberVerificationCallbackOnVerificationFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVerificationFailed(ctx, _arg_reason)
 		return nil, _err
 	default:

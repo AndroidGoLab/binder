@@ -123,9 +123,6 @@ func (p *DescramblerProxy) SetDemuxSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -209,9 +206,6 @@ func (p *DescramblerProxy) SetKeyToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -309,9 +303,6 @@ func (p *DescramblerProxy) AddPid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -409,9 +400,6 @@ func (p *DescramblerProxy) RemovePid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -483,9 +471,6 @@ func (p *DescramblerProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -544,13 +529,10 @@ func (s *DescramblerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDescramblerSetDemuxSource:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_demuxId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDemuxSource(ctx, _arg_demuxId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -560,8 +542,6 @@ func (s *DescramblerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDescramblerSetKeyToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyToken []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -571,7 +551,6 @@ func (s *DescramblerStub) OnTransaction(
 			_arg_keyToken = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetKeyToken(ctx, _arg_keyToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -675,10 +654,7 @@ func (s *DescramblerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDescramblerClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {

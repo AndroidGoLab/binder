@@ -1018,13 +1018,10 @@ func (s *TunerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITunerCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_status)
 		return nil, _err
 	case TransactionITunerCallbackOnTuneFailed:
@@ -1088,57 +1085,39 @@ func (s *TunerCallbackStub) OnTransaction(
 		_err = s.Impl.OnCurrentProgramInfoChanged(ctx, _arg_info)
 		return nil, _err
 	case TransactionITunerCallbackOnTrafficAnnouncement:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTrafficAnnouncement(ctx, _arg_active)
 		return nil, _err
 	case TransactionITunerCallbackOnEmergencyAnnouncement:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnEmergencyAnnouncement(ctx, _arg_active)
 		return nil, _err
 	case TransactionITunerCallbackOnAntennaState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAntennaState(ctx, _arg_connected)
 		return nil, _err
 	case TransactionITunerCallbackOnBackgroundScanAvailabilityChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isAvailable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBackgroundScanAvailabilityChange(ctx, _arg_isAvailable)
 		return nil, _err
 	case TransactionITunerCallbackOnBackgroundScanComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBackgroundScanComplete(ctx)
 		return nil, _err
 	case TransactionITunerCallbackOnProgramListChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnProgramListChanged(ctx)
 		return nil, _err
 	case TransactionITunerCallbackOnProgramListUpdated:
@@ -1161,8 +1140,6 @@ func (s *TunerCallbackStub) OnTransaction(
 		_err = s.Impl.OnProgramListUpdated(ctx, _arg_chunk)
 		return nil, _err
 	case TransactionITunerCallbackOnConfigFlagUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1171,12 +1148,9 @@ func (s *TunerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnConfigFlagUpdated(ctx, _arg_flag, _arg_value)
 		return nil, _err
 	case TransactionITunerCallbackOnParametersUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parameters map[string]string
 		{
 			_mapCount, _err := _data.ReadInt32()
@@ -1185,9 +1159,7 @@ func (s *TunerCallbackStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_parameters = make(map[string]string, _mapCount)
-				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
-					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
@@ -1196,25 +1168,11 @@ func (s *TunerCallbackStub) OnTransaction(
 					if _err != nil {
 						return nil, _err
 					}
-					_entryGroup := _data.GroupFDDecode(_entryMark)
-					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
-						if _err := _oldGroup.Discard(); _err != nil {
-							return nil, _err
-						}
-						delete(_mapFDGroups, _mk)
-					}
-					if _entryGroup != nil {
-						if _mapFDGroups == nil {
-							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
-						}
-						_mapFDGroups[_mk] = _entryGroup
-					}
 					_arg_parameters[_mk] = _mv
 				}
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnParametersUpdated(ctx, _arg_parameters)
 		return nil, _err
 	default:

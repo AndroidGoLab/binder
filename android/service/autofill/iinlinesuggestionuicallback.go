@@ -521,17 +521,11 @@ func (s *InlineSuggestionUiCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIInlineSuggestionUiCallbackOnClick:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnClick(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnLongClick:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnLongClick(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnContent:
@@ -571,15 +565,10 @@ func (s *InlineSuggestionUiCallbackStub) OnTransaction(
 		_err = s.Impl.OnContent(ctx, _arg_content, _arg_surface, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sourceInputToken binder.IBinder
 		{
 			_sourceInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -592,7 +581,6 @@ func (s *InlineSuggestionUiCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTransferTouchFocusToImeWindow(ctx, _arg_sourceInputToken, _arg_displayId)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnStartIntentSender:

@@ -393,10 +393,7 @@ func (s *RemoteAnimationRunnerStub) OnTransaction(
 		_err = s.Impl.OnAnimationStart(ctx, _arg_transit, _arg_apps, _arg_wallpapers, _arg_nonApps, _arg_finishedCallback)
 		return nil, _err
 	case TransactionIRemoteAnimationRunnerOnAnimationCancelled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnAnimationCancelled(ctx)
 		return nil, _err
 	default:

@@ -53,20 +53,21 @@ var _ ISharedSecret = (*SharedSecretProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SharedSecretProxy) GetSharedSecretParameters(
 	ctx context.Context,
-) (_result SharedSecretParameters, _err error) {
+) (_published_result SharedSecretParameters, _err error) {
+	var _result SharedSecretParameters
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISharedSecret, MethodISharedSecretGetSharedSecretParameters, binder.MethodMetadata{Code: TransactionISharedSecretGetSharedSecretParameters, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, _err)
 		}
 	}
 	_data := parcel.New()
@@ -88,7 +89,7 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, _di, _err)
 				}
 			}
 		}
@@ -106,35 +107,25 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SharedSecretParameters
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -148,20 +139,21 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 func (p *SharedSecretProxy) ComputeSharedSecret(
 	ctx context.Context,
 	params []SharedSecretParameters,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISharedSecret, MethodISharedSecretComputeSharedSecret, binder.MethodMetadata{Code: TransactionISharedSecretComputeSharedSecret, Signature: []string{"[Landroid/hardware/security/sharedsecret/SharedSecretParameters;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/security/sharedsecret/SharedSecretParameters;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, _err)
 		}
 	}
 	_data := parcel.New()
@@ -183,7 +175,7 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 			for _, _item := range params {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -192,7 +184,7 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, _di, _err)
 				}
 			case 0:
 				{
@@ -200,7 +192,7 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 					for _, _item := range params {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -220,33 +212,20 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -299,11 +278,8 @@ func (s *SharedSecretStub) OnTransaction(
 
 	switch code {
 	case TransactionISharedSecretGetSharedSecretParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result SharedSecretParameters
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSharedSecretParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {

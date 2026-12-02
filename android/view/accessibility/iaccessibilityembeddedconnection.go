@@ -133,25 +133,12 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -223,9 +210,6 @@ func (p *AccessibilityEmbeddedConnectionProxy) DisassociateEmbeddedHierarchy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -358,8 +342,6 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 
 	switch code {
 	case TransactionIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hostToken binder.IBinder
 		{
 			_hostTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -373,7 +355,6 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result binder.IBinder
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AssociateEmbeddedHierarchy(ctx, _arg_hostToken, _arg_sourceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -398,10 +379,7 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DisassociateEmbeddedHierarchy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -411,8 +389,6 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityEmbeddedConnectionSetWindowMatrix:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_matrixValues []float32
 		{
 			_count, _err := _data.ReadInt32()
@@ -433,7 +409,6 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetWindowMatrix(ctx, _arg_matrixValues)
 		return nil, _err
 	default:

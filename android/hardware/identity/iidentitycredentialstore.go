@@ -74,20 +74,21 @@ var _ IIdentityCredentialStore = (*IdentityCredentialStoreProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	ctx context.Context,
-) (_result HardwareInformation, _err error) {
+) (_published_result HardwareInformation, _err error) {
+	var _result HardwareInformation
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetHardwareInformation, binder.MethodMetadata{Code: TransactionIIdentityCredentialStoreGetHardwareInformation, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, _err)
 		}
 	}
 	_data := parcel.New()
@@ -109,7 +110,7 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, _di, _err)
 				}
 			}
 		}
@@ -127,35 +128,25 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result HardwareInformation
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -170,19 +161,20 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 	ctx context.Context,
 	docType string,
 	testCredential bool,
-) (_result IWritableIdentityCredential, _err error) {
+) (_published_result IWritableIdentityCredential, _err error) {
+	var _result IWritableIdentityCredential
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreateCredential, binder.MethodMetadata{Code: TransactionIIdentityCredentialStoreCreateCredential, Signature: []string{"Ljava/lang/String;", "Z"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, _err)
 		}
 	}
 	_data := parcel.New()
@@ -207,7 +199,7 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(docType)
@@ -229,10 +221,10 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -244,24 +236,14 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWritableIdentityCredential
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWritableIdentityCredentialProxy(_binder)
@@ -278,19 +260,20 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	ctx context.Context,
 	cipherSuite CipherSuite,
 	credentialData []byte,
-) (_result IIdentityCredential, _err error) {
+) (_published_result IIdentityCredential, _err error) {
+	var _result IIdentityCredential
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetCredential, binder.MethodMetadata{Code: TransactionIIdentityCredentialStoreGetCredential, Signature: []string{"I", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, _err)
 		}
 	}
 	_data := parcel.New()
@@ -319,7 +302,7 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(cipherSuite))
@@ -345,10 +328,10 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -360,24 +343,14 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IIdentityCredential
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewIdentityCredentialProxy(_binder)
@@ -393,19 +366,20 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	ctx context.Context,
 	cipherSuite CipherSuite,
-) (_result IPresentationSession, _err error) {
+) (_published_result IPresentationSession, _err error) {
+	var _result IPresentationSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreatePresentationSession, binder.MethodMetadata{Code: TransactionIIdentityCredentialStoreCreatePresentationSession, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -429,7 +403,7 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(cipherSuite))
@@ -449,10 +423,10 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -464,24 +438,14 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IPresentationSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewPresentationSessionProxy(_binder)
@@ -496,19 +460,20 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	ctx context.Context,
-) (_result keymint.IRemotelyProvisionedComponent, _err error) {
+) (_published_result keymint.IRemotelyProvisionedComponent, _err error) {
+	var _result keymint.IRemotelyProvisionedComponent
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, binder.MethodMetadata{Code: TransactionIIdentityCredentialStoreGetRemotelyProvisionedComponent, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _err)
 		}
 	}
 	_data := parcel.New()
@@ -531,7 +496,7 @@ func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _di, _err)
 				}
 			}
 		}
@@ -549,10 +514,10 @@ func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -564,24 +529,14 @@ func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result keymint.IRemotelyProvisionedComponent
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = keymint.NewRemotelyProvisionedComponentProxy(_binder)
@@ -645,11 +600,8 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 
 	switch code {
 	case TransactionIIdentityCredentialStoreGetHardwareInformation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result HardwareInformation
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHardwareInformation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -663,8 +615,6 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialStoreCreateCredential:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_docType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -674,7 +624,6 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IWritableIdentityCredential
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateCredential(ctx, _arg_docType, _arg_testCredential)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -773,11 +722,8 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIdentityCredentialStoreGetRemotelyProvisionedComponent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result keymint.IRemotelyProvisionedComponent
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemotelyProvisionedComponent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -154,8 +154,6 @@ func (s *BiometricEnabledOnKeyguardCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIBiometricEnabledOnKeyguardCallbackOnChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -163,7 +161,6 @@ func (s *BiometricEnabledOnKeyguardCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnChanged(ctx, _arg_enabled)
 		return nil, _err
 	default:

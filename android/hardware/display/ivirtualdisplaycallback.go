@@ -276,24 +276,15 @@ func (s *VirtualDisplayCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIVirtualDisplayCallbackOnPaused:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnPaused(ctx)
 		return nil, _err
 	case TransactionIVirtualDisplayCallbackOnResumed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnResumed(ctx)
 		return nil, _err
 	case TransactionIVirtualDisplayCallbackOnStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopped(ctx)
 		return nil, _err
 	default:

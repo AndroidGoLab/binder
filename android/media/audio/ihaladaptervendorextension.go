@@ -60,20 +60,21 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,
 	rawKeys string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameterIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -97,7 +98,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(scope))
@@ -119,34 +120,22 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -154,11 +143,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -172,20 +160,22 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	rawKeysAndValues string,
 	syncParametersLen int,
 	asyncParametersLen int,
-) (_outSyncParameters []core.VendorParameter, _outAsyncParameters []core.VendorParameter, _err error) {
+) (_published_outSyncParameters []core.VendorParameter, _published_outAsyncParameters []core.VendorParameter, _err error) {
+	var _outSyncParameters []core.VendorParameter
+	var _outAsyncParameters []core.VendorParameter
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameters)
 	if _err != nil {
-		return _outSyncParameters, _outAsyncParameters, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
+		return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "[Landroid/hardware/audio/core/VendorParameter;", "[Landroid/hardware/audio/core/VendorParameter;"}, _method.Signature, false)
 	if _err != nil {
-		return _outSyncParameters, _outAsyncParameters, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
+		return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _outSyncParameters, _outAsyncParameters, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
+			return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
 		}
 	}
 	_data := parcel.New()
@@ -211,7 +201,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outSyncParameters, _outAsyncParameters, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _di, _err)
+					return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(scope))
@@ -237,36 +227,24 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		}()
 	}
 	if _err != nil {
-		return _outSyncParameters, _outAsyncParameters, _err
+		return _published_outSyncParameters, _published_outAsyncParameters, _err
 	}
 	if !_replyOwned {
-		return _outSyncParameters, _outAsyncParameters, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters)
+		return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outSyncParameters, _outAsyncParameters, _err
+		return _published_outSyncParameters, _published_outAsyncParameters, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outSyncParameters []core.VendorParameter
-		_outSyncParameters = _zero_outSyncParameters
-		var _zero_outAsyncParameters []core.VendorParameter
-		_outAsyncParameters = _zero_outAsyncParameters
-	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _outSyncParameters, _outAsyncParameters, _err
+			return _published_outSyncParameters, _published_outAsyncParameters, _err
 		}
 		if _outCount0 > 1000000 {
-			return _outSyncParameters, _outAsyncParameters, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outSyncParameters = make([]core.VendorParameter, _outCount0)
@@ -274,11 +252,11 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 				{
 					_present, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _outSyncParameters, _outAsyncParameters, _err
+						return _published_outSyncParameters, _published_outAsyncParameters, _err
 					}
 					if _present != 0 {
 						if _err = _outSyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
-							return _outSyncParameters, _outAsyncParameters, _err
+							return _published_outSyncParameters, _published_outAsyncParameters, _err
 						}
 					}
 				}
@@ -288,10 +266,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		}
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _outSyncParameters, _outAsyncParameters, _err
+			return _published_outSyncParameters, _published_outAsyncParameters, _err
 		}
 		if _outCount1 > 1000000 {
-			return _outSyncParameters, _outAsyncParameters, fmt.Errorf("array count too large: %d", _outCount1)
+			return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("array count too large: %d", _outCount1)
 		}
 		if _outCount1 >= 0 {
 			_outAsyncParameters = make([]core.VendorParameter, _outCount1)
@@ -299,11 +277,11 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 				{
 					_present, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _outSyncParameters, _outAsyncParameters, _err
+						return _published_outSyncParameters, _published_outAsyncParameters, _err
 					}
 					if _present != 0 {
 						if _err = _outAsyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
-							return _outSyncParameters, _outAsyncParameters, _err
+							return _published_outSyncParameters, _published_outAsyncParameters, _err
 						}
 					}
 				}
@@ -317,10 +295,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 			case 2:
 				_outCount2, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _outSyncParameters, _outAsyncParameters, _err
+					return _published_outSyncParameters, _published_outAsyncParameters, _err
 				}
 				if _outCount2 > 1000000 {
-					return _outSyncParameters, _outAsyncParameters, fmt.Errorf("array count too large: %d", _outCount2)
+					return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("array count too large: %d", _outCount2)
 				}
 				if _outCount2 >= 0 {
 					_outSyncParameters = make([]core.VendorParameter, _outCount2)
@@ -328,11 +306,11 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 						{
 							_present, _err := _reply.ReadInt32()
 							if _err != nil {
-								return _outSyncParameters, _outAsyncParameters, _err
+								return _published_outSyncParameters, _published_outAsyncParameters, _err
 							}
 							if _present != 0 {
 								if _err = _outSyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
-									return _outSyncParameters, _outAsyncParameters, _err
+									return _published_outSyncParameters, _published_outAsyncParameters, _err
 								}
 							}
 						}
@@ -343,10 +321,10 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 			case 3:
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _outSyncParameters, _outAsyncParameters, _err
+					return _published_outSyncParameters, _published_outAsyncParameters, _err
 				}
 				if _outCount3 > 1000000 {
-					return _outSyncParameters, _outAsyncParameters, fmt.Errorf("array count too large: %d", _outCount3)
+					return _published_outSyncParameters, _published_outAsyncParameters, fmt.Errorf("array count too large: %d", _outCount3)
 				}
 				if _outCount3 >= 0 {
 					_outAsyncParameters = make([]core.VendorParameter, _outCount3)
@@ -354,11 +332,11 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 						{
 							_present, _err := _reply.ReadInt32()
 							if _err != nil {
-								return _outSyncParameters, _outAsyncParameters, _err
+								return _published_outSyncParameters, _published_outAsyncParameters, _err
 							}
 							if _present != 0 {
 								if _err = _outAsyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
-									return _outSyncParameters, _outAsyncParameters, _err
+									return _published_outSyncParameters, _published_outAsyncParameters, _err
 								}
 							}
 						}
@@ -380,20 +358,21 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
-) (_result []core.VendorParameter, _err error) {
+) (_published_result []core.VendorParameter, _err error) {
+	var _result []core.VendorParameter
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
 		}
 	}
 	_data := parcel.New()
@@ -416,7 +395,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(rawValue)
@@ -436,34 +415,24 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []core.VendorParameter
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -472,11 +441,11 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -493,20 +462,21 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
-) (_result []core.VendorParameter, _err error) {
+) (_published_result []core.VendorParameter, _err error) {
+	var _result []core.VendorParameter
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
 		}
 	}
 	_data := parcel.New()
@@ -529,7 +499,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(rawValue)
@@ -549,34 +519,24 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []core.VendorParameter
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -585,11 +545,11 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -691,24 +651,11 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -858,14 +805,11 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rawValue, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []core.VendorParameter
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ParseBluetoothA2dpReconfigureOffload(ctx, _arg_rawValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -884,14 +828,11 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rawValue, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []core.VendorParameter
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ParseBluetoothLeReconfigureOffload(ctx, _arg_rawValue)
 		_reply := parcel.New()
 		if _err != nil {

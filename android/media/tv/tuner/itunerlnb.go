@@ -139,9 +139,6 @@ func (p *TunerLnbProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -217,9 +214,6 @@ func (p *TunerLnbProxy) SetVoltage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -295,9 +289,6 @@ func (p *TunerLnbProxy) SetTone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -373,9 +364,6 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -459,9 +447,6 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -533,9 +518,6 @@ func (p *TunerLnbProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -682,8 +664,6 @@ func (s *TunerLnbStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerLnbSendDiseqcMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_diseqcMessage []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -693,7 +673,6 @@ func (s *TunerLnbStub) OnTransaction(
 			_arg_diseqcMessage = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SendDiseqcMessage(ctx, _arg_diseqcMessage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -703,10 +682,7 @@ func (s *TunerLnbStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerLnbClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {

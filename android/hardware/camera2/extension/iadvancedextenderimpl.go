@@ -171,24 +171,11 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -290,9 +277,6 @@ func (p *AdvancedExtenderImplProxy) Init(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -305,20 +289,21 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	cameraId string,
 	outputSize Size,
 	format int32,
-) (_result LatencyRange, _err error) {
+) (_published_result LatencyRange, _err error) {
+	var _result LatencyRange
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/camera2/extension/Size;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
 		}
 	}
 	_data := parcel.New()
@@ -338,7 +323,7 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
 		if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(format)
 	} else {
@@ -346,14 +331,14 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(format)
@@ -373,35 +358,25 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LatencyRange
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -415,20 +390,21 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	ctx context.Context,
 	cameraId string,
-) (_result []SizeList, _err error) {
+) (_published_result []SizeList, _err error) {
+	var _result []SizeList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -451,7 +427,7 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
@@ -471,34 +447,24 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SizeList
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -507,11 +473,11 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -528,20 +494,21 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	ctx context.Context,
 	cameraId string,
-) (_result []SizeList, _err error) {
+) (_published_result []SizeList, _err error) {
+	var _result []SizeList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -564,7 +531,7 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
@@ -584,34 +551,24 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SizeList
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -620,11 +577,11 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -641,20 +598,21 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	ctx context.Context,
 	captureSize Size,
-) (_result []SizeList, _err error) {
+) (_published_result []SizeList, _err error) {
+	var _result []SizeList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPostviewResolutions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/Size;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -673,19 +631,19 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -703,34 +661,24 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SizeList
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -739,11 +687,11 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -759,19 +707,20 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	ctx context.Context,
-) (_result ISessionProcessorImpl, _err error) {
+) (_published_result ISessionProcessorImpl, _err error) {
+	var _result ISessionProcessorImpl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSessionProcessor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -794,7 +743,7 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _di, _err)
 				}
 			}
 		}
@@ -812,10 +761,10 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -827,24 +776,14 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISessionProcessorImpl
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSessionProcessorImplProxy(_binder)
@@ -860,20 +799,21 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	ctx context.Context,
 	cameraId string,
-) (_result impl.CameraMetadataNative, _err error) {
+) (_published_result impl.CameraMetadataNative, _err error) {
+	var _result impl.CameraMetadataNative
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
 		}
 	}
 	_data := parcel.New()
@@ -896,7 +836,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
@@ -916,35 +856,25 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result impl.CameraMetadataNative
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -958,20 +888,21 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	ctx context.Context,
 	cameraId string,
-) (_result impl.CameraMetadataNative, _err error) {
+) (_published_result impl.CameraMetadataNative, _err error) {
+	var _result impl.CameraMetadataNative
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
 		}
 	}
 	_data := parcel.New()
@@ -994,7 +925,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
@@ -1014,35 +945,25 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result impl.CameraMetadataNative
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1117,24 +1038,11 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1206,24 +1114,11 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1234,20 +1129,21 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 	ctx context.Context,
 	cameraId string,
-) (_result impl.CameraMetadataNative, _err error) {
+) (_published_result impl.CameraMetadataNative, _err error) {
+	var _result impl.CameraMetadataNative
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1270,7 +1166,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
@@ -1290,35 +1186,25 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result impl.CameraMetadataNative
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1553,14 +1439,11 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetSupportedPreviewOutputResolutions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []SizeList
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedPreviewOutputResolutions(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1581,14 +1464,11 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetSupportedCaptureOutputResolutions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []SizeList
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedCaptureOutputResolutions(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1646,11 +1526,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetSessionProcessor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ISessionProcessorImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1675,14 +1552,11 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetAvailableCaptureRequestKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result impl.CameraMetadataNative
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableCaptureRequestKeys(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1696,14 +1570,11 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetAvailableCaptureResultKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result impl.CameraMetadataNative
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableCaptureResultKeys(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1717,11 +1588,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplIsCaptureProcessProgressAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCaptureProcessProgressAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1732,11 +1600,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplIsPostviewAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPostviewAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1747,14 +1612,11 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result impl.CameraMetadataNative
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableCharacteristicsKeyValues(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {

@@ -313,10 +313,7 @@ func (s *GetKeyCallbackStub) OnTransaction(
 		_err = s.Impl.OnSuccess(ctx, _arg_key)
 		return nil, _err
 	case TransactionIGetKeyCallbackOnCancel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCancel(ctx)
 		return nil, _err
 	case TransactionIGetKeyCallbackOnError:

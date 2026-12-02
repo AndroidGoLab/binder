@@ -392,8 +392,6 @@ func (s *TranslationServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionITranslationServiceOnConnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback binder.IBinder
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -403,14 +401,10 @@ func (s *TranslationServiceStub) OnTransaction(
 			_arg_callback = _callbackBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationServiceOnDisconnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionITranslationServiceOnCreateTranslationSession:

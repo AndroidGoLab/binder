@@ -152,24 +152,11 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -249,24 +236,11 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -346,24 +320,11 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -443,24 +404,11 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -540,24 +488,11 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -641,24 +576,11 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -670,20 +592,21 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 	ctx context.Context,
 	volumeUuid string,
 	packageName string,
-) (_result StorageStats, _err error) {
+) (_published_result StorageStats, _err error) {
+	var _result StorageStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -710,7 +633,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(volumeUuid)
@@ -736,35 +659,25 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result StorageStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -779,20 +692,21 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 	ctx context.Context,
 	volumeUuid string,
 	uid int32,
-) (_result StorageStats, _err error) {
+) (_published_result StorageStats, _err error) {
+	var _result StorageStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -818,7 +732,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(volumeUuid)
@@ -842,35 +756,25 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result StorageStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -884,20 +788,21 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 func (p *StorageStatsManagerProxy) QueryStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
-) (_result StorageStats, _err error) {
+) (_published_result StorageStats, _err error) {
+	var _result StorageStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -923,7 +828,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(volumeUuid)
@@ -947,35 +852,25 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result StorageStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -989,20 +884,21 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
-) (_result ExternalStorageStats, _err error) {
+) (_published_result ExternalStorageStats, _err error) {
+	var _result ExternalStorageStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1028,7 +924,7 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(volumeUuid)
@@ -1052,35 +948,25 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ExternalStorageStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1095,20 +981,21 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 	ctx context.Context,
 	volumeUuid string,
 	packageName string,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1135,7 +1022,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(volumeUuid)
@@ -1161,35 +1048,25 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1204,20 +1081,21 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 	ctx context.Context,
 	volumeUuid string,
 	uid int32,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1243,7 +1121,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(volumeUuid)
@@ -1267,35 +1145,25 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1309,20 +1177,21 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 func (p *StorageStatsManagerProxy) QueryCratesForUser(
 	ctx context.Context,
 	volumeUuid string,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1348,7 +1217,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(volumeUuid)
@@ -1372,35 +1241,25 @@ func (p *StorageStatsManagerProxy) QueryCratesForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1478,8 +1337,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIStorageStatsManagerIsQuotaSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1488,7 +1345,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsQuotaSupported(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1499,8 +1355,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIStorageStatsManagerIsReservedSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1509,7 +1363,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsReservedSupported(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1520,8 +1373,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIStorageStatsManagerGetTotalBytes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1530,7 +1381,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTotalBytes(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1541,8 +1391,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageStatsManagerGetFreeBytes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1551,7 +1399,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFreeBytes(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1562,8 +1409,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageStatsManagerGetCacheBytes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1572,7 +1417,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCacheBytes(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1583,8 +1427,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageStatsManagerGetCacheQuotaBytes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1597,7 +1439,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCacheQuotaBytes(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1608,8 +1449,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageStatsManagerQueryStatsForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1625,7 +1464,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result StorageStats
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryStatsForPackage(ctx, _arg_volumeUuid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1639,8 +1477,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageStatsManagerQueryStatsForUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1653,7 +1489,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result StorageStats
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryStatsForUid(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1667,8 +1502,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageStatsManagerQueryStatsForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1680,7 +1513,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result StorageStats
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryStatsForUser(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1694,8 +1526,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageStatsManagerQueryExternalStatsForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1707,7 +1537,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ExternalStorageStats
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryExternalStatsForUser(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1721,8 +1550,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageStatsManagerQueryCratesForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1738,7 +1565,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryCratesForPackage(ctx, _arg_volumeUuid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1752,8 +1578,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageStatsManagerQueryCratesForUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1766,7 +1590,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryCratesForUid(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1780,8 +1603,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageStatsManagerQueryCratesForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1793,7 +1614,6 @@ func (s *StorageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryCratesForUser(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {

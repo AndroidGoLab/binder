@@ -134,9 +134,6 @@ func (p *MediaScannerServiceProxy) RequestScanFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -216,9 +213,6 @@ func (p *MediaScannerServiceProxy) ScanFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -313,8 +307,6 @@ func (s *MediaScannerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaScannerServiceScanFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -323,7 +315,6 @@ func (s *MediaScannerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ScanFile(ctx, _arg_path, _arg_mimeType)
 		_reply := parcel.New()
 		if _err != nil {

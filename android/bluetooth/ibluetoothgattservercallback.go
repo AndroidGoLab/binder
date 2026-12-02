@@ -1361,8 +1361,6 @@ func (s *BluetoothGattServerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothGattServerCallbackOnServerRegistered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1371,7 +1369,6 @@ func (s *BluetoothGattServerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnServerRegistered(ctx, _arg_status, _arg_serverIf)
 		return nil, _err
 	case TransactionIBluetoothGattServerCallbackOnServerConnectionState:

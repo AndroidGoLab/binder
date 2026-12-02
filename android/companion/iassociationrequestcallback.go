@@ -339,13 +339,10 @@ func (s *AssociationRequestCallbackStub) OnTransaction(
 		_err = s.Impl.OnAssociationCreated(ctx, _arg_associationInfo)
 		return nil, _err
 	case TransactionIAssociationRequestCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_error_)
 		return nil, _err
 	default:

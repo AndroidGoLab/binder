@@ -58,20 +58,21 @@ var _ IVirtualDeviceManagerNative = (*VirtualDeviceManagerNativeProxy)(nil)
 func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 	ctx context.Context,
 	uid int32,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -94,7 +95,7 @@ func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -114,34 +115,22 @@ func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -149,11 +138,10 @@ func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -233,24 +221,11 @@ func (p *VirtualDeviceManagerNativeProxy) GetDevicePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -303,14 +278,11 @@ func (s *VirtualDeviceManagerNativeStub) OnTransaction(
 
 	switch code {
 	case TransactionIVirtualDeviceManagerNativeGetDeviceIdsForUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceIdsForUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -328,8 +300,6 @@ func (s *VirtualDeviceManagerNativeStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerNativeGetDevicePolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -339,7 +309,6 @@ func (s *VirtualDeviceManagerNativeStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicePolicy(ctx, _arg_deviceId, _arg_policyType)
 		_reply := parcel.New()
 		if _err != nil {

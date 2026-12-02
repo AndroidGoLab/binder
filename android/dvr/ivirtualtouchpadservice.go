@@ -123,9 +123,6 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -197,9 +194,6 @@ func (p *VirtualTouchpadServiceProxy) Detach(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -287,9 +281,6 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -369,9 +360,6 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -455,9 +443,6 @@ func (p *VirtualTouchpadServiceProxy) Scroll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -514,10 +499,7 @@ func (s *VirtualTouchpadServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIVirtualTouchpadServiceAttach:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Attach(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -527,8 +509,6 @@ func (s *VirtualTouchpadServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualTouchpadServiceTouch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_touchpad, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -545,7 +525,6 @@ func (s *VirtualTouchpadServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Touch(ctx, _arg_touchpad, _arg_x, _arg_y, _arg_pressure)
 		_reply := parcel.New()
 		if _err != nil {
@@ -555,8 +534,6 @@ func (s *VirtualTouchpadServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualTouchpadServiceButtonState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_touchpad, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -565,7 +542,6 @@ func (s *VirtualTouchpadServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ButtonState(ctx, _arg_touchpad, _arg_buttons)
 		_reply := parcel.New()
 		if _err != nil {
@@ -575,8 +551,6 @@ func (s *VirtualTouchpadServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualTouchpadServiceScroll:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_touchpad, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -589,7 +563,6 @@ func (s *VirtualTouchpadServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Scroll(ctx, _arg_touchpad, _arg_x, _arg_y)
 		_reply := parcel.New()
 		if _err != nil {

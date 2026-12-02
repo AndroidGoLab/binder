@@ -53,20 +53,21 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	ctx context.Context,
 	type_ int32,
 	source int32,
-) (_result []float32, _err error) {
+) (_published_result []float32, _err error) {
+	var _result []float32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -92,7 +93,7 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -116,34 +117,22 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []float32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -151,11 +140,10 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -165,20 +153,21 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	ctx context.Context,
-) (_result []CpuUsageInfo, _err error) {
+) (_published_result []CpuUsageInfo, _err error) {
+	var _result []CpuUsageInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -202,7 +191,7 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -222,34 +211,24 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CpuUsageInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -258,11 +237,11 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -278,20 +257,21 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 	ctx context.Context,
-) (_result []float32, _err error) {
+) (_published_result []float32, _err error) {
+	var _result []float32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -315,7 +295,7 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -335,34 +315,22 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []float32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -370,11 +338,10 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -429,8 +396,6 @@ func (s *HardwarePropertiesManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIHardwarePropertiesManagerGetDeviceTemperatures:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -443,7 +408,6 @@ func (s *HardwarePropertiesManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []float32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceTemperatures(ctx, _arg_type_, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
@@ -461,14 +425,11 @@ func (s *HardwarePropertiesManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHardwarePropertiesManagerGetCpuUsages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result []CpuUsageInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCpuUsages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -489,14 +450,11 @@ func (s *HardwarePropertiesManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHardwarePropertiesManagerGetFanSpeeds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result []float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFanSpeeds(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -49,19 +49,20 @@ var _ IExternalVibratorService = (*ExternalVibratorServiceProxy)(nil)
 func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	ctx context.Context,
 	vib ExternalVibration,
-) (_result ExternalVibrationScale, _err error) {
+) (_published_result ExternalVibrationScale, _err error) {
+	var _result ExternalVibrationScale
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIExternalVibratorService, MethodIExternalVibratorServiceOnExternalVibrationStart)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ExternalVibration;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
 		}
 	}
 	_data := parcel.New()
@@ -81,19 +82,19 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := vib.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := vib.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -111,10 +112,10 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -126,28 +127,18 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ExternalVibrationScale
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -240,9 +231,6 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }

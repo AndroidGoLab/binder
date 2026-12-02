@@ -49,20 +49,21 @@ var _ IBinderWorkSourceNestedService = (*BinderWorkSourceNestedServiceProxy)(nil
 func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	ctx context.Context,
 	uidToBlame int32,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
 		}
 	}
 	_data := parcel.New()
@@ -85,7 +86,7 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uidToBlame)
@@ -105,34 +106,22 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -140,11 +129,10 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -154,20 +142,21 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
 		}
 	}
 	_data := parcel.New()
@@ -189,7 +178,7 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _di, _err)
 				}
 			}
 		}
@@ -207,34 +196,22 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -242,11 +219,10 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -299,14 +275,11 @@ func (s *BinderWorkSourceNestedServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uidToBlame, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.NestedCallWithWorkSourceToSet(ctx, _arg_uidToBlame)
 		_reply := parcel.New()
 		if _err != nil {
@@ -324,11 +297,8 @@ func (s *BinderWorkSourceNestedServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBinderWorkSourceNestedServiceNestedCall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.NestedCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {

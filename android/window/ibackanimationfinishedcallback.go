@@ -111,9 +111,6 @@ func (p *BackAnimationFinishedCallbackProxy) OnAnimationFinished(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -164,13 +161,10 @@ func (s *BackAnimationFinishedCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIBackAnimationFinishedCallbackOnAnimationFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_triggerBack, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAnimationFinished(ctx, _arg_triggerBack)
 		_reply := parcel.New()
 		if _err != nil {

@@ -150,13 +150,10 @@ func (s *WindowSessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIWindowSessionCallbackOnAnimatorScaleChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_scale, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAnimatorScaleChanged(ctx, _arg_scale)
 		return nil, _err
 	default:

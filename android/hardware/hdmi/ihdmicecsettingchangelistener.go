@@ -150,13 +150,10 @@ func (s *HdmiCecSettingChangeListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIHdmiCecSettingChangeListenerOnChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_setting, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnChange(ctx, _arg_setting)
 		return nil, _err
 	default:

@@ -165,9 +165,6 @@ func (p *KeyMintOperationProxy) UpdateAad(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -180,20 +177,21 @@ func (p *KeyMintOperationProxy) Update(
 	input []byte,
 	authToken *HardwareAuthToken,
 	timeStampToken *secureclock.TimeStampToken,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationUpdate, binder.MethodMetadata{Code: TransactionIKeyMintOperationUpdate, Signature: []string{"[B", "Landroid/hardware/security/keymint/HardwareAuthToken;", "Landroid/hardware/security/secureclock/TimeStampToken;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Landroid/hardware/security/keymint/HardwareAuthToken;", "Landroid/hardware/security/secureclock/TimeStampToken;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -218,7 +216,7 @@ func (p *KeyMintOperationProxy) Update(
 		if authToken != nil {
 			_data.WriteInt32(1)
 			if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -226,7 +224,7 @@ func (p *KeyMintOperationProxy) Update(
 		if timeStampToken != nil {
 			_data.WriteInt32(1)
 			if _err := (*timeStampToken).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -236,7 +234,7 @@ func (p *KeyMintOperationProxy) Update(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _di, _err)
 				}
 			case 0:
 				if input == nil {
@@ -248,7 +246,7 @@ func (p *KeyMintOperationProxy) Update(
 				if authToken != nil {
 					_data.WriteInt32(1)
 					if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -257,7 +255,7 @@ func (p *KeyMintOperationProxy) Update(
 				if timeStampToken != nil {
 					_data.WriteInt32(1)
 					if _err := (*timeStampToken).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -278,33 +276,20 @@ func (p *KeyMintOperationProxy) Update(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -319,20 +304,21 @@ func (p *KeyMintOperationProxy) Finish(
 	authToken *HardwareAuthToken,
 	timestampToken *secureclock.TimeStampToken,
 	confirmationToken []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationFinish, binder.MethodMetadata{Code: TransactionIKeyMintOperationFinish, Signature: []string{"[B", "[B", "Landroid/hardware/security/keymint/HardwareAuthToken;", "Landroid/hardware/security/secureclock/TimeStampToken;", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "Landroid/hardware/security/keymint/HardwareAuthToken;", "Landroid/hardware/security/secureclock/TimeStampToken;", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _err)
 		}
 	}
 	_data := parcel.New()
@@ -354,7 +340,7 @@ func (p *KeyMintOperationProxy) Finish(
 		if authToken != nil {
 			_data.WriteInt32(1)
 			if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -362,7 +348,7 @@ func (p *KeyMintOperationProxy) Finish(
 		if timestampToken != nil {
 			_data.WriteInt32(1)
 			if _err := (*timestampToken).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -373,7 +359,7 @@ func (p *KeyMintOperationProxy) Finish(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _di, _err)
 				}
 			case 0:
 				_data.WriteByteArray(input)
@@ -383,7 +369,7 @@ func (p *KeyMintOperationProxy) Finish(
 				if authToken != nil {
 					_data.WriteInt32(1)
 					if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -392,7 +378,7 @@ func (p *KeyMintOperationProxy) Finish(
 				if timestampToken != nil {
 					_data.WriteInt32(1)
 					if _err := (*timestampToken).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -415,33 +401,20 @@ func (p *KeyMintOperationProxy) Finish(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -513,9 +486,6 @@ func (p *KeyMintOperationProxy) Abort(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -741,10 +711,7 @@ func (s *KeyMintOperationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintOperationAbort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Abort(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -525,38 +525,27 @@ func (s *TvInputManagerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITvInputManagerCallbackOnInputAdded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputAdded(ctx, _arg_inputId)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnInputRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputRemoved(ctx, _arg_inputId)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnInputUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputUpdated(ctx, _arg_inputId)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnInputStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -565,7 +554,6 @@ func (s *TvInputManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputStateChanged(ctx, _arg_inputId, _arg_state)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnTvInputInfoUpdated:

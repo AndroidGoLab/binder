@@ -39,16 +39,7 @@ func (s *FillEventHistory) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	{
 		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
@@ -59,5 +50,7 @@ func (s *FillEventHistory) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil {
 		return _err
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

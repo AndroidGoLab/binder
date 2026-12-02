@@ -97,19 +97,20 @@ var _ IWificond = (*WificondProxy)(nil)
 func (p *WificondProxy) CreateApInterface(
 	ctx context.Context,
 	iface_name string,
-) (_result IApInterface, _err error) {
+) (_published_result IApInterface, _err error) {
+	var _result IApInterface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondCreateApInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondCreateApInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondCreateApInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondCreateApInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondCreateApInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondCreateApInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondCreateApInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -133,7 +134,7 @@ func (p *WificondProxy) CreateApInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondCreateApInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondCreateApInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(iface_name)
@@ -153,10 +154,10 @@ func (p *WificondProxy) CreateApInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondCreateApInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondCreateApInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -168,24 +169,14 @@ func (p *WificondProxy) CreateApInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IApInterface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewApInterfaceProxy(_binder)
@@ -201,19 +192,20 @@ func (p *WificondProxy) CreateApInterface(
 func (p *WificondProxy) CreateClientInterface(
 	ctx context.Context,
 	iface_name string,
-) (_result IClientInterface, _err error) {
+) (_published_result IClientInterface, _err error) {
+	var _result IClientInterface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondCreateClientInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondCreateClientInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondCreateClientInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondCreateClientInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondCreateClientInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondCreateClientInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondCreateClientInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -237,7 +229,7 @@ func (p *WificondProxy) CreateClientInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondCreateClientInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondCreateClientInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(iface_name)
@@ -257,10 +249,10 @@ func (p *WificondProxy) CreateClientInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondCreateClientInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondCreateClientInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -272,24 +264,14 @@ func (p *WificondProxy) CreateClientInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IClientInterface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewClientInterfaceProxy(_binder)
@@ -370,24 +352,11 @@ func (p *WificondProxy) TearDownApInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -463,24 +432,11 @@ func (p *WificondProxy) TearDownClientInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -552,9 +508,6 @@ func (p *WificondProxy) TearDownInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -564,19 +517,20 @@ func (p *WificondProxy) TearDownInterfaces(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetClientInterfaces(
 	ctx context.Context,
-) (_result []binder.IBinder, _err error) {
+) (_published_result []binder.IBinder, _err error) {
+	var _result []binder.IBinder
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondGetClientInterfaces)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, _err)
 		}
 	}
 	_data := parcel.New()
@@ -599,7 +553,7 @@ func (p *WificondProxy) GetClientInterfaces(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, _di, _err)
 				}
 			}
 		}
@@ -617,10 +571,10 @@ func (p *WificondProxy) GetClientInterfaces(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -632,27 +586,15 @@ func (p *WificondProxy) GetClientInterfaces(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []binder.IBinder
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -660,12 +602,11 @@ func (p *WificondProxy) GetClientInterfaces(
 		for _i := int32(0); _i < _count; _i++ {
 			_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = _binder
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -675,19 +616,20 @@ func (p *WificondProxy) GetClientInterfaces(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetApInterfaces(
 	ctx context.Context,
-) (_result []binder.IBinder, _err error) {
+) (_published_result []binder.IBinder, _err error) {
+	var _result []binder.IBinder
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondGetApInterfaces)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetApInterfaces, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetApInterfaces, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetApInterfaces, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetApInterfaces, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetApInterfaces, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetApInterfaces, _err)
 		}
 	}
 	_data := parcel.New()
@@ -710,7 +652,7 @@ func (p *WificondProxy) GetApInterfaces(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetApInterfaces, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetApInterfaces, _di, _err)
 				}
 			}
 		}
@@ -728,10 +670,10 @@ func (p *WificondProxy) GetApInterfaces(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetApInterfaces)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetApInterfaces)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -743,27 +685,15 @@ func (p *WificondProxy) GetApInterfaces(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []binder.IBinder
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -771,12 +701,11 @@ func (p *WificondProxy) GetApInterfaces(
 		for _i := int32(0); _i < _count; _i++ {
 			_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = _binder
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -786,20 +715,21 @@ func (p *WificondProxy) GetApInterfaces(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailable2gChannels(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondGetAvailable2gChannels)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, _err)
 		}
 	}
 	_data := parcel.New()
@@ -821,7 +751,7 @@ func (p *WificondProxy) GetAvailable2gChannels(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, _di, _err)
 				}
 			}
 		}
@@ -839,34 +769,22 @@ func (p *WificondProxy) GetAvailable2gChannels(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -874,11 +792,10 @@ func (p *WificondProxy) GetAvailable2gChannels(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -888,20 +805,21 @@ func (p *WificondProxy) GetAvailable2gChannels(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondGetAvailable5gNonDFSChannels)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, _err)
 		}
 	}
 	_data := parcel.New()
@@ -923,7 +841,7 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, _di, _err)
 				}
 			}
 		}
@@ -941,34 +859,22 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -976,11 +882,10 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -990,20 +895,21 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailableDFSChannels(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondGetAvailableDFSChannels)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1025,7 +931,7 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, _di, _err)
 				}
 			}
 		}
@@ -1043,34 +949,22 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1078,11 +972,10 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1092,20 +985,21 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailable6gChannels(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondGetAvailable6gChannels)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1127,7 +1021,7 @@ func (p *WificondProxy) GetAvailable6gChannels(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, _di, _err)
 				}
 			}
 		}
@@ -1145,34 +1039,22 @@ func (p *WificondProxy) GetAvailable6gChannels(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1180,11 +1062,10 @@ func (p *WificondProxy) GetAvailable6gChannels(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1194,20 +1075,21 @@ func (p *WificondProxy) GetAvailable6gChannels(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailable60gChannels(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondGetAvailable60gChannels)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1229,7 +1111,7 @@ func (p *WificondProxy) GetAvailable60gChannels(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, _di, _err)
 				}
 			}
 		}
@@ -1247,34 +1129,22 @@ func (p *WificondProxy) GetAvailable60gChannels(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1282,11 +1152,10 @@ func (p *WificondProxy) GetAvailable60gChannels(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1569,20 +1438,21 @@ func (p *WificondProxy) UnregisterWificondEventCallback(
 func (p *WificondProxy) GetDeviceWiphyCapabilities(
 	ctx context.Context,
 	iface_name string,
-) (_result DeviceWiphyCapabilities, _err error) {
+) (_published_result DeviceWiphyCapabilities, _err error) {
+	var _result DeviceWiphyCapabilities
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWificond, MethodIWificondGetDeviceWiphyCapabilities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1605,7 +1475,7 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(iface_name)
@@ -1625,35 +1495,25 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DeviceWiphyCapabilities
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1801,14 +1661,11 @@ func (s *WificondStub) OnTransaction(
 
 	switch code {
 	case TransactionIWificondCreateApInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IApInterface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateApInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1833,14 +1690,11 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondCreateClientInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IClientInterface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateClientInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1865,14 +1719,11 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondTearDownApInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.TearDownApInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1883,14 +1734,11 @@ func (s *WificondStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWificondTearDownClientInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.TearDownClientInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1901,10 +1749,7 @@ func (s *WificondStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWificondTearDownInterfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TearDownInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1914,11 +1759,8 @@ func (s *WificondStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWificondGetClientInterfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []binder.IBinder
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetClientInterfaces(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1948,11 +1790,8 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondGetApInterfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []binder.IBinder
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApInterfaces(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1982,11 +1821,8 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondGetAvailable2gChannels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailable2gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2002,11 +1838,8 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable5gNonDFSChannels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailable5gNonDFSChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2022,11 +1855,8 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailableDFSChannels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableDFSChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2042,11 +1872,8 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable6gChannels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailable6gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2062,11 +1889,8 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable60gChannels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailable60gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2150,14 +1974,11 @@ func (s *WificondStub) OnTransaction(
 		_err = s.Impl.UnregisterWificondEventCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondGetDeviceWiphyCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DeviceWiphyCapabilities
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceWiphyCapabilities(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2171,10 +1992,7 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondNotifyCountryCodeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCountryCodeChanged(ctx)
 		return nil, _err
 	default:

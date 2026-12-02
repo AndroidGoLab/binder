@@ -573,13 +573,10 @@ func (s *SipDelegateConnectionStateCallbackStub) OnTransaction(
 		_err = s.Impl.OnConfigurationChanged(ctx, _arg_registeredSipConfig)
 		return nil, _err
 	case TransactionISipDelegateConnectionStateCallbackOnDestroyed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDestroyed(ctx, _arg_reason)
 		return nil, _err
 	default:

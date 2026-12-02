@@ -288,10 +288,7 @@ func (s *CompanionDeviceDiscoveryServiceStub) OnTransaction(
 		_err = s.Impl.StartDiscovery(ctx, _arg_request, _arg_applicationCallback, _arg_serviceCallback)
 		return nil, _err
 	case TransactionICompanionDeviceDiscoveryServiceOnAssociationCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnAssociationCreated(ctx)
 		return nil, _err
 	default:

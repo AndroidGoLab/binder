@@ -50,20 +50,21 @@ func (p *MemtrackProxy) GetMemory(
 	ctx context.Context,
 	pid int32,
 	type_ MemtrackType,
-) (_result []MemtrackRecord, _err error) {
+) (_published_result []MemtrackRecord, _err error) {
+	var _result []MemtrackRecord
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetMemory, binder.MethodMetadata{Code: TransactionIMemtrackGetMemory, Signature: []string{"I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
 		}
 	}
 	_data := parcel.New()
@@ -87,7 +88,7 @@ func (p *MemtrackProxy) GetMemory(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(pid)
@@ -109,34 +110,24 @@ func (p *MemtrackProxy) GetMemory(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []MemtrackRecord
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -145,11 +136,11 @@ func (p *MemtrackProxy) GetMemory(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -165,20 +156,21 @@ func (p *MemtrackProxy) GetMemory(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MemtrackProxy) GetGpuDeviceInfo(
 	ctx context.Context,
-) (_result []DeviceInfo, _err error) {
+) (_published_result []DeviceInfo, _err error) {
+	var _result []DeviceInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, binder.MethodMetadata{Code: TransactionIMemtrackGetGpuDeviceInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -200,7 +192,7 @@ func (p *MemtrackProxy) GetGpuDeviceInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _di, _err)
 				}
 			}
 		}
@@ -218,34 +210,24 @@ func (p *MemtrackProxy) GetGpuDeviceInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []DeviceInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -254,11 +236,11 @@ func (p *MemtrackProxy) GetGpuDeviceInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -348,11 +330,8 @@ func (s *MemtrackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMemtrackGetGpuDeviceInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []DeviceInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGpuDeviceInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {

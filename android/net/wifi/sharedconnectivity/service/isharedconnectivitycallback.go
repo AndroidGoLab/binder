@@ -614,10 +614,7 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 		_err = s.Impl.OnSharedConnectivitySettingsChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnServiceConnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnServiceConnected(ctx)
 		return nil, _err
 	default:

@@ -231,13 +231,10 @@ func (s *NativeSpatializerCallbackStub) OnTransaction(
 		_err = s.Impl.OnLevelChanged(ctx, _arg_level)
 		return nil, _err
 	case TransactionINativeSpatializerCallbackOnOutputChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnOutputChanged(ctx, _arg_output)
 		return nil, _err
 	default:

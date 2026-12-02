@@ -71,19 +71,20 @@ var _ IKeystoreService = (*KeystoreServiceProxy)(nil)
 func (p *KeystoreServiceProxy) GetSecurityLevel(
 	ctx context.Context,
 	securityLevel keymint.SecurityLevel,
-) (_result IKeystoreSecurityLevel, _err error) {
+) (_published_result IKeystoreSecurityLevel, _err error) {
+	var _result IKeystoreSecurityLevel
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, binder.MethodMetadata{Code: TransactionIKeystoreServiceGetSecurityLevel, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -107,7 +108,7 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(securityLevel))
@@ -127,10 +128,10 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -142,24 +143,14 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IKeystoreSecurityLevel
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewKeystoreSecurityLevelProxy(_binder)
@@ -175,19 +166,20 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 func (p *KeystoreServiceProxy) GetKeyEntry(
 	ctx context.Context,
 	key KeyDescriptor,
-) (_result KeyEntryResponse, _err error) {
+) (_published_result KeyEntryResponse, _err error) {
+	var _result KeyEntryResponse
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, binder.MethodMetadata{Code: TransactionIKeystoreServiceGetKeyEntry, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
 		}
 	}
 	_data := parcel.New()
@@ -207,19 +199,19 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -237,10 +229,10 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -252,28 +244,18 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyEntryResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -366,9 +348,6 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -380,20 +359,21 @@ func (p *KeystoreServiceProxy) ListEntries(
 	ctx context.Context,
 	domain Domain,
 	nspace int64,
-) (_result []KeyDescriptor, _err error) {
+) (_published_result []KeyDescriptor, _err error) {
+	var _result []KeyDescriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, binder.MethodMetadata{Code: TransactionIKeystoreServiceListEntries, Signature: []string{"I", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
 		}
 	}
 	_data := parcel.New()
@@ -417,7 +397,7 @@ func (p *KeystoreServiceProxy) ListEntries(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(domain))
@@ -439,34 +419,24 @@ func (p *KeystoreServiceProxy) ListEntries(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []KeyDescriptor
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -475,11 +445,11 @@ func (p *KeystoreServiceProxy) ListEntries(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -567,9 +537,6 @@ func (p *KeystoreServiceProxy) DeleteKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -582,20 +549,21 @@ func (p *KeystoreServiceProxy) Grant(
 	key KeyDescriptor,
 	granteeUid int32,
 	accessVector int32,
-) (_result KeyDescriptor, _err error) {
+) (_published_result KeyDescriptor, _err error) {
+	var _result KeyDescriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGrant, binder.MethodMetadata{Code: TransactionIKeystoreServiceGrant, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
 		}
 	}
 	_data := parcel.New()
@@ -614,7 +582,7 @@ func (p *KeystoreServiceProxy) Grant(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(granteeUid)
 		_data.WriteInt32(accessVector)
@@ -623,12 +591,12 @@ func (p *KeystoreServiceProxy) Grant(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(granteeUid)
@@ -650,35 +618,25 @@ func (p *KeystoreServiceProxy) Grant(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyDescriptor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -767,9 +725,6 @@ func (p *KeystoreServiceProxy) Ungrant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -849,24 +804,11 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -879,20 +821,21 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 	domain Domain,
 	nspace int64,
 	startingPastAlias string,
-) (_result []KeyDescriptor, _err error) {
+) (_published_result []KeyDescriptor, _err error) {
+	var _result []KeyDescriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, binder.MethodMetadata{Code: TransactionIKeystoreServiceListEntriesBatched, Signature: []string{"I", "J", "Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
 		}
 	}
 	_data := parcel.New()
@@ -917,7 +860,7 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(domain))
@@ -941,34 +884,24 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []KeyDescriptor
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -977,11 +910,11 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}

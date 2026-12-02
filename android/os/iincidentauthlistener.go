@@ -211,17 +211,11 @@ func (s *IncidentAuthListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIIncidentAuthListenerOnReportApproved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnReportApproved(ctx)
 		return nil, _err
 	case TransactionIIncidentAuthListenerOnReportDenied:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnReportDenied(ctx)
 		return nil, _err
 	default:

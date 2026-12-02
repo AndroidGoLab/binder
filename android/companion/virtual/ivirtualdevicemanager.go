@@ -95,19 +95,20 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	params VirtualDeviceParams,
 	activityListener IVirtualDeviceActivityListener,
 	soundEffectListener IVirtualDeviceSoundEffectListener,
-) (_result IVirtualDevice, _err error) {
+) (_published_result IVirtualDevice, _err error) {
+	var _result IVirtualDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerCreateVirtualDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/content/AttributionSource;", "I", "Landroid/companion/virtual/VirtualDeviceParams;", "Landroid/companion/virtual/IVirtualDeviceActivityListener;", "Landroid/companion/virtual/IVirtualDeviceSoundEffectListener;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -126,53 +127,53 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(associationId)
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(activityListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(soundEffectListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(associationId)
 			case 3:
 				_data.WriteInt32(1)
 				if _err := params.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 4:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(activityListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 5:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(soundEffectListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -190,10 +191,10 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerCreateVirtualDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -205,24 +206,14 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IVirtualDevice
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewVirtualDeviceProxy(_binder)
@@ -237,19 +228,20 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 	ctx context.Context,
-) (_result []VirtualDevice, _err error) {
+) (_published_result []VirtualDevice, _err error) {
+	var _result []VirtualDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerGetVirtualDevices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -272,7 +264,7 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices, _di, _err)
 				}
 			}
 		}
@@ -290,10 +282,10 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevices)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -305,27 +297,17 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []VirtualDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -334,11 +316,11 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -355,19 +337,20 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 	ctx context.Context,
 	deviceId int32,
-) (_result VirtualDevice, _err error) {
+) (_published_result VirtualDevice, _err error) {
+	var _result VirtualDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerGetVirtualDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -391,7 +374,7 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -411,10 +394,10 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetVirtualDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -426,28 +409,18 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VirtualDevice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -538,9 +511,6 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -628,9 +598,6 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -706,24 +673,11 @@ func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -807,24 +761,11 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -900,24 +841,11 @@ func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -997,24 +925,11 @@ func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1124,24 +1039,11 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1217,24 +1119,11 @@ func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1310,24 +1199,11 @@ func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1407,9 +1283,6 @@ func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1485,24 +1358,11 @@ func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1512,20 +1372,21 @@ func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerGetAllPersistentDeviceIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1547,7 +1408,7 @@ func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds, _di, _err)
 				}
 			}
 		}
@@ -1565,34 +1426,22 @@ func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManager+"."+MethodIVirtualDeviceManagerGetAllPersistentDeviceIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1600,11 +1449,10 @@ func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1767,11 +1615,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetVirtualDevices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []VirtualDevice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVirtualDevices(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1804,14 +1649,11 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetVirtualDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result VirtualDevice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVirtualDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1907,14 +1749,11 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetDeviceIdForDisplayId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceIdForDisplayId(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1925,14 +1764,11 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetDisplayNameForPersistentDeviceId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_persistentDeviceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayNameForPersistentDeviceId(ctx, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1955,14 +1791,11 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerIsValidVirtualDeviceId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsValidVirtualDeviceId(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1973,8 +1806,6 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetDevicePolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1984,7 +1815,6 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicePolicy(ctx, _arg_deviceId, _arg_policyType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2057,14 +1887,11 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetAudioPlaybackSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioPlaybackSessionId(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2075,14 +1902,11 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetAudioRecordingSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioRecordingSessionId(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2093,8 +1917,6 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerPlaySoundEffect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2103,7 +1925,6 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PlaySoundEffect(ctx, _arg_deviceId, _arg_effectType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2113,14 +1934,11 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerIsVirtualDeviceOwnedMirrorDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsVirtualDeviceOwnedMirrorDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2131,11 +1949,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetAllPersistentDeviceIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPersistentDeviceIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {

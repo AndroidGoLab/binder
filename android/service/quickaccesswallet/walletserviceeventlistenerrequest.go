@@ -31,20 +31,6 @@ func (s *WalletServiceEventListenerRequest) MarshalParcel(
 func (s *WalletServiceEventListenerRequest) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
-	_original := s
-	_staged := *s
-	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
 	s.ListenerId, _err = p.ReadString16()
 	if _err != nil {
 		return _err

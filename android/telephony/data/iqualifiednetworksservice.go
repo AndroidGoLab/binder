@@ -413,13 +413,10 @@ func (s *QualifiedNetworksServiceStub) OnTransaction(
 		_err = s.Impl.CreateNetworkAvailabilityProvider(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveNetworkAvailabilityProvider(ctx, _arg_slotId)
 		return nil, _err
 	case TransactionIQualifiedNetworksServiceReportThrottleStatusChanged:
@@ -459,8 +456,6 @@ func (s *QualifiedNetworksServiceStub) OnTransaction(
 		_err = s.Impl.ReportThrottleStatusChanged(ctx, _arg_slotId, _arg_statuses)
 		return nil, _err
 	case TransactionIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -469,7 +464,6 @@ func (s *QualifiedNetworksServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportEmergencyDataNetworkPreferredTransportChanged(ctx, _arg_slotId, _arg_transportType)
 		return nil, _err
 	default:

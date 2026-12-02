@@ -832,10 +832,7 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 		_err = s.Impl.Show(ctx, _arg_sessionArgs, _arg_flags, _arg_showCallback)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionHide:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Hide(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionHandleAssist:
@@ -949,24 +946,15 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 		_err = s.Impl.TaskFinished(ctx, _arg_intent, _arg_taskId)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionCloseSystemDialogs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CloseSystemDialogs(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionOnLockscreenShown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnLockscreenShown(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionDestroy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Destroy(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionNotifyVisibleActivityInfoChanged:

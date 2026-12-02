@@ -154,9 +154,6 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -244,9 +241,6 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -325,9 +319,6 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -406,9 +397,6 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -487,9 +475,6 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -568,9 +553,6 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -580,20 +562,21 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 	ctx context.Context,
-) (_result []app.HotspotNetwork, _err error) {
+) (_published_result []app.HotspotNetwork, _err error) {
+	var _result []app.HotspotNetwork
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetHotspotNetworks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -615,7 +598,7 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks, _di, _err)
 				}
 			}
 		}
@@ -633,35 +616,25 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []app.HotspotNetwork
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []app.HotspotNetwork{}
@@ -677,20 +650,21 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 	ctx context.Context,
-) (_result []app.KnownNetwork, _err error) {
+) (_published_result []app.KnownNetwork, _err error) {
+	var _result []app.KnownNetwork
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetKnownNetworks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -712,7 +686,7 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks, _di, _err)
 				}
 			}
 		}
@@ -730,35 +704,25 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []app.KnownNetwork
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []app.KnownNetwork{}
@@ -774,20 +738,21 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	ctx context.Context,
-) (_result *app.SharedConnectivitySettingsState, _err error) {
+) (_published_result *app.SharedConnectivitySettingsState, _err error) {
+	var _result *app.SharedConnectivitySettingsState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetSettingsState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -809,7 +774,7 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState, _di, _err)
 				}
 			}
 		}
@@ -827,35 +792,25 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetSettingsState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *app.SharedConnectivitySettingsState
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -868,20 +823,21 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	ctx context.Context,
-) (_result *app.HotspotNetworkConnectionStatus, _err error) {
+) (_published_result *app.HotspotNetworkConnectionStatus, _err error) {
+	var _result *app.HotspotNetworkConnectionStatus
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -903,7 +859,7 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _di, _err)
 				}
 			}
 		}
@@ -921,35 +877,25 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *app.HotspotNetworkConnectionStatus
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -962,20 +908,21 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 	ctx context.Context,
-) (_result *app.KnownNetworkConnectionStatus, _err error) {
+) (_published_result *app.KnownNetworkConnectionStatus, _err error) {
+	var _result *app.KnownNetworkConnectionStatus
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -997,7 +944,7 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _di, _err)
 				}
 			}
 		}
@@ -1015,35 +962,25 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedConnectivityService+"."+MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *app.KnownNetworkConnectionStatus
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -1279,11 +1216,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetHotspotNetworks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []app.HotspotNetwork
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHotspotNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1301,11 +1235,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []app.KnownNetwork
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKnownNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1323,11 +1254,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetSettingsState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result *app.SharedConnectivitySettingsState
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSettingsState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1341,11 +1269,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetHotspotNetworkConnectionStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result *app.HotspotNetworkConnectionStatus
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHotspotNetworkConnectionStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1359,11 +1284,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworkConnectionStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result *app.KnownNetworkConnectionStatus
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKnownNetworkConnectionStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {

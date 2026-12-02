@@ -310,23 +310,17 @@ func (s *RotationResolverCallbackStub) OnTransaction(
 		_err = s.Impl.OnCancellable(ctx, _arg_cancellation)
 		return nil, _err
 	case TransactionIRotationResolverCallbackOnSuccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recommendedRotation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSuccess(ctx, _arg_recommendedRotation)
 		return nil, _err
 	case TransactionIRotationResolverCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_error_)
 		return nil, _err
 	default:

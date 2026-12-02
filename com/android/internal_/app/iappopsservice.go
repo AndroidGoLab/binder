@@ -296,24 +296,11 @@ func (p *AppOpsServiceProxy) CheckOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -329,20 +316,21 @@ func (p *AppOpsServiceProxy) NoteOperation(
 	shouldCollectAsyncNotedOp bool,
 	message string,
 	shouldCollectMessage bool,
-) (_result types.SyncNotedAppOp, _err error) {
+) (_published_result types.SyncNotedAppOp, _err error) {
+	var _result types.SyncNotedAppOp
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceNoteOperation)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -372,7 +360,7 @@ func (p *AppOpsServiceProxy) NoteOperation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(code)
@@ -404,35 +392,25 @@ func (p *AppOpsServiceProxy) NoteOperation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.SyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -455,19 +433,20 @@ func (p *AppOpsServiceProxy) StartOperation(
 	shouldCollectMessage bool,
 	attributionFlags int32,
 	attributionChainId int32,
-) (_result types.SyncNotedAppOp, _err error) {
+) (_published_result types.SyncNotedAppOp, _err error) {
+	var _result types.SyncNotedAppOp
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartOperation)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "Z", "Ljava/lang/String;", "Z", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -487,7 +466,7 @@ func (p *AppOpsServiceProxy) StartOperation(
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
@@ -504,11 +483,11 @@ func (p *AppOpsServiceProxy) StartOperation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(code)
@@ -546,10 +525,10 @@ func (p *AppOpsServiceProxy) StartOperation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -561,28 +540,18 @@ func (p *AppOpsServiceProxy) StartOperation(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.SyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -689,9 +658,6 @@ func (p *AppOpsServiceProxy) FinishOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -787,9 +753,6 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -877,9 +840,6 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -955,24 +915,11 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1060,24 +1007,11 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1153,24 +1087,11 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1246,9 +1167,6 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1348,9 +1266,6 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1366,19 +1281,20 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 	message string,
 	shouldCollectMessage bool,
 	skipProxyOperation bool,
-) (_result types.SyncNotedAppOp, _err error) {
+) (_published_result types.SyncNotedAppOp, _err error) {
+	var _result types.SyncNotedAppOp
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceNoteProxyOperation)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/AttributionSource;", "Z", "Ljava/lang/String;", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1399,7 +1315,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 		_data.WriteInt32(code)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(shouldCollectAsyncNotedOp)
 		_data.WriteString16(message)
@@ -1410,14 +1326,14 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteBool(shouldCollectAsyncNotedOp)
@@ -1443,10 +1359,10 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1458,28 +1374,18 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.SyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1503,19 +1409,20 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 	proxyAttributionFlags int32,
 	proxiedAttributionFlags int32,
 	attributionChainId int32,
-) (_result types.SyncNotedAppOp, _err error) {
+) (_published_result types.SyncNotedAppOp, _err error) {
+	var _result types.SyncNotedAppOp
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartProxyOperation)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Landroid/content/AttributionSource;", "Z", "Z", "Ljava/lang/String;", "Z", "Z", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1534,12 +1441,12 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(code)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(startIfModeDefault)
 		_data.WriteBool(shouldCollectAsyncNotedOp)
@@ -1554,18 +1461,18 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(code)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteBool(startIfModeDefault)
@@ -1599,10 +1506,10 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1614,28 +1521,18 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.SyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1744,9 +1641,6 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1826,24 +1720,11 @@ func (p *AppOpsServiceProxy) CheckPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1853,20 +1734,21 @@ func (p *AppOpsServiceProxy) CheckPackage(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 	ctx context.Context,
-) (_result types.RuntimeAppOpAccessMessage, _err error) {
+) (_published_result types.RuntimeAppOpAccessMessage, _err error) {
+	var _result types.RuntimeAppOpAccessMessage
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1888,7 +1770,7 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _di, _err)
 				}
 			}
 		}
@@ -1906,35 +1788,25 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.RuntimeAppOpAccessMessage
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1950,20 +1822,21 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 	packageName string,
 	appOp types.SyncNotedAppOp,
 	message string,
-) (_result MessageSamplingConfig, _err error) {
+) (_published_result MessageSamplingConfig, _err error) {
+	var _result MessageSamplingConfig
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/SyncNotedAppOp;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1983,7 +1856,7 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := appOp.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(message)
 	} else {
@@ -1991,14 +1864,14 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := appOp.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(message)
@@ -2018,35 +1891,25 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MessageSamplingConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2060,19 +1923,20 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 func (p *AppOpsServiceProxy) GetPackagesForOps(
 	ctx context.Context,
 	ops []int32,
-) (_result []types.AppOpsManagerPackageOps, _err error) {
+) (_published_result []types.AppOpsManagerPackageOps, _err error) {
+	var _result []types.AppOpsManagerPackageOps
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2103,7 +1967,7 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _di, _err)
 				}
 			case 0:
 				if ops == nil {
@@ -2130,10 +1994,10 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2145,27 +2009,17 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.AppOpsManagerPackageOps
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2174,11 +2028,11 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2197,19 +2051,20 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	uid int32,
 	packageName string,
 	ops []int32,
-) (_result []types.AppOpsManagerPackageOps, _err error) {
+) (_published_result []types.AppOpsManagerPackageOps, _err error) {
+	var _result []types.AppOpsManagerPackageOps
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetOpsForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2242,7 +2097,7 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -2273,10 +2128,10 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2288,27 +2143,17 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.AppOpsManagerPackageOps
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2317,11 +2162,11 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2467,9 +2312,6 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2609,9 +2451,6 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2687,9 +2526,6 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2773,9 +2609,6 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2857,9 +2690,6 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2931,9 +2761,6 @@ func (p *AppOpsServiceProxy) ResetHistoryParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3009,9 +2836,6 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3083,9 +2907,6 @@ func (p *AppOpsServiceProxy) ClearHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3161,9 +2982,6 @@ func (p *AppOpsServiceProxy) RebootHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3175,19 +2993,20 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	ctx context.Context,
 	uid int32,
 	ops []int32,
-) (_result []types.AppOpsManagerPackageOps, _err error) {
+) (_published_result []types.AppOpsManagerPackageOps, _err error) {
+	var _result []types.AppOpsManagerPackageOps
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetUidOps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3219,7 +3038,7 @@ func (p *AppOpsServiceProxy) GetUidOps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -3248,10 +3067,10 @@ func (p *AppOpsServiceProxy) GetUidOps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3263,27 +3082,17 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.AppOpsManagerPackageOps
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3292,11 +3101,11 @@ func (p *AppOpsServiceProxy) GetUidOps(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -3386,9 +3195,6 @@ func (p *AppOpsServiceProxy) SetUidMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3476,9 +3282,6 @@ func (p *AppOpsServiceProxy) SetMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3558,9 +3361,6 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3666,9 +3466,6 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3770,9 +3567,6 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3882,9 +3676,6 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3960,9 +3751,6 @@ func (p *AppOpsServiceProxy) RemoveUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4068,9 +3856,6 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4158,9 +3943,6 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4244,24 +4026,11 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4353,24 +4122,11 @@ func (p *AppOpsServiceProxy) IsProxying(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4476,9 +4232,6 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4566,9 +4319,6 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4674,9 +4424,6 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4764,9 +4511,6 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4858,9 +4602,6 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4952,9 +4693,6 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4965,20 +4703,21 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	ctx context.Context,
 	packageName string,
-) (_result []types.AsyncNotedAppOp, _err error) {
+) (_published_result []types.AsyncNotedAppOp, _err error) {
+	var _result []types.AsyncNotedAppOp
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceExtractAsyncOps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5001,7 +4740,7 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -5021,34 +4760,24 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.AsyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -5057,11 +4786,11 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -5155,24 +4884,11 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5244,9 +4960,6 @@ func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5334,9 +5047,6 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5352,19 +5062,20 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 	message string,
 	shouldCollectMessage bool,
 	skipProxyOperation bool,
-) (_result types.SyncNotedAppOp, _err error) {
+) (_published_result types.SyncNotedAppOp, _err error) {
+	var _result types.SyncNotedAppOp
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceNoteProxyOperationWithState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/AttributionSourceState;", "Z", "Ljava/lang/String;", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5385,7 +5096,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 		_data.WriteInt32(code)
 		_data.WriteInt32(1)
 		if _err := attributionSourceStateState.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(shouldCollectAsyncNotedOp)
 		_data.WriteString16(message)
@@ -5396,14 +5107,14 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSourceStateState.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteBool(shouldCollectAsyncNotedOp)
@@ -5429,10 +5140,10 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -5444,28 +5155,18 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.SyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5489,19 +5190,20 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	proxyAttributionFlags int32,
 	proxiedAttributionFlags int32,
 	attributionChainId int32,
-) (_result types.SyncNotedAppOp, _err error) {
+) (_published_result types.SyncNotedAppOp, _err error) {
+	var _result types.SyncNotedAppOp
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartProxyOperationWithState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Landroid/content/AttributionSourceState;", "Z", "Z", "Ljava/lang/String;", "Z", "Z", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5520,12 +5222,12 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(code)
 		_data.WriteInt32(1)
 		if _err := attributionSourceStateState.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(startIfModeDefault)
 		_data.WriteBool(shouldCollectAsyncNotedOp)
@@ -5540,18 +5242,18 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(code)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := attributionSourceStateState.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteBool(startIfModeDefault)
@@ -5585,10 +5287,10 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -5600,28 +5302,18 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.SyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5730,9 +5422,6 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5824,24 +5513,11 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5929,24 +5605,11 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5963,20 +5626,21 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 	shouldCollectAsyncNotedOp bool,
 	message string,
 	shouldCollectMessage bool,
-) (_result types.SyncNotedAppOp, _err error) {
+) (_published_result types.SyncNotedAppOp, _err error) {
+	var _result types.SyncNotedAppOp
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceNoteOperationForDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -6007,7 +5671,7 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(code)
@@ -6041,35 +5705,25 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.SyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6093,19 +5747,20 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 	shouldCollectMessage bool,
 	attributionFlags int32,
 	attributionChainId int32,
-) (_result types.SyncNotedAppOp, _err error) {
+) (_published_result types.SyncNotedAppOp, _err error) {
+	var _result types.SyncNotedAppOp
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartOperationForDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z", "Z", "Ljava/lang/String;", "Z", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -6125,7 +5780,7 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
@@ -6143,11 +5798,11 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(code)
@@ -6187,10 +5842,10 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6202,28 +5857,18 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.SyncNotedAppOp
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6334,9 +5979,6 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6348,19 +5990,20 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	ctx context.Context,
 	ops []int32,
 	persistentDeviceId string,
-) (_result []types.AppOpsManagerPackageOps, _err error) {
+) (_published_result []types.AppOpsManagerPackageOps, _err error) {
+	var _result []types.AppOpsManagerPackageOps
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOpsForDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6392,7 +6035,7 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _di, _err)
 				}
 			case 0:
 				if ops == nil {
@@ -6421,10 +6064,10 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6436,27 +6079,17 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.AppOpsManagerPackageOps
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6465,11 +6098,11 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -6642,8 +6275,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIAppOpsServiceCheckOperation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6657,7 +6288,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckOperation(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6668,8 +6298,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceNoteOperation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6698,7 +6326,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
-		_decodeScope.Commit()
 		_result, _err = s.Impl.NoteOperation(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6712,8 +6339,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceStartOperation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6762,7 +6387,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StartOperation(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_attributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6788,8 +6412,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceFinishOperation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6813,7 +6435,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FinishOperation(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6912,14 +6533,11 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServicePermissionToOpCode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_permission, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.PermissionToOpCode(ctx, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6930,8 +6548,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckAudioOperation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6949,7 +6565,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckAudioOperation(ctx, _arg_code, _arg_usage, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6960,14 +6575,11 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceShouldCollectNotes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_opCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldCollectNotes(ctx, _arg_opCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6978,13 +6590,10 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetCameraAudioRestriction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetCameraAudioRestriction(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7238,8 +6847,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7249,7 +6856,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckPackage(ctx, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7260,11 +6866,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceCollectRuntimeAppOpAccessMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result types.RuntimeAppOpAccessMessage
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CollectRuntimeAppOpAccessMessage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7315,8 +6918,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceGetPackagesForOps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ops []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -7338,7 +6939,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		var _result []types.AppOpsManagerPackageOps
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackagesForOps(ctx, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7371,8 +6971,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceGetOpsForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7401,7 +6999,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _result []types.AppOpsManagerPackageOps
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOpsForPackage(ctx, _arg_uid, _arg_packageName, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7606,13 +7203,10 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceOffsetHistory:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_duration, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OffsetHistory(ctx, _arg_duration)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7622,8 +7216,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetHistoryParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7636,7 +7228,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetHistoryParameters(ctx, _arg_mode, _arg_baseSnapshotInterval, _arg_compressionStep)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7671,10 +7262,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceResetHistoryParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetHistoryParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7684,13 +7272,10 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceResetPackageOpsNoHistory:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetPackageOpsNoHistory(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7700,10 +7285,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceClearHistory:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearHistory(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7713,13 +7295,10 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceRebootHistory:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_offlineDurationMillis, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RebootHistory(ctx, _arg_offlineDurationMillis)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7729,8 +7308,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceGetUidOps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7755,7 +7332,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _result []types.AppOpsManagerPackageOps
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUidOps(ctx, _arg_uid, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7788,8 +7364,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceSetUidMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7802,7 +7376,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUidMode(ctx, _arg_code, _arg_uid, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7812,8 +7385,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7830,7 +7401,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMode(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7840,8 +7410,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceResetAllModes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reqUserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7850,7 +7418,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetAllModes(ctx, _arg_reqUserId, _arg_reqPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7860,8 +7427,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetAudioRestriction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7897,7 +7462,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAudioRestriction(ctx, _arg_code, _arg_usage, _arg_uid, _arg_mode, _arg_exceptionPackages)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8010,13 +7574,10 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceRemoveUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8115,8 +7676,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceIsOperationActive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8130,7 +7689,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsOperationActive(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8141,8 +7699,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceIsProxying:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_op, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8164,7 +7720,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsProxying(ctx, _arg_op, _arg_proxyPackageName, _arg_proxyAttributionTag, _arg_proxiedUid, _arg_proxiedPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8429,14 +7984,11 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceExtractAsyncOps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []types.AsyncNotedAppOp
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ExtractAsyncOps(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8457,8 +8009,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckOperationRaw:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8475,7 +8025,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckOperationRaw(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8486,10 +8035,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceReloadNonHistoricalState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReloadNonHistoricalState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8499,8 +8045,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceCollectNoteOpCallsForValidation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_stackTrace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8517,7 +8061,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CollectNoteOpCallsForValidation(ctx, _arg_stackTrace, _arg_op, _arg_packageName, _arg_version)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8725,8 +8268,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckOperationRawForDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8747,7 +8288,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckOperationRawForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8758,8 +8298,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckOperationForDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8777,7 +8315,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckOperationForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8788,8 +8325,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceNoteOperationForDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8822,7 +8357,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
-		_decodeScope.Commit()
 		_result, _err = s.Impl.NoteOperationForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8836,8 +8370,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceStartOperationForDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8890,7 +8422,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StartOperationForDevice(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_attributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8916,8 +8447,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceFinishOperationForDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8945,7 +8474,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FinishOperationForDevice(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8967,8 +8495,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceGetPackagesForOpsForDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ops []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -8993,7 +8519,6 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []types.AppOpsManagerPackageOps
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackagesForOpsForDevice(ctx, _arg_ops, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true

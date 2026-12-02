@@ -139,9 +139,6 @@ func (p *TvInputProxy) CloseStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -152,20 +149,21 @@ func (p *TvInputProxy) CloseStream(
 func (p *TvInputProxy) GetStreamConfigurations(
 	ctx context.Context,
 	deviceId int32,
-) (_result []TvStreamConfig, _err error) {
+) (_published_result []TvStreamConfig, _err error) {
+	var _result []TvStreamConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetStreamConfigurations, binder.MethodMetadata{Code: TransactionITvInputGetStreamConfigurations, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _err)
 		}
 	}
 	_data := parcel.New()
@@ -188,7 +186,7 @@ func (p *TvInputProxy) GetStreamConfigurations(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -208,34 +206,24 @@ func (p *TvInputProxy) GetStreamConfigurations(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []TvStreamConfig
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -244,11 +232,11 @@ func (p *TvInputProxy) GetStreamConfigurations(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -266,20 +254,21 @@ func (p *TvInputProxy) OpenStream(
 	ctx context.Context,
 	deviceId int32,
 	streamId int32,
-) (_result common.NativeHandle, _err error) {
+) (_published_result common.NativeHandle, _err error) {
+	var _result common.NativeHandle
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputOpenStream, binder.MethodMetadata{Code: TransactionITvInputOpenStream, Signature: []string{"I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _err)
 		}
 	}
 	_data := parcel.New()
@@ -303,7 +292,7 @@ func (p *TvInputProxy) OpenStream(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -325,35 +314,25 @@ func (p *TvInputProxy) OpenStream(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputOpenStream)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputOpenStream)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.NativeHandle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -444,9 +423,6 @@ func (p *TvInputProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -534,9 +510,6 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -548,20 +521,21 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 	ctx context.Context,
 	deviceId int32,
 	streamId int32,
-) (_outQueue fmq.MQDescriptor, _err error) {
+) (_published_outQueue fmq.MQDescriptor, _err error) {
+	var _outQueue fmq.MQDescriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, binder.MethodMetadata{Code: TransactionITvInputGetTvMessageQueueDesc, Signature: []string{"Landroid/hardware/common/fmq/MQDescriptor;", "I", "I"}})
 	if _err != nil {
-		return _outQueue, fmt.Errorf("resolving %s: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _err)
+		return _published_outQueue, fmt.Errorf("resolving %s: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/common/fmq/MQDescriptor;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _outQueue, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _err)
+		return _published_outQueue, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _outQueue, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _err)
+			return _published_outQueue, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _err)
 		}
 	}
 	_data := parcel.New()
@@ -585,7 +559,7 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outQueue, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _di, _err)
+					return _published_outQueue, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _di, _err)
 				}
 			case 0:
 			case 1:
@@ -608,36 +582,26 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 		}()
 	}
 	if _err != nil {
-		return _outQueue, _err
+		return _published_outQueue, _err
 	}
 	if !_replyOwned {
-		return _outQueue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc)
+		return _published_outQueue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outQueue, _err
+		return _published_outQueue, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outQueue fmq.MQDescriptor
-		_outQueue = _zero_outQueue
-	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _outQueue, _err
+				return _published_outQueue, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
-					return _outQueue, _err
+					return _published_outQueue, _err
 				}
 			}
 		}
@@ -648,11 +612,11 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _outQueue, _err
+						return _published_outQueue, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
-							return _outQueue, _err
+							return _published_outQueue, _err
 						}
 					}
 				}
@@ -720,8 +684,6 @@ func (s *TvInputStub) OnTransaction(
 
 	switch code {
 	case TransactionITvInputCloseStream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -730,7 +692,6 @@ func (s *TvInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CloseStream(ctx, _arg_deviceId, _arg_streamId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -740,14 +701,11 @@ func (s *TvInputStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITvInputGetStreamConfigurations:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []TvStreamConfig
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStreamConfigurations(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -766,8 +724,6 @@ func (s *TvInputStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITvInputOpenStream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -777,7 +733,6 @@ func (s *TvInputStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.NativeHandle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenStream(ctx, _arg_deviceId, _arg_streamId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -855,8 +810,6 @@ func (s *TvInputStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITvInputGetTvMessageQueueDesc:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -866,7 +819,6 @@ func (s *TvInputStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_queue fmq.MQDescriptor
-		_decodeScope.Commit()
 		_arg_queue, _err = s.Impl.GetTvMessageQueueDesc(ctx, _arg_deviceId, _arg_streamId)
 		_reply := parcel.New()
 		if _err != nil {

@@ -147,9 +147,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -225,9 +222,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -303,9 +297,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -381,9 +372,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -465,9 +453,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -557,9 +542,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -655,9 +637,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -747,9 +726,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -839,9 +815,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -931,9 +904,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1023,9 +993,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1121,9 +1088,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1199,9 +1163,6 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceLost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1276,13 +1237,10 @@ func (s *BluetoothLeBroadcastAssistantCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothLeBroadcastAssistantCallbackOnSearchStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSearchStarted(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1292,13 +1250,10 @@ func (s *BluetoothLeBroadcastAssistantCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSearchStartFailed(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1308,13 +1263,10 @@ func (s *BluetoothLeBroadcastAssistantCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantCallbackOnSearchStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSearchStopped(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1324,13 +1276,10 @@ func (s *BluetoothLeBroadcastAssistantCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSearchStopFailed(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1605,13 +1554,10 @@ func (s *BluetoothLeBroadcastAssistantCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceLost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_broadcastId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSourceLost(ctx, _arg_broadcastId)
 		_reply := parcel.New()
 		if _err != nil {

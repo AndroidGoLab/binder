@@ -158,8 +158,6 @@ func (s *TransitionMetricsReporterStub) OnTransaction(
 
 	switch code {
 	case TransactionITransitionMetricsReporterReportAnimationStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_transitionToken binder.IBinder
 		{
 			_transitionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -172,7 +170,6 @@ func (s *TransitionMetricsReporterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportAnimationStart(ctx, _arg_transitionToken, _arg_startTime)
 		return nil, _err
 	default:

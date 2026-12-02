@@ -244,13 +244,10 @@ func (s *RecognitionSupportCallbackStub) OnTransaction(
 		_err = s.Impl.OnSupportResult(ctx, _arg_recognitionSupport)
 		return nil, _err
 	case TransactionIRecognitionSupportCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_)
 		return nil, _err
 	default:

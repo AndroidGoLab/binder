@@ -48,20 +48,21 @@ var _ IConsumerIr = (*ConsumerIrProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConsumerIrProxy) GetCarrierFreqs(
 	ctx context.Context,
-) (_result []ConsumerIrFreqRange, _err error) {
+) (_published_result []ConsumerIrFreqRange, _err error) {
+	var _result []ConsumerIrFreqRange
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, binder.MethodMetadata{Code: TransactionIConsumerIrGetCarrierFreqs, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -83,7 +84,7 @@ func (p *ConsumerIrProxy) GetCarrierFreqs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _di, _err)
 				}
 			}
 		}
@@ -101,34 +102,24 @@ func (p *ConsumerIrProxy) GetCarrierFreqs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ConsumerIrFreqRange
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -137,11 +128,11 @@ func (p *ConsumerIrProxy) GetCarrierFreqs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -237,9 +228,6 @@ func (p *ConsumerIrProxy) Transmit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -292,11 +280,8 @@ func (s *ConsumerIrStub) OnTransaction(
 
 	switch code {
 	case TransactionIConsumerIrGetCarrierFreqs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []ConsumerIrFreqRange
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCarrierFreqs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -315,8 +300,6 @@ func (s *ConsumerIrStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConsumerIrTransmit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_carrierFreqHz, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -340,7 +323,6 @@ func (s *ConsumerIrStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Transmit(ctx, _arg_carrierFreqHz, _arg_pattern)
 		_reply := parcel.New()
 		if _err != nil {

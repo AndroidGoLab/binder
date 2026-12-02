@@ -167,24 +167,11 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -278,24 +265,11 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -375,24 +349,11 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -472,24 +433,11 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -571,24 +519,11 @@ func (p *MbmsDownloadServiceProxy) Download(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -686,24 +621,11 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -801,24 +723,11 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -916,24 +825,11 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1031,24 +927,11 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1059,20 +942,21 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 	ctx context.Context,
 	subscriptionId int32,
-) (_result []mbms.DownloadRequest, _err error) {
+) (_published_result []mbms.DownloadRequest, _err error) {
+	var _result []mbms.DownloadRequest
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1095,7 +979,7 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subscriptionId)
@@ -1115,34 +999,24 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []mbms.DownloadRequest
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1151,11 +1025,11 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1243,24 +1117,11 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1360,24 +1221,11 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1459,24 +1307,11 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1552,9 +1387,6 @@ func (p *MbmsDownloadServiceProxy) Dispose(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1671,8 +1503,6 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceRequestUpdateFileServices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1697,7 +1527,6 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestUpdateFileServices(ctx, _arg_subId, _arg_serviceClasses)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1708,8 +1537,6 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceSetTempFileRootDirectory:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1719,7 +1546,6 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetTempFileRootDirectory(ctx, _arg_subId, _arg_rootDirectoryPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1730,8 +1556,6 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceAddServiceAnnouncement:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1745,7 +1569,6 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 			_arg_contents = _bytes
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddServiceAnnouncement(ctx, _arg_subId, _arg_contents)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1979,14 +1802,11 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceListPendingDownloads:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subscriptionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []mbms.DownloadRequest
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListPendingDownloads(ctx, _arg_subscriptionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2112,13 +1932,10 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceDispose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Dispose(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {

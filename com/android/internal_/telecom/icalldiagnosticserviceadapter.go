@@ -381,8 +381,6 @@ func (s *CallDiagnosticServiceAdapterStub) OnTransaction(
 
 	switch code {
 	case TransactionICallDiagnosticServiceAdapterDisplayDiagnosticMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -395,12 +393,9 @@ func (s *CallDiagnosticServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisplayDiagnosticMessage(ctx, _arg_callId, _arg_messageId, _arg_message)
 		return nil, _err
 	case TransactionICallDiagnosticServiceAdapterClearDiagnosticMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -409,12 +404,9 @@ func (s *CallDiagnosticServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearDiagnosticMessage(ctx, _arg_callId, _arg_messageId)
 		return nil, _err
 	case TransactionICallDiagnosticServiceAdapterSendDeviceToDeviceMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -427,12 +419,9 @@ func (s *CallDiagnosticServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendDeviceToDeviceMessage(ctx, _arg_callId, _arg_message, _arg_value)
 		return nil, _err
 	case TransactionICallDiagnosticServiceAdapterOverrideDisconnectMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -441,7 +430,6 @@ func (s *CallDiagnosticServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OverrideDisconnectMessage(ctx, _arg_callId, _arg_message)
 		return nil, _err
 	default:

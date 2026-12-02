@@ -49,20 +49,21 @@ var _ IExecution = (*ExecutionProxy)(nil)
 func (p *ExecutionProxy) ExecuteSynchronously(
 	ctx context.Context,
 	deadlineNs int64,
-) (_result ExecutionResult, _err error) {
+) (_published_result ExecutionResult, _err error) {
+	var _result ExecutionResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIExecution, MethodIExecutionExecuteSynchronously, binder.MethodMetadata{Code: TransactionIExecutionExecuteSynchronously, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _err)
 		}
 	}
 	_data := parcel.New()
@@ -85,7 +86,7 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(deadlineNs)
@@ -105,35 +106,25 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ExecutionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -149,19 +140,20 @@ func (p *ExecutionProxy) ExecuteFenced(
 	waitFor []int32,
 	deadlineNs int64,
 	durationNs int64,
-) (_result FencedExecutionResult, _err error) {
+) (_published_result FencedExecutionResult, _err error) {
+	var _result FencedExecutionResult
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIExecution, MethodIExecutionExecuteFenced, binder.MethodMetadata{Code: TransactionIExecutionExecuteFenced, Signature: []string{"[Landroid/os/ParcelFileDescriptor;", "J", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/os/ParcelFileDescriptor;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _err)
 		}
 	}
 	_data := parcel.New()
@@ -192,7 +184,7 @@ func (p *ExecutionProxy) ExecuteFenced(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _di, _err)
 				}
 			case 0:
 				{
@@ -221,10 +213,10 @@ func (p *ExecutionProxy) ExecuteFenced(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIExecution+"."+MethodIExecutionExecuteFenced)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIExecution+"."+MethodIExecutionExecuteFenced)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -236,28 +228,18 @@ func (p *ExecutionProxy) ExecuteFenced(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result FencedExecutionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -313,14 +295,11 @@ func (s *ExecutionStub) OnTransaction(
 
 	switch code {
 	case TransactionIExecutionExecuteSynchronously:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deadlineNs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ExecutionResult
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteSynchronously(ctx, _arg_deadlineNs)
 		_reply := parcel.New()
 		if _err != nil {

@@ -150,13 +150,10 @@ func (s *ShortcutServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIShortcutServiceNotifyShortcutKeyPressed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_shortcutCode, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyShortcutKeyPressed(ctx, _arg_shortcutCode)
 		return nil, _err
 	default:

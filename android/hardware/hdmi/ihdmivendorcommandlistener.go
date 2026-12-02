@@ -235,8 +235,6 @@ func (s *HdmiVendorCommandListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIHdmiVendorCommandListenerOnReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_logicalAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -257,12 +255,9 @@ func (s *HdmiVendorCommandListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnReceived(ctx, _arg_logicalAddress, _arg_destAddress, _arg_operands, _arg_hasVendorId)
 		return nil, _err
 	case TransactionIHdmiVendorCommandListenerOnControlStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -271,7 +266,6 @@ func (s *HdmiVendorCommandListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnControlStateChanged(ctx, _arg_enabled, _arg_reason)
 		return nil, _err
 	default:

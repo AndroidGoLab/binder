@@ -69,20 +69,21 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 	measureTiming bool,
 	deadlineNs int64,
 	loopTimeoutDurationNs int64,
-) (_result ExecutionResult, _err error) {
+) (_published_result ExecutionResult, _err error) {
+	var _result ExecutionResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronously, binder.MethodMetadata{Code: TransactionIPreparedModelExecuteSynchronously, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "Z", "J", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "Z", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _err)
 		}
 	}
 	_data := parcel.New()
@@ -101,7 +102,7 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(measureTiming)
 		_data.WriteInt64(deadlineNs)
@@ -111,12 +112,12 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteBool(measureTiming)
@@ -140,35 +141,25 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ExecutionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -187,19 +178,20 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	deadlineNs int64,
 	loopTimeoutDurationNs int64,
 	durationNs int64,
-) (_result FencedExecutionResult, _err error) {
+) (_published_result FencedExecutionResult, _err error) {
+	var _result FencedExecutionResult
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteFenced, binder.MethodMetadata{Code: TransactionIPreparedModelExecuteFenced, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "[Landroid/os/ParcelFileDescriptor;", "Z", "J", "J", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "[Landroid/os/ParcelFileDescriptor;", "Z", "J", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _err)
 		}
 	}
 	_data := parcel.New()
@@ -219,7 +211,7 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		{
 			_data.WriteInt32(int32(len(waitFor)))
@@ -236,12 +228,12 @@ func (p *PreparedModelProxy) ExecuteFenced(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				{
@@ -274,10 +266,10 @@ func (p *PreparedModelProxy) ExecuteFenced(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -289,28 +281,18 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result FencedExecutionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -323,19 +305,20 @@ func (p *PreparedModelProxy) ExecuteFenced(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	ctx context.Context,
-) (_result IBurst, _err error) {
+) (_published_result IBurst, _err error) {
+	var _result IBurst
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelConfigureExecutionBurst, binder.MethodMetadata{Code: TransactionIPreparedModelConfigureExecutionBurst, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _err)
 		}
 	}
 	_data := parcel.New()
@@ -358,7 +341,7 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _di, _err)
 				}
 			}
 		}
@@ -376,10 +359,10 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -391,24 +374,14 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBurst
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewBurstProxy(_binder)
@@ -425,19 +398,20 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	ctx context.Context,
 	request Request,
 	config ExecutionConfig,
-) (_result IExecution, _err error) {
+) (_published_result IExecution, _err error) {
+	var _result IExecution
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelCreateReusableExecution, binder.MethodMetadata{Code: TransactionIPreparedModelCreateReusableExecution, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "Landroid/hardware/neuralnetworks/ExecutionConfig;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "Landroid/hardware/neuralnetworks/ExecutionConfig;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _err)
 		}
 	}
 	_data := parcel.New()
@@ -457,28 +431,28 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -496,10 +470,10 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -511,24 +485,14 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IExecution
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewExecutionProxy(_binder)
@@ -546,20 +510,21 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	request Request,
 	config ExecutionConfig,
 	deadlineNs int64,
-) (_result ExecutionResult, _err error) {
+) (_published_result ExecutionResult, _err error) {
+	var _result ExecutionResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronouslyWithConfig, binder.MethodMetadata{Code: TransactionIPreparedModelExecuteSynchronouslyWithConfig, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -578,11 +543,11 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt64(deadlineNs)
 	} else {
@@ -590,17 +555,17 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt64(deadlineNs)
@@ -620,35 +585,25 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ExecutionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -666,19 +621,20 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	config ExecutionConfig,
 	deadlineNs int64,
 	durationNs int64,
-) (_result FencedExecutionResult, _err error) {
+) (_published_result FencedExecutionResult, _err error) {
+	var _result FencedExecutionResult
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteFencedWithConfig, binder.MethodMetadata{Code: TransactionIPreparedModelExecuteFencedWithConfig, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "[Landroid/os/ParcelFileDescriptor;", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "[Landroid/os/ParcelFileDescriptor;", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -698,7 +654,7 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		{
 			_data.WriteInt32(int32(len(waitFor)))
@@ -708,7 +664,7 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 		}
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt64(deadlineNs)
 		_data.WriteInt64(durationNs)
@@ -717,12 +673,12 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				{
@@ -734,7 +690,7 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt64(deadlineNs)
@@ -756,10 +712,10 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -771,28 +727,18 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result FencedExecutionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -973,11 +919,8 @@ func (s *PreparedModelStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreparedModelConfigureExecutionBurst:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IBurst
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ConfigureExecutionBurst(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -150,13 +150,10 @@ func (s *RemoteMagnificationAnimationCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteMagnificationAnimationCallbackOnResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_success, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnResult(ctx, _arg_success)
 		return nil, _err
 	default:

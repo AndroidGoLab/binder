@@ -124,9 +124,6 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -202,9 +199,6 @@ func (p *GatekeeperProxy) DeleteUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -218,20 +212,21 @@ func (p *GatekeeperProxy) Enroll(
 	currentPasswordHandle []byte,
 	currentPassword []byte,
 	desiredPassword []byte,
-) (_result GatekeeperEnrollResponse, _err error) {
+) (_published_result GatekeeperEnrollResponse, _err error) {
+	var _result GatekeeperEnrollResponse
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperEnroll, binder.MethodMetadata{Code: TransactionIGatekeeperEnroll, Signature: []string{"I", "[B", "[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
 		}
 	}
 	_data := parcel.New()
@@ -269,7 +264,7 @@ func (p *GatekeeperProxy) Enroll(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -307,35 +302,25 @@ func (p *GatekeeperProxy) Enroll(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result GatekeeperEnrollResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -352,20 +337,21 @@ func (p *GatekeeperProxy) Verify(
 	challenge int64,
 	enrolledPasswordHandle []byte,
 	providedPassword []byte,
-) (_result GatekeeperVerifyResponse, _err error) {
+) (_published_result GatekeeperVerifyResponse, _err error) {
+	var _result GatekeeperVerifyResponse
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperVerify, binder.MethodMetadata{Code: TransactionIGatekeeperVerify, Signature: []string{"I", "J", "[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
 		}
 	}
 	_data := parcel.New()
@@ -399,7 +385,7 @@ func (p *GatekeeperProxy) Verify(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -433,35 +419,25 @@ func (p *GatekeeperProxy) Verify(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result GatekeeperVerifyResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -521,10 +497,7 @@ func (s *GatekeeperStub) OnTransaction(
 
 	switch code {
 	case TransactionIGatekeeperDeleteAllUsers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteAllUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -534,13 +507,10 @@ func (s *GatekeeperStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGatekeeperDeleteUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteUser(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -550,8 +520,6 @@ func (s *GatekeeperStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGatekeeperEnroll:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -581,7 +549,6 @@ func (s *GatekeeperStub) OnTransaction(
 			_arg_desiredPassword = _bytes
 		}
 		var _result GatekeeperEnrollResponse
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Enroll(ctx, _arg_uid, _arg_currentPasswordHandle, _arg_currentPassword, _arg_desiredPassword)
 		_reply := parcel.New()
 		if _err != nil {
@@ -595,8 +562,6 @@ func (s *GatekeeperStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGatekeeperVerify:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -622,7 +587,6 @@ func (s *GatekeeperStub) OnTransaction(
 			_arg_providedPassword = _bytes
 		}
 		var _result GatekeeperVerifyResponse
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Verify(ctx, _arg_uid, _arg_challenge, _arg_enrolledPasswordHandle, _arg_providedPassword)
 		_reply := parcel.New()
 		if _err != nil {

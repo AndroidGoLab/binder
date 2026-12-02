@@ -583,10 +583,7 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 		_err = s.Impl.SetObserver(ctx, _arg_observer)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterLayout:
@@ -696,20 +693,14 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 		_err = s.Impl.Write(ctx, _arg_pages, _arg_fd, _arg_callback, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterFinish:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Finish(ctx)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterKill:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Kill(ctx, _arg_reason)
 		return nil, _err
 	default:

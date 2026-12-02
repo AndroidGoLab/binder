@@ -54,20 +54,21 @@ var _ IOutputSurfaceConfiguration = (*OutputSurfaceConfigurationProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	ctx context.Context,
-) (_result OutputSurface, _err error) {
+) (_published_result OutputSurface, _err error) {
+	var _result OutputSurface
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPreviewOutputSurface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -89,7 +90,7 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _di, _err)
 				}
 			}
 		}
@@ -107,35 +108,25 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OutputSurface
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -148,20 +139,21 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	ctx context.Context,
-) (_result OutputSurface, _err error) {
+) (_published_result OutputSurface, _err error) {
+	var _result OutputSurface
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -183,7 +175,7 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _di, _err)
 				}
 			}
 		}
@@ -201,35 +193,25 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OutputSurface
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -242,20 +224,21 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	ctx context.Context,
-) (_result OutputSurface, _err error) {
+) (_published_result OutputSurface, _err error) {
+	var _result OutputSurface
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -277,7 +260,7 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _di, _err)
 				}
 			}
 		}
@@ -295,35 +278,25 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OutputSurface
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -336,20 +309,21 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 	ctx context.Context,
-) (_result OutputSurface, _err error) {
+) (_published_result OutputSurface, _err error) {
+	var _result OutputSurface
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPostviewOutputSurface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -371,7 +345,7 @@ func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _di, _err)
 				}
 			}
 		}
@@ -389,35 +363,25 @@ func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OutputSurface
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -477,11 +441,8 @@ func (s *OutputSurfaceConfigurationStub) OnTransaction(
 
 	switch code {
 	case TransactionIOutputSurfaceConfigurationGetPreviewOutputSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OutputSurface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreviewOutputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -495,11 +456,8 @@ func (s *OutputSurfaceConfigurationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOutputSurfaceConfigurationGetImageCaptureOutputSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OutputSurface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImageCaptureOutputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -513,11 +471,8 @@ func (s *OutputSurfaceConfigurationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOutputSurfaceConfigurationGetImageAnalysisOutputSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OutputSurface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImageAnalysisOutputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -531,11 +486,8 @@ func (s *OutputSurfaceConfigurationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOutputSurfaceConfigurationGetPostviewOutputSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OutputSurface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPostviewOutputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {

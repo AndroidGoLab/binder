@@ -295,20 +295,21 @@ func (p *IncidentCompanionProxy) SendReportReadyBroadcast(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentCompanionProxy) GetPendingReports(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetPendingReports)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, _err)
 		}
 	}
 	_data := parcel.New()
@@ -330,7 +331,7 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, _di, _err)
 				}
 			}
 		}
@@ -348,34 +349,22 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -383,11 +372,10 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -463,9 +451,6 @@ func (p *IncidentCompanionProxy) ApproveReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -541,9 +526,6 @@ func (p *IncidentCompanionProxy) DenyReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -555,20 +537,21 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 	ctx context.Context,
 	pkg string,
 	cls string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReportList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -592,7 +575,7 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -614,34 +597,22 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -649,11 +620,10 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -666,20 +636,21 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 	pkg string,
 	cls string,
 	id string,
-) (_result IncidentManagerIncidentReport, _err error) {
+) (_published_result IncidentManagerIncidentReport, _err error) {
+	var _result IncidentManagerIncidentReport
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReport)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, _err)
 		}
 	}
 	_data := parcel.New()
@@ -704,7 +675,7 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -728,35 +699,25 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IncidentManagerIncidentReport
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -843,9 +804,6 @@ func (p *IncidentCompanionProxy) DeleteIncidentReports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -921,9 +879,6 @@ func (p *IncidentCompanionProxy) DeleteAllIncidentReports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1043,8 +998,6 @@ func (s *IncidentCompanionStub) OnTransaction(
 		_err = s.Impl.CancelAuthorization(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIIncidentCompanionSendReportReadyBroadcast:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1053,15 +1006,11 @@ func (s *IncidentCompanionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendReportReadyBroadcast(ctx, _arg_pkg, _arg_cls)
 		return nil, _err
 	case TransactionIIncidentCompanionGetPendingReports:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPendingReports(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1079,13 +1028,10 @@ func (s *IncidentCompanionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIncidentCompanionApproveReport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ApproveReport(ctx, _arg_uri)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1095,13 +1041,10 @@ func (s *IncidentCompanionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncidentCompanionDenyReport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DenyReport(ctx, _arg_uri)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1111,8 +1054,6 @@ func (s *IncidentCompanionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncidentCompanionGetIncidentReportList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1122,7 +1063,6 @@ func (s *IncidentCompanionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIncidentReportList(ctx, _arg_pkg, _arg_cls)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1140,8 +1080,6 @@ func (s *IncidentCompanionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIncidentCompanionGetIncidentReport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1155,7 +1093,6 @@ func (s *IncidentCompanionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IncidentManagerIncidentReport
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIncidentReport(ctx, _arg_pkg, _arg_cls, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1169,8 +1106,6 @@ func (s *IncidentCompanionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIncidentCompanionDeleteIncidentReports:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1183,7 +1118,6 @@ func (s *IncidentCompanionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteIncidentReports(ctx, _arg_pkg, _arg_cls, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1193,13 +1127,10 @@ func (s *IncidentCompanionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncidentCompanionDeleteAllIncidentReports:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteAllIncidentReports(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {

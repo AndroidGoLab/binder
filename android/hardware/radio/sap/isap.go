@@ -757,8 +757,6 @@ func (s *SapStub) OnTransaction(
 		_err = s.Impl.ApduReq(ctx, _arg_serial, _arg_type_, _arg_command)
 		return nil, _err
 	case TransactionISapConnectReq:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -767,22 +765,16 @@ func (s *SapStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ConnectReq(ctx, _arg_serial, _arg_maxMsgSizeBytes)
 		return nil, _err
 	case TransactionISapDisconnectReq:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisconnectReq(ctx, _arg_serial)
 		return nil, _err
 	case TransactionISapPowerReq:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -791,17 +783,13 @@ func (s *SapStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PowerReq(ctx, _arg_serial, _arg_powerOn)
 		return nil, _err
 	case TransactionISapResetSimReq:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetSimReq(ctx, _arg_serial)
 		return nil, _err
 	case TransactionISapSetCallback:
@@ -837,23 +825,17 @@ func (s *SapStub) OnTransaction(
 		_err = s.Impl.SetTransferProtocolReq(ctx, _arg_serial, _arg_transferProtocol)
 		return nil, _err
 	case TransactionISapTransferAtrReq:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TransferAtrReq(ctx, _arg_serial)
 		return nil, _err
 	case TransactionISapTransferCardReaderStatusReq:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TransferCardReaderStatusReq(ctx, _arg_serial)
 		return nil, _err
 	default:

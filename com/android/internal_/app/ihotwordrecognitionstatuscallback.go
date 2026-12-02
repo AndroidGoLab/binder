@@ -1176,44 +1176,29 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 		_err = s.Impl.OnSoundTriggerFailure(ctx, _arg_soundTriggerFailure)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnUnknownFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorMessage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnknownFailure(ctx, _arg_errorMessage)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnRecognitionPaused:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionPaused(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnRecognitionResumed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionResumed(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnStatusReported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStatusReported(ctx, _arg_status)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnProcessRestarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnProcessRestarted(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnOpenFile:

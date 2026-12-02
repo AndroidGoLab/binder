@@ -195,9 +195,6 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -323,9 +320,6 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -335,20 +329,21 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	ctx context.Context,
-) (_result []os.UserHandle, _err error) {
+) (_published_result []os.UserHandle, _err error) {
+	var _result []os.UserHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -372,7 +367,7 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -392,34 +387,24 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.UserHandle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -428,11 +413,11 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -514,24 +499,11 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -607,24 +579,11 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -708,9 +667,6 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -790,24 +746,11 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -887,24 +830,11 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -998,9 +928,6 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1076,9 +1003,6 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1302,14 +1226,11 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICrossProfileAppsGetTargetUserProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result []os.UserHandle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTargetUserProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1330,14 +1251,11 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICrossProfileAppsCanInteractAcrossProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanInteractAcrossProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1348,14 +1266,11 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICrossProfileAppsCanRequestInteractAcrossProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanRequestInteractAcrossProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1366,8 +1281,6 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICrossProfileAppsSetInteractAcrossProfilesAppOp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1379,7 +1292,6 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetInteractAcrossProfilesAppOp(ctx, _arg_packageName, _arg_newMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1389,8 +1301,6 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICrossProfileAppsCanConfigureInteractAcrossProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1399,7 +1309,6 @@ func (s *CrossProfileAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanConfigureInteractAcrossProfiles(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1410,8 +1319,6 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1420,7 +1327,6 @@ func (s *CrossProfileAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanUserAttemptToConfigureInteractAcrossProfiles(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1431,8 +1337,6 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICrossProfileAppsResetInteractAcrossProfilesAppOps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1456,7 +1360,6 @@ func (s *CrossProfileAppsStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetInteractAcrossProfilesAppOps(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1466,13 +1369,10 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICrossProfileAppsClearInteractAcrossProfilesAppOps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearInteractAcrossProfilesAppOps(ctx)
 		_reply := parcel.New()
 		if _err != nil {

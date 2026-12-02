@@ -321,17 +321,11 @@ func (s *InlineContentCallbackStub) OnTransaction(
 		_err = s.Impl.OnContent(ctx, _arg_content, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionIInlineContentCallbackOnClick:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnClick(ctx)
 		return nil, _err
 	case TransactionIInlineContentCallbackOnLongClick:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnLongClick(ctx)
 		return nil, _err
 	default:

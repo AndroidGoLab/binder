@@ -71,20 +71,21 @@ var _ ISystemConfig = (*SystemConfigProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -106,7 +107,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _di, _err)
 				}
 			}
 		}
@@ -124,34 +125,22 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -159,11 +148,10 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -173,20 +161,21 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(
 	ctx context.Context,
-) (_result map[any]any, _err error) {
+) (_published_result map[any]any, _err error) {
+	var _result map[any]any
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -208,7 +197,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _di, _err)
 				}
 			}
 		}
@@ -226,32 +215,22 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[any]any
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
@@ -260,16 +239,16 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_mv, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -293,20 +272,21 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(
 	ctx context.Context,
-) (_result map[any]any, _err error) {
+) (_published_result map[any]any, _err error) {
+	var _result map[any]any
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
 		}
 	}
 	_data := parcel.New()
@@ -328,7 +308,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _di, _err)
 				}
 			}
 		}
@@ -346,32 +326,22 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[any]any
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
@@ -380,16 +350,16 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_mv, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -414,20 +384,21 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 func (p *SystemConfigProxy) GetSystemPermissionUids(
 	ctx context.Context,
 	permissionName string,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
 		}
 	}
 	_data := parcel.New()
@@ -450,7 +421,7 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(permissionName)
@@ -470,34 +441,22 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -505,11 +464,10 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -520,20 +478,21 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	ctx context.Context,
 	packageName string,
-) (_result []types.ComponentName, _err error) {
+) (_published_result []types.ComponentName, _err error) {
+	var _result []types.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
 		}
 	}
 	_data := parcel.New()
@@ -556,7 +515,7 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -576,34 +535,24 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.ComponentName
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -612,11 +561,11 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -632,20 +581,21 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetDefaultVrComponents(
 	ctx context.Context,
-) (_result []types.ComponentName, _err error) {
+) (_published_result []types.ComponentName, _err error) {
+	var _result []types.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
 		}
 	}
 	_data := parcel.New()
@@ -667,7 +617,7 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _di, _err)
 				}
 			}
 		}
@@ -685,34 +635,24 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.ComponentName
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -721,11 +661,11 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -741,20 +681,21 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -776,7 +717,7 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _di, _err)
 				}
 			}
 		}
@@ -794,34 +735,22 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -829,11 +758,10 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -843,20 +771,21 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	ctx context.Context,
-) (_result []pmTypes.SignedPackageParcel, _err error) {
+) (_published_result []pmTypes.SignedPackageParcel, _err error) {
+	var _result []pmTypes.SignedPackageParcel
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -878,7 +807,7 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _di, _err)
 				}
 			}
 		}
@@ -896,34 +825,24 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []pmTypes.SignedPackageParcel
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -932,11 +851,11 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -952,20 +871,21 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	ctx context.Context,
-) (_result []pmTypes.SignedPackageParcel, _err error) {
+) (_published_result []pmTypes.SignedPackageParcel, _err error) {
+	var _result []pmTypes.SignedPackageParcel
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -987,7 +907,7 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _di, _err)
 				}
 			}
 		}
@@ -1005,34 +925,24 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []pmTypes.SignedPackageParcel
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1041,11 +951,11 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1118,11 +1028,8 @@ func (s *SystemConfigStub) OnTransaction(
 
 	switch code {
 	case TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisabledUntilUsedPreinstalledCarrierApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1140,11 +1047,8 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result map[any]any
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1163,11 +1067,8 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result map[any]any
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1186,14 +1087,11 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetSystemPermissionUids:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_permissionName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemPermissionUids(ctx, _arg_permissionName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1211,14 +1109,11 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetEnabledComponentOverrides:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []types.ComponentName
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledComponentOverrides(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1239,11 +1134,8 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetDefaultVrComponents:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []types.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultVrComponents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1264,11 +1156,8 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetPreventUserDisablePackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreventUserDisablePackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1286,11 +1175,8 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetEnhancedConfirmationTrustedPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []pmTypes.SignedPackageParcel
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnhancedConfirmationTrustedPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1311,11 +1197,8 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetEnhancedConfirmationTrustedInstallers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []pmTypes.SignedPackageParcel
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnhancedConfirmationTrustedInstallers(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -76,20 +76,21 @@ func (p *PipProxy) StartSwipePipToHome(
 	pictureInPictureParams app.PictureInPictureParams,
 	launcherRotation int32,
 	hotseatKeepClearArea graphics.Rect,
-) (_result graphics.Rect, _err error) {
+) (_published_result graphics.Rect, _err error) {
+	var _result graphics.Rect
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipStartSwipePipToHome)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Landroid/content/pm/ActivityInfo;", "Landroid/app/PictureInPictureParams;", "I", "Landroid/graphics/Rect;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
 		}
 	}
 	_data := parcel.New()
@@ -108,49 +109,49 @@ func (p *PipProxy) StartSwipePipToHome(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := activityInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := pictureInPictureParams.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(launcherRotation)
 		_data.WriteInt32(1)
 		if _err := hotseatKeepClearArea.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := activityInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := pictureInPictureParams.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(launcherRotation)
 			case 4:
 				_data.WriteInt32(1)
 				if _err := hotseatKeepClearArea.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -168,35 +169,25 @@ func (p *PipProxy) StartSwipePipToHome(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPip+"."+MethodIPipStartSwipePipToHome)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPip+"."+MethodIPipStartSwipePipToHome)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result graphics.Rect
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -958,8 +949,6 @@ func (s *PipStub) OnTransaction(
 		_err = s.Impl.SetPipAnimationListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIPipSetShelfHeight:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -968,19 +957,13 @@ func (s *PipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetShelfHeight(ctx, _arg_visible, _arg_shelfHeight)
 		return nil, _err
 	case TransactionIPipSetPipAnimationTypeToAlpha:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetPipAnimationTypeToAlpha(ctx)
 		return nil, _err
 	case TransactionIPipSetLauncherKeepClearAreaHeight:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -989,17 +972,13 @@ func (s *PipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLauncherKeepClearAreaHeight(ctx, _arg_visible, _arg_height)
 		return nil, _err
 	case TransactionIPipSetLauncherAppIconSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iconSizePx, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLauncherAppIconSize(ctx, _arg_iconSizePx)
 		return nil, _err
 	default:

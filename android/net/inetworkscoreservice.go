@@ -161,24 +161,11 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -250,24 +237,11 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -343,24 +317,11 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -432,9 +393,6 @@ func (p *NetworkScoreServiceProxy) DisableScoring(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -530,9 +488,6 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -624,9 +579,6 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -722,24 +674,11 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -815,24 +754,11 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -904,24 +830,11 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -931,20 +844,21 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	ctx context.Context,
-) (_result NetworkScorerAppData, _err error) {
+) (_published_result NetworkScorerAppData, _err error) {
+	var _result NetworkScorerAppData
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorer)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _err)
 		}
 	}
 	_data := parcel.New()
@@ -966,7 +880,7 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _di, _err)
 				}
 			}
 		}
@@ -984,35 +898,25 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NetworkScorerAppData
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1025,20 +929,21 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 	ctx context.Context,
-) (_result []NetworkScorerAppData, _err error) {
+) (_published_result []NetworkScorerAppData, _err error) {
+	var _result []NetworkScorerAppData
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetAllValidScorers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1060,7 +965,7 @@ func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _di, _err)
 				}
 			}
 		}
@@ -1078,34 +983,24 @@ func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NetworkScorerAppData
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1114,11 +1009,11 @@ func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1236,11 +1131,8 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceClearScores:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ClearScores(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1251,14 +1143,11 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceSetActiveScorer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetActiveScorer(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1269,10 +1158,7 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceDisableScoring:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DisableScoring(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1403,14 +1289,11 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceIsCallerActiveScorer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCallerActiveScorer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1421,11 +1304,8 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceGetActiveScorerPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveScorerPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1436,11 +1316,8 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceGetActiveScorer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result NetworkScorerAppData
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveScorer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1454,11 +1331,8 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkScoreServiceGetAllValidScorers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NetworkScorerAppData
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllValidScorers(ctx)
 		_reply := parcel.New()
 		if _err != nil {

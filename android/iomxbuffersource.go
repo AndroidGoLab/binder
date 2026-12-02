@@ -119,9 +119,6 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -193,9 +190,6 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -267,9 +261,6 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -345,9 +336,6 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -433,9 +421,6 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -494,10 +479,7 @@ func (s *OMXBufferSourceStub) OnTransaction(
 
 	switch code {
 	case TransactionIOMXBufferSourceOnOmxExecuting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnOmxExecuting(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -507,10 +489,7 @@ func (s *OMXBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOMXBufferSourceOnOmxIdle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnOmxIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -520,10 +499,7 @@ func (s *OMXBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOMXBufferSourceOnOmxLoaded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnOmxLoaded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -533,13 +509,10 @@ func (s *OMXBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOMXBufferSourceOnInputBufferAdded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bufferID, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputBufferAdded(ctx, _arg_bufferID)
 		_reply := parcel.New()
 		if _err != nil {

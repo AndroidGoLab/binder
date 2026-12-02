@@ -203,24 +203,11 @@ func (p *PowerProxy) IsModeSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -364,24 +351,11 @@ func (p *PowerProxy) IsBoostSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -395,19 +369,20 @@ func (p *PowerProxy) CreateHintSession(
 	uid int32,
 	threadIds []int32,
 	durationNanos int64,
-) (_result IPowerHintSession, _err error) {
+) (_published_result IPowerHintSession, _err error) {
+	var _result IPowerHintSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSession, binder.MethodMetadata{Code: TransactionIPowerCreateHintSession, Signature: []string{"I", "I", "[I", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[I", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -439,7 +414,7 @@ func (p *PowerProxy) CreateHintSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(tgid)
@@ -470,10 +445,10 @@ func (p *PowerProxy) CreateHintSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerCreateHintSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerCreateHintSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -485,24 +460,14 @@ func (p *PowerProxy) CreateHintSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IPowerHintSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewPowerHintSessionProxy(_binder)
@@ -579,24 +544,11 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -611,19 +563,21 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	threadIds []int32,
 	durationNanos int64,
 	tag SessionTag,
-) (_result IPowerHintSession, _outConfig SessionConfig, _err error) {
+) (_published_result IPowerHintSession, _published_outConfig SessionConfig, _err error) {
+	var _result IPowerHintSession
+	var _outConfig SessionConfig
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, binder.MethodMetadata{Code: TransactionIPowerCreateHintSessionWithConfig, Signature: []string{"I", "I", "[I", "J", "I", "Landroid/hardware/power/SessionConfig;"}})
 	if _err != nil {
-		return _result, _outConfig, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _err)
+		return _published_result, _published_outConfig, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[I", "J", "I", "Landroid/hardware/power/SessionConfig;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outConfig, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _err)
+		return _published_result, _published_outConfig, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outConfig, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _err)
+			return _published_result, _published_outConfig, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -656,7 +610,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outConfig, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _di, _err)
+					return _published_result, _published_outConfig, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(tgid)
@@ -690,10 +644,10 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _outConfig, _err
+		return _published_result, _published_outConfig, _err
 	}
 	if !_replyOwned {
-		return _result, _outConfig, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig)
+		return _published_result, _published_outConfig, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -705,26 +659,14 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outConfig, _err
+		return _published_result, _published_outConfig, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IPowerHintSession
-		_result = _zero_result
-		var _zero_outConfig SessionConfig
-		_outConfig = _zero_outConfig
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _outConfig, _err
+		return _published_result, _published_outConfig, _err
 	}
 	if _binder != nil {
 		_result = NewPowerHintSessionProxy(_binder)
@@ -733,11 +675,11 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outConfig, _err
+				return _published_result, _published_outConfig, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outConfig.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outConfig, _err
+					return _published_result, _published_outConfig, _err
 				}
 			}
 		}
@@ -748,11 +690,11 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outConfig, _err
+						return _published_result, _published_outConfig, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outConfig.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outConfig, _err
+							return _published_result, _published_outConfig, _err
 						}
 					}
 				}
@@ -771,20 +713,21 @@ func (p *PowerProxy) GetSessionChannel(
 	ctx context.Context,
 	tgid int32,
 	uid int32,
-) (_result ChannelConfig, _err error) {
+) (_published_result ChannelConfig, _err error) {
+	var _result ChannelConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerGetSessionChannel, binder.MethodMetadata{Code: TransactionIPowerGetSessionChannel, Signature: []string{"I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -808,7 +751,7 @@ func (p *PowerProxy) GetSessionChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(tgid)
@@ -830,35 +773,25 @@ func (p *PowerProxy) GetSessionChannel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerGetSessionChannel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerGetSessionChannel)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ChannelConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1064,8 +997,6 @@ func (s *PowerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerCreateHintSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tgid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1098,7 +1029,6 @@ func (s *PowerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IPowerHintSession
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateHintSession(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1123,11 +1053,8 @@ func (s *PowerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerGetHintSessionPreferredRate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHintSessionPreferredRate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1207,8 +1134,6 @@ func (s *PowerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerGetSessionChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tgid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1218,7 +1143,6 @@ func (s *PowerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ChannelConfig
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionChannel(ctx, _arg_tgid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1232,8 +1156,6 @@ func (s *PowerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerCloseSessionChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tgid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1242,7 +1164,6 @@ func (s *PowerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CloseSessionChannel(ctx, _arg_tgid, _arg_uid)
 		return nil, _err
 	default:

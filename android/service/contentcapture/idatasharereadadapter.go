@@ -294,20 +294,14 @@ func (s *DataShareReadAdapterStub) OnTransaction(
 		_err = s.Impl.Start(ctx, _arg_fd)
 		return nil, _err
 	case TransactionIDataShareReadAdapterError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Error(ctx, _arg_errorCode)
 		return nil, _err
 	case TransactionIDataShareReadAdapterFinish:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Finish(ctx)
 		return nil, _err
 	default:

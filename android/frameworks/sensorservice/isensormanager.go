@@ -71,19 +71,20 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	ctx context.Context,
 	mem common.Ashmem,
 	size int64,
-) (_result IDirectReportChannel, _err error) {
+) (_published_result IDirectReportChannel, _err error) {
+	var _result IDirectReportChannel
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateAshmemDirectChannel, binder.MethodMetadata{Code: TransactionISensorManagerCreateAshmemDirectChannel, Signature: []string{"Landroid/hardware/common/Ashmem;", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/common/Ashmem;", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -103,7 +104,7 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := mem.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt64(size)
 	} else {
@@ -111,12 +112,12 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := mem.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt64(size)
@@ -136,10 +137,10 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -151,24 +152,14 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IDirectReportChannel
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewDirectReportChannelProxy(_binder)
@@ -184,19 +175,20 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 func (p *SensorManagerProxy) CreateEventQueue(
 	ctx context.Context,
 	callback IEventQueueCallback,
-) (_result IEventQueue, _err error) {
+) (_published_result IEventQueue, _err error) {
+	var _result IEventQueue
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateEventQueue, binder.MethodMetadata{Code: TransactionISensorManagerCreateEventQueue, Signature: []string{"Landroid/frameworks/sensorservice/IEventQueueCallback;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/sensorservice/IEventQueueCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _err)
 		}
 	}
 	_data := parcel.New()
@@ -215,18 +207,18 @@ func (p *SensorManagerProxy) CreateEventQueue(
 	_data.WriteInterfaceToken(DescriptorISensorManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -244,10 +236,10 @@ func (p *SensorManagerProxy) CreateEventQueue(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -259,24 +251,14 @@ func (p *SensorManagerProxy) CreateEventQueue(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IEventQueue
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewEventQueueProxy(_binder)
@@ -293,19 +275,20 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 	ctx context.Context,
 	buffer int32,
 	size int64,
-) (_result IDirectReportChannel, _err error) {
+) (_published_result IDirectReportChannel, _err error) {
+	var _result IDirectReportChannel
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateGrallocDirectChannel, binder.MethodMetadata{Code: TransactionISensorManagerCreateGrallocDirectChannel, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -330,7 +313,7 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _di, _err)
 				}
 			case 0:
 				_data.WriteParcelFileDescriptor(buffer)
@@ -352,10 +335,10 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -367,24 +350,14 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IDirectReportChannel
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewDirectReportChannelProxy(_binder)
@@ -400,20 +373,21 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 func (p *SensorManagerProxy) GetDefaultSensor(
 	ctx context.Context,
 	type_ sensors.SensorType,
-) (_result sensors.SensorInfo, _err error) {
+) (_published_result sensors.SensorInfo, _err error) {
+	var _result sensors.SensorInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetDefaultSensor, binder.MethodMetadata{Code: TransactionISensorManagerGetDefaultSensor, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -436,7 +410,7 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(type_))
@@ -456,35 +430,25 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result sensors.SensorInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -497,20 +461,21 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorManagerProxy) GetSensorList(
 	ctx context.Context,
-) (_result []sensors.SensorInfo, _err error) {
+) (_published_result []sensors.SensorInfo, _err error) {
+	var _result []sensors.SensorInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetSensorList, binder.MethodMetadata{Code: TransactionISensorManagerGetSensorList, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -532,7 +497,7 @@ func (p *SensorManagerProxy) GetSensorList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _di, _err)
 				}
 			}
 		}
@@ -550,34 +515,24 @@ func (p *SensorManagerProxy) GetSensorList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []sensors.SensorInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -586,11 +541,11 @@ func (p *SensorManagerProxy) GetSensorList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -796,11 +751,8 @@ func (s *SensorManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISensorManagerGetSensorList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []sensors.SensorInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorList(ctx)
 		_reply := parcel.New()
 		if _err != nil {

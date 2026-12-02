@@ -221,24 +221,11 @@ func (p *CameraServiceProxy) GetNumberOfCameras(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -250,20 +237,21 @@ func (p *CameraServiceProxy) GetCameraInfo(
 	ctx context.Context,
 	cameraId int32,
 	overrideToPortrait bool,
-) (_result CameraInfo, _err error) {
+) (_published_result CameraInfo, _err error) {
+	var _result CameraInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceGetCameraInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -287,7 +275,7 @@ func (p *CameraServiceProxy) GetCameraInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(cameraId)
@@ -309,35 +297,25 @@ func (p *CameraServiceProxy) GetCameraInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetCameraInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CameraInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -357,19 +335,20 @@ func (p *CameraServiceProxy) Connect(
 	targetSdkVersion int32,
 	overrideToPortrait bool,
 	forceSlowJpegMode bool,
-) (_result ICamera, _err error) {
+) (_published_result ICamera, _err error) {
+	var _result ICamera
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceConnect)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceConnect, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceConnect, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/ICameraClient;", "I", "Ljava/lang/String;", "I", "I", "I", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnect, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnect, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnect, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnect, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -389,7 +368,7 @@ func (p *CameraServiceProxy) Connect(
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(cameraId)
 		_data.WriteString16(_identity.PackageName)
@@ -403,11 +382,11 @@ func (p *CameraServiceProxy) Connect(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceConnect, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceConnect, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(cameraId)
@@ -439,10 +418,10 @@ func (p *CameraServiceProxy) Connect(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceConnect)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceConnect)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -454,24 +433,14 @@ func (p *CameraServiceProxy) Connect(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ICamera
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewCameraProxy(_binder)
@@ -493,19 +462,20 @@ func (p *CameraServiceProxy) ConnectDevice(
 	oomScoreOffset int32,
 	targetSdkVersion int32,
 	overrideToPortrait bool,
-) (_result camera2.ICameraDeviceUser, _err error) {
+) (_published_result camera2.ICameraDeviceUser, _err error) {
+	var _result camera2.ICameraDeviceUser
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceConnectDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/ICameraDeviceCallbacks;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -525,7 +495,7 @@ func (p *CameraServiceProxy) ConnectDevice(
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(cameraId)
 		_data.WriteString16(_identity.PackageName)
@@ -539,11 +509,11 @@ func (p *CameraServiceProxy) ConnectDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(cameraId)
@@ -575,10 +545,10 @@ func (p *CameraServiceProxy) ConnectDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceConnectDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceConnectDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -590,24 +560,14 @@ func (p *CameraServiceProxy) ConnectDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result camera2.ICameraDeviceUser
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = camera2.NewCameraDeviceUserProxy(_binder)
@@ -623,19 +583,20 @@ func (p *CameraServiceProxy) ConnectDevice(
 func (p *CameraServiceProxy) AddListener(
 	ctx context.Context,
 	listener ICameraServiceListener,
-) (_result []CameraStatus, _err error) {
+) (_published_result []CameraStatus, _err error) {
+	var _result []CameraStatus
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceAddListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/ICameraServiceListener;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -654,18 +615,18 @@ func (p *CameraServiceProxy) AddListener(
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -683,10 +644,10 @@ func (p *CameraServiceProxy) AddListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceAddListener)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceAddListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -698,27 +659,17 @@ func (p *CameraServiceProxy) AddListener(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CameraStatus
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -727,11 +678,11 @@ func (p *CameraServiceProxy) AddListener(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -747,20 +698,21 @@ func (p *CameraServiceProxy) AddListener(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetConcurrentCameraIds(
 	ctx context.Context,
-) (_result []utils.ConcurrentCameraIdCombination, _err error) {
+) (_published_result []utils.ConcurrentCameraIdCombination, _err error) {
+	var _result []utils.ConcurrentCameraIdCombination
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceGetConcurrentCameraIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -782,7 +734,7 @@ func (p *CameraServiceProxy) GetConcurrentCameraIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds, _di, _err)
 				}
 			}
 		}
@@ -800,34 +752,24 @@ func (p *CameraServiceProxy) GetConcurrentCameraIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetConcurrentCameraIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []utils.ConcurrentCameraIdCombination
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -836,11 +778,11 @@ func (p *CameraServiceProxy) GetConcurrentCameraIds(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -942,24 +884,11 @@ func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1041,9 +970,6 @@ func (p *CameraServiceProxy) RemapCameraIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1129,9 +1055,6 @@ func (p *CameraServiceProxy) InjectSessionParams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1219,9 +1142,6 @@ func (p *CameraServiceProxy) RemoveListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1234,20 +1154,21 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 	cameraId string,
 	targetSdkVersion int32,
 	overrideToPortrait bool,
-) (_result impl.CameraMetadataNative, _err error) {
+) (_published_result impl.CameraMetadataNative, _err error) {
+	var _result impl.CameraMetadataNative
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1272,7 +1193,7 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
@@ -1296,35 +1217,25 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result impl.CameraMetadataNative
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1337,20 +1248,21 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetCameraVendorTagDescriptor(
 	ctx context.Context,
-) (_result params.VendorTagDescriptor, _err error) {
+) (_published_result params.VendorTagDescriptor, _err error) {
+	var _result params.VendorTagDescriptor
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagDescriptor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1372,7 +1284,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagDescriptor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor, _di, _err)
 				}
 			}
 		}
@@ -1390,35 +1302,25 @@ func (p *CameraServiceProxy) GetCameraVendorTagDescriptor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagDescriptor)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result params.VendorTagDescriptor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1431,20 +1333,21 @@ func (p *CameraServiceProxy) GetCameraVendorTagDescriptor(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetCameraVendorTagCache(
 	ctx context.Context,
-) (_result params.VendorTagDescriptorCache, _err error) {
+) (_published_result params.VendorTagDescriptorCache, _err error) {
+	var _result params.VendorTagDescriptorCache
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagCache)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1466,7 +1369,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagCache(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache, _di, _err)
 				}
 			}
 		}
@@ -1484,35 +1387,25 @@ func (p *CameraServiceProxy) GetCameraVendorTagCache(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagCache)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result params.VendorTagDescriptorCache
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1591,24 +1484,11 @@ func (p *CameraServiceProxy) GetLegacyParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1688,24 +1568,11 @@ func (p *CameraServiceProxy) SupportsCameraApi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1781,24 +1648,11 @@ func (p *CameraServiceProxy) IsHiddenPhysicalCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1812,19 +1666,20 @@ func (p *CameraServiceProxy) InjectCamera(
 	internalCamId string,
 	externalCamId string,
 	CameraInjectionCallback camera2.ICameraInjectionCallback,
-) (_result camera2.ICameraInjectionSession, _err error) {
+) (_published_result camera2.ICameraInjectionSession, _err error) {
+	var _result camera2.ICameraInjectionSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceInjectCamera)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceInjectCamera, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceInjectCamera, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/hardware/camera2/ICameraInjectionCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceInjectCamera, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceInjectCamera, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceInjectCamera, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceInjectCamera, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1846,14 +1701,14 @@ func (p *CameraServiceProxy) InjectCamera(
 		_data.WriteString16(internalCamId)
 		_data.WriteString16(externalCamId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(CameraInjectionCallback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceInjectCamera, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceInjectCamera, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -1863,7 +1718,7 @@ func (p *CameraServiceProxy) InjectCamera(
 				_data.WriteString16(externalCamId)
 			case 3:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(CameraInjectionCallback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1881,10 +1736,10 @@ func (p *CameraServiceProxy) InjectCamera(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceInjectCamera)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceInjectCamera)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1896,24 +1751,14 @@ func (p *CameraServiceProxy) InjectCamera(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result camera2.ICameraInjectionSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = camera2.NewCameraInjectionSessionProxy(_binder)
@@ -2014,9 +1859,6 @@ func (p *CameraServiceProxy) SetTorchMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2112,9 +1954,6 @@ func (p *CameraServiceProxy) TurnOnTorchWithStrengthLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2190,24 +2029,11 @@ func (p *CameraServiceProxy) GetTorchStrengthLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2491,24 +2317,11 @@ func (p *CameraServiceProxy) ReportExtensionSessionStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2520,20 +2333,21 @@ func (p *CameraServiceProxy) CreateDefaultRequest(
 	ctx context.Context,
 	cameraId string,
 	templateId int32,
-) (_result impl.CameraMetadataNative, _err error) {
+) (_published_result impl.CameraMetadataNative, _err error) {
+	var _result impl.CameraMetadataNative
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceCreateDefaultRequest)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2557,7 +2371,7 @@ func (p *CameraServiceProxy) CreateDefaultRequest(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
@@ -2579,35 +2393,25 @@ func (p *CameraServiceProxy) CreateDefaultRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceCreateDefaultRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result impl.CameraMetadataNative
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2696,24 +2500,11 @@ func (p *CameraServiceProxy) IsSessionConfigurationWithParametersSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2727,20 +2518,21 @@ func (p *CameraServiceProxy) GetSessionCharacteristics(
 	targetSdkVersion int32,
 	overrideToPortrait bool,
 	sessionConfiguration params.SessionConfiguration,
-) (_result impl.CameraMetadataNative, _err error) {
+) (_published_result impl.CameraMetadataNative, _err error) {
+	var _result impl.CameraMetadataNative
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraService, MethodICameraServiceGetSessionCharacteristics)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Z", "Landroid/hardware/camera2/params/SessionConfiguration;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2762,14 +2554,14 @@ func (p *CameraServiceProxy) GetSessionCharacteristics(
 		_data.WriteBool(overrideToPortrait)
 		_data.WriteInt32(1)
 		if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
@@ -2780,7 +2572,7 @@ func (p *CameraServiceProxy) GetSessionCharacteristics(
 			case 3:
 				_data.WriteInt32(1)
 				if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2798,35 +2590,25 @@ func (p *CameraServiceProxy) GetSessionCharacteristics(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraService+"."+MethodICameraServiceGetSessionCharacteristics)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result impl.CameraMetadataNative
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2932,14 +2714,11 @@ func (s *CameraServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraServiceGetNumberOfCameras:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNumberOfCameras(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2950,8 +2729,6 @@ func (s *CameraServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionICameraServiceGetCameraInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2961,7 +2738,6 @@ func (s *CameraServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result CameraInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraInfo(ctx, _arg_cameraId, _arg_overrideToPortrait)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3150,11 +2926,8 @@ func (s *CameraServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceGetConcurrentCameraIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []utils.ConcurrentCameraIdCombination
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConcurrentCameraIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3305,8 +3078,6 @@ func (s *CameraServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceGetCameraCharacteristics:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3320,7 +3091,6 @@ func (s *CameraServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result impl.CameraMetadataNative
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraCharacteristics(ctx, _arg_cameraId, _arg_targetSdkVersion, _arg_overrideToPortrait)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3334,11 +3104,8 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraServiceGetCameraVendorTagDescriptor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result params.VendorTagDescriptor
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraVendorTagDescriptor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3352,11 +3119,8 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraServiceGetCameraVendorTagCache:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result params.VendorTagDescriptorCache
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraVendorTagCache(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3370,14 +3134,11 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraServiceGetLegacyParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLegacyParameters(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3388,8 +3149,6 @@ func (s *CameraServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionICameraServiceSupportsCameraApi:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3399,7 +3158,6 @@ func (s *CameraServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsCameraApi(ctx, _arg_cameraId, _arg_apiVersion)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3410,14 +3168,11 @@ func (s *CameraServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICameraServiceIsHiddenPhysicalCamera:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHiddenPhysicalCamera(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3478,8 +3233,6 @@ func (s *CameraServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceSetTorchMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3496,7 +3249,6 @@ func (s *CameraServiceStub) OnTransaction(
 			}
 			_arg_clientBinder = _clientBinderBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTorchMode(ctx, _arg_cameraId, _arg_enabled, _arg_clientBinder)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3518,8 +3270,6 @@ func (s *CameraServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceTurnOnTorchWithStrengthLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3536,7 +3286,6 @@ func (s *CameraServiceStub) OnTransaction(
 			}
 			_arg_clientBinder = _clientBinderBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TurnOnTorchWithStrengthLevel(ctx, _arg_cameraId, _arg_strengthLevel, _arg_clientBinder)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3558,14 +3307,11 @@ func (s *CameraServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceGetTorchStrengthLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTorchStrengthLevel(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3576,8 +3322,6 @@ func (s *CameraServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionICameraServiceNotifySystemEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_eventId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3601,24 +3345,17 @@ func (s *CameraServiceStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySystemEvent(ctx, _arg_eventId, _arg_args)
 		return nil, _err
 	case TransactionICameraServiceNotifyDisplayConfigurationChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDisplayConfigurationChange(ctx)
 		return nil, _err
 	case TransactionICameraServiceNotifyDeviceStateChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newState, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDeviceStateChange(ctx, _arg_newState)
 		return nil, _err
 	case TransactionICameraServiceReportExtensionSessionStats:
@@ -3649,8 +3386,6 @@ func (s *CameraServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionICameraServiceCreateDefaultRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3660,7 +3395,6 @@ func (s *CameraServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result impl.CameraMetadataNative
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateDefaultRequest(ctx, _arg_cameraId, _arg_templateId)
 		_reply := parcel.New()
 		if _err != nil {

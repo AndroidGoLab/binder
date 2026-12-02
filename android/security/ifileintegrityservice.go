@@ -117,24 +117,11 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -214,24 +201,11 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -242,19 +216,20 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	ctx context.Context,
 	authFd int32,
-) (_result os.IInstalldIFsveritySetupAuthToken, _err error) {
+) (_published_result os.IInstalldIFsveritySetupAuthToken, _err error) {
+	var _result os.IInstalldIFsveritySetupAuthToken
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _err)
 		}
 	}
 	_data := parcel.New()
@@ -278,7 +253,7 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _di, _err)
 				}
 			case 0:
 				_data.WriteParcelFileDescriptor(authFd)
@@ -298,10 +273,10 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -313,24 +288,14 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.IInstalldIFsveritySetupAuthToken
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = os.NewInstalldIFsveritySetupAuthTokenProxy(_binder)
@@ -431,24 +396,11 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -505,11 +457,8 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIFileIntegrityServiceIsApkVeritySupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsApkVeritySupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -520,8 +469,6 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFileIntegrityServiceIsAppSourceCertificateTrusted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_certificateBytes []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -535,7 +482,6 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAppSourceCertificateTrusted(ctx, _arg_certificateBytes, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

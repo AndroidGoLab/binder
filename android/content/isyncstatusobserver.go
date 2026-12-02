@@ -150,13 +150,10 @@ func (s *SyncStatusObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionISyncStatusObserverOnStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_which, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStatusChanged(ctx, _arg_which)
 		return nil, _err
 	default:

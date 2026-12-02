@@ -98,19 +98,20 @@ func (p *AuthServiceProxy) CreateTestSession(
 	ctx context.Context,
 	sensorId int32,
 	callback ITestSessionCallback,
-) (_result ITestSession, _err error) {
+) (_published_result ITestSession, _err error) {
+	var _result ITestSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAuthService, MethodIAuthServiceCreateTestSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/biometrics/ITestSessionCallback;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -131,7 +132,7 @@ func (p *AuthServiceProxy) CreateTestSession(
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
@@ -139,13 +140,13 @@ func (p *AuthServiceProxy) CreateTestSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(sensorId)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(_identity.PackageName)
@@ -165,10 +166,10 @@ func (p *AuthServiceProxy) CreateTestSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -180,24 +181,14 @@ func (p *AuthServiceProxy) CreateTestSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ITestSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewTestSessionProxy(_binder)
@@ -212,20 +203,21 @@ func (p *AuthServiceProxy) CreateTestSession(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetSensorProperties(
 	ctx context.Context,
-) (_result []SensorPropertiesInternal, _err error) {
+) (_published_result []SensorPropertiesInternal, _err error) {
+	var _result []SensorPropertiesInternal
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAuthService, MethodIAuthServiceGetSensorProperties)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -249,7 +241,7 @@ func (p *AuthServiceProxy) GetSensorProperties(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -269,34 +261,24 @@ func (p *AuthServiceProxy) GetSensorProperties(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SensorPropertiesInternal
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -305,11 +287,11 @@ func (p *AuthServiceProxy) GetSensorProperties(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -387,24 +369,11 @@ func (p *AuthServiceProxy) GetUiPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -521,24 +490,11 @@ func (p *AuthServiceProxy) Authenticate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -634,9 +590,6 @@ func (p *AuthServiceProxy) CancelAuthentication(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -719,24 +672,11 @@ func (p *AuthServiceProxy) CanAuthenticate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -816,24 +756,11 @@ func (p *AuthServiceProxy) GetLastAuthenticationTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -912,24 +839,11 @@ func (p *AuthServiceProxy) HasEnrolledBiometrics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1017,9 +931,6 @@ func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1107,9 +1018,6 @@ func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1197,9 +1105,6 @@ func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1295,9 +1200,6 @@ func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1307,20 +1209,21 @@ func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetAuthenticatorIds(
 	ctx context.Context,
-) (_result []int64, _err error) {
+) (_published_result []int64, _err error) {
+	var _result []int64
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAuthService, MethodIAuthServiceGetAuthenticatorIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1344,7 +1247,7 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1364,34 +1267,22 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int64
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1399,11 +1290,10 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt64()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1506,9 +1396,6 @@ func (p *AuthServiceProxy) ResetLockoutTimeBound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1588,9 +1475,6 @@ func (p *AuthServiceProxy) ResetLockout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1681,24 +1565,11 @@ func (p *AuthServiceProxy) GetButtonLabel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1789,24 +1660,11 @@ func (p *AuthServiceProxy) GetPromptMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1897,24 +1755,11 @@ func (p *AuthServiceProxy) GetSettingName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2044,14 +1889,11 @@ func (s *AuthServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAuthServiceGetSensorProperties:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result []SensorPropertiesInternal
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2072,11 +1914,8 @@ func (s *AuthServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAuthServiceGetUiPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUiPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2153,8 +1992,6 @@ func (s *AuthServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAuthServiceCancelAuthentication:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2170,7 +2007,6 @@ func (s *AuthServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelAuthentication(ctx, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2192,8 +2028,6 @@ func (s *AuthServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAuthServiceCanAuthenticate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2205,7 +2039,6 @@ func (s *AuthServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanAuthenticate(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2216,8 +2049,6 @@ func (s *AuthServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAuthServiceGetLastAuthenticationTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2226,7 +2057,6 @@ func (s *AuthServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastAuthenticationTime(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2237,8 +2067,6 @@ func (s *AuthServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIAuthServiceHasEnrolledBiometrics:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2247,7 +2075,6 @@ func (s *AuthServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasEnrolledBiometrics(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2404,14 +2231,11 @@ func (s *AuthServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAuthServiceGetAuthenticatorIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthenticatorIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2429,8 +2253,6 @@ func (s *AuthServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAuthServiceResetLockoutTimeBound:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2457,7 +2279,6 @@ func (s *AuthServiceStub) OnTransaction(
 			}
 			_arg_hardwareAuthToken = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetLockoutTimeBound(ctx, _arg_token, _arg_fromSensorId, _arg_hardwareAuthToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2479,8 +2300,6 @@ func (s *AuthServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAuthServiceResetLockout:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2493,7 +2312,6 @@ func (s *AuthServiceStub) OnTransaction(
 			_arg_hardwareAuthToken = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetLockout(ctx, _arg_hardwareAuthToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2503,8 +2321,6 @@ func (s *AuthServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAuthServiceGetButtonLabel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2516,7 +2332,6 @@ func (s *AuthServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetButtonLabel(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2539,8 +2354,6 @@ func (s *AuthServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAuthServiceGetPromptMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2552,7 +2365,6 @@ func (s *AuthServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPromptMessage(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2575,8 +2387,6 @@ func (s *AuthServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAuthServiceGetSettingName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2588,7 +2398,6 @@ func (s *AuthServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSettingName(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		_replyOwned := true

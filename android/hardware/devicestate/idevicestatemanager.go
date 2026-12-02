@@ -63,20 +63,21 @@ var _ IDeviceStateManager = (*DeviceStateManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	ctx context.Context,
-) (_result DeviceStateInfo, _err error) {
+) (_published_result DeviceStateInfo, _err error) {
+	var _result DeviceStateInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerGetDeviceStateInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -98,7 +99,7 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _di, _err)
 				}
 			}
 		}
@@ -116,35 +117,25 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DeviceStateInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -235,9 +226,6 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -333,9 +321,6 @@ func (p *DeviceStateManagerProxy) RequestState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -407,9 +392,6 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -505,9 +487,6 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -579,9 +558,6 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -657,9 +633,6 @@ func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -722,11 +695,8 @@ func (s *DeviceStateManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDeviceStateManagerGetDeviceStateInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result DeviceStateInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceStateInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -775,8 +745,6 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceStateManagerRequestState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -793,7 +761,6 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RequestState(ctx, _arg_token, _arg_state, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -815,10 +782,7 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceStateManagerCancelStateRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CancelStateRequest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -828,8 +792,6 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceStateManagerRequestBaseStateOverride:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -846,7 +808,6 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RequestBaseStateOverride(ctx, _arg_token, _arg_state, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -868,10 +829,7 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceStateManagerCancelBaseStateOverride:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CancelBaseStateOverride(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -881,13 +839,10 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceStateManagerOnStateRequestOverlayDismissed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_shouldCancelRequest, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStateRequestOverlayDismissed(ctx, _arg_shouldCancelRequest)
 		_reply := parcel.New()
 		if _err != nil {

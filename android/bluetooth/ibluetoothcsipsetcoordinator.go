@@ -87,19 +87,20 @@ var _ IBluetoothCsipSetCoordinator = (*BluetoothCsipSetCoordinatorProxy)(nil)
 func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (_result []BluetoothDevice, _err error) {
+) (_published_result []BluetoothDevice, _err error) {
+	var _result []BluetoothDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothCsipSetCoordinator, MethodIBluetoothCsipSetCoordinatorGetConnectedDevices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -119,19 +120,19 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -149,10 +150,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -164,27 +165,17 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BluetoothDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -193,11 +184,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -215,19 +206,20 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
 	attributionSource content.AttributionSource,
-) (_result []BluetoothDevice, _err error) {
+) (_published_result []BluetoothDevice, _err error) {
+	var _result []BluetoothDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothCsipSetCoordinator, MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _err)
 		}
 	}
 	_data := parcel.New()
@@ -255,14 +247,14 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _di, _err)
 				}
 			case 0:
 				if states == nil {
@@ -276,7 +268,7 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -294,10 +286,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -309,27 +301,17 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BluetoothDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -338,11 +320,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -448,24 +430,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -569,24 +538,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -686,24 +642,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -715,19 +658,20 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	ctx context.Context,
 	uuid os.ParcelUuid,
 	attributionSource content.AttributionSource,
-) (_result []any, _err error) {
+) (_published_result []any, _err error) {
+	var _result []any
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothCsipSetCoordinator, MethodIBluetoothCsipSetCoordinatorGetAllGroupIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelUuid;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -747,28 +691,28 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -786,10 +730,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -801,27 +745,17 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []any
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -841,19 +775,20 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (_result map[any]any, _err error) {
+) (_published_result map[any]any, _err error) {
+	var _result map[any]any
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothCsipSetCoordinator, MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -873,28 +808,28 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -912,10 +847,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -927,25 +862,15 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[any]any
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
@@ -954,16 +879,16 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_mv, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -1071,24 +996,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1101,19 +1013,20 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	groupId int32,
 	callback IBluetoothCsipSetCoordinatorLockCallback,
 	attributionSource content.AttributionSource,
-) (_result os.ParcelUuid, _err error) {
+) (_published_result os.ParcelUuid, _err error) {
+	var _result os.ParcelUuid
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothCsipSetCoordinator, MethodIBluetoothCsipSetCoordinatorLockGroup)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/IBluetoothCsipSetCoordinatorLockCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1133,29 +1046,29 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(groupId)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1173,10 +1086,10 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1188,28 +1101,18 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.ParcelUuid
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1312,9 +1215,6 @@ func (p *BluetoothCsipSetCoordinatorProxy) UnlockGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }

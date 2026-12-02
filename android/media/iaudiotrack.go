@@ -97,20 +97,21 @@ var _ IAudioTrack = (*AudioTrackProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioTrackProxy) GetCblk(
 	ctx context.Context,
-) (_result SharedFileRegion, _err error) {
+) (_published_result SharedFileRegion, _err error) {
+	var _result SharedFileRegion
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetCblk)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _err)
 		}
 	}
 	_data := parcel.New()
@@ -132,7 +133,7 @@ func (p *AudioTrackProxy) GetCblk(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _di, _err)
 				}
 			}
 		}
@@ -150,35 +151,25 @@ func (p *AudioTrackProxy) GetCblk(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SharedFileRegion
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -253,24 +244,11 @@ func (p *AudioTrackProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -342,9 +320,6 @@ func (p *AudioTrackProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -416,9 +391,6 @@ func (p *AudioTrackProxy) Flush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -490,9 +462,6 @@ func (p *AudioTrackProxy) Pause(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -568,24 +537,11 @@ func (p *AudioTrackProxy) AttachAuxEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -661,24 +617,11 @@ func (p *AudioTrackProxy) SetParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -758,24 +701,11 @@ func (p *AudioTrackProxy) SelectPresentation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -785,20 +715,22 @@ func (p *AudioTrackProxy) SelectPresentation(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioTrackProxy) GetTimestamp(
 	ctx context.Context,
-) (_result int32, _outTimestamp AudioTimestampInternal, _err error) {
+) (_published_result int32, _published_outTimestamp AudioTimestampInternal, _err error) {
+	var _result int32
+	var _outTimestamp AudioTimestampInternal
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp)
 	if _err != nil {
-		return _result, _outTimestamp, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _err)
+		return _published_result, _published_outTimestamp, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioTimestampInternal;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outTimestamp, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _err)
+		return _published_result, _published_outTimestamp, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outTimestamp, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _err)
+			return _published_result, _published_outTimestamp, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _err)
 		}
 	}
 	_data := parcel.New()
@@ -820,7 +752,7 @@ func (p *AudioTrackProxy) GetTimestamp(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outTimestamp, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _di, _err)
+					return _published_result, _published_outTimestamp, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _di, _err)
 				}
 			case 0:
 			}
@@ -839,43 +771,31 @@ func (p *AudioTrackProxy) GetTimestamp(
 		}()
 	}
 	if _err != nil {
-		return _result, _outTimestamp, _err
+		return _published_result, _published_outTimestamp, _err
 	}
 	if !_replyOwned {
-		return _result, _outTimestamp, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp)
+		return _published_result, _published_outTimestamp, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outTimestamp, _err
+		return _published_result, _published_outTimestamp, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		var _zero_outTimestamp AudioTimestampInternal
-		_outTimestamp = _zero_outTimestamp
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outTimestamp, _err
+		return _published_result, _published_outTimestamp, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outTimestamp, _err
+				return _published_result, _published_outTimestamp, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outTimestamp.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outTimestamp, _err
+					return _published_result, _published_outTimestamp, _err
 				}
 			}
 		}
@@ -886,11 +806,11 @@ func (p *AudioTrackProxy) GetTimestamp(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outTimestamp, _err
+						return _published_result, _published_outTimestamp, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outTimestamp.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outTimestamp, _err
+							return _published_result, _published_outTimestamp, _err
 						}
 					}
 				}
@@ -969,9 +889,6 @@ func (p *AudioTrackProxy) Signal(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1063,24 +980,11 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1091,20 +995,21 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 func (p *AudioTrackProxy) GetVolumeShaperState(
 	ctx context.Context,
 	id int32,
-) (_result VolumeShaperState, _err error) {
+) (_published_result VolumeShaperState, _err error) {
+	var _result VolumeShaperState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetVolumeShaperState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1127,7 +1032,7 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(id)
@@ -1147,35 +1052,25 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VolumeShaperState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1188,20 +1083,21 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioTrackProxy) GetDualMonoMode(
 	ctx context.Context,
-) (_result common.AudioDualMonoMode, _err error) {
+) (_published_result common.AudioDualMonoMode, _err error) {
+	var _result common.AudioDualMonoMode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetDualMonoMode)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1223,7 +1119,7 @@ func (p *AudioTrackProxy) GetDualMonoMode(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _di, _err)
 				}
 			}
 		}
@@ -1241,31 +1137,21 @@ func (p *AudioTrackProxy) GetDualMonoMode(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.AudioDualMonoMode
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = common.AudioDualMonoMode(_raw)
 	_decodeScope.Commit()
@@ -1344,9 +1230,6 @@ func (p *AudioTrackProxy) SetDualMonoMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1418,24 +1301,11 @@ func (p *AudioTrackProxy) GetAudioDescriptionMixLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1511,9 +1381,6 @@ func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1523,20 +1390,21 @@ func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioTrackProxy) GetPlaybackRateParameters(
 	ctx context.Context,
-) (_result common.AudioPlaybackRate, _err error) {
+) (_published_result common.AudioPlaybackRate, _err error) {
+	var _result common.AudioPlaybackRate
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetPlaybackRateParameters)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1558,7 +1426,7 @@ func (p *AudioTrackProxy) GetPlaybackRateParameters(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _di, _err)
 				}
 			}
 		}
@@ -1576,35 +1444,25 @@ func (p *AudioTrackProxy) GetPlaybackRateParameters(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.AudioPlaybackRate
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1689,9 +1547,6 @@ func (p *AudioTrackProxy) SetPlaybackRateParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1776,11 +1631,8 @@ func (s *AudioTrackStub) OnTransaction(
 
 	switch code {
 	case TransactionIAudioTrackGetCblk:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result SharedFileRegion
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCblk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1794,11 +1646,8 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioTrackStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1809,10 +1658,7 @@ func (s *AudioTrackStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioTrackStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1822,10 +1668,7 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackFlush:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1835,10 +1678,7 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackPause:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Pause(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1848,14 +1688,11 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackAttachAuxEffect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_effectId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AttachAuxEffect(ctx, _arg_effectId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1866,14 +1703,11 @@ func (s *AudioTrackStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioTrackSetParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyValuePairs, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetParameters(ctx, _arg_keyValuePairs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1884,8 +1718,6 @@ func (s *AudioTrackStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioTrackSelectPresentation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presentationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1895,7 +1727,6 @@ func (s *AudioTrackStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SelectPresentation(ctx, _arg_presentationId, _arg_programId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1906,12 +1737,9 @@ func (s *AudioTrackStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioTrackGetTimestamp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _arg_timestamp AudioTimestampInternal
 		var _err error
-		_decodeScope.Commit()
 		_result, _arg_timestamp, _err = s.Impl.GetTimestamp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1926,10 +1754,7 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioTrackSignal:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Signal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1978,14 +1803,11 @@ func (s *AudioTrackStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioTrackGetVolumeShaperState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result VolumeShaperState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVolumeShaperState(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1999,11 +1821,8 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioTrackGetDualMonoMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result common.AudioDualMonoMode
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDualMonoMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2031,11 +1850,8 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackGetAudioDescriptionMixLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioDescriptionMixLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2046,13 +1862,10 @@ func (s *AudioTrackStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIAudioTrackSetAudioDescriptionMixLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_leveldB, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAudioDescriptionMixLevel(ctx, _arg_leveldB)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2062,11 +1875,8 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackGetPlaybackRateParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result common.AudioPlaybackRate
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPlaybackRateParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -146,10 +146,7 @@ func (s *TextToSpeechSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionITextToSpeechSessionDisconnect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Disconnect(ctx)
 		return nil, _err
 	default:

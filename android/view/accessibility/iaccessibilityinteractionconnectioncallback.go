@@ -659,8 +659,6 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		_err = s.Impl.SetPrefetchAccessibilityNodeInfoResult(ctx, _arg_infos, _arg_interactionId)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_succeeded, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -669,12 +667,9 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPerformAccessibilityActionResult(ctx, _arg_succeeded, _arg_interactionId)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -683,12 +678,9 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendTakeScreenshotOfWindowError(ctx, _arg_errorCode, _arg_interactionId)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -697,7 +689,6 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendAttachOverlayResult(ctx, _arg_result, _arg_interactionId)
 		return nil, _err
 	default:

@@ -289,13 +289,10 @@ func (s *TranslationDirectManagerStub) OnTransaction(
 		_err = s.Impl.OnTranslationRequest(ctx, _arg_request, _arg_sessionId, _arg_transport, _arg_callback)
 		return nil, _err
 	case TransactionITranslationDirectManagerOnFinishTranslationSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFinishTranslationSession(ctx, _arg_sessionId)
 		return nil, _err
 	default:

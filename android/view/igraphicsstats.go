@@ -42,25 +42,27 @@ var _ IGraphicsStats = (*GraphicsStatsProxy)(nil)
 
 // RequestBufferForProcess invokes requestBufferForProcess on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *GraphicsStatsProxy) RequestBufferForProcess(
 	ctx context.Context,
 	packageName string,
 	callback IGraphicsStatsCallback,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/view/IGraphicsStatsCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _err)
 		}
 	}
 	_data := parcel.New()
@@ -80,20 +82,20 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -111,10 +113,10 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -126,23 +128,14 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 

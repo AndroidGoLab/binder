@@ -241,10 +241,7 @@ func (s *DomainSelectorStub) OnTransaction(
 		_err = s.Impl.ReselectDomain(ctx, _arg_attr)
 		return nil, _err
 	case TransactionIDomainSelectorFinishSelection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FinishSelection(ctx)
 		return nil, _err
 	default:

@@ -87,20 +87,21 @@ var _ IOverlayManager = (*OverlayManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) GetAllOverlays(
 	ctx context.Context,
-) (_result map[string][]OverlayInfo, _err error) {
+) (_published_result map[string][]OverlayInfo, _err error) {
+	var _result map[string][]OverlayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -124,7 +125,7 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -144,32 +145,22 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[string][]OverlayInfo
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string][]OverlayInfo, _mapCount)
@@ -178,13 +169,13 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				var _mv []OverlayInfo
 				{
 					_arrCount, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					if _arrCount >= 0 {
 						_mv = make([]OverlayInfo, _arrCount)
@@ -192,11 +183,11 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 							{
 								_present, _err := _reply.ReadInt32()
 								if _err != nil {
-									return _result, _err
+									return _published_result, _err
 								}
 								if _present != 0 {
 									if _err = _mv[_ai].UnmarshalParcel(_reply); _err != nil {
-										return _result, _err
+										return _published_result, _err
 									}
 								}
 							}
@@ -206,7 +197,7 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -231,20 +222,21 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	ctx context.Context,
 	targetPackageName string,
-) (_result []OverlayInfo, _err error) {
+) (_published_result []OverlayInfo, _err error) {
+	var _result []OverlayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -269,7 +261,7 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(targetPackageName)
@@ -291,34 +283,24 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []OverlayInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -327,11 +309,11 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -348,20 +330,21 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 func (p *OverlayManagerProxy) GetOverlayInfo(
 	ctx context.Context,
 	packageName string,
-) (_result OverlayInfo, _err error) {
+) (_published_result OverlayInfo, _err error) {
+	var _result OverlayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -386,7 +369,7 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -408,35 +391,25 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OverlayInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -450,20 +423,21 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	ctx context.Context,
 	packageName OverlayIdentifier,
-) (_result OverlayInfo, _err error) {
+) (_published_result OverlayInfo, _err error) {
+	var _result OverlayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/om/OverlayIdentifier;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -483,7 +457,7 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := packageName.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -491,12 +465,12 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := packageName.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
@@ -516,35 +490,25 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OverlayInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -631,24 +595,11 @@ func (p *OverlayManagerProxy) SetEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -732,24 +683,11 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -829,24 +767,11 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -930,24 +855,11 @@ func (p *OverlayManagerProxy) SetPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1027,24 +939,11 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1124,24 +1023,11 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1151,20 +1037,21 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1186,7 +1073,7 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _di, _err)
 				}
 			}
 		}
@@ -1204,34 +1091,22 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1239,11 +1114,10 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1323,9 +1197,6 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1407,9 +1278,6 @@ func (p *OverlayManagerProxy) Commit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1481,24 +1349,11 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1570,24 +1425,11 @@ func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1666,14 +1508,11 @@ func (s *OverlayManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIOverlayManagerGetAllOverlays:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result map[string][]OverlayInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllOverlays(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1702,8 +1541,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerGetOverlayInfosForTarget:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1712,7 +1549,6 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []OverlayInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlayInfosForTarget(ctx, _arg_targetPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1733,8 +1569,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerGetOverlayInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1743,7 +1577,6 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result OverlayInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlayInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1790,8 +1623,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerSetEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1804,7 +1635,6 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetEnabled(ctx, _arg_packageName, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1815,8 +1645,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetEnabledExclusive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1829,7 +1657,6 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetEnabledExclusive(ctx, _arg_packageName, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1840,8 +1667,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetEnabledExclusiveInCategory:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1850,7 +1675,6 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetEnabledExclusiveInCategory(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1861,8 +1685,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1875,7 +1697,6 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetPriority(ctx, _arg_packageName, _arg_newParentPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1886,8 +1707,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetHighestPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1896,7 +1715,6 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetHighestPriority(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1907,8 +1725,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetLowestPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1917,7 +1733,6 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetLowestPriority(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1928,11 +1743,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerGetDefaultOverlayPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultOverlayPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1950,8 +1762,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerInvalidateCachesForOverlay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1959,7 +1769,6 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.InvalidateCachesForOverlay(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1994,11 +1803,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOverlayManagerGetPartitionOrder:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPartitionOrder(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2009,11 +1815,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerIsDefaultPartitionOrder:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDefaultPartitionOrder(ctx)
 		_reply := parcel.New()
 		if _err != nil {

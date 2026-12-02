@@ -121,9 +121,6 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -203,9 +200,6 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnFailure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -283,8 +277,6 @@ func (s *ProcessingUpdateStatusCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProcessingUpdateStatusCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -293,7 +285,6 @@ func (s *ProcessingUpdateStatusCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_errorCode, _arg_errorMessage)
 		_reply := parcel.New()
 		if _err != nil {

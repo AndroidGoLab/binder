@@ -59,20 +59,21 @@ var _ ISoundTriggerMiddlewareService = (*SoundTriggerMiddlewareServiceProxy)(nil
 func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	ctx context.Context,
 	identity permission.Identity,
-) (_result []SoundTriggerModuleDescriptor, _err error) {
+) (_published_result []SoundTriggerModuleDescriptor, _err error) {
+	var _result []SoundTriggerModuleDescriptor
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsOriginator)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/permission/Identity;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
 		}
 	}
 	_data := parcel.New()
@@ -91,19 +92,19 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identity.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := identity.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -121,34 +122,24 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SoundTriggerModuleDescriptor
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -157,11 +148,11 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -179,20 +170,21 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	ctx context.Context,
 	middlemanIdentity permission.Identity,
 	originatorIdentity permission.Identity,
-) (_result []SoundTriggerModuleDescriptor, _err error) {
+) (_published_result []SoundTriggerModuleDescriptor, _err error) {
+	var _result []SoundTriggerModuleDescriptor
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/permission/Identity;", "Landroid/media/permission/Identity;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
 		}
 	}
 	_data := parcel.New()
@@ -211,28 +203,28 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := middlemanIdentity.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := middlemanIdentity.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -250,34 +242,24 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SoundTriggerModuleDescriptor
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -286,11 +268,11 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -309,19 +291,20 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	handle int32,
 	identity permission.Identity,
 	callback ISoundTriggerCallback,
-) (_result ISoundTriggerModule, _err error) {
+) (_published_result ISoundTriggerModule, _err error) {
+	var _result ISoundTriggerModule
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsOriginator)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/permission/Identity;", "Landroid/media/soundtrigger_middleware/ISoundTriggerCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
 		}
 	}
 	_data := parcel.New()
@@ -342,28 +325,28 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 		_data.WriteInt32(handle)
 		_data.WriteInt32(1)
 		if _err := identity.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(handle)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := identity.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -381,10 +364,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -396,24 +379,14 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISoundTriggerModule
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSoundTriggerModuleProxy(_binder)
@@ -433,19 +406,20 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	originatorIdentity permission.Identity,
 	callback ISoundTriggerCallback,
 	isTrusted bool,
-) (_result ISoundTriggerModule, _err error) {
+) (_published_result ISoundTriggerModule, _err error) {
+	var _result ISoundTriggerModule
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsMiddleman)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/permission/Identity;", "Landroid/media/permission/Identity;", "Landroid/media/soundtrigger_middleware/ISoundTriggerCallback;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
 		}
 	}
 	_data := parcel.New()
@@ -466,14 +440,14 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 		_data.WriteInt32(handle)
 		_data.WriteInt32(1)
 		if _err := middlemanIdentity.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(isTrusted)
 	} else {
@@ -481,23 +455,23 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(handle)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := middlemanIdentity.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 4:
 				_data.WriteBool(isTrusted)
@@ -517,10 +491,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -532,24 +506,14 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISoundTriggerModule
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSoundTriggerModuleProxy(_binder)
@@ -642,9 +606,6 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }

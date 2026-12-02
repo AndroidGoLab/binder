@@ -150,13 +150,10 @@ func (s *ProxyPortListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIProxyPortListenerSetProxyPort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_port, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetProxyPort(ctx, _arg_port)
 		return nil, _err
 	default:

@@ -123,24 +123,11 @@ func (p *FusedGeofenceHardwareProxy) IsSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -236,9 +223,6 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -328,9 +312,6 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -406,9 +387,6 @@ func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -488,9 +466,6 @@ func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -586,9 +561,6 @@ func (p *FusedGeofenceHardwareProxy) ModifyGeofenceOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -649,11 +621,8 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 
 	switch code {
 	case TransactionIFusedGeofenceHardwareIsSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -703,8 +672,6 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFusedGeofenceHardwareRemoveGeofences:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_geofenceIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -725,7 +692,6 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveGeofences(ctx, _arg_geofenceIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -735,13 +701,10 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFusedGeofenceHardwarePauseMonitoringGeofence:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PauseMonitoringGeofence(ctx, _arg_geofenceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -751,8 +714,6 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFusedGeofenceHardwareResumeMonitoringGeofence:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -761,7 +722,6 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResumeMonitoringGeofence(ctx, _arg_geofenceId, _arg_monitorTransitions)
 		_reply := parcel.New()
 		if _err != nil {
@@ -771,8 +731,6 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFusedGeofenceHardwareModifyGeofenceOptions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -797,7 +755,6 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ModifyGeofenceOptions(ctx, _arg_geofenceId, _arg_lastTransition, _arg_monitorTransitions, _arg_notificationResponsiveness, _arg_unknownTimer, _arg_sourcesToUse)
 		_reply := parcel.New()
 		if _err != nil {

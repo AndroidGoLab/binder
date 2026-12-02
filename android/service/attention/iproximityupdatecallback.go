@@ -150,13 +150,10 @@ func (s *ProximityUpdateCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIProximityUpdateCallbackOnProximityUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_distance, _err := _data.ReadFloat64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProximityUpdate(ctx, _arg_distance)
 		return nil, _err
 	default:

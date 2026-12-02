@@ -58,20 +58,21 @@ func (p *FactoryProxy) QueryEffects(
 	type_ *common.AudioUuid,
 	implementation *common.AudioUuid,
 	proxy *common.AudioUuid,
-) (_result []Descriptor, _err error) {
+) (_published_result []Descriptor, _err error) {
+	var _result []Descriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFactory, MethodIFactoryQueryEffects, binder.MethodMetadata{Code: TransactionIFactoryQueryEffects, Signature: []string{"Landroid/media/audio/common/AudioUuid;", "Landroid/media/audio/common/AudioUuid;", "Landroid/media/audio/common/AudioUuid;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audio/common/AudioUuid;", "Landroid/media/audio/common/AudioUuid;", "Landroid/media/audio/common/AudioUuid;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _err)
 		}
 	}
 	_data := parcel.New()
@@ -91,7 +92,7 @@ func (p *FactoryProxy) QueryEffects(
 		if type_ != nil {
 			_data.WriteInt32(1)
 			if _err := (*type_).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -99,7 +100,7 @@ func (p *FactoryProxy) QueryEffects(
 		if implementation != nil {
 			_data.WriteInt32(1)
 			if _err := (*implementation).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -107,7 +108,7 @@ func (p *FactoryProxy) QueryEffects(
 		if proxy != nil {
 			_data.WriteInt32(1)
 			if _err := (*proxy).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -117,13 +118,13 @@ func (p *FactoryProxy) QueryEffects(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _di, _err)
 				}
 			case 0:
 				if type_ != nil {
 					_data.WriteInt32(1)
 					if _err := (*type_).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -132,7 +133,7 @@ func (p *FactoryProxy) QueryEffects(
 				if implementation != nil {
 					_data.WriteInt32(1)
 					if _err := (*implementation).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -141,7 +142,7 @@ func (p *FactoryProxy) QueryEffects(
 				if proxy != nil {
 					_data.WriteInt32(1)
 					if _err := (*proxy).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -162,34 +163,24 @@ func (p *FactoryProxy) QueryEffects(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFactory+"."+MethodIFactoryQueryEffects)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFactory+"."+MethodIFactoryQueryEffects)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Descriptor
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -198,11 +189,11 @@ func (p *FactoryProxy) QueryEffects(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -219,20 +210,21 @@ func (p *FactoryProxy) QueryEffects(
 func (p *FactoryProxy) QueryProcessing(
 	ctx context.Context,
 	type_ *ProcessingType,
-) (_result []Processing, _err error) {
+) (_published_result []Processing, _err error) {
+	var _result []Processing
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFactory, MethodIFactoryQueryProcessing, binder.MethodMetadata{Code: TransactionIFactoryQueryProcessing, Signature: []string{"Landroid/hardware/audio/effect/Processing$Type;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/effect/Processing$Type;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _err)
 		}
 	}
 	_data := parcel.New()
@@ -252,7 +244,7 @@ func (p *FactoryProxy) QueryProcessing(
 		if type_ != nil {
 			_data.WriteInt32(1)
 			if _err := (*type_).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -262,13 +254,13 @@ func (p *FactoryProxy) QueryProcessing(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _di, _err)
 				}
 			case 0:
 				if type_ != nil {
 					_data.WriteInt32(1)
 					if _err := (*type_).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -289,34 +281,24 @@ func (p *FactoryProxy) QueryProcessing(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFactory+"."+MethodIFactoryQueryProcessing)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFactory+"."+MethodIFactoryQueryProcessing)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Processing
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -325,11 +307,11 @@ func (p *FactoryProxy) QueryProcessing(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -346,19 +328,20 @@ func (p *FactoryProxy) QueryProcessing(
 func (p *FactoryProxy) CreateEffect(
 	ctx context.Context,
 	implUuid common.AudioUuid,
-) (_result IEffect, _err error) {
+) (_published_result IEffect, _err error) {
+	var _result IEffect
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFactory, MethodIFactoryCreateEffect, binder.MethodMetadata{Code: TransactionIFactoryCreateEffect, Signature: []string{"Landroid/media/audio/common/AudioUuid;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audio/common/AudioUuid;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _err)
 		}
 	}
 	_data := parcel.New()
@@ -378,19 +361,19 @@ func (p *FactoryProxy) CreateEffect(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := implUuid.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := implUuid.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -408,10 +391,10 @@ func (p *FactoryProxy) CreateEffect(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFactory+"."+MethodIFactoryCreateEffect)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFactory+"."+MethodIFactoryCreateEffect)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -423,24 +406,14 @@ func (p *FactoryProxy) CreateEffect(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IEffect
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewEffectProxy(_binder)
@@ -533,9 +506,6 @@ func (p *FactoryProxy) DestroyEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }

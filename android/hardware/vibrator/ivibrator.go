@@ -190,24 +190,11 @@ func (p *VibratorProxy) GetCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -279,9 +266,6 @@ func (p *VibratorProxy) Off(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -373,9 +357,6 @@ func (p *VibratorProxy) On(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -471,24 +452,11 @@ func (p *VibratorProxy) Perform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -498,20 +466,21 @@ func (p *VibratorProxy) Perform(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetSupportedEffects(
 	ctx context.Context,
-) (_result []Effect, _err error) {
+) (_published_result []Effect, _err error) {
+	var _result []Effect
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedEffects, binder.MethodMetadata{Code: TransactionIVibratorGetSupportedEffects, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects, _err)
 		}
 	}
 	_data := parcel.New()
@@ -533,7 +502,7 @@ func (p *VibratorProxy) GetSupportedEffects(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects, _di, _err)
 				}
 			}
 		}
@@ -551,34 +520,24 @@ func (p *VibratorProxy) GetSupportedEffects(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetSupportedEffects)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Effect
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -586,7 +545,7 @@ func (p *VibratorProxy) GetSupportedEffects(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = Effect(_raw)
 		}
@@ -667,9 +626,6 @@ func (p *VibratorProxy) SetAmplitude(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -745,9 +701,6 @@ func (p *VibratorProxy) SetExternalControl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -819,24 +772,11 @@ func (p *VibratorProxy) GetCompositionDelayMax(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -908,24 +848,11 @@ func (p *VibratorProxy) GetCompositionSizeMax(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -935,20 +862,21 @@ func (p *VibratorProxy) GetCompositionSizeMax(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetSupportedPrimitives(
 	ctx context.Context,
-) (_result []CompositePrimitive, _err error) {
+) (_published_result []CompositePrimitive, _err error) {
+	var _result []CompositePrimitive
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedPrimitives, binder.MethodMetadata{Code: TransactionIVibratorGetSupportedPrimitives, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives, _err)
 		}
 	}
 	_data := parcel.New()
@@ -970,7 +898,7 @@ func (p *VibratorProxy) GetSupportedPrimitives(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives, _di, _err)
 				}
 			}
 		}
@@ -988,34 +916,24 @@ func (p *VibratorProxy) GetSupportedPrimitives(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetSupportedPrimitives)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CompositePrimitive
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1023,7 +941,7 @@ func (p *VibratorProxy) GetSupportedPrimitives(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = CompositePrimitive(_raw)
 		}
@@ -1104,24 +1022,11 @@ func (p *VibratorProxy) GetPrimitiveDuration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1229,9 +1134,6 @@ func (p *VibratorProxy) Compose(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1241,20 +1143,21 @@ func (p *VibratorProxy) Compose(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 	ctx context.Context,
-) (_result []Effect, _err error) {
+) (_published_result []Effect, _err error) {
+	var _result []Effect
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedAlwaysOnEffects, binder.MethodMetadata{Code: TransactionIVibratorGetSupportedAlwaysOnEffects, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1276,7 +1179,7 @@ func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects, _di, _err)
 				}
 			}
 		}
@@ -1294,34 +1197,24 @@ func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetSupportedAlwaysOnEffects)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Effect
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1329,7 +1222,7 @@ func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = Effect(_raw)
 		}
@@ -1418,9 +1311,6 @@ func (p *VibratorProxy) AlwaysOnEnable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1496,9 +1386,6 @@ func (p *VibratorProxy) AlwaysOnDisable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1570,24 +1457,11 @@ func (p *VibratorProxy) GetResonantFrequency(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1659,24 +1533,11 @@ func (p *VibratorProxy) GetQFactor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1748,24 +1609,11 @@ func (p *VibratorProxy) GetFrequencyResolution(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1837,24 +1685,11 @@ func (p *VibratorProxy) GetFrequencyMinimum(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1864,20 +1699,21 @@ func (p *VibratorProxy) GetFrequencyMinimum(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 	ctx context.Context,
-) (_result []float32, _err error) {
+) (_published_result []float32, _err error) {
+	var _result []float32
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetBandwidthAmplitudeMap, binder.MethodMetadata{Code: TransactionIVibratorGetBandwidthAmplitudeMap, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1899,7 +1735,7 @@ func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap, _di, _err)
 				}
 			}
 		}
@@ -1917,34 +1753,22 @@ func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetBandwidthAmplitudeMap)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []float32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1952,11 +1776,10 @@ func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2028,24 +1851,11 @@ func (p *VibratorProxy) GetPwlePrimitiveDurationMax(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2117,24 +1927,11 @@ func (p *VibratorProxy) GetPwleCompositionSizeMax(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2144,20 +1941,21 @@ func (p *VibratorProxy) GetPwleCompositionSizeMax(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetSupportedBraking(
 	ctx context.Context,
-) (_result []Braking, _err error) {
+) (_published_result []Braking, _err error) {
+	var _result []Braking
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedBraking, binder.MethodMetadata{Code: TransactionIVibratorGetSupportedBraking, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2179,7 +1977,7 @@ func (p *VibratorProxy) GetSupportedBraking(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking, _di, _err)
 				}
 			}
 		}
@@ -2197,34 +1995,24 @@ func (p *VibratorProxy) GetSupportedBraking(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibrator+"."+MethodIVibratorGetSupportedBraking)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Braking
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2232,7 +2020,7 @@ func (p *VibratorProxy) GetSupportedBraking(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = Braking(_raw)
 		}
@@ -2345,9 +2133,6 @@ func (p *VibratorProxy) ComposePwle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2444,11 +2229,8 @@ func (s *VibratorStub) OnTransaction(
 
 	switch code {
 	case TransactionIVibratorGetCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2459,10 +2241,7 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorOff:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Off(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2556,11 +2335,8 @@ func (s *VibratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorGetSupportedEffects:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Effect
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2576,13 +2352,10 @@ func (s *VibratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorSetAmplitude:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_amplitude, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAmplitude(ctx, _arg_amplitude)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2592,13 +2365,10 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorSetExternalControl:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetExternalControl(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2608,11 +2378,8 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorGetCompositionDelayMax:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCompositionDelayMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2623,11 +2390,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetCompositionSizeMax:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCompositionSizeMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2638,11 +2402,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetSupportedPrimitives:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CompositePrimitive
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedPrimitives(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2738,11 +2499,8 @@ func (s *VibratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorGetSupportedAlwaysOnEffects:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Effect
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedAlwaysOnEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2784,13 +2542,10 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorAlwaysOnDisable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AlwaysOnDisable(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2800,11 +2555,8 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorGetResonantFrequency:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetResonantFrequency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2815,11 +2567,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetQFactor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetQFactor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2830,11 +2579,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetFrequencyResolution:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFrequencyResolution(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2845,11 +2591,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetFrequencyMinimum:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFrequencyMinimum(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2860,11 +2603,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetBandwidthAmplitudeMap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBandwidthAmplitudeMap(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2880,11 +2620,8 @@ func (s *VibratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorGetPwlePrimitiveDurationMax:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPwlePrimitiveDurationMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2895,11 +2632,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetPwleCompositionSizeMax:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPwleCompositionSizeMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2910,11 +2644,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetSupportedBraking:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Braking
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedBraking(ctx)
 		_reply := parcel.New()
 		if _err != nil {

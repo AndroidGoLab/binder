@@ -60,23 +60,24 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 	disableIpv6ProvisioningDelay bool,
 	addrs []LinkAddress,
 	iface string,
-) (_result *TestNetworkInterface, _err error) {
+) (_published_result *TestNetworkInterface, _err error) {
+	var _result *TestNetworkInterface
 	if len(addrs) != 0 {
-		return _result, fmt.Errorf("android.net.LinkAddress addrs: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.LinkAddress addrs: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z", "Z", "Z", "[Landroid/net/LinkAddress;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -108,7 +109,7 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(isTun)
@@ -142,35 +143,25 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *TestNetworkInterface
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.TestNetworkInterface _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.TestNetworkInterface _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -256,9 +247,6 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -379,9 +367,6 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -457,9 +442,6 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -661,13 +643,10 @@ func (s *TestNetworkManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITestNetworkManagerTeardownTestNetwork:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TeardownTestNetwork(ctx, _arg_netId)
 		_reply := parcel.New()
 		if _err != nil {

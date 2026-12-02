@@ -629,18 +629,13 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnChipReconfigureFailure(ctx, _arg_status)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnChipReconfigured:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modeId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnChipReconfigured(ctx, _arg_modeId)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnDebugErrorAlert:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -653,7 +648,6 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 			}
 			_arg_debugData = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDebugErrorAlert(ctx, _arg_errorCode, _arg_debugData)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnDebugRingBufferDataAvailable:

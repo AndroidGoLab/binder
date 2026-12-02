@@ -150,13 +150,10 @@ func (s *SatelliteSupportedStateCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_supported, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSatelliteSupportedStateChanged(ctx, _arg_supported)
 		return nil, _err
 	default:

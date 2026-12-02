@@ -69,20 +69,21 @@ var _ IVibratorManagerService = (*VibratorManagerServiceProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -104,7 +105,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _di, _err)
 				}
 			}
 		}
@@ -122,34 +123,22 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -157,11 +146,10 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -172,20 +160,21 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 	ctx context.Context,
 	vibratorId int32,
-) (_result VibratorInfo, _err error) {
+) (_published_result VibratorInfo, _err error) {
+	var _result VibratorInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -208,7 +197,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(vibratorId)
@@ -228,35 +217,25 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VibratorInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -335,24 +314,11 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -444,24 +410,11 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -553,24 +506,11 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -674,24 +614,11 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -815,9 +742,6 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -909,9 +833,6 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1066,11 +987,8 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIVibratorManagerServiceGetVibratorIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVibratorIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1088,14 +1006,11 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorManagerServiceGetVibratorInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_vibratorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result VibratorInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVibratorInfo(ctx, _arg_vibratorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1109,14 +1024,11 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorManagerServiceIsVibrating:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_vibratorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsVibrating(ctx, _arg_vibratorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1329,8 +1241,6 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerServiceCancelVibrate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_usageFilter, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1343,7 +1253,6 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelVibrate(ctx, _arg_usageFilter, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1365,8 +1274,6 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerServicePerformHapticFeedback:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1395,7 +1302,6 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PerformHapticFeedback(ctx, _arg_uid, _arg_deviceId, _arg_opPkg, _arg_constant, _arg_always, _arg_reason, _arg_fromIme)
 		return nil, _err
 	default:

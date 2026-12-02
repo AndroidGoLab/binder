@@ -64,20 +64,21 @@ var _ ISearchManager = (*SearchManagerProxy)(nil)
 func (p *SearchManagerProxy) GetSearchableInfo(
 	ctx context.Context,
 	launchActivity content.ComponentName,
-) (_result SearchableInfo, _err error) {
+) (_published_result SearchableInfo, _err error) {
+	var _result SearchableInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetSearchableInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -96,19 +97,19 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := launchActivity.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := launchActivity.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -126,35 +127,25 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SearchableInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -167,20 +158,21 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	ctx context.Context,
-) (_result []SearchableInfo, _err error) {
+) (_published_result []SearchableInfo, _err error) {
+	var _result []SearchableInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetSearchablesInGlobalSearch)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
 		}
 	}
 	_data := parcel.New()
@@ -202,7 +194,7 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _di, _err)
 				}
 			}
 		}
@@ -220,34 +212,24 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SearchableInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -256,11 +238,11 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -276,19 +258,20 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	ctx context.Context,
-) (_result []types.ResolveInfo, _err error) {
+) (_published_result []types.ResolveInfo, _err error) {
+	var _result []types.ResolveInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -311,7 +294,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _di, _err)
 				}
 			}
 		}
@@ -329,10 +312,10 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -344,27 +327,17 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.ResolveInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -373,11 +346,11 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -393,20 +366,21 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivity)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
 		}
 	}
 	_data := parcel.New()
@@ -428,7 +402,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _di, _err)
 				}
 			}
 		}
@@ -446,35 +420,25 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -487,20 +451,21 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetWebSearchActivity(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetWebSearchActivity)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
 		}
 	}
 	_data := parcel.New()
@@ -522,7 +487,7 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _di, _err)
 				}
 			}
 		}
@@ -540,35 +505,25 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -665,9 +620,6 @@ func (p *SearchManagerProxy) LaunchAssist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -758,11 +710,8 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetSearchablesInGlobalSearch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SearchableInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSearchablesInGlobalSearch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -783,11 +732,8 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetGlobalSearchActivities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []types.ResolveInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGlobalSearchActivities(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -820,11 +766,8 @@ func (s *SearchManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISearchManagerGetGlobalSearchActivity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGlobalSearchActivity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -838,11 +781,8 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetWebSearchActivity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWebSearchActivity(ctx)
 		_reply := parcel.New()
 		if _err != nil {

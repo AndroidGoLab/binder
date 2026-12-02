@@ -192,9 +192,6 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -282,9 +279,6 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -294,20 +288,21 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 	ctx context.Context,
-) (_result CaptureStageImpl, _err error) {
+) (_published_result CaptureStageImpl, _err error) {
+	var _result CaptureStageImpl
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -329,7 +324,7 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _di, _err)
 				}
 			}
 		}
@@ -347,35 +342,25 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CaptureStageImpl
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -388,20 +373,21 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 	ctx context.Context,
-) (_result CaptureStageImpl, _err error) {
+) (_published_result CaptureStageImpl, _err error) {
+	var _result CaptureStageImpl
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -423,7 +409,7 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _di, _err)
 				}
 			}
 		}
@@ -441,35 +427,25 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CaptureStageImpl
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -482,20 +458,21 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 	ctx context.Context,
-) (_result CaptureStageImpl, _err error) {
+) (_published_result CaptureStageImpl, _err error) {
+	var _result CaptureStageImpl
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -517,7 +494,7 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _di, _err)
 				}
 			}
 		}
@@ -535,35 +512,25 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CaptureStageImpl
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -638,24 +605,11 @@ func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -741,24 +695,11 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -844,9 +785,6 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -856,19 +794,20 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 	ctx context.Context,
-) (_result ICaptureProcessorImpl, _err error) {
+) (_published_result ICaptureProcessorImpl, _err error) {
+	var _result ICaptureProcessorImpl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -891,7 +830,7 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _di, _err)
 				}
 			}
 		}
@@ -909,10 +848,10 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -924,24 +863,14 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ICaptureProcessorImpl
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewCaptureProcessorImplProxy(_binder)
@@ -956,20 +885,21 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 	ctx context.Context,
-) (_result []CaptureStageImpl, _err error) {
+) (_published_result []CaptureStageImpl, _err error) {
+	var _result []CaptureStageImpl
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -991,7 +921,7 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _di, _err)
 				}
 			}
 		}
@@ -1009,34 +939,24 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CaptureStageImpl
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1045,11 +965,11 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1127,24 +1047,11 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1154,20 +1061,21 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 	ctx context.Context,
-) (_result []SizeList, _err error) {
+) (_published_result []SizeList, _err error) {
+	var _result []SizeList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1189,7 +1097,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _di, _err)
 				}
 			}
 		}
@@ -1207,34 +1115,24 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SizeList
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1243,11 +1141,11 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1264,20 +1162,21 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	ctx context.Context,
 	captureSize Size,
-) (_result []SizeList, _err error) {
+) (_published_result []SizeList, _err error) {
+	var _result []SizeList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/Size;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1296,19 +1195,19 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1326,34 +1225,24 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SizeList
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1362,11 +1251,11 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1383,20 +1272,21 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	ctx context.Context,
 	outputSize Size,
-) (_result LatencyRange, _err error) {
+) (_published_result LatencyRange, _err error) {
+	var _result LatencyRange
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/Size;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1415,19 +1305,19 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1445,35 +1335,25 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LatencyRange
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1486,20 +1366,21 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	ctx context.Context,
-) (_result impl.CameraMetadataNative, _err error) {
+) (_published_result impl.CameraMetadataNative, _err error) {
+	var _result impl.CameraMetadataNative
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1521,7 +1402,7 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _di, _err)
 				}
 			}
 		}
@@ -1539,35 +1420,25 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result impl.CameraMetadataNative
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1580,20 +1451,21 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 	ctx context.Context,
-) (_result impl.CameraMetadataNative, _err error) {
+) (_published_result impl.CameraMetadataNative, _err error) {
+	var _result impl.CameraMetadataNative
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1615,7 +1487,7 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _di, _err)
 				}
 			}
 		}
@@ -1633,35 +1505,25 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result impl.CameraMetadataNative
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1736,24 +1598,11 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1763,20 +1612,21 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 	ctx context.Context,
-) (_result LatencyPair, _err error) {
+) (_published_result LatencyPair, _err error) {
+	var _result LatencyPair
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1798,7 +1648,7 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _di, _err)
 				}
 			}
 		}
@@ -1816,35 +1666,25 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LatencyPair
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1919,24 +1759,11 @@ func (p *ImageCaptureExtenderImplProxy) IsPostviewAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2071,8 +1898,6 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnDeInit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2082,7 +1907,6 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDeInit(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2104,11 +1928,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnPresetSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OnPresetSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2122,11 +1943,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnEnableSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OnEnableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2140,11 +1958,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnDisableSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OnDisableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2158,11 +1973,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetSessionType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2231,11 +2043,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetCaptureProcessor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ICaptureProcessorImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaptureProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2260,11 +2069,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetCaptureStages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CaptureStageImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaptureStages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2285,11 +2091,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetMaxCaptureStage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxCaptureStage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2300,11 +2103,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetSupportedResolutions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SizeList
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedResolutions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2392,11 +2192,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetAvailableCaptureRequestKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result impl.CameraMetadataNative
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableCaptureRequestKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2410,11 +2207,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetAvailableCaptureResultKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result impl.CameraMetadataNative
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableCaptureResultKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2428,11 +2222,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplIsCaptureProcessProgressAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCaptureProcessProgressAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2443,11 +2234,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetRealtimeCaptureLatency:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result LatencyPair
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRealtimeCaptureLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2461,11 +2249,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplIsPostviewAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPostviewAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {

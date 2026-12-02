@@ -123,20 +123,21 @@ var _ IPrintManager = (*PrintManagerProxy)(nil)
 func (p *PrintManagerProxy) GetPrintJobInfos(
 	ctx context.Context,
 	appId int32,
-) (_result []PrintJobInfo, _err error) {
+) (_published_result []PrintJobInfo, _err error) {
+	var _result []PrintJobInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -161,7 +162,7 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(appId)
@@ -183,34 +184,24 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []PrintJobInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -219,11 +210,11 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -241,20 +232,21 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 	ctx context.Context,
 	printJobId PrintJobId,
 	appId int32,
-) (_result PrintJobInfo, _err error) {
+) (_published_result PrintJobInfo, _err error) {
+	var _result PrintJobInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobId;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -274,7 +266,7 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(appId)
 		_data.WriteInt32(_identity.UserID)
@@ -283,12 +275,12 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(appId)
@@ -310,35 +302,25 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result PrintJobInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -356,19 +338,20 @@ func (p *PrintManagerProxy) Print(
 	attributes PrintAttributes,
 	packageName string,
 	appId int32,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerPrint)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/print/IPrintDocumentAdapter;", "Landroid/print/PrintAttributes;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -389,11 +372,11 @@ func (p *PrintManagerProxy) Print(
 	if _paramMap == nil {
 		_data.WriteString16(printJobName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(printAdapter), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(appId)
@@ -403,18 +386,18 @@ func (p *PrintManagerProxy) Print(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(printJobName)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(printAdapter), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteString16(packageName)
@@ -438,10 +421,10 @@ func (p *PrintManagerProxy) Print(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerPrint)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerPrint)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -453,28 +436,18 @@ func (p *PrintManagerProxy) Print(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -567,9 +540,6 @@ func (p *PrintManagerProxy) CancelPrintJob(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -659,9 +629,6 @@ func (p *PrintManagerProxy) RestartPrintJob(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -757,9 +724,6 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -851,9 +815,6 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -945,9 +906,6 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1039,9 +997,6 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1052,19 +1007,20 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 func (p *PrintManagerProxy) GetPrintServices(
 	ctx context.Context,
 	selectionFlags int32,
-) (_result []printservice.PrintServiceInfo, _err error) {
+) (_published_result []printservice.PrintServiceInfo, _err error) {
+	var _result []printservice.PrintServiceInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1090,7 +1046,7 @@ func (p *PrintManagerProxy) GetPrintServices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(selectionFlags)
@@ -1112,10 +1068,10 @@ func (p *PrintManagerProxy) GetPrintServices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1127,27 +1083,17 @@ func (p *PrintManagerProxy) GetPrintServices(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []printservice.PrintServiceInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1156,11 +1102,11 @@ func (p *PrintManagerProxy) GetPrintServices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1256,9 +1202,6 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1344,24 +1287,11 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1453,9 +1383,6 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1547,9 +1474,6 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1559,20 +1483,21 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	ctx context.Context,
-) (_result []recommendation.RecommendationInfo, _err error) {
+) (_published_result []recommendation.RecommendationInfo, _err error) {
+	var _result []recommendation.RecommendationInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1596,7 +1521,7 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1616,34 +1541,24 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []recommendation.RecommendationInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1652,11 +1567,11 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1754,9 +1669,6 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1872,9 +1784,6 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1966,9 +1875,6 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2068,9 +1974,6 @@ func (p *PrintManagerProxy) ValidatePrinters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2156,9 +2059,6 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2169,20 +2069,21 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	ctx context.Context,
 	printerId PrinterId,
-) (_result drawable.Icon, _err error) {
+) (_published_result drawable.Icon, _err error) {
+	var _result drawable.Icon
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrinterId;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2202,7 +2103,7 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -2210,12 +2111,12 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
@@ -2235,35 +2136,25 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result drawable.Icon
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2352,9 +2243,6 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2446,9 +2334,6 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2524,24 +2409,11 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2621,9 +2493,6 @@ func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2722,8 +2591,6 @@ func (s *PrintManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPrintManagerGetPrintJobInfos:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2732,7 +2599,6 @@ func (s *PrintManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []PrintJobInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrintJobInfos(ctx, _arg_appId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3072,8 +2938,6 @@ func (s *PrintManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPrintManagerGetPrintServices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_selectionFlags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3082,7 +2946,6 @@ func (s *PrintManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []printservice.PrintServiceInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrintServices(ctx, _arg_selectionFlags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3252,14 +3115,11 @@ func (s *PrintManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPrintManagerGetPrintServiceRecommendations:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []recommendation.RecommendationInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrintServiceRecommendations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3589,14 +3449,11 @@ func (s *PrintManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPrintManagerGetBindInstantServiceAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBindInstantServiceAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3607,8 +3464,6 @@ func (s *PrintManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPrintManagerSetBindInstantServiceAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -3616,7 +3471,6 @@ func (s *PrintManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBindInstantServiceAllowed(ctx, _arg_allowed)
 		_reply := parcel.New()
 		if _err != nil {

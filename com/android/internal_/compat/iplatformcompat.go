@@ -185,9 +185,6 @@ func (p *PlatformCompatProxy) ReportChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -271,9 +268,6 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -353,9 +347,6 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -441,24 +432,11 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -542,24 +520,11 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -639,24 +604,11 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -742,9 +694,6 @@ func (p *PlatformCompatProxy) SetOverrides(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -826,9 +775,6 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -914,9 +860,6 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1002,9 +945,6 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1084,24 +1024,11 @@ func (p *PlatformCompatProxy) ClearOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1181,24 +1108,11 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1280,9 +1194,6 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1368,9 +1279,6 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1450,24 +1358,11 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1547,24 +1442,11 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1640,9 +1522,6 @@ func (p *PlatformCompatProxy) ClearOverrides(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1718,9 +1597,6 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1731,20 +1607,21 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 func (p *PlatformCompatProxy) GetAppConfig(
 	ctx context.Context,
 	appInfo pm.ApplicationInfo,
-) (_result CompatibilityChangeConfig, _err error) {
+) (_published_result CompatibilityChangeConfig, _err error) {
+	var _result CompatibilityChangeConfig
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/ApplicationInfo;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1763,19 +1640,19 @@ func (p *PlatformCompatProxy) GetAppConfig(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1793,35 +1670,25 @@ func (p *PlatformCompatProxy) GetAppConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CompatibilityChangeConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1834,20 +1701,21 @@ func (p *PlatformCompatProxy) GetAppConfig(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlatformCompatProxy) ListAllChanges(
 	ctx context.Context,
-) (_result []CompatibilityChangeInfo, _err error) {
+) (_published_result []CompatibilityChangeInfo, _err error) {
+	var _result []CompatibilityChangeInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1869,7 +1737,7 @@ func (p *PlatformCompatProxy) ListAllChanges(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _di, _err)
 				}
 			}
 		}
@@ -1887,34 +1755,24 @@ func (p *PlatformCompatProxy) ListAllChanges(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CompatibilityChangeInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1923,11 +1781,11 @@ func (p *PlatformCompatProxy) ListAllChanges(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1943,20 +1801,21 @@ func (p *PlatformCompatProxy) ListAllChanges(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlatformCompatProxy) ListUIChanges(
 	ctx context.Context,
-) (_result []CompatibilityChangeInfo, _err error) {
+) (_published_result []CompatibilityChangeInfo, _err error) {
+	var _result []CompatibilityChangeInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1978,7 +1837,7 @@ func (p *PlatformCompatProxy) ListUIChanges(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _di, _err)
 				}
 			}
 		}
@@ -1996,34 +1855,24 @@ func (p *PlatformCompatProxy) ListUIChanges(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CompatibilityChangeInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2032,11 +1881,11 @@ func (p *PlatformCompatProxy) ListUIChanges(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2052,19 +1901,20 @@ func (p *PlatformCompatProxy) ListUIChanges(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlatformCompatProxy) GetOverrideValidator(
 	ctx context.Context,
-) (_result IOverrideValidator, _err error) {
+) (_published_result IOverrideValidator, _err error) {
+	var _result IOverrideValidator
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2087,7 +1937,7 @@ func (p *PlatformCompatProxy) GetOverrideValidator(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _di, _err)
 				}
 			}
 		}
@@ -2105,10 +1955,10 @@ func (p *PlatformCompatProxy) GetOverrideValidator(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2120,24 +1970,14 @@ func (p *PlatformCompatProxy) GetOverrideValidator(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IOverrideValidator
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewOverrideValidatorProxy(_binder)
@@ -2263,8 +2103,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPlatformCompatReportChangeByPackageName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2276,7 +2114,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportChangeByPackageName(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2286,8 +2123,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPlatformCompatReportChangeByUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2296,7 +2131,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportChangeByUid(ctx, _arg_changeId, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2336,8 +2170,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPlatformCompatIsChangeEnabledByPackageName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2350,7 +2182,6 @@ func (s *PlatformCompatStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsChangeEnabledByPackageName(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2361,8 +2192,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPlatformCompatIsChangeEnabledByUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2372,7 +2201,6 @@ func (s *PlatformCompatStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsChangeEnabledByUid(ctx, _arg_changeId, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2492,8 +2320,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPlatformCompatClearOverride:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2503,7 +2329,6 @@ func (s *PlatformCompatStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ClearOverride(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2514,8 +2339,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPlatformCompatClearOverrideForTest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2525,7 +2348,6 @@ func (s *PlatformCompatStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ClearOverrideForTest(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2589,8 +2411,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPlatformCompatEnableTargetSdkChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2600,7 +2420,6 @@ func (s *PlatformCompatStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableTargetSdkChanges(ctx, _arg_packageName, _arg_targetSdkVersion)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2611,8 +2430,6 @@ func (s *PlatformCompatStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPlatformCompatDisableTargetSdkChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2622,7 +2439,6 @@ func (s *PlatformCompatStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DisableTargetSdkChanges(ctx, _arg_packageName, _arg_targetSdkVersion)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2633,13 +2449,10 @@ func (s *PlatformCompatStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPlatformCompatClearOverrides:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearOverrides(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2649,13 +2462,10 @@ func (s *PlatformCompatStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPlatformCompatClearOverridesForTest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearOverridesForTest(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2695,11 +2505,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPlatformCompatListAllChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CompatibilityChangeInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListAllChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2720,11 +2527,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPlatformCompatListUIChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CompatibilityChangeInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListUIChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2745,11 +2549,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPlatformCompatGetOverrideValidator:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IOverrideValidator
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverrideValidator(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

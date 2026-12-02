@@ -211,17 +211,11 @@ func (s *PnoScanEventStub) OnTransaction(
 
 	switch code {
 	case TransactionIPnoScanEventOnPnoNetworkFound:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnPnoNetworkFound(ctx)
 		return nil, _err
 	case TransactionIPnoScanEventOnPnoScanFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnPnoScanFailed(ctx)
 		return nil, _err
 	default:

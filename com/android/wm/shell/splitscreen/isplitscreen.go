@@ -1905,20 +1905,21 @@ func (p *SplitScreenProxy) StartIntents(
 func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
-) (_result []view.RemoteAnimationTarget, _err error) {
+) (_published_result []view.RemoteAnimationTarget, _err error) {
+	var _result []view.RemoteAnimationTarget
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISplitScreen, MethodISplitScreenOnGoingToRecentsLegacy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/view/RemoteAnimationTarget;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1942,7 +1943,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 			for _, _item := range appTargets {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1951,7 +1952,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _di, _err)
 				}
 			case 0:
 				if appTargets == nil {
@@ -1961,7 +1962,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 					for _, _item := range appTargets {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -1981,34 +1982,24 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []view.RemoteAnimationTarget
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2017,11 +2008,11 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2038,20 +2029,21 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
-) (_result []view.RemoteAnimationTarget, _err error) {
+) (_published_result []view.RemoteAnimationTarget, _err error) {
+	var _result []view.RemoteAnimationTarget
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISplitScreen, MethodISplitScreenOnStartingSplitLegacy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/view/RemoteAnimationTarget;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2075,7 +2067,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 			for _, _item := range appTargets {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2084,7 +2076,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _di, _err)
 				}
 			case 0:
 				if appTargets == nil {
@@ -2094,7 +2086,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 					for _, _item := range appTargets {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -2114,34 +2106,24 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []view.RemoteAnimationTarget
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2150,11 +2132,11 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2379,33 +2361,24 @@ func (s *SplitScreenStub) OnTransaction(
 		_err = s.Impl.UnregisterSplitSelectListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenRemoveFromSideStage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveFromSideStage(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionISplitScreenExitSplitScreen:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_toTopTaskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ExitSplitScreen(ctx, _arg_toTopTaskId)
 		return nil, _err
 	case TransactionISplitScreenExitSplitScreenOnHide:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_exitSplitScreenOnHide, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ExitSplitScreenOnHide(ctx, _arg_exitSplitScreenOnHide)
 		return nil, _err
 	case TransactionISplitScreenStartTask:
@@ -3348,10 +3321,7 @@ func (s *SplitScreenStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISplitScreenSwitchSplitPosition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SwitchSplitPosition(ctx)
 		return nil, _err
 	default:

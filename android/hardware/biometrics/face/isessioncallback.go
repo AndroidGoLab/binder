@@ -166,9 +166,6 @@ func (p *SessionCallbackProxy) OnChallengeGenerated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -244,9 +241,6 @@ func (p *SessionCallbackProxy) OnChallengeRevoked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -328,9 +322,6 @@ func (p *SessionCallbackProxy) OnAuthenticationFrame(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -412,9 +403,6 @@ func (p *SessionCallbackProxy) OnEnrollmentFrame(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -494,9 +482,6 @@ func (p *SessionCallbackProxy) OnError(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -576,9 +561,6 @@ func (p *SessionCallbackProxy) OnEnrollmentProgress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -664,9 +646,6 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -738,9 +717,6 @@ func (p *SessionCallbackProxy) OnAuthenticationFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -816,9 +792,6 @@ func (p *SessionCallbackProxy) OnLockoutTimed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -890,9 +863,6 @@ func (p *SessionCallbackProxy) OnLockoutPermanent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -964,9 +934,6 @@ func (p *SessionCallbackProxy) OnLockoutCleared(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1038,9 +1005,6 @@ func (p *SessionCallbackProxy) OnInteractionDetected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1126,9 +1090,6 @@ func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1214,9 +1175,6 @@ func (p *SessionCallbackProxy) OnFeaturesRetrieved(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1292,9 +1250,6 @@ func (p *SessionCallbackProxy) OnFeatureSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1380,9 +1335,6 @@ func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1458,9 +1410,6 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdRetrieved(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1536,9 +1485,6 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdInvalidated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1610,9 +1556,6 @@ func (p *SessionCallbackProxy) OnSessionClosed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1699,13 +1642,10 @@ func (s *SessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISessionCallbackOnChallengeGenerated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_challenge, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnChallengeGenerated(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1715,13 +1655,10 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnChallengeRevoked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_challenge, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnChallengeRevoked(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1802,8 +1739,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnEnrollmentProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enrollmentId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1812,7 +1747,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnEnrollmentProgress(ctx, _arg_enrollmentId, _arg_remaining)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1850,10 +1784,7 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnAuthenticationFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationFailed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1863,13 +1794,10 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnLockoutTimed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_durationMillis, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLockoutTimed(ctx, _arg_durationMillis)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1879,10 +1807,7 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnLockoutPermanent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnLockoutPermanent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1892,10 +1817,7 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnLockoutCleared:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnLockoutCleared(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1905,10 +1827,7 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnInteractionDetected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnInteractionDetected(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1918,8 +1837,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnEnrollmentsEnumerated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_enrollmentIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1940,7 +1857,6 @@ func (s *SessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnEnrollmentsEnumerated(ctx, _arg_enrollmentIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2000,8 +1916,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnEnrollmentsRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_enrollmentIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -2022,7 +1936,6 @@ func (s *SessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnEnrollmentsRemoved(ctx, _arg_enrollmentIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2032,13 +1945,10 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnAuthenticatorIdRetrieved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_authenticatorId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticatorIdRetrieved(ctx, _arg_authenticatorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2048,13 +1958,10 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnAuthenticatorIdInvalidated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newAuthenticatorId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticatorIdInvalidated(ctx, _arg_newAuthenticatorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2064,10 +1971,7 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnSessionClosed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSessionClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {

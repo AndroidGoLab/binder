@@ -270,19 +270,20 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	ctx context.Context,
-) (_result window.ISurfaceSyncGroup, _err error) {
+) (_published_result window.ISurfaceSyncGroup, _err error) {
+	var _result window.ISurfaceSyncGroup
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
 		}
 	}
 	_data := parcel.New()
@@ -305,7 +306,7 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _di, _err)
 				}
 			}
 		}
@@ -323,10 +324,10 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -338,24 +339,14 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result window.ISurfaceSyncGroup
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = window.NewSurfaceSyncGroupProxy(_binder)
@@ -506,10 +497,7 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 		_err = s.Impl.OnConfigurationChanged(ctx, _arg_newConfig)
 		return nil, _err
 	case TransactionISurfaceControlViewHostOnDispatchDetachedFromWindow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDispatchDetachedFromWindow(ctx)
 		return nil, _err
 	case TransactionISurfaceControlViewHostOnInsetsChanged:
@@ -544,11 +532,8 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 		_err = s.Impl.OnInsetsChanged(ctx, _arg_state, _arg_insetFrame)
 		return nil, _err
 	case TransactionISurfaceControlViewHostGetSurfaceSyncGroup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result window.ISurfaceSyncGroup
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSurfaceSyncGroup(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

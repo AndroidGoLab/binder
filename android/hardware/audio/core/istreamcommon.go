@@ -126,9 +126,6 @@ func (p *StreamCommonProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -200,9 +197,6 @@ func (p *StreamCommonProxy) PrepareToClose(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -278,9 +272,6 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -291,20 +282,21 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 func (p *StreamCommonProxy) GetVendorParameters(
 	ctx context.Context,
 	ids []string,
-) (_result []VendorParameter, _err error) {
+) (_published_result []VendorParameter, _err error) {
+	var _result []VendorParameter
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonGetVendorParameters, binder.MethodMetadata{Code: TransactionIStreamCommonGetVendorParameters, Signature: []string{"[Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
 		}
 	}
 	_data := parcel.New()
@@ -332,7 +324,7 @@ func (p *StreamCommonProxy) GetVendorParameters(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _di, _err)
 				}
 			case 0:
 				{
@@ -357,34 +349,24 @@ func (p *StreamCommonProxy) GetVendorParameters(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []VendorParameter
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -393,11 +375,11 @@ func (p *StreamCommonProxy) GetVendorParameters(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -499,9 +481,6 @@ func (p *StreamCommonProxy) SetVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -589,9 +568,6 @@ func (p *StreamCommonProxy) AddEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -679,9 +655,6 @@ func (p *StreamCommonProxy) RemoveEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -744,10 +717,7 @@ func (s *StreamCommonStub) OnTransaction(
 
 	switch code {
 	case TransactionIStreamCommonClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -757,10 +727,7 @@ func (s *StreamCommonStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamCommonPrepareToClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PrepareToClose(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -770,13 +737,10 @@ func (s *StreamCommonStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamCommonUpdateHwAvSyncId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hwAvSyncId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateHwAvSyncId(ctx, _arg_hwAvSyncId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -786,8 +750,6 @@ func (s *StreamCommonStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamCommonGetVendorParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ids []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -809,7 +771,6 @@ func (s *StreamCommonStub) OnTransaction(
 		}
 		var _result []VendorParameter
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVendorParameters(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {

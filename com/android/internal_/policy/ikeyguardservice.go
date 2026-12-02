@@ -1816,8 +1816,6 @@ func (s *KeyguardServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIKeyguardServiceSetOccluded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isOccluded, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1826,7 +1824,6 @@ func (s *KeyguardServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetOccluded(ctx, _arg_isOccluded, _arg_animate)
 		return nil, _err
 	case TransactionIKeyguardServiceAddStateMonitorCallback:
@@ -1884,32 +1881,21 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.Dismiss(ctx, _arg_callback, _arg_message)
 		return nil, _err
 	case TransactionIKeyguardServiceOnDreamingStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDreamingStarted(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnDreamingStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDreamingStopped(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnStartedGoingToSleep:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pmSleepReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStartedGoingToSleep(ctx, _arg_pmSleepReason)
 		return nil, _err
 	case TransactionIKeyguardServiceOnFinishedGoingToSleep:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pmSleepReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1918,12 +1904,9 @@ func (s *KeyguardServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFinishedGoingToSleep(ctx, _arg_pmSleepReason, _arg_cameraGestureTriggered)
 		return nil, _err
 	case TransactionIKeyguardServiceOnStartedWakingUp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pmWakeReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1932,14 +1915,10 @@ func (s *KeyguardServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStartedWakingUp(ctx, _arg_pmWakeReason, _arg_cameraGestureTriggered)
 		return nil, _err
 	case TransactionIKeyguardServiceOnFinishedWakingUp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnFinishedWakingUp(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnScreenTurningOn:
@@ -1960,41 +1939,26 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.OnScreenTurningOn(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIKeyguardServiceOnScreenTurnedOn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnScreenTurnedOn(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnScreenTurningOff:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnScreenTurningOff(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnScreenTurnedOff:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnScreenTurnedOff(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceSetKeyguardEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetKeyguardEnabled(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionIKeyguardServiceOnSystemReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSystemReady(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceDoKeyguardTimeout:
@@ -2017,35 +1981,24 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.DoKeyguardTimeout(ctx, _arg_options)
 		return nil, _err
 	case TransactionIKeyguardServiceSetSwitchingUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_switching, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSwitchingUser(ctx, _arg_switching)
 		return nil, _err
 	case TransactionIKeyguardServiceSetCurrentUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetCurrentUser(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnBootCompleted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBootCompleted(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceStartKeyguardExitAnimation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_startTime, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2054,14 +2007,10 @@ func (s *KeyguardServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartKeyguardExitAnimation(ctx, _arg_startTime, _arg_fadeoutDuration)
 		return nil, _err
 	case TransactionIKeyguardServiceOnShortPowerPressedGoHome:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnShortPowerPressedGoHome(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceDismissKeyguardToLaunch:
@@ -2084,20 +2033,14 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.DismissKeyguardToLaunch(ctx, _arg_intentToLaunch)
 		return nil, _err
 	case TransactionIKeyguardServiceOnSystemKeyPressed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keycode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSystemKeyPressed(ctx, _arg_keycode)
 		return nil, _err
 	case TransactionIKeyguardServiceShowDismissibleKeyguard:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ShowDismissibleKeyguard(ctx)
 		return nil, _err
 	default:

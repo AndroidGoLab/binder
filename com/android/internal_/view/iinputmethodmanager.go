@@ -238,9 +238,6 @@ func (p *InputMethodManagerProxy) AddClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -250,19 +247,20 @@ func (p *InputMethodManagerProxy) AddClient(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	ctx context.Context,
-) (_result viewInputmethod.InputMethodInfo, _err error) {
+) (_published_result viewInputmethod.InputMethodInfo, _err error) {
+	var _result viewInputmethod.InputMethodInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -287,7 +285,7 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -307,10 +305,10 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -322,28 +320,18 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result viewInputmethod.InputMethodInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -357,19 +345,20 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 func (p *InputMethodManagerProxy) GetInputMethodList(
 	ctx context.Context,
 	directBootAwareness int32,
-) (_result []viewInputmethod.InputMethodInfo, _err error) {
+) (_published_result []viewInputmethod.InputMethodInfo, _err error) {
+	var _result []viewInputmethod.InputMethodInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -395,7 +384,7 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -417,10 +406,10 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -432,27 +421,17 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []viewInputmethod.InputMethodInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -461,11 +440,11 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -481,19 +460,20 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	ctx context.Context,
-) (_result []viewInputmethod.InputMethodInfo, _err error) {
+) (_published_result []viewInputmethod.InputMethodInfo, _err error) {
+	var _result []viewInputmethod.InputMethodInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -518,7 +498,7 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -538,10 +518,10 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -553,27 +533,17 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []viewInputmethod.InputMethodInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -582,11 +552,11 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -604,19 +574,20 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	ctx context.Context,
 	imiId string,
 	allowsImplicitlyEnabledSubtypes bool,
-) (_result []viewInputmethod.InputMethodSubtype, _err error) {
+) (_published_result []viewInputmethod.InputMethodSubtype, _err error) {
+	var _result []viewInputmethod.InputMethodSubtype
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -643,7 +614,7 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(imiId)
@@ -667,10 +638,10 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -682,27 +653,17 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []viewInputmethod.InputMethodSubtype
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -711,11 +672,11 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -731,19 +692,20 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	ctx context.Context,
-) (_result viewInputmethod.InputMethodSubtype, _err error) {
+) (_published_result viewInputmethod.InputMethodSubtype, _err error) {
+	var _result viewInputmethod.InputMethodSubtype
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -768,7 +730,7 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -788,10 +750,10 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -803,28 +765,18 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result viewInputmethod.InputMethodSubtype
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -963,24 +915,11 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1112,24 +1051,11 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1201,9 +1127,6 @@ func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1224,19 +1147,20 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	remoteAccessibilityInputConnection internalInputmethod.IRemoteAccessibilityInputConnection,
 	unverifiedTargetSdkVersion int32,
 	imeDispatcher window.ImeOnBackInvokedDispatcher,
-) (_result internalInputmethod.InputBindResult, _err error) {
+) (_published_result internalInputmethod.InputBindResult, _err error) {
+	var _result internalInputmethod.InputBindResult
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/internal/inputmethod/IInputMethodClient;", "Landroid/os/IBinder;", "I", "I", "I", "Landroid/view/inputmethod/EditorInfo;", "Lcom/android/internal/inputmethod/IRemoteInputConnection;", "Lcom/android/internal/inputmethod/IRemoteAccessibilityInputConnection;", "I", "I", "Landroid/window/ImeOnBackInvokedDispatcher;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1257,10 +1181,10 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	if _paramMap == nil {
 		_data.WriteInt32(startInputReason)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(startInputFlags)
 		_data.WriteInt32(softInputMode)
@@ -1268,39 +1192,39 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 		if editorInfo != nil {
 			_data.WriteInt32(1)
 			if _err := (*editorInfo).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputConnection), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteAccessibilityInputConnection), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(unverifiedTargetSdkVersion)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := imeDispatcher.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(startInputReason)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(startInputFlags)
@@ -1312,18 +1236,18 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 				if editorInfo != nil {
 					_data.WriteInt32(1)
 					if _err := (*editorInfo).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
 				}
 			case 7:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputConnection), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 8:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteAccessibilityInputConnection), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 9:
 				_data.WriteInt32(unverifiedTargetSdkVersion)
@@ -1332,7 +1256,7 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 			case 11:
 				_data.WriteInt32(1)
 				if _err := imeDispatcher.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1350,10 +1274,10 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1365,28 +1289,18 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result internalInputmethod.InputBindResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1557,9 +1471,6 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1651,9 +1562,6 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1733,9 +1641,6 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1807,24 +1712,11 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1834,19 +1726,20 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	ctx context.Context,
-) (_result viewInputmethod.InputMethodSubtype, _err error) {
+) (_published_result viewInputmethod.InputMethodSubtype, _err error) {
+	var _result viewInputmethod.InputMethodSubtype
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1871,7 +1764,7 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1891,10 +1784,10 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1906,28 +1799,18 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result viewInputmethod.InputMethodSubtype
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2042,9 +1925,6 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2142,9 +2022,6 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2232,24 +2109,11 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2393,9 +2257,6 @@ func (p *InputMethodManagerProxy) RemoveImeSurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2547,9 +2408,6 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2621,24 +2479,11 @@ func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2710,9 +2555,6 @@ func (p *InputMethodManagerProxy) StartImeTrace(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2784,9 +2626,6 @@ func (p *InputMethodManagerProxy) StopImeTrace(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2874,9 +2713,6 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3074,9 +2910,6 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3180,24 +3013,11 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3369,24 +3189,11 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3474,9 +3281,6 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3568,9 +3372,6 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3580,19 +3381,20 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputMethodManagerProxy) GetImeTrackerService(
 	ctx context.Context,
-) (_result internalInputmethod.IImeTracker, _err error) {
+) (_published_result internalInputmethod.IImeTracker, _err error) {
+	var _result internalInputmethod.IImeTracker
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetImeTrackerService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3615,7 +3417,7 @@ func (p *InputMethodManagerProxy) GetImeTrackerService(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, _di, _err)
 				}
 			}
 		}
@@ -3633,10 +3435,10 @@ func (p *InputMethodManagerProxy) GetImeTrackerService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3648,24 +3450,14 @@ func (p *InputMethodManagerProxy) GetImeTrackerService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result internalInputmethod.IImeTracker
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = internalInputmethod.NewImeTrackerProxy(_binder)
@@ -3835,14 +3627,11 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetCurrentInputMethodInfoAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result viewInputmethod.InputMethodInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentInputMethodInfoAsUser(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3868,8 +3657,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetInputMethodList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -3878,7 +3665,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []viewInputmethod.InputMethodInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputMethodList(ctx, _arg_directBootAwareness)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3911,14 +3697,11 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetEnabledInputMethodList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []viewInputmethod.InputMethodInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledInputMethodList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3951,8 +3734,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetEnabledInputMethodSubtypeList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imiId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3965,7 +3746,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []viewInputmethod.InputMethodSubtype
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledInputMethodSubtypeList(ctx, _arg_imiId, _arg_allowsImplicitlyEnabledSubtypes)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3998,14 +3778,11 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetLastInputMethodSubtype:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result viewInputmethod.InputMethodSubtype
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastInputMethodSubtype(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4189,10 +3966,7 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerHideSoftInputFromServerForTest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.HideSoftInputFromServerForTest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4469,8 +4243,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerShowInputMethodPickerFromSystem:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_auxiliarySubtypeMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4479,7 +4251,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowInputMethodPickerFromSystem(ctx, _arg_auxiliarySubtypeMode, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4489,11 +4260,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputMethodManagerIsInputMethodPickerShownForTest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInputMethodPickerShownForTest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4504,14 +4272,11 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputMethodManagerGetCurrentInputMethodSubtype:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result viewInputmethod.InputMethodSubtype
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentInputMethodSubtype(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4594,8 +4359,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imeId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4622,7 +4385,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetExplicitlyEnabledInputMethodSubtypes(ctx, _arg_imeId, _arg_subtypeHashCodes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4669,8 +4431,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerReportPerceptibleAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4683,14 +4443,10 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportPerceptibleAsync(ctx, _arg_windowToken, _arg_perceptible)
 		return nil, _err
 	case TransactionIInputMethodManagerRemoveImeSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveImeSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4700,8 +4456,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputMethodManagerRemoveImeSurfaceFromWindowAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4711,12 +4465,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 			_arg_windowToken = _windowTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveImeSurfaceFromWindowAsync(ctx, _arg_windowToken)
 		return nil, _err
 	case TransactionIInputMethodManagerStartProtoDump:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_protoDump []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4733,7 +4484,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartProtoDump(ctx, _arg_protoDump, _arg_source, _arg_where)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4743,11 +4493,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputMethodManagerIsImeTraceEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsImeTraceEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4758,10 +4505,7 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputMethodManagerStartImeTrace:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StartImeTrace(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4771,10 +4515,7 @@ func (s *InputMethodManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputMethodManagerStopImeTrace:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopImeTrace(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5005,8 +4746,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_err = s.Impl.AcceptStylusHandwritingDelegationAsync(ctx, _arg_client, _arg_delegatePackageName, _arg_delegatorPackageName, _arg_flags, _arg_callback)
 		return nil, _err
 	case TransactionIInputMethodManagerIsStylusHandwritingAvailableAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5015,7 +4754,6 @@ func (s *InputMethodManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsStylusHandwritingAvailableAsUser(ctx, _arg_connectionless)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5099,11 +4837,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetImeTrackerService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result internalInputmethod.IImeTracker
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImeTrackerService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

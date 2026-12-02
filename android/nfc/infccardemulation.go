@@ -184,24 +184,11 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -291,24 +278,11 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -398,24 +372,11 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -501,24 +462,11 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -608,24 +556,11 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -721,24 +656,11 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -832,24 +754,11 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -939,24 +848,11 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1042,24 +938,11 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1071,20 +954,21 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
 	category string,
-) (_result cardemulation.AidGroup, _err error) {
+) (_published_result cardemulation.AidGroup, _err error) {
+	var _result cardemulation.AidGroup
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetAidGroupForService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1105,7 +989,7 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(category)
 	} else {
@@ -1113,14 +997,14 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := service.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(category)
@@ -1140,35 +1024,25 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result cardemulation.AidGroup
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1261,24 +1135,11 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1289,19 +1150,20 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 func (p *NfcCardEmulationProxy) GetServices(
 	ctx context.Context,
 	category string,
-) (_result []cardemulation.ApduServiceInfo, _err error) {
+) (_published_result []cardemulation.ApduServiceInfo, _err error) {
+	var _result []cardemulation.ApduServiceInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1327,7 +1189,7 @@ func (p *NfcCardEmulationProxy) GetServices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1349,10 +1211,10 @@ func (p *NfcCardEmulationProxy) GetServices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1364,27 +1226,17 @@ func (p *NfcCardEmulationProxy) GetServices(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []cardemulation.ApduServiceInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1393,11 +1245,11 @@ func (p *NfcCardEmulationProxy) GetServices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1485,24 +1337,11 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1574,24 +1413,11 @@ func (p *NfcCardEmulationProxy) UnsetPreferredService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1663,24 +1489,11 @@ func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1690,19 +1503,20 @@ func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 	ctx context.Context,
-) (_result cardemulation.ApduServiceInfo, _err error) {
+) (_published_result cardemulation.ApduServiceInfo, _err error) {
+	var _result cardemulation.ApduServiceInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1727,7 +1541,7 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1747,10 +1561,10 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1762,28 +1576,18 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result cardemulation.ApduServiceInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1876,24 +1680,11 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1965,24 +1756,11 @@ func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2066,24 +1844,11 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2159,24 +1924,11 @@ func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2638,8 +2390,6 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationGetServices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2648,7 +2398,6 @@ func (s *NfcCardEmulationStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []cardemulation.ApduServiceInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetServices(ctx, _arg_category)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2708,11 +2457,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationUnsetPreferredService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.UnsetPreferredService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2723,11 +2469,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationSupportsAidPrefixRegistration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsAidPrefixRegistration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2738,14 +2481,11 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationGetPreferredPaymentService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result cardemulation.ApduServiceInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreferredPaymentService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2804,11 +2544,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationIsDefaultPaymentRegistered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDefaultPaymentRegistered(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2819,8 +2556,6 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationOverrideRoutingTable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2833,7 +2568,6 @@ func (s *NfcCardEmulationStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OverrideRoutingTable(ctx, _arg_protocol, _arg_technology)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2844,14 +2578,11 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationRecoverRoutingTable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RecoverRoutingTable(ctx)
 		_reply := parcel.New()
 		if _err != nil {

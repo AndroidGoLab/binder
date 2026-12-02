@@ -426,10 +426,7 @@ func (s *MediaBrowserServiceCallbacksStub) OnTransaction(
 		_err = s.Impl.OnConnect(ctx, _arg_root, _arg_session, _arg_extras)
 		return nil, _err
 	case TransactionIMediaBrowserServiceCallbacksOnConnectFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnConnectFailed(ctx)
 		return nil, _err
 	case TransactionIMediaBrowserServiceCallbacksOnLoadChildren:
@@ -467,10 +464,7 @@ func (s *MediaBrowserServiceCallbacksStub) OnTransaction(
 		_err = s.Impl.OnLoadChildren(ctx, _arg_mediaId, _arg_list, _arg_options)
 		return nil, _err
 	case TransactionIMediaBrowserServiceCallbacksOnDisconnect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnect(ctx)
 		return nil, _err
 	default:

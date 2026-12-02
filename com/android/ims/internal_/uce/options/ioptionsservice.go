@@ -68,20 +68,21 @@ var _ IOptionsService = (*OptionsServiceProxy)(nil)
 func (p *OptionsServiceProxy) GetVersion(
 	ctx context.Context,
 	optionsServiceHandle int32,
-) (_result common.StatusCode, _err error) {
+) (_published_result common.StatusCode, _err error) {
+	var _result common.StatusCode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetVersion)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _err)
 		}
 	}
 	_data := parcel.New()
@@ -104,7 +105,7 @@ func (p *OptionsServiceProxy) GetVersion(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
@@ -124,35 +125,25 @@ func (p *OptionsServiceProxy) GetVersion(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.StatusCode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -168,20 +159,23 @@ func (p *OptionsServiceProxy) AddListener(
 	optionsServiceHandle int32,
 	optionsListener IOptionsListener,
 	optionsServiceListenerHdl common.UceLong,
-) (_result common.StatusCode, _outOptionsServiceListenerHdl common.UceLong, _err error) {
+) (_published_result common.StatusCode, _published_outOptionsServiceListenerHdl common.UceLong, _err error) {
+	var _result common.StatusCode
+	var _outOptionsServiceListenerHdl common.UceLong
 	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	_published_outOptionsServiceListenerHdl = optionsServiceListenerHdl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _err)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _err)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _err)
+			return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -201,29 +195,29 @@ func (p *OptionsServiceProxy) AddListener(
 	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, _err
+			return _published_result, _published_outOptionsServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
 		if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, _err
+			return _published_result, _published_outOptionsServiceListenerHdl, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _di, _err)
+					return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -241,10 +235,10 @@ func (p *OptionsServiceProxy) AddListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -256,29 +250,18 @@ func (p *OptionsServiceProxy) AddListener(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.StatusCode
-		_result = _zero_result
-		_outOptionsServiceListenerHdl = optionsServiceListenerHdl
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, _err
+			return _published_result, _published_outOptionsServiceListenerHdl, _err
 		}
 	}
 	if _paramMap == nil {
@@ -286,11 +269,11 @@ func (p *OptionsServiceProxy) AddListener(
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOptionsServiceListenerHdl, _err
+				return _published_result, _published_outOptionsServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -302,11 +285,11 @@ func (p *OptionsServiceProxy) AddListener(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOptionsServiceListenerHdl, _err
+						return _published_result, _published_outOptionsServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOptionsServiceListenerHdl, _err
+							return _published_result, _published_outOptionsServiceListenerHdl, _err
 						}
 					}
 				}
@@ -325,20 +308,21 @@ func (p *OptionsServiceProxy) RemoveListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
 	optionsServiceListenerHdl common.UceLong,
-) (_result common.StatusCode, _err error) {
+) (_published_result common.StatusCode, _err error) {
+	var _result common.StatusCode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -358,21 +342,21 @@ func (p *OptionsServiceProxy) RemoveListener(
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(1)
 		if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -390,35 +374,25 @@ func (p *OptionsServiceProxy) RemoveListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.StatusCode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -434,20 +408,21 @@ func (p *OptionsServiceProxy) SetMyInfo(
 	optionsServiceHandle int32,
 	capInfo common.CapInfo,
 	reqUserData int32,
-) (_result common.StatusCode, _err error) {
+) (_published_result common.StatusCode, _err error) {
+	var _result common.StatusCode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/internal/uce/common/CapInfo;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -467,7 +442,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(1)
 		if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(reqUserData)
 	} else {
@@ -475,14 +450,14 @@ func (p *OptionsServiceProxy) SetMyInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(reqUserData)
@@ -502,35 +477,25 @@ func (p *OptionsServiceProxy) SetMyInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.StatusCode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -545,20 +510,21 @@ func (p *OptionsServiceProxy) GetMyInfo(
 	ctx context.Context,
 	optionsServiceHandle int32,
 	reqUserdata int32,
-) (_result common.StatusCode, _err error) {
+) (_published_result common.StatusCode, _err error) {
+	var _result common.StatusCode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -582,7 +548,7 @@ func (p *OptionsServiceProxy) GetMyInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
@@ -604,35 +570,25 @@ func (p *OptionsServiceProxy) GetMyInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.StatusCode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -648,20 +604,21 @@ func (p *OptionsServiceProxy) GetContactCap(
 	optionsServiceHandle int32,
 	remoteURI string,
 	reqUserData int32,
-) (_result common.StatusCode, _err error) {
+) (_published_result common.StatusCode, _err error) {
+	var _result common.StatusCode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _err)
 		}
 	}
 	_data := parcel.New()
@@ -686,7 +643,7 @@ func (p *OptionsServiceProxy) GetContactCap(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
@@ -710,35 +667,25 @@ func (p *OptionsServiceProxy) GetContactCap(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.StatusCode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -754,20 +701,21 @@ func (p *OptionsServiceProxy) GetContactListCap(
 	optionsServiceHandle int32,
 	remoteURIList []string,
 	reqUserData int32,
-) (_result common.StatusCode, _err error) {
+) (_published_result common.StatusCode, _err error) {
+	var _result common.StatusCode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _err)
 		}
 	}
 	_data := parcel.New()
@@ -799,7 +747,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
@@ -830,35 +778,25 @@ func (p *OptionsServiceProxy) GetContactListCap(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.StatusCode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -877,20 +815,21 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 	reasonPhrase string,
 	capInfo OptionsCapInfo,
 	bContactInBL bool,
-) (_result common.StatusCode, _err error) {
+) (_published_result common.StatusCode, _err error) {
+	var _result common.StatusCode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Ljava/lang/String;", "Lcom/android/ims/internal/uce/options/OptionsCapInfo;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -913,7 +852,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		_data.WriteString16(reasonPhrase)
 		_data.WriteInt32(1)
 		if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(bContactInBL)
 	} else {
@@ -921,7 +860,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
@@ -934,7 +873,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 			case 4:
 				_data.WriteInt32(1)
 				if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 5:
 				_data.WriteBool(bContactInBL)
@@ -954,35 +893,25 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.StatusCode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1050,14 +979,11 @@ func (s *OptionsServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIOptionsServiceGetVersion:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.StatusCode
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVersion(ctx, _arg_optionsServiceHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1200,8 +1126,6 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceGetMyInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1211,7 +1135,6 @@ func (s *OptionsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMyInfo(ctx, _arg_optionsServiceHandle, _arg_reqUserdata)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1225,8 +1148,6 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceGetContactCap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1240,7 +1161,6 @@ func (s *OptionsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContactCap(ctx, _arg_optionsServiceHandle, _arg_remoteURI, _arg_reqUserData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1254,8 +1174,6 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceGetContactListCap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1284,7 +1202,6 @@ func (s *OptionsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContactListCap(ctx, _arg_optionsServiceHandle, _arg_remoteURIList, _arg_reqUserData)
 		_reply := parcel.New()
 		if _err != nil {

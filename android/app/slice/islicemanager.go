@@ -192,9 +192,6 @@ func (p *SliceManagerProxy) PinSlice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -296,9 +293,6 @@ func (p *SliceManagerProxy) UnpinSlice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -374,24 +368,11 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -403,19 +384,20 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	ctx context.Context,
 	uri net.Uri,
 	pkg string,
-) (_result []SliceSpec, _err error) {
+) (_published_result []SliceSpec, _err error) {
+	var _result []SliceSpec
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -435,7 +417,7 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(pkg)
 	} else {
@@ -443,12 +425,12 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(pkg)
@@ -468,10 +450,10 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -483,27 +465,17 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SliceSpec
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -512,11 +484,11 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -533,19 +505,20 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 func (p *SliceManagerProxy) GetPinnedSlices(
 	ctx context.Context,
 	pkg string,
-) (_result []net.Uri, _err error) {
+) (_published_result []net.Uri, _err error) {
+	var _result []net.Uri
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -569,7 +542,7 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -589,10 +562,10 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -604,27 +577,17 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []net.Uri
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -633,11 +596,11 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -654,20 +617,21 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 func (p *SliceManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerGetBackupPayload)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
 		}
 	}
 	_data := parcel.New()
@@ -690,7 +654,7 @@ func (p *SliceManagerProxy) GetBackupPayload(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(user)
@@ -710,33 +674,20 @@ func (p *SliceManagerProxy) GetBackupPayload(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -816,9 +767,6 @@ func (p *SliceManagerProxy) ApplyRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -916,9 +864,6 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1016,9 +961,6 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1138,24 +1080,11 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1257,9 +1186,6 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1452,14 +1378,11 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerHasSliceAccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasSliceAccess(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1522,14 +1445,11 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerGetPinnedSlices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []net.Uri
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPinnedSlices(ctx, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1562,14 +1482,11 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerGetBackupPayload:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_user, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackupPayload(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1580,8 +1497,6 @@ func (s *SliceManagerStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionISliceManagerApplyRestore:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_payload []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1594,7 +1509,6 @@ func (s *SliceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ApplyRestore(ctx, _arg_payload, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {

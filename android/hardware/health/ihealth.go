@@ -170,9 +170,6 @@ func (p *HealthProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -260,9 +257,6 @@ func (p *HealthProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -334,9 +328,6 @@ func (p *HealthProxy) Update(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -408,24 +399,11 @@ func (p *HealthProxy) GetChargeCounterUah(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -497,24 +475,11 @@ func (p *HealthProxy) GetCurrentNowMicroamps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -586,24 +551,11 @@ func (p *HealthProxy) GetCurrentAverageMicroamps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -675,24 +627,11 @@ func (p *HealthProxy) GetCapacity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -764,24 +703,11 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -791,20 +717,21 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetChargeStatus(
 	ctx context.Context,
-) (_result BatteryStatus, _err error) {
+) (_published_result BatteryStatus, _err error) {
+	var _result BatteryStatus
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeStatus, binder.MethodMetadata{Code: TransactionIHealthGetChargeStatus, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -826,7 +753,7 @@ func (p *HealthProxy) GetChargeStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _di, _err)
 				}
 			}
 		}
@@ -844,31 +771,21 @@ func (p *HealthProxy) GetChargeStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetChargeStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetChargeStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BatteryStatus
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = BatteryStatus(_raw)
 	_decodeScope.Commit()
@@ -881,20 +798,21 @@ func (p *HealthProxy) GetChargeStatus(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetStorageInfo(
 	ctx context.Context,
-) (_result []StorageInfo, _err error) {
+) (_published_result []StorageInfo, _err error) {
+	var _result []StorageInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetStorageInfo, binder.MethodMetadata{Code: TransactionIHealthGetStorageInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -916,7 +834,7 @@ func (p *HealthProxy) GetStorageInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _di, _err)
 				}
 			}
 		}
@@ -934,34 +852,24 @@ func (p *HealthProxy) GetStorageInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetStorageInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetStorageInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []StorageInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -970,11 +878,11 @@ func (p *HealthProxy) GetStorageInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -990,20 +898,21 @@ func (p *HealthProxy) GetStorageInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetDiskStats(
 	ctx context.Context,
-) (_result []DiskStats, _err error) {
+) (_published_result []DiskStats, _err error) {
+	var _result []DiskStats
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetDiskStats, binder.MethodMetadata{Code: TransactionIHealthGetDiskStats, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1025,7 +934,7 @@ func (p *HealthProxy) GetDiskStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _di, _err)
 				}
 			}
 		}
@@ -1043,34 +952,24 @@ func (p *HealthProxy) GetDiskStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetDiskStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetDiskStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []DiskStats
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1079,11 +978,11 @@ func (p *HealthProxy) GetDiskStats(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1099,20 +998,21 @@ func (p *HealthProxy) GetDiskStats(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetHealthInfo(
 	ctx context.Context,
-) (_result HealthInfo, _err error) {
+) (_published_result HealthInfo, _err error) {
+	var _result HealthInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetHealthInfo, binder.MethodMetadata{Code: TransactionIHealthGetHealthInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1134,7 +1034,7 @@ func (p *HealthProxy) GetHealthInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _di, _err)
 				}
 			}
 		}
@@ -1152,35 +1052,25 @@ func (p *HealthProxy) GetHealthInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetHealthInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetHealthInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result HealthInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1259,9 +1149,6 @@ func (p *HealthProxy) SetChargingPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1271,20 +1158,21 @@ func (p *HealthProxy) SetChargingPolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetChargingPolicy(
 	ctx context.Context,
-) (_result BatteryChargingPolicy, _err error) {
+) (_published_result BatteryChargingPolicy, _err error) {
+	var _result BatteryChargingPolicy
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargingPolicy, binder.MethodMetadata{Code: TransactionIHealthGetChargingPolicy, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1306,7 +1194,7 @@ func (p *HealthProxy) GetChargingPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _di, _err)
 				}
 			}
 		}
@@ -1324,31 +1212,21 @@ func (p *HealthProxy) GetChargingPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BatteryChargingPolicy
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = BatteryChargingPolicy(_raw)
 	_decodeScope.Commit()
@@ -1361,20 +1239,21 @@ func (p *HealthProxy) GetChargingPolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetBatteryHealthData(
 	ctx context.Context,
-) (_result BatteryHealthData, _err error) {
+) (_published_result BatteryHealthData, _err error) {
+	var _result BatteryHealthData
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetBatteryHealthData, binder.MethodMetadata{Code: TransactionIHealthGetBatteryHealthData, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1396,7 +1275,7 @@ func (p *HealthProxy) GetBatteryHealthData(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _di, _err)
 				}
 			}
 		}
@@ -1414,35 +1293,25 @@ func (p *HealthProxy) GetBatteryHealthData(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BatteryHealthData
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1594,10 +1463,7 @@ func (s *HealthStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHealthUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Update(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1607,11 +1473,8 @@ func (s *HealthStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHealthGetChargeCounterUah:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChargeCounterUah(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1622,11 +1485,8 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHealthGetCurrentNowMicroamps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentNowMicroamps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1637,11 +1497,8 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHealthGetCurrentAverageMicroamps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentAverageMicroamps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1652,11 +1509,8 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHealthGetCapacity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapacity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1667,11 +1521,8 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHealthGetEnergyCounterNwh:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnergyCounterNwh(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1682,11 +1533,8 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIHealthGetChargeStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result BatteryStatus
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChargeStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1697,11 +1545,8 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIHealthGetStorageInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []StorageInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStorageInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1720,11 +1565,8 @@ func (s *HealthStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHealthGetDiskStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []DiskStats
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDiskStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1743,11 +1585,8 @@ func (s *HealthStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHealthGetHealthInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result HealthInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHealthInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1778,11 +1617,8 @@ func (s *HealthStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHealthGetChargingPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result BatteryChargingPolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChargingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1793,11 +1629,8 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIHealthGetBatteryHealthData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result BatteryHealthData
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBatteryHealthData(ctx)
 		_reply := parcel.New()
 		if _err != nil {

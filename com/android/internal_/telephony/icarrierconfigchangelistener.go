@@ -162,8 +162,6 @@ func (s *CarrierConfigChangeListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionICarrierConfigChangeListenerOnCarrierConfigChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotIndex, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -180,7 +178,6 @@ func (s *CarrierConfigChangeListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCarrierConfigChanged(ctx, _arg_slotIndex, _arg_subId, _arg_carrierId, _arg_specificCarrierId)
 		return nil, _err
 	default:

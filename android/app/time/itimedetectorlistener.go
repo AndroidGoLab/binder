@@ -146,10 +146,7 @@ func (s *TimeDetectorListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionITimeDetectorListenerOnChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnChange(ctx)
 		return nil, _err
 	default:

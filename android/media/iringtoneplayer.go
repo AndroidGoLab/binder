@@ -427,24 +427,11 @@ func (p *RingtonePlayerProxy) IsPlaying(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -772,48 +759,37 @@ func (p *RingtonePlayerProxy) GetTitle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
 
 // OpenRingtone invokes openRingtone on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *RingtonePlayerProxy) OpenRingtone(
 	ctx context.Context,
 	uri net.Uri,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
 		}
 	}
 	_data := parcel.New()
@@ -833,19 +809,19 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -863,10 +839,10 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -878,23 +854,14 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -1068,8 +1035,6 @@ func (s *RingtonePlayerStub) OnTransaction(
 		_err = s.Impl.PlayWithVolumeShaping(ctx, _arg_token, _arg_uri, _arg_aa, _arg_volume, _arg_looping, _arg_volumeShaperConfig)
 		return nil, _err
 	case TransactionIRingtonePlayerStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1079,12 +1044,9 @@ func (s *RingtonePlayerStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx, _arg_token)
 		return nil, _err
 	case TransactionIRingtonePlayerIsPlaying:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1095,7 +1057,6 @@ func (s *RingtonePlayerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPlaying(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1118,8 +1079,6 @@ func (s *RingtonePlayerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRingtonePlayerSetPlaybackProperties:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1140,7 +1099,6 @@ func (s *RingtonePlayerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPlaybackProperties(ctx, _arg_token, _arg_volume, _arg_looping, _arg_hapticGeneratorEnabled)
 		return nil, _err
 	case TransactionIRingtonePlayerPlayAsync:
@@ -1194,10 +1152,7 @@ func (s *RingtonePlayerStub) OnTransaction(
 		_err = s.Impl.PlayAsync(ctx, _arg_uri, _arg_user, _arg_looping, _arg_aa, _arg_volume)
 		return nil, _err
 	case TransactionIRingtonePlayerStopAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopAsync(ctx)
 		return nil, _err
 	case TransactionIRingtonePlayerGetTitle:

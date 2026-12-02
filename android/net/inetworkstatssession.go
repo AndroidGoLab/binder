@@ -75,23 +75,24 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 	template *NetworkTemplate,
 	start int64,
 	end int64,
-) (_result *NetworkStats, _err error) {
+) (_published_result *NetworkStats, _err error) {
+	var _result *NetworkStats
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -116,7 +117,7 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -140,35 +141,25 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkStats
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -184,23 +175,24 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 	template *NetworkTemplate,
 	start int64,
 	end int64,
-) (_result *NetworkStats, _err error) {
+) (_published_result *NetworkStats, _err error) {
+	var _result *NetworkStats
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -225,7 +217,7 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -249,35 +241,25 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkStats
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -292,23 +274,24 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 	ctx context.Context,
 	template *NetworkTemplate,
 	fields int32,
-) (_result *NetworkStatsHistory, _err error) {
+) (_published_result *NetworkStatsHistory, _err error) {
+	var _result *NetworkStatsHistory
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -332,7 +315,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -354,35 +337,25 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkStatsHistory
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -399,23 +372,24 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 	fields int32,
 	start int64,
 	end int64,
-) (_result *NetworkStatsHistory, _err error) {
+) (_published_result *NetworkStatsHistory, _err error) {
+	var _result *NetworkStatsHistory
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "I", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -441,7 +415,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -467,35 +441,25 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkStatsHistory
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -512,23 +476,24 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 	start int64,
 	end int64,
 	includeTags bool,
-) (_result *NetworkStats, _err error) {
+) (_published_result *NetworkStats, _err error) {
+	var _result *NetworkStats
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "J", "J", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -554,7 +519,7 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -580,35 +545,25 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkStats
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -624,23 +579,24 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 	template *NetworkTemplate,
 	start int64,
 	end int64,
-) (_result *NetworkStats, _err error) {
+) (_published_result *NetworkStats, _err error) {
+	var _result *NetworkStats
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -665,7 +621,7 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -689,35 +645,25 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkStats
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -735,23 +681,24 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 	set int32,
 	tag int32,
 	fields int32,
-) (_result *NetworkStatsHistory, _err error) {
+) (_published_result *NetworkStatsHistory, _err error) {
+	var _result *NetworkStatsHistory
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "I", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -778,7 +725,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -806,35 +753,25 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkStatsHistory
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -854,23 +791,24 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 	fields int32,
 	start int64,
 	end int64,
-) (_result *NetworkStatsHistory, _err error) {
+) (_published_result *NetworkStatsHistory, _err error) {
+	var _result *NetworkStatsHistory
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "I", "I", "I", "I", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -899,7 +837,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -931,35 +869,25 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkStatsHistory
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -972,20 +900,21 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetRelevantUids(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1007,7 +936,7 @@ func (p *NetworkStatsSessionProxy) GetRelevantUids(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _di, _err)
 				}
 			}
 		}
@@ -1025,34 +954,22 @@ func (p *NetworkStatsSessionProxy) GetRelevantUids(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1060,11 +977,10 @@ func (p *NetworkStatsSessionProxy) GetRelevantUids(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1136,9 +1052,6 @@ func (p *NetworkStatsSessionProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1515,11 +1428,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetRelevantUids:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRelevantUids(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1537,10 +1447,7 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkStatsSessionClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {

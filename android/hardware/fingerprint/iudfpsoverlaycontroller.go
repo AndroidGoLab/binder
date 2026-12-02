@@ -551,18 +551,13 @@ func (s *UdfpsOverlayControllerStub) OnTransaction(
 		_err = s.Impl.ShowUdfpsOverlay(ctx, _arg_requestId, _arg_sensorId, _arg_reason, _arg_callback)
 		return nil, _err
 	case TransactionIUdfpsOverlayControllerHideUdfpsOverlay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HideUdfpsOverlay(ctx, _arg_sensorId)
 		return nil, _err
 	case TransactionIUdfpsOverlayControllerOnAcquired:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -571,12 +566,9 @@ func (s *UdfpsOverlayControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAcquired(ctx, _arg_sensorId, _arg_acquiredInfo)
 		return nil, _err
 	case TransactionIUdfpsOverlayControllerOnEnrollmentProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -585,22 +577,16 @@ func (s *UdfpsOverlayControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnEnrollmentProgress(ctx, _arg_sensorId, _arg_remaining)
 		return nil, _err
 	case TransactionIUdfpsOverlayControllerOnEnrollmentHelp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnEnrollmentHelp(ctx, _arg_sensorId)
 		return nil, _err
 	case TransactionIUdfpsOverlayControllerSetDebugMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -609,7 +595,6 @@ func (s *UdfpsOverlayControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDebugMessage(ctx, _arg_sensorId, _arg_message)
 		return nil, _err
 	default:

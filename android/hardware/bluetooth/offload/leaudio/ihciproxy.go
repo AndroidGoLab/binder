@@ -126,9 +126,6 @@ func (p *HciProxyProxy) RegisterCallbacks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -296,8 +293,6 @@ func (s *HciProxyStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHciProxySendPacket:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -314,7 +309,6 @@ func (s *HciProxyStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendPacket(ctx, _arg_handle, _arg_sequence_number, _arg_data)
 		return nil, _err
 	default:

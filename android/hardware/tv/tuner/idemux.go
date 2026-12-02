@@ -135,9 +135,6 @@ func (p *DemuxProxy) SetFrontendDataSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -150,19 +147,20 @@ func (p *DemuxProxy) OpenFilter(
 	type_ DemuxFilterType,
 	bufferSize int32,
 	cb IFilterCallback,
-) (_result IFilter, _err error) {
+) (_published_result IFilter, _err error) {
+	var _result IFilter
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenFilter, binder.MethodMetadata{Code: TransactionIDemuxOpenFilter, Signature: []string{"Landroid/hardware/tv/tuner/DemuxFilterType;", "I", "Landroid/hardware/tv/tuner/IFilterCallback;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/DemuxFilterType;", "I", "Landroid/hardware/tv/tuner/IFilterCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
 		}
 	}
 	_data := parcel.New()
@@ -182,29 +180,29 @@ func (p *DemuxProxy) OpenFilter(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := type_.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(bufferSize)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := type_.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(bufferSize)
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -222,10 +220,10 @@ func (p *DemuxProxy) OpenFilter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDemux+"."+MethodIDemuxOpenFilter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDemux+"."+MethodIDemuxOpenFilter)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -237,24 +235,14 @@ func (p *DemuxProxy) OpenFilter(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IFilter
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewFilterProxy(_binder)
@@ -269,19 +257,20 @@ func (p *DemuxProxy) OpenFilter(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) OpenTimeFilter(
 	ctx context.Context,
-) (_result ITimeFilter, _err error) {
+) (_published_result ITimeFilter, _err error) {
+	var _result ITimeFilter
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenTimeFilter, binder.MethodMetadata{Code: TransactionIDemuxOpenTimeFilter, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
 		}
 	}
 	_data := parcel.New()
@@ -304,7 +293,7 @@ func (p *DemuxProxy) OpenTimeFilter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _di, _err)
 				}
 			}
 		}
@@ -322,10 +311,10 @@ func (p *DemuxProxy) OpenTimeFilter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -337,24 +326,14 @@ func (p *DemuxProxy) OpenTimeFilter(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ITimeFilter
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewTimeFilterProxy(_binder)
@@ -447,24 +426,11 @@ func (p *DemuxProxy) GetAvSyncHwId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -540,24 +506,11 @@ func (p *DemuxProxy) GetAvSyncTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -629,9 +582,6 @@ func (p *DemuxProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -644,19 +594,20 @@ func (p *DemuxProxy) OpenDvr(
 	type_ DvrType,
 	bufferSize int32,
 	cb IDvrCallback,
-) (_result IDvr, _err error) {
+) (_published_result IDvr, _err error) {
+	var _result IDvr
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenDvr, binder.MethodMetadata{Code: TransactionIDemuxOpenDvr, Signature: []string{"B", "I", "Landroid/hardware/tv/tuner/IDvrCallback;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "I", "Landroid/hardware/tv/tuner/IDvrCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
 		}
 	}
 	_data := parcel.New()
@@ -677,14 +628,14 @@ func (p *DemuxProxy) OpenDvr(
 		_data.WritePaddedByte(byte(type_))
 		_data.WriteInt32(bufferSize)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _di, _err)
 				}
 			case 0:
 				_data.WritePaddedByte(byte(type_))
@@ -692,7 +643,7 @@ func (p *DemuxProxy) OpenDvr(
 				_data.WriteInt32(bufferSize)
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -710,10 +661,10 @@ func (p *DemuxProxy) OpenDvr(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDemux+"."+MethodIDemuxOpenDvr)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDemux+"."+MethodIDemuxOpenDvr)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -725,24 +676,14 @@ func (p *DemuxProxy) OpenDvr(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IDvr
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewDvrProxy(_binder)
@@ -823,9 +764,6 @@ func (p *DemuxProxy) ConnectCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -897,9 +835,6 @@ func (p *DemuxProxy) DisconnectCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -966,13 +901,10 @@ func (s *DemuxStub) OnTransaction(
 
 	switch code {
 	case TransactionIDemuxSetFrontendDataSource:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetFrontendDataSource(ctx, _arg_frontendId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1036,11 +968,8 @@ func (s *DemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDemuxOpenTimeFilter:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ITimeFilter
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenTimeFilter(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1102,14 +1031,11 @@ func (s *DemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDemuxGetAvSyncTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_avSyncHwId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvSyncTime(ctx, _arg_avSyncHwId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1120,10 +1046,7 @@ func (s *DemuxStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDemuxClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1180,13 +1103,10 @@ func (s *DemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDemuxConnectCiCam:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ciCamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ConnectCiCam(ctx, _arg_ciCamId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1196,10 +1116,7 @@ func (s *DemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDemuxDisconnectCiCam:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DisconnectCiCam(ctx)
 		_reply := parcel.New()
 		if _err != nil {

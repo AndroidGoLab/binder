@@ -62,19 +62,20 @@ var _ IRestrictionsManager = (*RestrictionsManagerProxy)(nil)
 func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerGetApplicationRestrictions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -98,7 +99,7 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -118,10 +119,10 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -133,28 +134,18 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -168,19 +159,20 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 	ctx context.Context,
 	packageName string,
-) (_result []os.Bundle, _err error) {
+) (_published_result []os.Bundle, _err error) {
+	var _result []os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -206,7 +198,7 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -228,10 +220,10 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -243,27 +235,17 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.Bundle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -272,11 +254,11 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -354,24 +336,11 @@ func (p *RestrictionsManagerProxy) HasRestrictionsProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -465,9 +434,6 @@ func (p *RestrictionsManagerProxy) RequestPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -553,9 +519,6 @@ func (p *RestrictionsManagerProxy) NotifyPermissionResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -565,19 +528,20 @@ func (p *RestrictionsManagerProxy) NotifyPermissionResponse(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 	ctx context.Context,
-) (_result Intent, _err error) {
+) (_published_result Intent, _err error) {
+	var _result Intent
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerCreateLocalApprovalIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent, _err)
 		}
 	}
 	_data := parcel.New()
@@ -600,7 +564,7 @@ func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent, _di, _err)
 				}
 			}
 		}
@@ -618,10 +582,10 @@ func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRestrictionsManager+"."+MethodIRestrictionsManagerCreateLocalApprovalIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -633,28 +597,18 @@ func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Intent
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -718,14 +672,11 @@ func (s *RestrictionsManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIRestrictionsManagerGetApplicationRestrictions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result os.Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplicationRestrictions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -751,8 +702,6 @@ func (s *RestrictionsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -761,7 +710,6 @@ func (s *RestrictionsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []os.Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplicationRestrictionsPerAdminForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -794,11 +742,8 @@ func (s *RestrictionsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRestrictionsManagerHasRestrictionsProvider:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasRestrictionsProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -873,11 +818,8 @@ func (s *RestrictionsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRestrictionsManagerCreateLocalApprovalIntent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Intent
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateLocalApprovalIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

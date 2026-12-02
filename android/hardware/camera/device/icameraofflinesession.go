@@ -114,9 +114,6 @@ func (p *CameraOfflineSessionProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -126,20 +123,21 @@ func (p *CameraOfflineSessionProxy) Close(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 	ctx context.Context,
-) (_result fmq.MQDescriptor, _err error) {
+) (_published_result fmq.MQDescriptor, _err error) {
+	var _result fmq.MQDescriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionGetCaptureResultMetadataQueue, binder.MethodMetadata{Code: TransactionICameraOfflineSessionGetCaptureResultMetadataQueue, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
 		}
 	}
 	_data := parcel.New()
@@ -161,7 +159,7 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _di, _err)
 				}
 			}
 		}
@@ -179,35 +177,25 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result fmq.MQDescriptor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -298,9 +286,6 @@ func (p *CameraOfflineSessionProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -355,10 +340,7 @@ func (s *CameraOfflineSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraOfflineSessionClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -368,11 +350,8 @@ func (s *CameraOfflineSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraOfflineSessionGetCaptureResultMetadataQueue:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result fmq.MQDescriptor
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaptureResultMetadataQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {

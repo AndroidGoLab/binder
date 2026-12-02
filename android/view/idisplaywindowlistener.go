@@ -559,13 +559,10 @@ func (s *DisplayWindowListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDisplayWindowListenerOnDisplayAdded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisplayAdded(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIDisplayWindowListenerOnDisplayConfigurationChanged:
@@ -591,18 +588,13 @@ func (s *DisplayWindowListenerStub) OnTransaction(
 		_err = s.Impl.OnDisplayConfigurationChanged(ctx, _arg_displayId, _arg_newConfig)
 		return nil, _err
 	case TransactionIDisplayWindowListenerOnDisplayRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisplayRemoved(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIDisplayWindowListenerOnFixedRotationStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -611,17 +603,13 @@ func (s *DisplayWindowListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFixedRotationStarted(ctx, _arg_displayId, _arg_newRotation)
 		return nil, _err
 	case TransactionIDisplayWindowListenerOnFixedRotationFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFixedRotationFinished(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIDisplayWindowListenerOnKeepClearAreasChanged:

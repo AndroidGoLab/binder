@@ -121,9 +121,6 @@ func (p *CarTelemetryCallbackProxy) OnChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -174,8 +171,6 @@ func (s *CarTelemetryCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionICarTelemetryCallbackOnChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -196,7 +191,6 @@ func (s *CarTelemetryCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnChange(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {

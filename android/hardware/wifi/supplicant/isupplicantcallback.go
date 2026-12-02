@@ -219,23 +219,17 @@ func (s *SupplicantCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISupplicantCallbackOnInterfaceCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInterfaceCreated(ctx, _arg_ifaceName)
 		return nil, _err
 	case TransactionISupplicantCallbackOnInterfaceRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInterfaceRemoved(ctx, _arg_ifaceName)
 		return nil, _err
 	default:

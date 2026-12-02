@@ -474,24 +474,11 @@ func (p *ActivityTaskManagerProxy) StartActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -649,24 +636,11 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -818,24 +792,11 @@ func (p *ActivityTaskManagerProxy) StartActivityAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -943,24 +904,11 @@ func (p *ActivityTaskManagerProxy) StartNextMatchingActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1112,24 +1060,11 @@ func (p *ActivityTaskManagerProxy) StartActivityIntentSender(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1148,19 +1083,20 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 	flags int32,
 	profilerInfo ProfilerInfo,
 	options os.Bundle,
-) (_result WaitResult, _err error) {
+) (_published_result WaitResult, _err error) {
+	var _result WaitResult
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAndWait)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/Intent;", "Ljava/lang/String;", "Landroid/os/IBinder;", "Ljava/lang/String;", "I", "I", "Landroid/app/ProfilerInfo;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1180,28 +1116,28 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(resolvedType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, resultTo, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(resultWho)
 		_data.WriteInt32(requestCode)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
 		if _err := profilerInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := options.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -1209,11 +1145,11 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
@@ -1222,13 +1158,13 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 			case 3:
 				_data.WriteInt32(1)
 				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 4:
 				_data.WriteString16(resolvedType)
 			case 5:
 				if _err := binder.WriteBinderToParcel(ctx, _data, resultTo, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 6:
 				_data.WriteString16(resultWho)
@@ -1239,12 +1175,12 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 			case 9:
 				_data.WriteInt32(1)
 				if _err := profilerInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 10:
 				_data.WriteInt32(1)
 				if _err := options.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 11:
 				_data.WriteInt32(_identity.UserID)
@@ -1264,10 +1200,10 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1279,28 +1215,18 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WaitResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1455,24 +1381,11 @@ func (p *ActivityTaskManagerProxy) StartActivityWithConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1622,24 +1535,11 @@ func (p *ActivityTaskManagerProxy) StartVoiceActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1727,24 +1627,11 @@ func (p *ActivityTaskManagerProxy) GetVoiceInteractorPackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1864,24 +1751,11 @@ func (p *ActivityTaskManagerProxy) StartAssistantActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1999,24 +1873,11 @@ func (p *ActivityTaskManagerProxy) StartActivityFromGameSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2118,9 +1979,6 @@ func (p *ActivityTaskManagerProxy) StartRecentsActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2214,24 +2072,11 @@ func (p *ActivityTaskManagerProxy) StartActivityFromRecents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2384,24 +2229,11 @@ func (p *ActivityTaskManagerProxy) StartActivityAsCaller(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2503,24 +2335,11 @@ func (p *ActivityTaskManagerProxy) IsActivityStartAllowedOnDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2592,9 +2411,6 @@ func (p *ActivityTaskManagerProxy) UnhandledBack(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2604,19 +2420,20 @@ func (p *ActivityTaskManagerProxy) UnhandledBack(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityTaskManagerProxy) GetActivityClientController(
 	ctx context.Context,
-) (_result IActivityClientController, _err error) {
+) (_published_result IActivityClientController, _err error) {
+	var _result IActivityClientController
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetActivityClientController)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2639,7 +2456,7 @@ func (p *ActivityTaskManagerProxy) GetActivityClientController(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, _di, _err)
 				}
 			}
 		}
@@ -2657,10 +2474,10 @@ func (p *ActivityTaskManagerProxy) GetActivityClientController(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2672,24 +2489,14 @@ func (p *ActivityTaskManagerProxy) GetActivityClientController(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IActivityClientController
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewActivityClientControllerProxy(_binder)
@@ -2766,24 +2573,11 @@ func (p *ActivityTaskManagerProxy) GetFrontActivityScreenCompatMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2859,9 +2653,6 @@ func (p *ActivityTaskManagerProxy) SetFrontActivityScreenCompatMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2937,9 +2728,6 @@ func (p *ActivityTaskManagerProxy) SetFocusedTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3015,24 +2803,11 @@ func (p *ActivityTaskManagerProxy) RemoveTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3104,9 +2879,6 @@ func (p *ActivityTaskManagerProxy) RemoveAllVisibleRecentTasks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3120,20 +2892,21 @@ func (p *ActivityTaskManagerProxy) GetTasks(
 	filterOnlyVisibleRecents bool,
 	keepIntentExtra bool,
 	displayId int32,
-) (_result []ActivityManagerRunningTaskInfo, _err error) {
+) (_published_result []ActivityManagerRunningTaskInfo, _err error) {
+	var _result []ActivityManagerRunningTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTasks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Z", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3159,7 +2932,7 @@ func (p *ActivityTaskManagerProxy) GetTasks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(maxNum)
@@ -3185,34 +2958,24 @@ func (p *ActivityTaskManagerProxy) GetTasks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ActivityManagerRunningTaskInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3221,11 +2984,11 @@ func (p *ActivityTaskManagerProxy) GetTasks(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -3341,9 +3104,6 @@ func (p *ActivityTaskManagerProxy) MoveTaskToFront(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3355,20 +3115,21 @@ func (p *ActivityTaskManagerProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
 	flags int32,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRecentTasks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3394,7 +3155,7 @@ func (p *ActivityTaskManagerProxy) GetRecentTasks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(maxNum)
@@ -3418,35 +3179,25 @@ func (p *ActivityTaskManagerProxy) GetRecentTasks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3521,24 +3272,11 @@ func (p *ActivityTaskManagerProxy) IsTopActivityImmersive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3549,20 +3287,21 @@ func (p *ActivityTaskManagerProxy) IsTopActivityImmersive(
 func (p *ActivityTaskManagerProxy) GetTaskDescription(
 	ctx context.Context,
 	taskId int32,
-) (_result ActivityManagerTaskDescription, _err error) {
+) (_published_result ActivityManagerTaskDescription, _err error) {
+	var _result ActivityManagerTaskDescription
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescription)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3585,7 +3324,7 @@ func (p *ActivityTaskManagerProxy) GetTaskDescription(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(taskId)
@@ -3605,35 +3344,25 @@ func (p *ActivityTaskManagerProxy) GetTaskDescription(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ActivityManagerTaskDescription
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3764,9 +3493,6 @@ func (p *ActivityTaskManagerProxy) ReportAssistContextExtras(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3842,9 +3568,6 @@ func (p *ActivityTaskManagerProxy) SetFocusedRootTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3854,20 +3577,21 @@ func (p *ActivityTaskManagerProxy) SetFocusedRootTask(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 	ctx context.Context,
-) (_result ActivityTaskManagerRootTaskInfo, _err error) {
+) (_published_result ActivityTaskManagerRootTaskInfo, _err error) {
+	var _result ActivityTaskManagerRootTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFocusedRootTaskInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3889,7 +3613,7 @@ func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, _di, _err)
 				}
 			}
 		}
@@ -3907,35 +3631,25 @@ func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ActivityTaskManagerRootTaskInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3949,20 +3663,21 @@ func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 func (p *ActivityTaskManagerProxy) GetTaskBounds(
 	ctx context.Context,
 	taskId int32,
-) (_result graphics.Rect, _err error) {
+) (_published_result graphics.Rect, _err error) {
+	var _result graphics.Rect
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskBounds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3985,7 +3700,7 @@ func (p *ActivityTaskManagerProxy) GetTaskBounds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(taskId)
@@ -4005,35 +3720,25 @@ func (p *ActivityTaskManagerProxy) GetTaskBounds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result graphics.Rect
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4112,9 +3817,6 @@ func (p *ActivityTaskManagerProxy) FocusTopTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4190,9 +3892,6 @@ func (p *ActivityTaskManagerProxy) CancelRecentsAnimation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4286,9 +3985,6 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4360,24 +4056,11 @@ func (p *ActivityTaskManagerProxy) IsInLockTaskMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4449,24 +4132,11 @@ func (p *ActivityTaskManagerProxy) GetLockTaskModeState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4476,19 +4146,20 @@ func (p *ActivityTaskManagerProxy) GetLockTaskModeState(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityTaskManagerProxy) GetAppTasks(
 	ctx context.Context,
-) (_result []binder.IBinder, _err error) {
+) (_published_result []binder.IBinder, _err error) {
+	var _result []binder.IBinder
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTasks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -4513,7 +4184,7 @@ func (p *ActivityTaskManagerProxy) GetAppTasks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -4533,10 +4204,10 @@ func (p *ActivityTaskManagerProxy) GetAppTasks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4548,27 +4219,15 @@ func (p *ActivityTaskManagerProxy) GetAppTasks(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []binder.IBinder
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4576,12 +4235,11 @@ func (p *ActivityTaskManagerProxy) GetAppTasks(
 		for _i := int32(0); _i < _count; _i++ {
 			_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = _binder
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4657,9 +4315,6 @@ func (p *ActivityTaskManagerProxy) StartSystemLockTaskMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4731,9 +4386,6 @@ func (p *ActivityTaskManagerProxy) StopSystemLockTaskMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4821,9 +4473,6 @@ func (p *ActivityTaskManagerProxy) FinishVoiceTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4846,20 +4495,21 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityTaskManagerProxy) GetAppTaskThumbnailSize(
 	ctx context.Context,
-) (_result graphics.Point, _err error) {
+) (_published_result graphics.Point, _err error) {
+	var _result graphics.Point
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTaskThumbnailSize)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4881,7 +4531,7 @@ func (p *ActivityTaskManagerProxy) GetAppTaskThumbnailSize(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, _di, _err)
 				}
 			}
 		}
@@ -4899,35 +4549,25 @@ func (p *ActivityTaskManagerProxy) GetAppTaskThumbnailSize(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result graphics.Point
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5009,20 +4649,21 @@ func (p *ActivityTaskManagerProxy) ReleaseSomeActivities(
 func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 	ctx context.Context,
 	filename string,
-) (_result graphics.Bitmap, _err error) {
+) (_published_result graphics.Bitmap, _err error) {
+	var _result graphics.Bitmap
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescriptionIcon)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -5047,7 +4688,7 @@ func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(filename)
@@ -5069,35 +4710,25 @@ func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result graphics.Bitmap
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult)
 		}
 		_result = graphics.NullBitmap()
 	}
@@ -5189,9 +4820,6 @@ func (p *ActivityTaskManagerProxy) RegisterTaskStackListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5279,9 +4907,6 @@ func (p *ActivityTaskManagerProxy) UnregisterTaskStackListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5361,9 +4986,6 @@ func (p *ActivityTaskManagerProxy) SetTaskResizeable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5453,9 +5075,6 @@ func (p *ActivityTaskManagerProxy) ResizeTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5535,9 +5154,6 @@ func (p *ActivityTaskManagerProxy) MoveRootTaskToDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5621,9 +5237,6 @@ func (p *ActivityTaskManagerProxy) MoveTaskToRootTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5713,9 +5326,6 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5805,9 +5415,6 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5817,20 +5424,21 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityTaskManagerProxy) GetAllRootTaskInfos(
 	ctx context.Context,
-) (_result []ActivityTaskManagerRootTaskInfo, _err error) {
+) (_published_result []ActivityTaskManagerRootTaskInfo, _err error) {
+	var _result []ActivityTaskManagerRootTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfos)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5852,7 +5460,7 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfos(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, _di, _err)
 				}
 			}
 		}
@@ -5870,34 +5478,24 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfos(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ActivityTaskManagerRootTaskInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -5906,11 +5504,11 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfos(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -5928,20 +5526,21 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 	ctx context.Context,
 	windowingMode int32,
 	activityType int32,
-) (_result ActivityTaskManagerRootTaskInfo, _err error) {
+) (_published_result ActivityTaskManagerRootTaskInfo, _err error) {
+	var _result ActivityTaskManagerRootTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5965,7 +5564,7 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(windowingMode)
@@ -5987,35 +5586,25 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ActivityTaskManagerRootTaskInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6029,20 +5618,21 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 	ctx context.Context,
 	displayId int32,
-) (_result []ActivityTaskManagerRootTaskInfo, _err error) {
+) (_published_result []ActivityTaskManagerRootTaskInfo, _err error) {
+	var _result []ActivityTaskManagerRootTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6065,7 +5655,7 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -6085,34 +5675,24 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ActivityTaskManagerRootTaskInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6121,11 +5701,11 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -6144,20 +5724,21 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfoOnDisplay(
 	windowingMode int32,
 	activityType int32,
 	displayId int32,
-) (_result ActivityTaskManagerRootTaskInfo, _err error) {
+) (_published_result ActivityTaskManagerRootTaskInfo, _err error) {
+	var _result ActivityTaskManagerRootTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfoOnDisplay)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6182,7 +5763,7 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfoOnDisplay(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(windowingMode)
@@ -6206,35 +5787,25 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfoOnDisplay(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ActivityTaskManagerRootTaskInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6317,9 +5888,6 @@ func (p *ActivityTaskManagerProxy) SetLockScreenShown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6330,19 +5898,20 @@ func (p *ActivityTaskManagerProxy) SetLockScreenShown(
 func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 	ctx context.Context,
 	requestType int32,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAssistContextExtras)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6366,7 +5935,7 @@ func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(requestType)
@@ -6386,10 +5955,10 @@ func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6401,28 +5970,18 @@ func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6543,24 +6102,11 @@ func (p *ActivityTaskManagerProxy) RequestAssistContextExtras(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6670,24 +6216,11 @@ func (p *ActivityTaskManagerProxy) RequestAutofillData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6759,24 +6292,11 @@ func (p *ActivityTaskManagerProxy) IsAssistDataAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6876,24 +6396,11 @@ func (p *ActivityTaskManagerProxy) RequestAssistDataForTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6969,9 +6476,6 @@ func (p *ActivityTaskManagerProxy) KeyguardGoingAway(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7047,9 +6551,6 @@ func (p *ActivityTaskManagerProxy) SuppressResizeConfigChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7059,19 +6560,20 @@ func (p *ActivityTaskManagerProxy) SuppressResizeConfigChanges(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 	ctx context.Context,
-) (_result window.IWindowOrganizerController, _err error) {
+) (_published_result window.IWindowOrganizerController, _err error) {
+	var _result window.IWindowOrganizerController
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetWindowOrganizerController)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, _err)
 		}
 	}
 	_data := parcel.New()
@@ -7094,7 +6596,7 @@ func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, _di, _err)
 				}
 			}
 		}
@@ -7112,10 +6614,10 @@ func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -7127,24 +6629,14 @@ func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result window.IWindowOrganizerController
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = window.NewWindowOrganizerControllerProxy(_binder)
@@ -7221,24 +6713,11 @@ func (p *ActivityTaskManagerProxy) SupportsLocalVoiceInteraction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7248,20 +6727,21 @@ func (p *ActivityTaskManagerProxy) SupportsLocalVoiceInteraction(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityTaskManagerProxy) GetDeviceConfigurationInfo(
 	ctx context.Context,
-) (_result types.ConfigurationInfo, _err error) {
+) (_published_result types.ConfigurationInfo, _err error) {
+	var _result types.ConfigurationInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetDeviceConfigurationInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -7283,7 +6763,7 @@ func (p *ActivityTaskManagerProxy) GetDeviceConfigurationInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, _di, _err)
 				}
 			}
 		}
@@ -7301,35 +6781,25 @@ func (p *ActivityTaskManagerProxy) GetDeviceConfigurationInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ConfigurationInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -7408,9 +6878,6 @@ func (p *ActivityTaskManagerProxy) CancelTaskWindowTransition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7422,20 +6889,21 @@ func (p *ActivityTaskManagerProxy) GetTaskSnapshot(
 	ctx context.Context,
 	taskId int32,
 	isLowResolution bool,
-) (_result window.TaskSnapshot, _err error) {
+) (_published_result window.TaskSnapshot, _err error) {
+	var _result window.TaskSnapshot
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskSnapshot)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, _err)
 		}
 	}
 	_data := parcel.New()
@@ -7459,7 +6927,7 @@ func (p *ActivityTaskManagerProxy) GetTaskSnapshot(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(taskId)
@@ -7481,35 +6949,25 @@ func (p *ActivityTaskManagerProxy) GetTaskSnapshot(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result window.TaskSnapshot
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -7524,20 +6982,21 @@ func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 	ctx context.Context,
 	taskId int32,
 	updateCache bool,
-) (_result window.TaskSnapshot, _err error) {
+) (_published_result window.TaskSnapshot, _err error) {
+	var _result window.TaskSnapshot
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerTakeTaskSnapshot)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, _err)
 		}
 	}
 	_data := parcel.New()
@@ -7561,7 +7020,7 @@ func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(taskId)
@@ -7583,35 +7042,25 @@ func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result window.TaskSnapshot
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -7686,24 +7135,11 @@ func (p *ActivityTaskManagerProxy) GetLastResumedActivityUserId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7785,24 +7221,11 @@ func (p *ActivityTaskManagerProxy) UpdateConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7882,9 +7305,6 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7986,9 +7406,6 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationForNextActivityStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8074,9 +7491,6 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationsForDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8158,9 +7572,6 @@ func (p *ActivityTaskManagerProxy) AlwaysShowUnsupportedCompileSdkWarning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8236,9 +7647,6 @@ func (p *ActivityTaskManagerProxy) SetVrThread(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8314,9 +7722,6 @@ func (p *ActivityTaskManagerProxy) SetPersistentVrThread(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8388,9 +7793,6 @@ func (p *ActivityTaskManagerProxy) StopAppSwitches(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8462,9 +7864,6 @@ func (p *ActivityTaskManagerProxy) ResumeAppSwitches(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8556,9 +7955,6 @@ func (p *ActivityTaskManagerProxy) SetActivityController(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8650,9 +8046,6 @@ func (p *ActivityTaskManagerProxy) SetVoiceKeepAwake(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8728,24 +8121,11 @@ func (p *ActivityTaskManagerProxy) GetPackageScreenCompatMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8825,9 +8205,6 @@ func (p *ActivityTaskManagerProxy) SetPackageScreenCompatMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8903,24 +8280,11 @@ func (p *ActivityTaskManagerProxy) GetPackageAskScreenCompat(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9000,9 +8364,6 @@ func (p *ActivityTaskManagerProxy) SetPackageAskScreenCompat(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9092,9 +8453,6 @@ func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9188,9 +8546,6 @@ func (p *ActivityTaskManagerProxy) OnSplashScreenViewCopyFinished(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9272,9 +8627,6 @@ func (p *ActivityTaskManagerProxy) OnPictureInPictureUiStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9362,9 +8714,6 @@ func (p *ActivityTaskManagerProxy) DetachNavigationBarFromApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9452,9 +8801,6 @@ func (p *ActivityTaskManagerProxy) SetRunningRemoteTransitionDelegate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9466,19 +8812,20 @@ func (p *ActivityTaskManagerProxy) StartBackNavigation(
 	ctx context.Context,
 	navigationObserver os.RemoteCallback,
 	adaptor window.BackAnimationAdapter,
-) (_result window.BackNavigationInfo, _err error) {
+) (_published_result window.BackNavigationInfo, _err error) {
+	var _result window.BackNavigationInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartBackNavigation)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;", "Landroid/window/BackAnimationAdapter;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, _err)
 		}
 	}
 	_data := parcel.New()
@@ -9498,28 +8845,28 @@ func (p *ActivityTaskManagerProxy) StartBackNavigation(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := navigationObserver.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := adaptor.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := navigationObserver.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := adaptor.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -9537,10 +8884,10 @@ func (p *ActivityTaskManagerProxy) StartBackNavigation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -9552,28 +8899,18 @@ func (p *ActivityTaskManagerProxy) StartBackNavigation(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result window.BackNavigationInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -9672,9 +9009,6 @@ func (p *ActivityTaskManagerProxy) RegisterScreenCaptureObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9770,9 +9104,6 @@ func (p *ActivityTaskManagerProxy) UnregisterScreenCaptureObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10810,8 +10141,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetVoiceInteractorPackageName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callingVoiceInteractor binder.IBinder
 		{
 			_callingVoiceInteractorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -10822,7 +10151,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVoiceInteractorPackageName(ctx, _arg_callingVoiceInteractor)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11228,10 +10556,7 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerUnhandledBack:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnhandledBack(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11241,11 +10566,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetActivityClientController:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IActivityClientController
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActivityClientController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11270,11 +10592,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetFrontActivityScreenCompatMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFrontActivityScreenCompatMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11285,13 +10604,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetFrontActivityScreenCompatMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetFrontActivityScreenCompatMode(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11301,13 +10617,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetFocusedTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetFocusedTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11317,14 +10630,11 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerRemoveTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11335,10 +10645,7 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerRemoveAllVisibleRecentTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveAllVisibleRecentTasks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11348,8 +10655,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxNum, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11367,7 +10672,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []ActivityManagerRunningTaskInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTasks(ctx, _arg_maxNum, _arg_filterOnlyVisibleRecents, _arg_keepIntentExtra, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11445,8 +10749,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetRecentTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxNum, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11459,7 +10761,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11473,11 +10774,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerIsTopActivityImmersive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTopActivityImmersive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11488,14 +10786,11 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetTaskDescription:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ActivityManagerTaskDescription
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTaskDescription(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11590,13 +10885,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetFocusedRootTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetFocusedRootTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11606,11 +10898,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetFocusedRootTaskInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ActivityTaskManagerRootTaskInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFocusedRootTaskInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11624,14 +10913,11 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetTaskBounds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result graphics.Rect
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTaskBounds(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11645,13 +10931,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerFocusTopTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FocusTopTask(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11661,13 +10944,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerCancelRecentsAnimation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restoreHomeRootTaskPosition, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelRecentsAnimation(ctx, _arg_restoreHomeRootTaskPosition)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11677,8 +10957,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerUpdateLockTaskPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -11702,7 +10980,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateLockTaskPackages(ctx, _arg_packages)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11712,11 +10989,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerIsInLockTaskMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInLockTaskMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11727,11 +11001,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetLockTaskModeState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLockTaskModeState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11742,14 +11013,11 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetAppTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result []binder.IBinder
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppTasks(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11781,13 +11049,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerStartSystemLockTaskMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartSystemLockTaskMode(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11797,10 +11062,7 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerStopSystemLockTaskMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopSystemLockTaskMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11876,11 +11138,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return nil, fmt.Errorf("android.graphics.Bitmap _arg_thumbnail: %w", parcel.ErrIncompleteCodec)
 	case TransactionIActivityTaskManagerGetAppTaskThumbnailSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result graphics.Point
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppTaskThumbnailSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11911,8 +11170,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_err = s.Impl.ReleaseSomeActivities(ctx, _arg_app)
 		return nil, _err
 	case TransactionIActivityTaskManagerGetTaskDescriptionIcon:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_filename, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11921,7 +11178,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result graphics.Bitmap
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTaskDescriptionIcon(ctx, _arg_filename)
 		if _err == nil && !_result.IsNull() {
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
@@ -12005,8 +11261,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetTaskResizeable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12015,7 +11269,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTaskResizeable(ctx, _arg_taskId, _arg_resizeableMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12057,8 +11310,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerMoveRootTaskToDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12067,7 +11318,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MoveRootTaskToDisplay(ctx, _arg_taskId, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12077,8 +11327,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerMoveTaskToRootTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12091,7 +11339,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MoveTaskToRootTask(ctx, _arg_taskId, _arg_rootTaskId, _arg_toTop)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12101,8 +11348,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerRemoveRootTasksInWindowingModes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowingModes []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -12123,7 +11368,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveRootTasksInWindowingModes(ctx, _arg_windowingModes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12133,8 +11377,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerRemoveRootTasksWithActivityTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityTypes []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -12155,7 +11397,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveRootTasksWithActivityTypes(ctx, _arg_activityTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12165,11 +11406,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetAllRootTaskInfos:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []ActivityTaskManagerRootTaskInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllRootTaskInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12190,8 +11428,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetRootTaskInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_windowingMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12201,7 +11437,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ActivityTaskManagerRootTaskInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRootTaskInfo(ctx, _arg_windowingMode, _arg_activityType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12215,14 +11450,11 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetAllRootTaskInfosOnDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []ActivityTaskManagerRootTaskInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllRootTaskInfosOnDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12243,8 +11475,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetRootTaskInfoOnDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_windowingMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12258,7 +11488,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ActivityTaskManagerRootTaskInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRootTaskInfoOnDisplay(ctx, _arg_windowingMode, _arg_activityType, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12272,8 +11501,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetLockScreenShown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_showingKeyguard, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -12282,7 +11509,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLockScreenShown(ctx, _arg_showingKeyguard, _arg_showingAod)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12292,14 +11518,11 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetAssistContextExtras:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result os.Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAssistContextExtras(ctx, _arg_requestType)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -12453,11 +11676,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerIsAssistDataAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAssistDataAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12516,13 +11736,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerKeyguardGoingAway:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.KeyguardGoingAway(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12532,13 +11749,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerSuppressResizeConfigChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_suppress, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SuppressResizeConfigChanges(ctx, _arg_suppress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12548,11 +11762,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetWindowOrganizerController:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result window.IWindowOrganizerController
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWindowOrganizerController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -12577,11 +11788,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerSupportsLocalVoiceInteraction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsLocalVoiceInteraction(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12592,11 +11800,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetDeviceConfigurationInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result types.ConfigurationInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceConfigurationInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12610,13 +11815,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerCancelTaskWindowTransition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelTaskWindowTransition(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12626,8 +11828,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetTaskSnapshot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12637,7 +11837,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result window.TaskSnapshot
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTaskSnapshot(ctx, _arg_taskId, _arg_isLowResolution)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12651,8 +11850,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerTakeTaskSnapshot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12662,7 +11859,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result window.TaskSnapshot
-		_decodeScope.Commit()
 		_result, _err = s.Impl.TakeTaskSnapshot(ctx, _arg_taskId, _arg_updateCache)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12676,11 +11872,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetLastResumedActivityUserId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastResumedActivityUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12718,8 +11911,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerUpdateLockTaskFeatures:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -12727,7 +11918,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateLockTaskFeatures(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12838,13 +12028,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetVrThread:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetVrThread(ctx, _arg_tid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12854,13 +12041,10 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetPersistentVrThread:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPersistentVrThread(ctx, _arg_tid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12870,10 +12054,7 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerStopAppSwitches:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopAppSwitches(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12883,10 +12064,7 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerResumeAppSwitches:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResumeAppSwitches(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12972,14 +12150,11 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetPackageScreenCompatMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackageScreenCompatMode(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12990,8 +12165,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetPackageScreenCompatMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -13000,7 +12173,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPackageScreenCompatMode(ctx, _arg_packageName, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -13010,14 +12182,11 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetPackageAskScreenCompat:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackageAskScreenCompat(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -13028,8 +12197,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerSetPackageAskScreenCompat:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -13038,7 +12205,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPackageAskScreenCompat(ctx, _arg_packageName, _arg_ask)
 		_reply := parcel.New()
 		if _err != nil {
@@ -13048,8 +12214,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerClearLaunchParamsForPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packageNames []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -13070,7 +12234,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearLaunchParamsForPackages(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -13134,8 +12297,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerDetachNavigationBarFromApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_transition binder.IBinder
 		{
 			_transitionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -13145,7 +12306,6 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			_arg_transition = _transitionBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DetachNavigationBarFromApp(ctx, _arg_transition)
 		_reply := parcel.New()
 		_replyOwned := true

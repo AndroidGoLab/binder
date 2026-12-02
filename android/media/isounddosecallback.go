@@ -247,8 +247,6 @@ func (s *SoundDoseCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISoundDoseCallbackOnMomentaryExposure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_currentMel, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
@@ -257,7 +255,6 @@ func (s *SoundDoseCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnMomentaryExposure(ctx, _arg_currentMel, _arg_deviceId)
 		return nil, _err
 	case TransactionISoundDoseCallbackOnNewCsdValue:

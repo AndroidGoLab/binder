@@ -143,24 +143,11 @@ func (p *RemoteAccessProxy) GetVehicleId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -232,24 +219,11 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -321,24 +295,11 @@ func (p *RemoteAccessProxy) GetProcessorId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -426,9 +387,6 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -500,9 +458,6 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -584,9 +539,6 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -658,24 +610,11 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -685,20 +624,21 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	ctx context.Context,
-) (_result []TaskType, _err error) {
+) (_published_result []TaskType, _err error) {
+	var _result []TaskType
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, binder.MethodMetadata{Code: TransactionIRemoteAccessGetSupportedTaskTypesForScheduling, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
 		}
 	}
 	_data := parcel.New()
@@ -720,7 +660,7 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _di, _err)
 				}
 			}
 		}
@@ -738,34 +678,24 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []TaskType
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -773,7 +703,7 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = TaskType(_raw)
 		}
@@ -860,9 +790,6 @@ func (p *RemoteAccessProxy) ScheduleTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -942,9 +869,6 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1020,9 +944,6 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1102,24 +1023,11 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1130,20 +1038,21 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 	ctx context.Context,
 	clientId string,
-) (_result []ScheduleInfo, _err error) {
+) (_published_result []ScheduleInfo, _err error) {
+	var _result []ScheduleInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, binder.MethodMetadata{Code: TransactionIRemoteAccessGetAllPendingScheduledTasks, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1166,7 +1075,7 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(clientId)
@@ -1186,34 +1095,24 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ScheduleInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1222,11 +1121,11 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1307,11 +1206,8 @@ func (s *RemoteAccessStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteAccessGetVehicleId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVehicleId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1322,11 +1218,8 @@ func (s *RemoteAccessStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIRemoteAccessGetWakeupServiceName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWakeupServiceName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1337,11 +1230,8 @@ func (s *RemoteAccessStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIRemoteAccessGetProcessorId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProcessorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1387,10 +1277,7 @@ func (s *RemoteAccessStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRemoteAccessClearRemoteTaskCallback:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearRemoteTaskCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1425,11 +1312,8 @@ func (s *RemoteAccessStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteAccessIsTaskScheduleSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTaskScheduleSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1440,11 +1324,8 @@ func (s *RemoteAccessStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRemoteAccessGetSupportedTaskTypesForScheduling:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []TaskType
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedTaskTypesForScheduling(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1485,8 +1366,6 @@ func (s *RemoteAccessStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteAccessUnscheduleTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1495,7 +1374,6 @@ func (s *RemoteAccessStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnscheduleTask(ctx, _arg_clientId, _arg_scheduleId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1505,13 +1383,10 @@ func (s *RemoteAccessStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteAccessUnscheduleAllTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnscheduleAllTasks(ctx, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1521,8 +1396,6 @@ func (s *RemoteAccessStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteAccessIsTaskScheduled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1532,7 +1405,6 @@ func (s *RemoteAccessStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTaskScheduled(ctx, _arg_clientId, _arg_scheduleId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1543,14 +1415,11 @@ func (s *RemoteAccessStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRemoteAccessGetAllPendingScheduledTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []ScheduleInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPendingScheduledTasks(ctx, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {

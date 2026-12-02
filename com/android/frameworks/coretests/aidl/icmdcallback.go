@@ -123,9 +123,6 @@ func (p *CmdCallbackProxy) OnLaunched(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -176,8 +173,6 @@ func (s *CmdCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionICmdCallbackOnLaunched:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_receiver binder.IBinder
 		{
 			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -187,7 +182,6 @@ func (s *CmdCallbackStub) OnTransaction(
 			_arg_receiver = _receiverBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnLaunched(ctx, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true

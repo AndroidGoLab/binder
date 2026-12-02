@@ -788,23 +788,17 @@ func (s *TaskOrganizerStub) OnTransaction(
 		_err = s.Impl.RemoveStartingWindow(ctx, _arg_removalInfo)
 		return nil, _err
 	case TransactionITaskOrganizerCopySplashScreenView:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CopySplashScreenView(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionITaskOrganizerOnAppSplashScreenViewRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAppSplashScreenViewRemoved(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionITaskOrganizerOnTaskAppeared:
@@ -896,13 +890,10 @@ func (s *TaskOrganizerStub) OnTransaction(
 		_err = s.Impl.OnBackPressedOnTaskRoot(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskOrganizerOnImeDrawnOnTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnImeDrawnOnTask(ctx, _arg_taskId)
 		return nil, _err
 	default:

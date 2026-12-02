@@ -518,23 +518,17 @@ func (s *DetectorSessionVisualQueryDetectionCallbackStub) OnTransaction(
 		_err = s.Impl.OnAttentionGained(ctx, _arg_attentionResult)
 		return nil, _err
 	case TransactionIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_interactionIntention, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAttentionLost(ctx, _arg_interactionIntention)
 		return nil, _err
 	case TransactionIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_partialQuery, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnQueryDetected(ctx, _arg_partialQuery)
 		return nil, _err
 	case TransactionIDetectorSessionVisualQueryDetectionCallbackOnResultDetected:
@@ -557,17 +551,11 @@ func (s *DetectorSessionVisualQueryDetectionCallbackStub) OnTransaction(
 		_err = s.Impl.OnResultDetected(ctx, _arg_partialResult)
 		return nil, _err
 	case TransactionIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnQueryFinished(ctx)
 		return nil, _err
 	case TransactionIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnQueryRejected(ctx)
 		return nil, _err
 	default:

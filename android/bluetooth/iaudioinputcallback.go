@@ -491,28 +491,20 @@ func (s *AudioInputCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIAudioInputCallbackOnDescriptionChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_description, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDescriptionChanged(ctx, _arg_description)
 		return nil, _err
 	case TransactionIAudioInputCallbackOnStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStatusChanged(ctx, _arg_status)
 		return nil, _err
 	case TransactionIAudioInputCallbackOnStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_gainSetting, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -525,28 +517,18 @@ func (s *AudioInputCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStateChanged(ctx, _arg_gainSetting, _arg_mute, _arg_gainMode)
 		return nil, _err
 	case TransactionIAudioInputCallbackOnSetGainSettingFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetGainSettingFailed(ctx)
 		return nil, _err
 	case TransactionIAudioInputCallbackOnSetGainModeFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetGainModeFailed(ctx)
 		return nil, _err
 	case TransactionIAudioInputCallbackOnSetMuteFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetMuteFailed(ctx)
 		return nil, _err
 	default:

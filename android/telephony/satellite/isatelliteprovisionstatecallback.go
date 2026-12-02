@@ -150,13 +150,10 @@ func (s *SatelliteProvisionStateCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISatelliteProvisionStateCallbackOnSatelliteProvisionStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provisioned, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSatelliteProvisionStateChanged(ctx, _arg_provisioned)
 		return nil, _err
 	default:

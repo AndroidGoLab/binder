@@ -154,8 +154,6 @@ func (s *GetSmdsAddressCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIGetSmdsAddressCallbackOnComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resultCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -164,7 +162,6 @@ func (s *GetSmdsAddressCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx, _arg_resultCode, _arg_address)
 		return nil, _err
 	default:

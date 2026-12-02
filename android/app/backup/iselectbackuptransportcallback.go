@@ -219,23 +219,17 @@ func (s *SelectBackupTransportCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISelectBackupTransportCallbackOnSuccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transportName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSuccess(ctx, _arg_transportName)
 		return nil, _err
 	case TransactionISelectBackupTransportCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_reason)
 		return nil, _err
 	default:

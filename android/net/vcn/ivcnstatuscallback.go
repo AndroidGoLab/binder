@@ -231,18 +231,13 @@ func (s *VcnStatusCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIVcnStatusCallbackOnVcnStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_statusCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVcnStatusChanged(ctx, _arg_statusCode)
 		return nil, _err
 	case TransactionIVcnStatusCallbackOnGatewayConnectionError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_gatewayConnectionName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -259,7 +254,6 @@ func (s *VcnStatusCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGatewayConnectionError(ctx, _arg_gatewayConnectionName, _arg_errorCode, _arg_exceptionClass, _arg_exceptionMessage)
 		return nil, _err
 	default:

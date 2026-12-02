@@ -132,16 +132,7 @@ func (u *DemuxTsFilterSettingsFilterSettings) UnmarshalParcel(
 	_original := u
 	_staged := *u
 	u = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 
 	_tagRaw, _err := p.ReadInt32()
 	if _err != nil {
@@ -187,5 +178,7 @@ func (u *DemuxTsFilterSettingsFilterSettings) UnmarshalParcel(
 		return fmt.Errorf("unknown union tag %d for DemuxTsFilterSettingsFilterSettings", u.Tag)
 	}
 
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

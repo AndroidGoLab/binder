@@ -252,13 +252,10 @@ func (s *GameSessionControllerStub) OnTransaction(
 		_err = s.Impl.TakeScreenshot(ctx, _arg_taskId, _arg_gameScreenshotResultFuture)
 		return nil, _err
 	case TransactionIGameSessionControllerRestartGame:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestartGame(ctx, _arg_taskId)
 		return nil, _err
 	default:

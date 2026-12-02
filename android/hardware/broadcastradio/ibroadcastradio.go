@@ -100,20 +100,21 @@ var _ IBroadcastRadio = (*BroadcastRadioProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) GetProperties(
 	ctx context.Context,
-) (_result Properties, _err error) {
+) (_published_result Properties, _err error) {
+	var _result Properties
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetProperties, binder.MethodMetadata{Code: TransactionIBroadcastRadioGetProperties, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties, _err)
 		}
 	}
 	_data := parcel.New()
@@ -135,7 +136,7 @@ func (p *BroadcastRadioProxy) GetProperties(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties, _di, _err)
 				}
 			}
 		}
@@ -153,35 +154,25 @@ func (p *BroadcastRadioProxy) GetProperties(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetProperties)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Properties
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -195,20 +186,21 @@ func (p *BroadcastRadioProxy) GetProperties(
 func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 	ctx context.Context,
 	full bool,
-) (_result AmFmRegionConfig, _err error) {
+) (_published_result AmFmRegionConfig, _err error) {
+	var _result AmFmRegionConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetAmFmRegionConfig, binder.MethodMetadata{Code: TransactionIBroadcastRadioGetAmFmRegionConfig, Signature: []string{"Z"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -231,7 +223,7 @@ func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(full)
@@ -251,35 +243,25 @@ func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetAmFmRegionConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AmFmRegionConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -292,20 +274,21 @@ func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) GetDabRegionConfig(
 	ctx context.Context,
-) (_result []DabTableEntry, _err error) {
+) (_published_result []DabTableEntry, _err error) {
+	var _result []DabTableEntry
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetDabRegionConfig, binder.MethodMetadata{Code: TransactionIBroadcastRadioGetDabRegionConfig, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -327,7 +310,7 @@ func (p *BroadcastRadioProxy) GetDabRegionConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig, _di, _err)
 				}
 			}
 		}
@@ -345,34 +328,24 @@ func (p *BroadcastRadioProxy) GetDabRegionConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetDabRegionConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []DabTableEntry
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -381,11 +354,11 @@ func (p *BroadcastRadioProxy) GetDabRegionConfig(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -479,9 +452,6 @@ func (p *BroadcastRadioProxy) SetTunerCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -553,9 +523,6 @@ func (p *BroadcastRadioProxy) UnsetTunerCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -637,9 +604,6 @@ func (p *BroadcastRadioProxy) Tune(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -719,9 +683,6 @@ func (p *BroadcastRadioProxy) Seek(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -797,9 +758,6 @@ func (p *BroadcastRadioProxy) Step(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -871,9 +829,6 @@ func (p *BroadcastRadioProxy) Cancel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -955,9 +910,6 @@ func (p *BroadcastRadioProxy) StartProgramListUpdates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1029,9 +981,6 @@ func (p *BroadcastRadioProxy) StopProgramListUpdates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1107,24 +1056,11 @@ func (p *BroadcastRadioProxy) IsConfigFlagSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1204,9 +1140,6 @@ func (p *BroadcastRadioProxy) SetConfigFlag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1217,20 +1150,21 @@ func (p *BroadcastRadioProxy) SetConfigFlag(
 func (p *BroadcastRadioProxy) SetParameters(
 	ctx context.Context,
 	parameters []VendorKeyValue,
-) (_result []VendorKeyValue, _err error) {
+) (_published_result []VendorKeyValue, _err error) {
+	var _result []VendorKeyValue
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSetParameters, binder.MethodMetadata{Code: TransactionIBroadcastRadioSetParameters, Signature: []string{"[Landroid/hardware/broadcastradio/VendorKeyValue;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/broadcastradio/VendorKeyValue;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1252,7 +1186,7 @@ func (p *BroadcastRadioProxy) SetParameters(
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1261,7 +1195,7 @@ func (p *BroadcastRadioProxy) SetParameters(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters, _di, _err)
 				}
 			case 0:
 				{
@@ -1269,7 +1203,7 @@ func (p *BroadcastRadioProxy) SetParameters(
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -1289,34 +1223,24 @@ func (p *BroadcastRadioProxy) SetParameters(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioSetParameters)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []VendorKeyValue
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1325,11 +1249,11 @@ func (p *BroadcastRadioProxy) SetParameters(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1346,20 +1270,21 @@ func (p *BroadcastRadioProxy) SetParameters(
 func (p *BroadcastRadioProxy) GetParameters(
 	ctx context.Context,
 	keys []string,
-) (_result []VendorKeyValue, _err error) {
+) (_published_result []VendorKeyValue, _err error) {
+	var _result []VendorKeyValue
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetParameters, binder.MethodMetadata{Code: TransactionIBroadcastRadioGetParameters, Signature: []string{"[Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1387,7 +1312,7 @@ func (p *BroadcastRadioProxy) GetParameters(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters, _di, _err)
 				}
 			case 0:
 				{
@@ -1412,34 +1337,24 @@ func (p *BroadcastRadioProxy) GetParameters(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetParameters)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []VendorKeyValue
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1448,11 +1363,11 @@ func (p *BroadcastRadioProxy) GetParameters(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1469,20 +1384,21 @@ func (p *BroadcastRadioProxy) GetParameters(
 func (p *BroadcastRadioProxy) GetImage(
 	ctx context.Context,
 	id int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetImage, binder.MethodMetadata{Code: TransactionIBroadcastRadioGetImage, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1505,7 +1421,7 @@ func (p *BroadcastRadioProxy) GetImage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(id)
@@ -1525,33 +1441,20 @@ func (p *BroadcastRadioProxy) GetImage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioGetImage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1563,19 +1466,20 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 	ctx context.Context,
 	listener IAnnouncementListener,
 	enabled []AnnouncementType,
-) (_result ICloseHandle, _err error) {
+) (_published_result ICloseHandle, _err error) {
+	var _result ICloseHandle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioRegisterAnnouncementListener, binder.MethodMetadata{Code: TransactionIBroadcastRadioRegisterAnnouncementListener, Signature: []string{"Landroid/hardware/broadcastradio/IAnnouncementListener;", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/broadcastradio/IAnnouncementListener;", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1594,7 +1498,7 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 	_data.WriteInterfaceToken(DescriptorIBroadcastRadio)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		{
 			_data.WriteInt32(int32(len(enabled)))
@@ -1607,11 +1511,11 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				{
@@ -1636,10 +1540,10 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBroadcastRadio+"."+MethodIBroadcastRadioRegisterAnnouncementListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1651,24 +1555,14 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ICloseHandle
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewCloseHandleProxy(_binder)
@@ -1756,11 +1650,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 
 	switch code {
 	case TransactionIBroadcastRadioGetProperties:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Properties
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1774,14 +1665,11 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetAmFmRegionConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_full, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result AmFmRegionConfig
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAmFmRegionConfig(ctx, _arg_full)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1795,11 +1683,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetDabRegionConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []DabTableEntry
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDabRegionConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1853,10 +1738,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBroadcastRadioUnsetTunerCallback:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnsetTunerCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1891,8 +1773,6 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioSeek:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_directionUp, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1901,7 +1781,6 @@ func (s *BroadcastRadioStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Seek(ctx, _arg_directionUp, _arg_skipSubChannel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1911,13 +1790,10 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioStep:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_directionUp, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Step(ctx, _arg_directionUp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1927,10 +1803,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioCancel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Cancel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1965,10 +1838,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioStopProgramListUpdates:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopProgramListUpdates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2067,8 +1937,6 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keys []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -2090,7 +1958,6 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		var _result []VendorKeyValue
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetParameters(ctx, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2109,14 +1976,11 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetImage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImage(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {

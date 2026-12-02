@@ -178,24 +178,11 @@ func (p *WifiNanIfaceProxy) GetName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -291,9 +278,6 @@ func (p *WifiNanIfaceProxy) ConfigRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -373,9 +357,6 @@ func (p *WifiNanIfaceProxy) CreateDataInterfaceRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -455,9 +436,6 @@ func (p *WifiNanIfaceProxy) DeleteDataInterfaceRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -533,9 +511,6 @@ func (p *WifiNanIfaceProxy) DisableRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -631,9 +606,6 @@ func (p *WifiNanIfaceProxy) EnableRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -709,9 +681,6 @@ func (p *WifiNanIfaceProxy) GetCapabilitiesRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -797,9 +766,6 @@ func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -887,9 +853,6 @@ func (p *WifiNanIfaceProxy) RegisterEventCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -975,9 +938,6 @@ func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1063,9 +1023,6 @@ func (p *WifiNanIfaceProxy) StartPublishRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1151,9 +1108,6 @@ func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1233,9 +1187,6 @@ func (p *WifiNanIfaceProxy) StopPublishRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1315,9 +1266,6 @@ func (p *WifiNanIfaceProxy) StopSubscribeRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1397,9 +1345,6 @@ func (p *WifiNanIfaceProxy) TerminateDataPathRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1479,9 +1424,6 @@ func (p *WifiNanIfaceProxy) SuspendRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1561,9 +1503,6 @@ func (p *WifiNanIfaceProxy) ResumeRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1649,9 +1588,6 @@ func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1737,9 +1673,6 @@ func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1825,9 +1758,6 @@ func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1913,9 +1843,6 @@ func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2001,9 +1928,6 @@ func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2083,9 +2007,6 @@ func (p *WifiNanIfaceProxy) TerminatePairingRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2180,11 +2101,8 @@ func (s *WifiNanIfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiNanIfaceGetName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2236,8 +2154,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceCreateDataInterfaceRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2247,7 +2163,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateDataInterfaceRequest(ctx, _arg_cmdId, _arg_ifaceName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2257,8 +2172,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceDeleteDataInterfaceRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2268,7 +2181,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteDataInterfaceRequest(ctx, _arg_cmdId, _arg_ifaceName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2278,14 +2190,11 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceDisableRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_cmdId := uint16(_raw_cmdId)
-		_decodeScope.Commit()
 		_err = s.Impl.DisableRequest(ctx, _arg_cmdId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2336,14 +2245,11 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceGetCapabilitiesRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_cmdId := uint16(_raw_cmdId)
-		_decodeScope.Commit()
 		_err = s.Impl.GetCapabilitiesRequest(ctx, _arg_cmdId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2504,8 +2410,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceStopPublishRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2515,7 +2419,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopPublishRequest(ctx, _arg_cmdId, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2525,8 +2428,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceStopSubscribeRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2536,7 +2437,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopSubscribeRequest(ctx, _arg_cmdId, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2546,8 +2446,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceTerminateDataPathRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2557,7 +2455,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TerminateDataPathRequest(ctx, _arg_cmdId, _arg_ndpInstanceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2567,8 +2464,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceSuspendRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2578,7 +2473,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SuspendRequest(ctx, _arg_cmdId, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2588,8 +2482,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceResumeRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2599,7 +2491,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResumeRequest(ctx, _arg_cmdId, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2754,8 +2645,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiNanIfaceTerminatePairingRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2765,7 +2654,6 @@ func (s *WifiNanIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TerminatePairingRequest(ctx, _arg_cmdId, _arg_pairingInstanceId)
 		_reply := parcel.New()
 		if _err != nil {

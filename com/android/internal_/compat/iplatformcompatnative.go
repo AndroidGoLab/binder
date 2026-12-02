@@ -128,9 +128,6 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -210,9 +207,6 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -296,24 +290,11 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -393,24 +374,11 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -467,8 +435,6 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 
 	switch code {
 	case TransactionIPlatformCompatNativeReportChangeByPackageName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -480,7 +446,6 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportChangeByPackageName(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -490,8 +455,6 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPlatformCompatNativeReportChangeByUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -500,7 +463,6 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportChangeByUid(ctx, _arg_changeId, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -510,8 +472,6 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPlatformCompatNativeIsChangeEnabledByPackageName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -524,7 +484,6 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsChangeEnabledByPackageName(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -535,8 +494,6 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPlatformCompatNativeIsChangeEnabledByUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -546,7 +503,6 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsChangeEnabledByUid(ctx, _arg_changeId, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {

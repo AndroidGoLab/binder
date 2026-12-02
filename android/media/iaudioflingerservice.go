@@ -266,19 +266,20 @@ var _ IAudioFlingerService = (*AudioFlingerServiceProxy)(nil)
 func (p *AudioFlingerServiceProxy) CreateTrack(
 	ctx context.Context,
 	request CreateTrackRequest,
-) (_result CreateTrackResponse, _err error) {
+) (_published_result CreateTrackResponse, _err error) {
+	var _result CreateTrackResponse
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/CreateTrackRequest;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _err)
 		}
 	}
 	_data := parcel.New()
@@ -298,19 +299,19 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -328,10 +329,10 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -343,28 +344,18 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CreateTrackResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -378,19 +369,20 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 func (p *AudioFlingerServiceProxy) CreateRecord(
 	ctx context.Context,
 	request CreateRecordRequest,
-) (_result CreateRecordResponse, _err error) {
+) (_published_result CreateRecordResponse, _err error) {
+	var _result CreateRecordResponse
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/CreateRecordRequest;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _err)
 		}
 	}
 	_data := parcel.New()
@@ -410,19 +402,19 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -440,10 +432,10 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -455,28 +447,18 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CreateRecordResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -555,24 +537,11 @@ func (p *AudioFlingerServiceProxy) SampleRate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -583,20 +552,21 @@ func (p *AudioFlingerServiceProxy) SampleRate(
 func (p *AudioFlingerServiceProxy) Format(
 	ctx context.Context,
 	output int32,
-) (_result common.AudioFormatDescription, _err error) {
+) (_published_result common.AudioFormatDescription, _err error) {
+	var _result common.AudioFormatDescription
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFormat)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _err)
 		}
 	}
 	_data := parcel.New()
@@ -619,7 +589,7 @@ func (p *AudioFlingerServiceProxy) Format(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(output)
@@ -639,35 +609,25 @@ func (p *AudioFlingerServiceProxy) Format(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.AudioFormatDescription
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -746,24 +706,11 @@ func (p *AudioFlingerServiceProxy) FrameCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -839,24 +786,11 @@ func (p *AudioFlingerServiceProxy) Latency(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -932,9 +866,6 @@ func (p *AudioFlingerServiceProxy) SetMasterVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1010,9 +941,6 @@ func (p *AudioFlingerServiceProxy) SetMasterMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1084,24 +1012,11 @@ func (p *AudioFlingerServiceProxy) MasterVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1173,24 +1088,11 @@ func (p *AudioFlingerServiceProxy) MasterMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1266,9 +1168,6 @@ func (p *AudioFlingerServiceProxy) SetMasterBalance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1340,24 +1239,11 @@ func (p *AudioFlingerServiceProxy) GetMasterBalance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1441,9 +1327,6 @@ func (p *AudioFlingerServiceProxy) SetStreamVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1523,9 +1406,6 @@ func (p *AudioFlingerServiceProxy) SetStreamMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1605,24 +1485,11 @@ func (p *AudioFlingerServiceProxy) StreamVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1698,24 +1565,11 @@ func (p *AudioFlingerServiceProxy) StreamMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1791,9 +1645,6 @@ func (p *AudioFlingerServiceProxy) SetMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1869,9 +1720,6 @@ func (p *AudioFlingerServiceProxy) SetMicMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1943,24 +1791,11 @@ func (p *AudioFlingerServiceProxy) GetMicMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2040,9 +1875,6 @@ func (p *AudioFlingerServiceProxy) SetRecordSilenced(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2122,9 +1954,6 @@ func (p *AudioFlingerServiceProxy) SetParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2204,24 +2033,11 @@ func (p *AudioFlingerServiceProxy) GetParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2309,9 +2125,6 @@ func (p *AudioFlingerServiceProxy) RegisterClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2407,24 +2220,11 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2435,20 +2235,21 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 func (p *AudioFlingerServiceProxy) OpenOutput(
 	ctx context.Context,
 	request OpenOutputRequest,
-) (_result OpenOutputResponse, _err error) {
+) (_published_result OpenOutputResponse, _err error) {
+	var _result OpenOutputResponse
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenOutput)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/OpenOutputRequest;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2467,19 +2268,19 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2497,35 +2298,25 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OpenOutputResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2608,24 +2399,11 @@ func (p *AudioFlingerServiceProxy) OpenDuplicateOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2701,9 +2479,6 @@ func (p *AudioFlingerServiceProxy) CloseOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2779,9 +2554,6 @@ func (p *AudioFlingerServiceProxy) SuspendOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2857,9 +2629,6 @@ func (p *AudioFlingerServiceProxy) RestoreOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2870,20 +2639,21 @@ func (p *AudioFlingerServiceProxy) RestoreOutput(
 func (p *AudioFlingerServiceProxy) OpenInput(
 	ctx context.Context,
 	request OpenInputRequest,
-) (_result OpenInputResponse, _err error) {
+) (_published_result OpenInputResponse, _err error) {
+	var _result OpenInputResponse
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenInput)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/OpenInputRequest;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2902,19 +2672,19 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2932,35 +2702,25 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OpenInputResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3039,9 +2799,6 @@ func (p *AudioFlingerServiceProxy) CloseInput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3117,9 +2874,6 @@ func (p *AudioFlingerServiceProxy) SetVoiceVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3130,20 +2884,21 @@ func (p *AudioFlingerServiceProxy) SetVoiceVolume(
 func (p *AudioFlingerServiceProxy) GetRenderPosition(
 	ctx context.Context,
 	output int32,
-) (_result RenderPosition, _err error) {
+) (_published_result RenderPosition, _err error) {
+	var _result RenderPosition
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetRenderPosition)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3166,7 +2921,7 @@ func (p *AudioFlingerServiceProxy) GetRenderPosition(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(output)
@@ -3186,35 +2941,25 @@ func (p *AudioFlingerServiceProxy) GetRenderPosition(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result RenderPosition
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3293,24 +3038,11 @@ func (p *AudioFlingerServiceProxy) GetInputFramesLost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3386,24 +3118,11 @@ func (p *AudioFlingerServiceProxy) NewAudioUniqueId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3487,9 +3206,6 @@ func (p *AudioFlingerServiceProxy) AcquireAudioSessionId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3569,9 +3285,6 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioSessionId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3643,24 +3356,11 @@ func (p *AudioFlingerServiceProxy) QueryNumberEffects(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3671,20 +3371,21 @@ func (p *AudioFlingerServiceProxy) QueryNumberEffects(
 func (p *AudioFlingerServiceProxy) QueryEffect(
 	ctx context.Context,
 	index int32,
-) (_result EffectDescriptor, _err error) {
+) (_published_result EffectDescriptor, _err error) {
+	var _result EffectDescriptor
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryEffect)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3707,7 +3408,7 @@ func (p *AudioFlingerServiceProxy) QueryEffect(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(index)
@@ -3727,35 +3428,25 @@ func (p *AudioFlingerServiceProxy) QueryEffect(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result EffectDescriptor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3771,20 +3462,21 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 	effectUUID common.AudioUuid,
 	typeUUID common.AudioUuid,
 	preferredTypeFlag int32,
-) (_result EffectDescriptor, _err error) {
+) (_published_result EffectDescriptor, _err error) {
+	var _result EffectDescriptor
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetEffectDescriptor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audio/common/AudioUuid;", "Landroid/media/audio/common/AudioUuid;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3803,11 +3495,11 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := effectUUID.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := typeUUID.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(preferredTypeFlag)
 	} else {
@@ -3815,17 +3507,17 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := effectUUID.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := typeUUID.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(preferredTypeFlag)
@@ -3845,35 +3537,25 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result EffectDescriptor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3887,19 +3569,20 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 func (p *AudioFlingerServiceProxy) CreateEffect(
 	ctx context.Context,
 	request CreateEffectRequest,
-) (_result CreateEffectResponse, _err error) {
+) (_published_result CreateEffectResponse, _err error) {
+	var _result CreateEffectResponse
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/CreateEffectRequest;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3919,19 +3602,19 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3949,10 +3632,10 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3964,28 +3647,18 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CreateEffectResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4072,9 +3745,6 @@ func (p *AudioFlingerServiceProxy) MoveEffects(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4158,9 +3828,6 @@ func (p *AudioFlingerServiceProxy) SetEffectSuspended(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4236,24 +3903,11 @@ func (p *AudioFlingerServiceProxy) LoadHwModule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4325,24 +3979,11 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputSamplingRate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4414,24 +4055,11 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputFrameCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4511,9 +4139,6 @@ func (p *AudioFlingerServiceProxy) SetLowRamDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4524,20 +4149,21 @@ func (p *AudioFlingerServiceProxy) SetLowRamDevice(
 func (p *AudioFlingerServiceProxy) GetAudioPort(
 	ctx context.Context,
 	port AudioPortFw,
-) (_result AudioPortFw, _err error) {
+) (_published_result AudioPortFw, _err error) {
+	var _result AudioPortFw
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPort)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioPortFw;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4556,19 +4182,19 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := port.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := port.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -4586,35 +4212,25 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AudioPortFw
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4699,24 +4315,11 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4792,9 +4395,6 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioPatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4805,20 +4405,21 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioPatch(
 func (p *AudioFlingerServiceProxy) ListAudioPatches(
 	ctx context.Context,
 	maxCount int32,
-) (_result []AudioPatchFw, _err error) {
+) (_published_result []AudioPatchFw, _err error) {
+	var _result []AudioPatchFw
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceListAudioPatches)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4841,7 +4442,7 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(maxCount)
@@ -4861,34 +4462,24 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AudioPatchFw
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4897,11 +4488,11 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -4989,9 +4580,6 @@ func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5067,24 +4655,11 @@ func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5280,24 +4855,11 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5307,20 +4869,21 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioFlingerServiceProxy) GetMicrophones(
 	ctx context.Context,
-) (_result []MicrophoneInfoFw, _err error) {
+) (_published_result []MicrophoneInfoFw, _err error) {
+	var _result []MicrophoneInfoFw
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicrophones)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5342,7 +4905,7 @@ func (p *AudioFlingerServiceProxy) GetMicrophones(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _di, _err)
 				}
 			}
 		}
@@ -5360,34 +4923,24 @@ func (p *AudioFlingerServiceProxy) GetMicrophones(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []MicrophoneInfoFw
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -5396,11 +4949,11 @@ func (p *AudioFlingerServiceProxy) GetMicrophones(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -5492,9 +5045,6 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5586,9 +5136,6 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5680,9 +5227,6 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5693,20 +5237,21 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 	ctx context.Context,
 	policyType common.AudioMMapPolicyType,
-) (_result []common.AudioMMapPolicyInfo, _err error) {
+) (_published_result []common.AudioMMapPolicyInfo, _err error) {
+	var _result []common.AudioMMapPolicyInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMmapPolicyInfos)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5729,7 +5274,7 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(policyType))
@@ -5749,34 +5294,24 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []common.AudioMMapPolicyInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -5785,11 +5320,11 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -5867,24 +5402,11 @@ func (p *AudioFlingerServiceProxy) GetAAudioMixerBurstCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5956,24 +5478,11 @@ func (p *AudioFlingerServiceProxy) GetAAudioHardwareBurstMinUsec(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6059,9 +5568,6 @@ func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6137,9 +5643,6 @@ func (p *AudioFlingerServiceProxy) SetSimulateDeviceConnections(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6219,9 +5722,6 @@ func (p *AudioFlingerServiceProxy) SetRequestedLatencyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6232,20 +5732,21 @@ func (p *AudioFlingerServiceProxy) SetRequestedLatencyMode(
 func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 	ctx context.Context,
 	output int32,
-) (_result []common.AudioLatencyMode, _err error) {
+) (_published_result []common.AudioLatencyMode, _err error) {
+	var _result []common.AudioLatencyMode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSupportedLatencyModes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6268,7 +5769,7 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(output)
@@ -6288,34 +5789,24 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []common.AudioLatencyMode
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6323,7 +5814,7 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadPaddedByte()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = common.AudioLatencyMode(_raw)
 		}
@@ -6400,24 +5891,11 @@ func (p *AudioFlingerServiceProxy) SupportsBluetoothVariableLatency(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6493,9 +5971,6 @@ func (p *AudioFlingerServiceProxy) SetBluetoothVariableLatencyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6567,24 +6042,11 @@ func (p *AudioFlingerServiceProxy) IsBluetoothVariableLatencyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6595,19 +6057,20 @@ func (p *AudioFlingerServiceProxy) IsBluetoothVariableLatencyEnabled(
 func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 	ctx context.Context,
 	callback ISoundDoseCallback,
-) (_result ISoundDose, _err error) {
+) (_published_result ISoundDose, _err error) {
+	var _result ISoundDose
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISoundDoseCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6626,18 +6089,18 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -6655,10 +6118,10 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6670,24 +6133,14 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISoundDose
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSoundDoseProxy(_binder)
@@ -6778,9 +6231,6 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6790,20 +6240,21 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 	ctx context.Context,
-) (_result AudioPolicyConfig, _err error) {
+) (_published_result AudioPolicyConfig, _err error) {
+	var _result AudioPolicyConfig
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPolicyConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6825,7 +6276,7 @@ func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _di, _err)
 				}
 			}
 		}
@@ -6843,35 +6294,25 @@ func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AudioPolicyConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6886,20 +6327,21 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 	ctx context.Context,
 	devicePort AudioPortFw,
 	mixPort AudioPortFw,
-) (_result AudioPortFw, _err error) {
+) (_published_result AudioPortFw, _err error) {
+	var _result AudioPortFw
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioMixPort)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioPortFw;", "Landroid/media/AudioPortFw;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6918,28 +6360,28 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := devicePort.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := mixPort.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := devicePort.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := mixPort.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -6957,35 +6399,25 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AudioPortFw
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -7269,14 +6701,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSampleRate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ioHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SampleRate(ctx, _arg_ioHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7287,14 +6716,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceFormat:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.AudioFormatDescription
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Format(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7308,14 +6734,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceFrameCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ioHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.FrameCount(ctx, _arg_ioHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7326,14 +6749,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceLatency:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Latency(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7344,13 +6764,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetMasterVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMasterVolume(ctx, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7360,13 +6777,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetMasterMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_muted, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMasterMute(ctx, _arg_muted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7376,11 +6790,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceMasterVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.MasterVolume(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7391,11 +6802,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceMasterMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.MasterMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7406,13 +6814,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetMasterBalance:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_balance, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMasterBalance(ctx, _arg_balance)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7422,11 +6827,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetMasterBalance:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMasterBalance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7542,13 +6944,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetMicMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMicMute(ctx, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7558,11 +6957,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetMicMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMicMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7573,8 +6969,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetRecordSilenced:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7583,7 +6977,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRecordSilenced(ctx, _arg_portId, _arg_silenced)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7593,8 +6986,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ioHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7603,7 +6994,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetParameters(ctx, _arg_ioHandle, _arg_keyValuePairs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7613,8 +7003,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ioHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7624,7 +7012,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetParameters(ctx, _arg_ioHandle, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7742,8 +7129,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceOpenDuplicateOutput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output1, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7753,7 +7138,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDuplicateOutput(ctx, _arg_output1, _arg_output2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7764,13 +7148,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceCloseOutput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CloseOutput(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7780,13 +7161,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSuspendOutput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SuspendOutput(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7796,13 +7174,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceRestoreOutput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreOutput(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7842,13 +7217,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceCloseInput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_input, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CloseInput(ctx, _arg_input)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7858,13 +7230,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetVoiceVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volume, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetVoiceVolume(ctx, _arg_volume)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7874,14 +7243,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetRenderPosition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result RenderPosition
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRenderPosition(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7895,14 +7261,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetInputFramesLost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ioHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputFramesLost(ctx, _arg_ioHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7932,8 +7295,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceAcquireAudioSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_audioSession, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7946,7 +7307,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AcquireAudioSessionId(ctx, _arg_audioSession, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7956,8 +7316,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceReleaseAudioSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_audioSession, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7966,7 +7324,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAudioSessionId(ctx, _arg_audioSession, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7976,11 +7333,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceQueryNumberEffects:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryNumberEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7991,14 +7345,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceQueryEffect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_index, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result EffectDescriptor
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryEffect(ctx, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8099,8 +7450,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioFlingerServiceMoveEffects:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_session, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8113,7 +7462,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MoveEffects(ctx, _arg_session, _arg_srcOutput, _arg_dstOutput)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8123,8 +7471,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetEffectSuspended:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_effectId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8137,7 +7483,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEffectSuspended(ctx, _arg_effectId, _arg_sessionId, _arg_suspended)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8147,14 +7492,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceLoadHwModule:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.LoadHwModule(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8165,11 +7507,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetPrimaryOutputSamplingRate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrimaryOutputSamplingRate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8180,11 +7519,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetPrimaryOutputFrameCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrimaryOutputFrameCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8195,8 +7531,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetLowRamDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isLowRamDevice, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -8205,7 +7539,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLowRamDevice(ctx, _arg_isLowRamDevice, _arg_totalMemory)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8272,13 +7605,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceReleaseAudioPatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAudioPatch(ctx, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8288,14 +7618,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceListAudioPatches:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxCount, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []AudioPatchFw
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListAudioPatches(ctx, _arg_maxCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8339,14 +7666,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetAudioHwSyncForSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioHwSyncForSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8357,28 +7681,19 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSystemReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SystemReady(ctx)
 		return nil, _err
 	case TransactionIAudioFlingerServiceAudioPolicyReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AudioPolicyReady(ctx)
 		return nil, _err
 	case TransactionIAudioFlingerServiceFrameCountHAL:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ioHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.FrameCountHAL(ctx, _arg_ioHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8389,11 +7704,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetMicrophones:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []MicrophoneInfoFw
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMicrophones(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8412,8 +7724,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetAudioHalPids:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -8434,7 +7744,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetAudioHalPids(ctx, _arg_pids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8549,11 +7858,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetAAudioMixerBurstCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAAudioMixerBurstCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8564,11 +7870,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetAAudioHardwareBurstMinUsec:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAAudioHardwareBurstMinUsec(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8608,13 +7911,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetSimulateDeviceConnections:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSimulateDeviceConnections(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8645,14 +7945,11 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetSupportedLatencyModes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_output, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []common.AudioLatencyMode
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedLatencyModes(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8668,11 +7965,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSupportsBluetoothVariableLatency:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsBluetoothVariableLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8683,13 +7977,10 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSetBluetoothVariableLatencyEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBluetoothVariableLatencyEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8699,11 +7990,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceIsBluetoothVariableLatencyEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBluetoothVariableLatencyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8753,8 +8041,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioFlingerServiceInvalidateTracks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_portIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -8775,7 +8061,6 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.InvalidateTracks(ctx, _arg_portIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8785,11 +8070,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetAudioPolicyConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result AudioPolicyConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioPolicyConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {

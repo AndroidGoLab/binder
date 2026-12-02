@@ -435,13 +435,10 @@ func (s *UserSwitchObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIUserSwitchObserverOnBeforeUserSwitching:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newUserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBeforeUserSwitching(ctx, _arg_newUserId)
 		return nil, _err
 	case TransactionIUserSwitchObserverOnUserSwitching:
@@ -465,33 +462,24 @@ func (s *UserSwitchObserverStub) OnTransaction(
 		_err = s.Impl.OnUserSwitching(ctx, _arg_newUserId, _arg_reply)
 		return nil, _err
 	case TransactionIUserSwitchObserverOnUserSwitchComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newUserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUserSwitchComplete(ctx, _arg_newUserId)
 		return nil, _err
 	case TransactionIUserSwitchObserverOnForegroundProfileSwitch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newProfileId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnForegroundProfileSwitch(ctx, _arg_newProfileId)
 		return nil, _err
 	case TransactionIUserSwitchObserverOnLockedBootComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newUserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLockedBootComplete(ctx, _arg_newUserId)
 		return nil, _err
 	default:

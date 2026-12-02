@@ -74,16 +74,7 @@ func (s *SipDelegateConfiguration) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	s.Version, _err = p.ReadInt64()
 	if _err != nil {
 		return _err
@@ -126,6 +117,8 @@ func (s *SipDelegateConfiguration) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Gruu: cannot skip unknown-size typed object
 		}
 	}
@@ -175,5 +168,7 @@ func (s *SipDelegateConfiguration) UnmarshalParcel(
 	if _, _err = p.ReadBool(); _err != nil { // skip NatAddress!=null
 		return _err
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

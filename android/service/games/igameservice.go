@@ -311,10 +311,7 @@ func (s *GameServiceStub) OnTransaction(
 		_err = s.Impl.Connected(ctx, _arg_gameServiceController)
 		return nil, _err
 	case TransactionIGameServiceDisconnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Disconnected(ctx)
 		return nil, _err
 	case TransactionIGameServiceGameStarted:

@@ -225,13 +225,10 @@ func (s *TracingServiceProxyStub) OnTransaction(
 
 	switch code {
 	case TransactionITracingServiceProxyNotifyTraceSessionEnded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionStolen, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyTraceSessionEnded(ctx, _arg_sessionStolen)
 		return nil, _err
 	case TransactionITracingServiceProxyReportTrace:

@@ -206,9 +206,6 @@ func (p *GnssProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -280,9 +277,6 @@ func (p *GnssProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -292,19 +286,20 @@ func (p *GnssProxy) Close(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionPsds(
 	ctx context.Context,
-) (_result IGnssPsds, _err error) {
+) (_published_result IGnssPsds, _err error) {
+	var _result IGnssPsds
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionPsds, binder.MethodMetadata{Code: TransactionIGnssGetExtensionPsds, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -327,7 +322,7 @@ func (p *GnssProxy) GetExtensionPsds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, _di, _err)
 				}
 			}
 		}
@@ -345,10 +340,10 @@ func (p *GnssProxy) GetExtensionPsds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -360,24 +355,14 @@ func (p *GnssProxy) GetExtensionPsds(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssPsds
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssPsdsProxy(_binder)
@@ -392,19 +377,20 @@ func (p *GnssProxy) GetExtensionPsds(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssConfiguration(
 	ctx context.Context,
-) (_result IGnssConfiguration, _err error) {
+) (_published_result IGnssConfiguration, _err error) {
+	var _result IGnssConfiguration
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssConfiguration, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssConfiguration, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -427,7 +413,7 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, _di, _err)
 				}
 			}
 		}
@@ -445,10 +431,10 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -460,24 +446,14 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssConfiguration
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssConfigurationProxy(_binder)
@@ -492,19 +468,20 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssMeasurement(
 	ctx context.Context,
-) (_result IGnssMeasurementInterface, _err error) {
+) (_published_result IGnssMeasurementInterface, _err error) {
+	var _result IGnssMeasurementInterface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssMeasurement, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssMeasurement, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, _err)
 		}
 	}
 	_data := parcel.New()
@@ -527,7 +504,7 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, _di, _err)
 				}
 			}
 		}
@@ -545,10 +522,10 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -560,24 +537,14 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssMeasurementInterface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssMeasurementInterfaceProxy(_binder)
@@ -592,19 +559,20 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	ctx context.Context,
-) (_result IGnssPowerIndication, _err error) {
+) (_published_result IGnssPowerIndication, _err error) {
+	var _result IGnssPowerIndication
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssPowerIndication, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssPowerIndication, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, _err)
 		}
 	}
 	_data := parcel.New()
@@ -627,7 +595,7 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, _di, _err)
 				}
 			}
 		}
@@ -645,10 +613,10 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -660,24 +628,14 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssPowerIndication
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssPowerIndicationProxy(_binder)
@@ -692,19 +650,20 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssBatching(
 	ctx context.Context,
-) (_result IGnssBatching, _err error) {
+) (_published_result IGnssBatching, _err error) {
+	var _result IGnssBatching
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssBatching, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssBatching, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, _err)
 		}
 	}
 	_data := parcel.New()
@@ -727,7 +686,7 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, _di, _err)
 				}
 			}
 		}
@@ -745,10 +704,10 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -760,24 +719,14 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssBatching
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssBatchingProxy(_binder)
@@ -792,19 +741,20 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssGeofence(
 	ctx context.Context,
-) (_result IGnssGeofence, _err error) {
+) (_published_result IGnssGeofence, _err error) {
+	var _result IGnssGeofence
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssGeofence, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssGeofence, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, _err)
 		}
 	}
 	_data := parcel.New()
@@ -827,7 +777,7 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, _di, _err)
 				}
 			}
 		}
@@ -845,10 +795,10 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -860,24 +810,14 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssGeofence
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssGeofenceProxy(_binder)
@@ -892,19 +832,20 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	ctx context.Context,
-) (_result IGnssNavigationMessageInterface, _err error) {
+) (_published_result IGnssNavigationMessageInterface, _err error) {
+	var _result IGnssNavigationMessageInterface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssNavigationMessage, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssNavigationMessage, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -927,7 +868,7 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, _di, _err)
 				}
 			}
 		}
@@ -945,10 +886,10 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -960,24 +901,14 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssNavigationMessageInterface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssNavigationMessageInterfaceProxy(_binder)
@@ -992,19 +923,20 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionAGnss(
 	ctx context.Context,
-) (_result IAGnss, _err error) {
+) (_published_result IAGnss, _err error) {
+	var _result IAGnss
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionAGnss, binder.MethodMetadata{Code: TransactionIGnssGetExtensionAGnss, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1027,7 +959,7 @@ func (p *GnssProxy) GetExtensionAGnss(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, _di, _err)
 				}
 			}
 		}
@@ -1045,10 +977,10 @@ func (p *GnssProxy) GetExtensionAGnss(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1060,24 +992,14 @@ func (p *GnssProxy) GetExtensionAGnss(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IAGnss
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewAGnssProxy(_binder)
@@ -1092,19 +1014,20 @@ func (p *GnssProxy) GetExtensionAGnss(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionAGnssRil(
 	ctx context.Context,
-) (_result IAGnssRil, _err error) {
+) (_published_result IAGnssRil, _err error) {
+	var _result IAGnssRil
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionAGnssRil, binder.MethodMetadata{Code: TransactionIGnssGetExtensionAGnssRil, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1127,7 +1050,7 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, _di, _err)
 				}
 			}
 		}
@@ -1145,10 +1068,10 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1160,24 +1083,14 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IAGnssRil
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewAGnssRilProxy(_binder)
@@ -1192,19 +1105,20 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssDebug(
 	ctx context.Context,
-) (_result IGnssDebug, _err error) {
+) (_published_result IGnssDebug, _err error) {
+	var _result IGnssDebug
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssDebug, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssDebug, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1227,7 +1141,7 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, _di, _err)
 				}
 			}
 		}
@@ -1245,10 +1159,10 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1260,24 +1174,14 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssDebug
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssDebugProxy(_binder)
@@ -1292,19 +1196,20 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	ctx context.Context,
-) (_result visibility_control.IGnssVisibilityControl, _err error) {
+) (_published_result visibility_control.IGnssVisibilityControl, _err error) {
+	var _result visibility_control.IGnssVisibilityControl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssVisibilityControl, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssVisibilityControl, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1327,7 +1232,7 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, _di, _err)
 				}
 			}
 		}
@@ -1345,10 +1250,10 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1360,24 +1265,14 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result visibility_control.IGnssVisibilityControl
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = visibility_control.NewGnssVisibilityControlProxy(_binder)
@@ -1454,9 +1349,6 @@ func (p *GnssProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1528,9 +1420,6 @@ func (p *GnssProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1614,9 +1503,6 @@ func (p *GnssProxy) InjectTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1698,9 +1584,6 @@ func (p *GnssProxy) InjectLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1782,9 +1665,6 @@ func (p *GnssProxy) InjectBestLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1860,9 +1740,6 @@ func (p *GnssProxy) DeleteAidingData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1944,9 +1821,6 @@ func (p *GnssProxy) SetPositionMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1956,19 +1830,20 @@ func (p *GnssProxy) SetPositionMode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	ctx context.Context,
-) (_result IGnssAntennaInfo, _err error) {
+) (_published_result IGnssAntennaInfo, _err error) {
+	var _result IGnssAntennaInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssAntennaInfo, binder.MethodMetadata{Code: TransactionIGnssGetExtensionGnssAntennaInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1991,7 +1866,7 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, _di, _err)
 				}
 			}
 		}
@@ -2009,10 +1884,10 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2024,24 +1899,14 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGnssAntennaInfo
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewGnssAntennaInfoProxy(_binder)
@@ -2056,19 +1921,20 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	ctx context.Context,
-) (_result measurement_corrections.IMeasurementCorrectionsInterface, _err error) {
+) (_published_result measurement_corrections.IMeasurementCorrectionsInterface, _err error) {
+	var _result measurement_corrections.IMeasurementCorrectionsInterface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionMeasurementCorrections, binder.MethodMetadata{Code: TransactionIGnssGetExtensionMeasurementCorrections, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2091,7 +1957,7 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, _di, _err)
 				}
 			}
 		}
@@ -2109,10 +1975,10 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2124,24 +1990,14 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result measurement_corrections.IMeasurementCorrectionsInterface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = measurement_corrections.NewMeasurementCorrectionsInterfaceProxy(_binder)
@@ -2218,9 +2074,6 @@ func (p *GnssProxy) StartSvStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2292,9 +2145,6 @@ func (p *GnssProxy) StopSvStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2366,9 +2216,6 @@ func (p *GnssProxy) StartNmea(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2440,9 +2287,6 @@ func (p *GnssProxy) StopNmea(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2578,10 +2422,7 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2591,11 +2432,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGetExtensionPsds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssPsds
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionPsds(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2620,11 +2458,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssConfiguration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssConfiguration
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssConfiguration(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2649,11 +2484,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssMeasurement:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssMeasurementInterface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssMeasurement(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2678,11 +2510,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssPowerIndication:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssPowerIndication
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssPowerIndication(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2707,11 +2536,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssBatching:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssBatching
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssBatching(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2736,11 +2562,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssGeofence:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssGeofence
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssGeofence(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2765,11 +2588,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssNavigationMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssNavigationMessageInterface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssNavigationMessage(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2794,11 +2614,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionAGnss:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IAGnss
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionAGnss(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2823,11 +2640,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionAGnssRil:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IAGnssRil
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionAGnssRil(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2852,11 +2666,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssDebug:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssDebug
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssDebug(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2881,11 +2692,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssVisibilityControl:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result visibility_control.IGnssVisibilityControl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssVisibilityControl(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2910,10 +2718,7 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2923,10 +2728,7 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2936,8 +2738,6 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssInjectTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2950,7 +2750,6 @@ func (s *GnssStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.InjectTime(ctx, _arg_timeMs, _arg_timeReferenceMs, _arg_uncertaintyMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3052,11 +2851,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssAntennaInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssAntennaInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssAntennaInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3081,11 +2877,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionMeasurementCorrections:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result measurement_corrections.IMeasurementCorrectionsInterface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionMeasurementCorrections(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3110,10 +2903,7 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssStartSvStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StartSvStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3123,10 +2913,7 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStopSvStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopSvStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3136,10 +2923,7 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStartNmea:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StartNmea(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3149,10 +2933,7 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStopNmea:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopNmea(ctx)
 		_reply := parcel.New()
 		if _err != nil {

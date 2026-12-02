@@ -167,25 +167,12 @@ func (p *ServiceManagerProxy) GetService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -269,25 +256,12 @@ func (p *ServiceManagerProxy) CheckService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -387,9 +361,6 @@ func (p *ServiceManagerProxy) AddService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -400,20 +371,21 @@ func (p *ServiceManagerProxy) AddService(
 func (p *ServiceManagerProxy) ListServices(
 	ctx context.Context,
 	dumpPriority int32,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIServiceManager, MethodIServiceManagerListServices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerListServices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerListServices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerListServices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerListServices, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerListServices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerListServices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -436,7 +408,7 @@ func (p *ServiceManagerProxy) ListServices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerListServices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerListServices, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(dumpPriority)
@@ -456,34 +428,22 @@ func (p *ServiceManagerProxy) ListServices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerListServices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerListServices)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -491,11 +451,10 @@ func (p *ServiceManagerProxy) ListServices(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -587,9 +546,6 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -681,9 +637,6 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -759,24 +712,11 @@ func (p *ServiceManagerProxy) IsDeclared(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -787,20 +727,21 @@ func (p *ServiceManagerProxy) IsDeclared(
 func (p *ServiceManagerProxy) GetDeclaredInstances(
 	ctx context.Context,
 	iface string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIServiceManager, MethodIServiceManagerGetDeclaredInstances)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, _err)
 		}
 	}
 	_data := parcel.New()
@@ -823,7 +764,7 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(iface)
@@ -843,34 +784,22 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerGetDeclaredInstances)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -878,11 +807,10 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -958,24 +886,11 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -986,20 +901,21 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 func (p *ServiceManagerProxy) GetUpdatableNames(
 	ctx context.Context,
 	apexName string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIServiceManager, MethodIServiceManagerGetUpdatableNames)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1022,7 +938,7 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(apexName)
@@ -1042,34 +958,22 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerGetUpdatableNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1077,11 +981,10 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1092,20 +995,21 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 func (p *ServiceManagerProxy) GetConnectionInfo(
 	ctx context.Context,
 	name string,
-) (_result ConnectionInfo, _err error) {
+) (_published_result ConnectionInfo, _err error) {
+	var _result ConnectionInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIServiceManager, MethodIServiceManagerGetConnectionInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1128,7 +1032,7 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -1148,35 +1052,25 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerGetConnectionInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ConnectionInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1279,9 +1173,6 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1373,9 +1264,6 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1385,20 +1273,21 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) GetServiceDebugInfo(
 	ctx context.Context,
-) (_result []ServiceDebugInfo, _err error) {
+) (_published_result []ServiceDebugInfo, _err error) {
+	var _result []ServiceDebugInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIServiceManager, MethodIServiceManagerGetServiceDebugInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1420,7 +1309,7 @@ func (p *ServiceManagerProxy) GetServiceDebugInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo, _di, _err)
 				}
 			}
 		}
@@ -1438,34 +1327,24 @@ func (p *ServiceManagerProxy) GetServiceDebugInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIServiceManager+"."+MethodIServiceManagerGetServiceDebugInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ServiceDebugInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1474,11 +1353,11 @@ func (p *ServiceManagerProxy) GetServiceDebugInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1561,14 +1440,11 @@ func (s *ServiceManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIServiceManagerGetService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result binder.IBinder
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetService(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1593,14 +1469,11 @@ func (s *ServiceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerCheckService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result binder.IBinder
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckService(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1625,8 +1498,6 @@ func (s *ServiceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerAddService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1647,7 +1518,6 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddService(ctx, _arg_name, _arg_service, _arg_allowIsolated, _arg_dumpPriority)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1669,14 +1539,11 @@ func (s *ServiceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerListServices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dumpPriority, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListServices(ctx, _arg_dumpPriority)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1768,14 +1635,11 @@ func (s *ServiceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerIsDeclared:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDeclared(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1786,14 +1650,11 @@ func (s *ServiceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIServiceManagerGetDeclaredInstances:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeclaredInstances(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1809,14 +1670,11 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIServiceManagerUpdatableViaApex:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdatableViaApex(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1827,14 +1685,11 @@ func (s *ServiceManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIServiceManagerGetUpdatableNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_apexName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUpdatableNames(ctx, _arg_apexName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1850,14 +1705,11 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIServiceManagerGetConnectionInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ConnectionInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConnectionInfo(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1917,8 +1769,6 @@ func (s *ServiceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerTryUnregisterService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1931,7 +1781,6 @@ func (s *ServiceManagerStub) OnTransaction(
 			}
 			_arg_service = _serviceBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TryUnregisterService(ctx, _arg_name, _arg_service)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1953,11 +1802,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerGetServiceDebugInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []ServiceDebugInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetServiceDebugInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {

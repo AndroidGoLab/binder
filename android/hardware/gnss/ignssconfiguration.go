@@ -139,9 +139,6 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -217,9 +214,6 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -295,9 +289,6 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -373,9 +364,6 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -451,9 +439,6 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -529,9 +514,6 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -623,9 +605,6 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -688,13 +667,10 @@ func (s *GnssConfigurationStub) OnTransaction(
 
 	switch code {
 	case TransactionIGnssConfigurationSetSuplVersion:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_version, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSuplVersion(ctx, _arg_version)
 		_reply := parcel.New()
 		if _err != nil {
@@ -704,13 +680,10 @@ func (s *GnssConfigurationStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssConfigurationSetSuplMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSuplMode(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -720,13 +693,10 @@ func (s *GnssConfigurationStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssConfigurationSetLppProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lppProfile, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLppProfile(ctx, _arg_lppProfile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -736,13 +706,10 @@ func (s *GnssConfigurationStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssConfigurationSetGlonassPositioningProtocol:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_protocol, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetGlonassPositioningProtocol(ctx, _arg_protocol)
 		_reply := parcel.New()
 		if _err != nil {
@@ -752,13 +719,10 @@ func (s *GnssConfigurationStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssConfigurationSetEmergencySuplPdn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEmergencySuplPdn(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -768,13 +732,10 @@ func (s *GnssConfigurationStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssConfigurationSetEsExtensionSec:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_emergencyExtensionSeconds, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEsExtensionSec(ctx, _arg_emergencyExtensionSeconds)
 		_reply := parcel.New()
 		if _err != nil {

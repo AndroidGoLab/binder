@@ -191,9 +191,6 @@ func (p *NetworkPolicyManagerProxy) SetUidPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -273,9 +270,6 @@ func (p *NetworkPolicyManagerProxy) AddUidPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -355,9 +349,6 @@ func (p *NetworkPolicyManagerProxy) RemoveUidPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -433,24 +424,11 @@ func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -461,20 +439,21 @@ func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 	ctx context.Context,
 	policy int32,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetUidsWithPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -497,7 +476,7 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(policy)
@@ -517,34 +496,22 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetUidsWithPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -552,11 +519,10 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -644,9 +610,6 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -734,9 +697,6 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -832,9 +792,6 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -844,20 +801,21 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 	ctx context.Context,
-) (_result []NetworkPolicy, _err error) {
+) (_published_result []NetworkPolicy, _err error) {
+	var _result []NetworkPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetNetworkPolicies)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -881,7 +839,7 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -901,34 +859,24 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetNetworkPolicies)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NetworkPolicy
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -937,11 +885,11 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1026,9 +974,6 @@ func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1104,9 +1049,6 @@ func (p *NetworkPolicyManagerProxy) SetRestrictBackground(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1178,24 +1120,11 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1267,24 +1196,11 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1360,24 +1276,11 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1453,9 +1356,6 @@ func (p *NetworkPolicyManagerProxy) SetDeviceIdleMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1535,9 +1435,6 @@ func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1619,24 +1516,11 @@ func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1647,23 +1531,24 @@ func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 	ctx context.Context,
 	template *NetworkTemplate,
-) (_result telephony.SubscriptionPlan, _err error) {
+) (_published_result telephony.SubscriptionPlan, _err error) {
+	var _result telephony.SubscriptionPlan
 	if template != nil {
-		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlan)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1686,7 +1571,7 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -1706,35 +1591,25 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlan)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result telephony.SubscriptionPlan
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1809,9 +1684,6 @@ func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1822,20 +1694,21 @@ func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 	ctx context.Context,
 	subId int32,
-) (_result []telephony.SubscriptionPlan, _err error) {
+) (_published_result []telephony.SubscriptionPlan, _err error) {
+	var _result []telephony.SubscriptionPlan
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlans)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1860,7 +1733,7 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -1882,34 +1755,24 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkPolicyManager+"."+MethodINetworkPolicyManagerGetSubscriptionPlans)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []telephony.SubscriptionPlan
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1918,11 +1781,11 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2036,9 +1899,6 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2114,24 +1974,11 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2241,9 +2088,6 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2319,9 +2163,6 @@ func (p *NetworkPolicyManagerProxy) FactoryReset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2401,24 +2242,11 @@ func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2494,24 +2322,11 @@ func (p *NetworkPolicyManagerProxy) IsUidRestrictedOnMeteredNetworks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2612,8 +2427,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionINetworkPolicyManagerSetUidPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2622,7 +2435,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUidPolicy(ctx, _arg_uid, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2632,8 +2444,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerAddUidPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2642,7 +2452,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddUidPolicy(ctx, _arg_uid, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2652,8 +2461,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerRemoveUidPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2662,7 +2469,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveUidPolicy(ctx, _arg_uid, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2672,14 +2478,11 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetUidPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUidPolicy(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2690,14 +2493,11 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetUidsWithPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policy, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUidsWithPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2824,14 +2624,11 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetNetworkPolicies:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result []NetworkPolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkPolicies(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2875,13 +2672,10 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerSetRestrictBackground:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restrictBackground, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRestrictBackground(ctx, _arg_restrictBackground)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2891,11 +2685,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetRestrictBackground:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRestrictBackground(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2906,11 +2697,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetRestrictBackgroundByCaller:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRestrictBackgroundByCaller(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2921,14 +2709,11 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetRestrictBackgroundStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRestrictBackgroundStatus(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2939,13 +2724,10 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerSetDeviceIdleMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDeviceIdleMode(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2955,8 +2737,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerSetWifiMeteredOverride:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2965,7 +2745,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWifiMeteredOverride(ctx, _arg_networkId, _arg_meteredOverride)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3030,10 +2809,7 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkPolicyManagerNotifyStatsProviderWarningOrLimitReached:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyStatsProviderWarningOrLimitReached(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3043,8 +2819,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetSubscriptionPlans:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3053,7 +2827,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []telephony.SubscriptionPlan
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSubscriptionPlans(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3123,14 +2896,11 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetSubscriptionPlansOwner:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSubscriptionPlansOwner(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3141,8 +2911,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerSetSubscriptionOverride:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3181,7 +2949,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSubscriptionOverride(ctx, _arg_subId, _arg_overrideMask, _arg_overrideValue, _arg_networkTypes, _arg_expirationDurationMillis)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3191,13 +2958,10 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerFactoryReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subscriber, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FactoryReset(ctx, _arg_subscriber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3207,8 +2971,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerIsUidNetworkingBlocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3218,7 +2980,6 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUidNetworkingBlocked(ctx, _arg_uid, _arg_meteredNetwork)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3229,14 +2990,11 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerIsUidRestrictedOnMeteredNetworks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUidRestrictedOnMeteredNetworks(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {

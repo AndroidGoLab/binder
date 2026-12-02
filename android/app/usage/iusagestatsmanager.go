@@ -165,20 +165,21 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 	bucketType int32,
 	beginTime int64,
 	endTime int64,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryUsageStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "J", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -206,7 +207,7 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(bucketType)
@@ -234,35 +235,25 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -278,20 +269,21 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	bucketType int32,
 	beginTime int64,
 	endTime int64,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryConfigurationStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -318,7 +310,7 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(bucketType)
@@ -344,35 +336,25 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -388,20 +370,21 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 	bucketType int32,
 	beginTime int64,
 	endTime int64,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -428,7 +411,7 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(bucketType)
@@ -454,35 +437,25 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -497,20 +470,21 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 	ctx context.Context,
 	beginTime int64,
 	endTime int64,
-) (_result UsageEvents, _err error) {
+) (_published_result UsageEvents, _err error) {
+	var _result UsageEvents
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEvents)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -536,7 +510,7 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(beginTime)
@@ -560,35 +534,25 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result UsageEvents
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -603,20 +567,21 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	ctx context.Context,
 	beginTime int64,
 	endTime int64,
-) (_result UsageEvents, _err error) {
+) (_published_result UsageEvents, _err error) {
+	var _result UsageEvents
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -642,7 +607,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(beginTime)
@@ -666,35 +631,25 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result UsageEvents
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -709,20 +664,21 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	ctx context.Context,
 	beginTime int64,
 	endTime int64,
-) (_result UsageEvents, _err error) {
+) (_published_result UsageEvents, _err error) {
+	var _result UsageEvents
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -749,7 +705,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(beginTime)
@@ -775,35 +731,25 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result UsageEvents
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -819,20 +765,21 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	beginTime int64,
 	endTime int64,
 	pkg string,
-) (_result UsageEvents, _err error) {
+) (_published_result UsageEvents, _err error) {
+	var _result UsageEvents
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackageForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -860,7 +807,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(beginTime)
@@ -888,35 +835,25 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result UsageEvents
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -930,20 +867,21 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	ctx context.Context,
 	query UsageEventsQuery,
-) (_result UsageEvents, _err error) {
+) (_published_result UsageEvents, _err error) {
+	var _result UsageEvents
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsWithFilter)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/usage/UsageEventsQuery;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -963,7 +901,7 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := query.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
@@ -971,12 +909,12 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := query.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
@@ -996,35 +934,25 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result UsageEvents
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1111,9 +1039,6 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1185,24 +1110,11 @@ func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1285,24 +1197,11 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1374,9 +1273,6 @@ func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1482,9 +1378,6 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1567,24 +1460,11 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1668,9 +1548,6 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1680,20 +1557,21 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	ctx context.Context,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBuckets)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1718,7 +1596,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -1740,35 +1618,25 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1857,9 +1725,6 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1942,24 +1807,11 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2043,9 +1895,6 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2131,9 +1980,6 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2253,9 +2099,6 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2335,9 +2178,6 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2471,9 +2311,6 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2553,9 +2390,6 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2679,9 +2513,6 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2761,9 +2592,6 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2859,9 +2687,6 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2961,9 +2786,6 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3059,9 +2881,6 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3141,9 +2960,6 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3233,9 +3049,6 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3307,24 +3120,11 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3396,9 +3196,6 @@ func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3478,24 +3275,11 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3507,20 +3291,21 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
 	id int64,
-) (_result BroadcastResponseStatsList, _err error) {
+) (_published_result BroadcastResponseStatsList, _err error) {
+	var _result BroadcastResponseStatsList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryBroadcastResponseStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3547,7 +3332,7 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -3573,35 +3358,25 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BroadcastResponseStatsList
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3691,9 +3466,6 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3772,9 +3544,6 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3854,24 +3623,11 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3947,24 +3703,11 @@ func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4091,8 +3834,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIUsageStatsManagerQueryUsageStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bucketType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4112,7 +3853,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryUsageStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4126,8 +3866,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsageStatsManagerQueryConfigurationStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bucketType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4144,7 +3882,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryConfigurationStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4158,8 +3895,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsageStatsManagerQueryEventStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bucketType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4176,7 +3911,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryEventStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4190,8 +3924,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsageStatsManagerQueryEvents:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_beginTime, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4204,7 +3936,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result UsageEvents
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryEvents(ctx, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4218,8 +3949,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsageStatsManagerQueryEventsForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_beginTime, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4232,7 +3961,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result UsageEvents
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryEventsForPackage(ctx, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4246,8 +3974,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsageStatsManagerQueryEventsForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_beginTime, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4263,7 +3989,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result UsageEvents
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryEventsForUser(ctx, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4277,8 +4002,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsageStatsManagerQueryEventsForPackageForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_beginTime, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4298,7 +4021,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result UsageEvents
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryEventsForPackageForUser(ctx, _arg_beginTime, _arg_endTime, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4345,8 +4067,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsageStatsManagerSetAppInactive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4358,7 +4078,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAppInactive(ctx, _arg_packageName, _arg_inactive)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4368,11 +4087,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerIsAppStandbyEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAppStandbyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4383,8 +4099,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerIsAppInactive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4396,7 +4110,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAppInactive(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4407,10 +4120,7 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerOnCarrierPrivilegedAppsChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCarrierPrivilegedAppsChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4420,8 +4130,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerReportChooserSelection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4456,7 +4164,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportChooserSelection(ctx, _arg_packageName, _arg_contentType, _arg_annotations, _arg_action)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4466,8 +4173,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerGetAppStandbyBucket:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4479,7 +4184,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppStandbyBucket(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4490,8 +4194,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerSetAppStandbyBucket:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4503,7 +4205,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAppStandbyBucket(ctx, _arg_packageName, _arg_bucket)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4513,8 +4214,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerGetAppStandbyBuckets:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4523,7 +4222,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		var _result pm.ParceledListSlice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppStandbyBuckets(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4565,8 +4263,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerGetAppMinStandbyBucket:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4578,7 +4274,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppMinStandbyBucket(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4589,8 +4284,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerSetEstimatedLaunchTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4602,7 +4295,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEstimatedLaunchTime(ctx, _arg_packageName, _arg_estimatedLaunchTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4706,8 +4398,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsageStatsManagerUnregisterAppUsageObserver:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_observerId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4715,7 +4405,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnregisterAppUsageObserver(ctx, _arg_observerId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4807,8 +4496,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsageStatsManagerUnregisterUsageSessionObserver:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionObserverId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4816,7 +4503,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnregisterUsageSessionObserver(ctx, _arg_sessionObserverId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4896,8 +4582,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsageStatsManagerUnregisterAppUsageLimitObserver:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_observerId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4905,7 +4589,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnregisterAppUsageLimitObserver(ctx, _arg_observerId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4915,8 +4598,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerReportUsageStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activity binder.IBinder
 		{
 			_activityBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4932,7 +4613,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportUsageStart(ctx, _arg_activity, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4954,8 +4634,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsageStatsManagerReportPastUsageStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activity binder.IBinder
 		{
 			_activityBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4975,7 +4653,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportPastUsageStart(ctx, _arg_activity, _arg_token, _arg_timeAgoMs)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4997,8 +4674,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsageStatsManagerReportUsageStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activity binder.IBinder
 		{
 			_activityBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5014,7 +4689,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportUsageStop(ctx, _arg_activity, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5036,8 +4710,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsageStatsManagerReportUserInteraction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5045,7 +4717,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportUserInteraction(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5086,11 +4757,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerGetUsageSource:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUsageSource(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5101,10 +4769,7 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerForceUsageSourceSettingRead:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ForceUsageSourceSettingRead(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5114,8 +4779,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerGetLastTimeAnyComponentUsed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5124,7 +4787,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastTimeAnyComponentUsed(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5135,8 +4797,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerQueryBroadcastResponseStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5152,7 +4812,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result BroadcastResponseStatsList
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryBroadcastResponseStats(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5166,8 +4825,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsageStatsManagerClearBroadcastResponseStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5182,7 +4839,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearBroadcastResponseStats(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5192,8 +4848,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerClearBroadcastEvents:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5201,7 +4855,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearBroadcastEvents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5211,8 +4864,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5221,7 +4872,6 @@ func (s *UsageStatsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPackageExemptedFromBroadcastResponseStats(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5232,14 +4882,11 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerGetAppStandbyConstant:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppStandbyConstant(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {

@@ -60,20 +60,21 @@ var _ IPowerStats = (*PowerStatsProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) GetPowerEntityInfo(
 	ctx context.Context,
-) (_result []PowerEntity, _err error) {
+) (_published_result []PowerEntity, _err error) {
+	var _result []PowerEntity
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, binder.MethodMetadata{Code: TransactionIPowerStatsGetPowerEntityInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -95,7 +96,7 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _di, _err)
 				}
 			}
 		}
@@ -113,34 +114,24 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []PowerEntity
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -149,11 +140,11 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -170,20 +161,21 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 func (p *PowerStatsProxy) GetStateResidency(
 	ctx context.Context,
 	powerEntityIds []int32,
-) (_result []StateResidencyResult, _err error) {
+) (_published_result []StateResidencyResult, _err error) {
+	var _result []StateResidencyResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, binder.MethodMetadata{Code: TransactionIPowerStatsGetStateResidency, Signature: []string{"[I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _err)
 		}
 	}
 	_data := parcel.New()
@@ -211,7 +203,7 @@ func (p *PowerStatsProxy) GetStateResidency(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _di, _err)
 				}
 			case 0:
 				{
@@ -236,34 +228,24 @@ func (p *PowerStatsProxy) GetStateResidency(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []StateResidencyResult
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -272,11 +254,11 @@ func (p *PowerStatsProxy) GetStateResidency(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -292,20 +274,21 @@ func (p *PowerStatsProxy) GetStateResidency(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	ctx context.Context,
-) (_result []EnergyConsumer, _err error) {
+) (_published_result []EnergyConsumer, _err error) {
+	var _result []EnergyConsumer
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyConsumerInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -327,7 +310,7 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _di, _err)
 				}
 			}
 		}
@@ -345,34 +328,24 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []EnergyConsumer
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -381,11 +354,11 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -402,20 +375,21 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 func (p *PowerStatsProxy) GetEnergyConsumed(
 	ctx context.Context,
 	energyConsumerIds []int32,
-) (_result []EnergyConsumerResult, _err error) {
+) (_published_result []EnergyConsumerResult, _err error) {
+	var _result []EnergyConsumerResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyConsumed, Signature: []string{"[I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _err)
 		}
 	}
 	_data := parcel.New()
@@ -443,7 +417,7 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _di, _err)
 				}
 			case 0:
 				{
@@ -468,34 +442,24 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []EnergyConsumerResult
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -504,11 +468,11 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -524,20 +488,21 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	ctx context.Context,
-) (_result []Channel, _err error) {
+) (_published_result []Channel, _err error) {
+	var _result []Channel
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyMeterInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -559,7 +524,7 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _di, _err)
 				}
 			}
 		}
@@ -577,34 +542,24 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Channel
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -613,11 +568,11 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -634,20 +589,21 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 func (p *PowerStatsProxy) ReadEnergyMeter(
 	ctx context.Context,
 	channelIds []int32,
-) (_result []EnergyMeasurement, _err error) {
+) (_published_result []EnergyMeasurement, _err error) {
+	var _result []EnergyMeasurement
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, binder.MethodMetadata{Code: TransactionIPowerStatsReadEnergyMeter, Signature: []string{"[I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _err)
 		}
 	}
 	_data := parcel.New()
@@ -675,7 +631,7 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _di, _err)
 				}
 			case 0:
 				{
@@ -700,34 +656,24 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []EnergyMeasurement
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -736,11 +682,11 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -807,11 +753,8 @@ func (s *PowerStatsStub) OnTransaction(
 
 	switch code {
 	case TransactionIPowerStatsGetPowerEntityInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []PowerEntity
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPowerEntityInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -830,8 +773,6 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetStateResidency:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_powerEntityIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -853,7 +794,6 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		var _result []StateResidencyResult
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStateResidency(ctx, _arg_powerEntityIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -872,11 +812,8 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetEnergyConsumerInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []EnergyConsumer
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnergyConsumerInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -895,8 +832,6 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetEnergyConsumed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_energyConsumerIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -918,7 +853,6 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		var _result []EnergyConsumerResult
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnergyConsumed(ctx, _arg_energyConsumerIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -937,11 +871,8 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetEnergyMeterInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Channel
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnergyMeterInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -960,8 +891,6 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsReadEnergyMeter:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_channelIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -983,7 +912,6 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		var _result []EnergyMeasurement
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ReadEnergyMeter(ctx, _arg_channelIds)
 		_reply := parcel.New()
 		if _err != nil {

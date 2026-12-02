@@ -625,8 +625,6 @@ func (s *AdapterStub) OnTransaction(
 
 	switch code {
 	case TransactionIAdapterOffToBleOn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_quietMode, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -635,28 +633,18 @@ func (s *AdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OffToBleOn(ctx, _arg_quietMode, _arg_hciInstanceName)
 		return nil, _err
 	case TransactionIAdapterOnToBleOn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnToBleOn(ctx)
 		return nil, _err
 	case TransactionIAdapterBleOnToOn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.BleOnToOn(ctx)
 		return nil, _err
 	case TransactionIAdapterBleOnToOff:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.BleOnToOff(ctx)
 		return nil, _err
 	case TransactionIAdapterRegisterCallback:
@@ -694,17 +682,11 @@ func (s *AdapterStub) OnTransaction(
 		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAdapterUnregAllGattClient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnregAllGattClient(ctx)
 		return nil, _err
 	case TransactionIAdapterKillBluetoothProcess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.KillBluetoothProcess(ctx)
 		return nil, _err
 	default:

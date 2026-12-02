@@ -385,8 +385,6 @@ func (s *msConfigListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionImsConfigListenerOnGetFeatureResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_feature, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -403,12 +401,9 @@ func (s *msConfigListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGetFeatureResponse(ctx, _arg_feature, _arg_network, _arg_value, _arg_status)
 		return nil, _err
 	case TransactionImsConfigListenerOnSetFeatureResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_feature, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -425,12 +420,9 @@ func (s *msConfigListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetFeatureResponse(ctx, _arg_feature, _arg_network, _arg_value, _arg_status)
 		return nil, _err
 	case TransactionImsConfigListenerOnGetVideoQuality:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -439,17 +431,13 @@ func (s *msConfigListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGetVideoQuality(ctx, _arg_status, _arg_quality)
 		return nil, _err
 	case TransactionImsConfigListenerOnSetVideoQuality:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetVideoQuality(ctx, _arg_status)
 		return nil, _err
 	default:

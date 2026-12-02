@@ -159,9 +159,6 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -263,9 +260,6 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -341,9 +335,6 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -455,9 +446,6 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -551,9 +539,6 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -723,13 +708,10 @@ func (s *AmbientContextManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAmbientContextManagerUnregisterObserver:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnregisterObserver(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -798,8 +780,6 @@ func (s *AmbientContextManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAmbientContextManagerStartConsentActivity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_eventTypes []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -823,7 +803,6 @@ func (s *AmbientContextManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StartConsentActivity(ctx, _arg_eventTypes)
 		_reply := parcel.New()
 		if _err != nil {

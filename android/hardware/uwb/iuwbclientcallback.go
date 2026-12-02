@@ -231,8 +231,6 @@ func (s *UwbClientCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIUwbClientCallbackOnUciMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -242,7 +240,6 @@ func (s *UwbClientCallbackStub) OnTransaction(
 			_arg_data = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUciMessage(ctx, _arg_data)
 		return nil, _err
 	case TransactionIUwbClientCallbackOnHalEvent:

@@ -62,20 +62,21 @@ var _ ICarDisplayProxy = (*CarDisplayProxyProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	ctx context.Context,
-) (_result []int64, _err error) {
+) (_published_result []int64, _err error) {
+	var _result []int64
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, binder.MethodMetadata{Code: TransactionICarDisplayProxyGetDisplayIdList, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -97,7 +98,7 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _di, _err)
 				}
 			}
 		}
@@ -115,34 +116,22 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int64
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -150,11 +139,10 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt64()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -165,20 +153,21 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	ctx context.Context,
 	id int64,
-) (_result DisplayDesc, _err error) {
+) (_published_result DisplayDesc, _err error) {
+	var _result DisplayDesc
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, binder.MethodMetadata{Code: TransactionICarDisplayProxyGetDisplayInfo, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -201,7 +190,7 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(id)
@@ -221,35 +210,25 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayDesc
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -263,20 +242,21 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	ctx context.Context,
 	id int64,
-) (_result common.NativeHandle, _err error) {
+) (_published_result common.NativeHandle, _err error) {
+	var _result common.NativeHandle
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, binder.MethodMetadata{Code: TransactionICarDisplayProxyGetHGraphicBufferProducer, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
 		}
 	}
 	_data := parcel.New()
@@ -299,7 +279,7 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(id)
@@ -319,35 +299,25 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.NativeHandle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -426,9 +396,6 @@ func (p *CarDisplayProxyProxy) HideWindow(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -504,9 +471,6 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -517,20 +481,21 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 func (p *CarDisplayProxyProxy) GetSurface(
 	ctx context.Context,
 	id int64,
-) (_result view.Surface, _err error) {
+) (_published_result view.Surface, _err error) {
+	var _result view.Surface
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, binder.MethodMetadata{Code: TransactionICarDisplayProxyGetSurface, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -553,7 +518,7 @@ func (p *CarDisplayProxyProxy) GetSurface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(id)
@@ -573,35 +538,25 @@ func (p *CarDisplayProxyProxy) GetSurface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.Surface
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -665,11 +620,8 @@ func (s *CarDisplayProxyStub) OnTransaction(
 
 	switch code {
 	case TransactionICarDisplayProxyGetDisplayIdList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayIdList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -685,14 +637,11 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICarDisplayProxyGetDisplayInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayDesc
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayInfo(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -706,14 +655,11 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICarDisplayProxyGetHGraphicBufferProducer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.NativeHandle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHGraphicBufferProducer(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -727,13 +673,10 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICarDisplayProxyHideWindow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HideWindow(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -743,13 +686,10 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarDisplayProxyShowWindow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowWindow(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -759,14 +699,11 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarDisplayProxyGetSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result view.Surface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSurface(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {

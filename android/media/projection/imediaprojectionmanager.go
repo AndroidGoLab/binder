@@ -172,24 +172,11 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -203,19 +190,20 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 	packageName string,
 	type_ int32,
 	permanentGrant bool,
-) (_result IMediaProjection, _err error) {
+) (_published_result IMediaProjection, _err error) {
+	var _result IMediaProjection
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _err)
 		}
 	}
 	_data := parcel.New()
@@ -242,7 +230,7 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(processUid)
@@ -268,10 +256,10 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -283,24 +271,14 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IMediaProjection
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewMediaProjectionProxy(_binder)
@@ -317,19 +295,20 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 	ctx context.Context,
 	processUid int32,
 	packageName string,
-) (_result IMediaProjection, _err error) {
+) (_published_result IMediaProjection, _err error) {
+	var _result IMediaProjection
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _err)
 		}
 	}
 	_data := parcel.New()
@@ -354,7 +333,7 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(processUid)
@@ -376,10 +355,10 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -391,24 +370,14 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IMediaProjection
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewMediaProjectionProxy(_binder)
@@ -501,24 +470,11 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -606,9 +562,6 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -618,20 +571,21 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 	ctx context.Context,
-) (_result MediaProjectionInfo, _err error) {
+) (_published_result MediaProjectionInfo, _err error) {
+	var _result MediaProjectionInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetActiveProjectionInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -653,7 +607,7 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _di, _err)
 				}
 			}
 		}
@@ -671,35 +625,25 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MediaProjectionInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -774,9 +718,6 @@ func (p *MediaProjectionManagerProxy) StopActiveProjection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -856,9 +797,6 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -934,9 +872,6 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -947,19 +882,20 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 func (p *MediaProjectionManagerProxy) AddCallback(
 	ctx context.Context,
 	callback IMediaProjectionWatcherCallback,
-) (_result MediaProjectionInfo, _err error) {
+) (_published_result MediaProjectionInfo, _err error) {
+	var _result MediaProjectionInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/projection/IMediaProjectionWatcherCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _err)
 		}
 	}
 	_data := parcel.New()
@@ -978,18 +914,18 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1007,10 +943,10 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1022,28 +958,18 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MediaProjectionInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1134,9 +1060,6 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1234,24 +1157,11 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1343,9 +1253,6 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1689,9 +1596,6 @@ func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1776,8 +1680,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaProjectionManagerHasProjectionPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_processUid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1787,7 +1689,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasProjectionPermission(ctx, _arg_processUid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1798,8 +1699,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIMediaProjectionManagerCreateProjection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_processUid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1817,7 +1716,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IMediaProjection
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateProjection(ctx, _arg_processUid, _arg_packageName, _arg_type_, _arg_permanentGrant)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1842,8 +1740,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerGetProjection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_processUid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1853,7 +1749,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IMediaProjection
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProjection(ctx, _arg_processUid, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1950,11 +1845,8 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerGetActiveProjectionInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result MediaProjectionInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveProjectionInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1968,10 +1860,7 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaProjectionManagerStopActiveProjection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopActiveProjection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1981,8 +1870,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1991,7 +1878,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyActiveProjectionCapturedContentResized(ctx, _arg_width, _arg_height)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2001,13 +1887,10 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isVisible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyActiveProjectionCapturedContentVisibilityChanged(ctx, _arg_isVisible)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2180,8 +2063,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerNotifyPermissionRequestInitiated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hostProcessUid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2190,42 +2071,30 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyPermissionRequestInitiated(ctx, _arg_hostProcessUid, _arg_sessionCreationSource)
 		return nil, _err
 	case TransactionIMediaProjectionManagerNotifyPermissionRequestDisplayed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hostProcessUid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyPermissionRequestDisplayed(ctx, _arg_hostProcessUid)
 		return nil, _err
 	case TransactionIMediaProjectionManagerNotifyPermissionRequestCancelled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hostProcessUid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyPermissionRequestCancelled(ctx, _arg_hostProcessUid)
 		return nil, _err
 	case TransactionIMediaProjectionManagerNotifyAppSelectorDisplayed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hostProcessUid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyAppSelectorDisplayed(ctx, _arg_hostProcessUid)
 		return nil, _err
 	case TransactionIMediaProjectionManagerNotifyWindowingModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contentToRecord, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2238,7 +2107,6 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyWindowingModeChanged(ctx, _arg_contentToRecord, _arg_targetProcessUid, _arg_windowingMode)
 		_reply := parcel.New()
 		if _err != nil {

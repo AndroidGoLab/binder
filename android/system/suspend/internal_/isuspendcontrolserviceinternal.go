@@ -135,24 +135,11 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -224,24 +211,11 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -251,20 +225,21 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	ctx context.Context,
-) (_result []WakeLockInfo, _err error) {
+) (_published_result []WakeLockInfo, _err error) {
+	var _result []WakeLockInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -286,7 +261,7 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _di, _err)
 				}
 			}
 		}
@@ -304,34 +279,24 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []WakeLockInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -340,11 +305,11 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -360,20 +325,21 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	ctx context.Context,
-) (_result []WakeupInfo, _err error) {
+) (_published_result []WakeupInfo, _err error) {
+	var _result []WakeupInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -395,7 +361,7 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _di, _err)
 				}
 			}
 		}
@@ -413,34 +379,24 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []WakeupInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -449,11 +405,11 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -469,20 +425,21 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 	ctx context.Context,
-) (_result SuspendInfo, _err error) {
+) (_published_result SuspendInfo, _err error) {
+	var _result SuspendInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -504,7 +461,7 @@ func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _di, _err)
 				}
 			}
 		}
@@ -522,35 +479,25 @@ func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SuspendInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -612,8 +559,6 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 
 	switch code {
 	case TransactionISuspendControlServiceInternalEnableAutosuspend:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -624,7 +569,6 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableAutosuspend(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -647,11 +591,8 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalForceSuspend:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ForceSuspend(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -662,11 +603,8 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalGetWakeLockStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []WakeLockInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWakeLockStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -685,11 +623,8 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalGetWakeupStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []WakeupInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWakeupStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -708,11 +643,8 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalGetSuspendStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result SuspendInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSuspendStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {

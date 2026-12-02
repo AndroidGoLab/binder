@@ -69,20 +69,21 @@ var _ IRemoteMemoryIntArray = (*RemoteMemoryIntArrayProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 	ctx context.Context,
-) (_result MemoryIntArray, _err error) {
+) (_published_result MemoryIntArray, _err error) {
+	var _result MemoryIntArray
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayPeekInstance)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
 		}
 	}
 	_data := parcel.New()
@@ -104,7 +105,7 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _di, _err)
 				}
 			}
 		}
@@ -122,35 +123,25 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MemoryIntArray
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -229,9 +220,6 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -303,24 +291,11 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -396,24 +371,11 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -493,9 +455,6 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -567,24 +526,11 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -656,9 +602,6 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -730,24 +673,11 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -829,9 +759,6 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -898,11 +825,8 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteMemoryIntArrayPeekInstance:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result MemoryIntArray
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.PeekInstance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -916,13 +840,10 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArrayCreate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_size, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Create(ctx, _arg_size)
 		_reply := parcel.New()
 		if _err != nil {
@@ -932,11 +853,8 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArrayIsWritable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWritable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -947,14 +865,11 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArrayGet:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_index, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Get(ctx, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
@@ -965,8 +880,6 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArraySet:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_index, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -975,7 +888,6 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Set(ctx, _arg_index, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -985,11 +897,8 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArraySize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Size(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1000,10 +909,7 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArrayClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1013,11 +919,8 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArrayIsClosed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {

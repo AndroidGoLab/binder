@@ -399,17 +399,11 @@ func (s *OnBackInvokedCallbackStub) OnTransaction(
 		_err = s.Impl.OnBackProgressed(ctx, _arg_backMotionEvent)
 		return nil, _err
 	case TransactionIOnBackInvokedCallbackOnBackCancelled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBackCancelled(ctx)
 		return nil, _err
 	case TransactionIOnBackInvokedCallbackOnBackInvoked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBackInvoked(ctx)
 		return nil, _err
 	default:

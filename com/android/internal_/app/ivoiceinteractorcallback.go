@@ -869,10 +869,7 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 		_err = s.Impl.DeliverCancel(ctx, _arg_request)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDestroy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Destroy(ctx)
 		return nil, _err
 	default:

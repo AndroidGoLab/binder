@@ -389,20 +389,21 @@ func (p *TvInputServiceProxy) CreateRecordingSession(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputService, MethodITvInputServiceGetAvailableExtensionInterfaceNames)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -424,7 +425,7 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames, _di, _err)
 				}
 			}
 		}
@@ -442,34 +443,22 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInputService+"."+MethodITvInputServiceGetAvailableExtensionInterfaceNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -477,11 +466,10 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -565,25 +553,12 @@ func (p *TvInputServiceProxy) GetExtensionInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -659,24 +634,11 @@ func (p *TvInputServiceProxy) GetExtensionInterfacePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1205,11 +1167,8 @@ func (s *TvInputServiceStub) OnTransaction(
 		_err = s.Impl.CreateRecordingSession(ctx, _arg_callback, _arg_inputId, _arg_sessionId)
 		return nil, _err
 	case TransactionITvInputServiceGetAvailableExtensionInterfaceNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableExtensionInterfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1227,14 +1186,11 @@ func (s *TvInputServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITvInputServiceGetExtensionInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result binder.IBinder
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionInterface(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1259,14 +1215,11 @@ func (s *TvInputServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInputServiceGetExtensionInterfacePermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionInterfacePermission(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {

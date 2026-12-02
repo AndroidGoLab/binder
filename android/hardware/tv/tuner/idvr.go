@@ -70,20 +70,21 @@ var _ IDvr = (*DvrProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) GetQueueDesc(
 	ctx context.Context,
-) (_outQueue fmq.MQDescriptor, _err error) {
+) (_published_outQueue fmq.MQDescriptor, _err error) {
+	var _outQueue fmq.MQDescriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrGetQueueDesc, binder.MethodMetadata{Code: TransactionIDvrGetQueueDesc, Signature: []string{"Landroid/hardware/common/fmq/MQDescriptor;"}})
 	if _err != nil {
-		return _outQueue, fmt.Errorf("resolving %s: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _err)
+		return _published_outQueue, fmt.Errorf("resolving %s: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/common/fmq/MQDescriptor;"}, _method.Signature, false)
 	if _err != nil {
-		return _outQueue, fmt.Errorf("%s: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _err)
+		return _published_outQueue, fmt.Errorf("%s: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _outQueue, fmt.Errorf("%s: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _err)
+			return _published_outQueue, fmt.Errorf("%s: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _err)
 		}
 	}
 	_data := parcel.New()
@@ -105,7 +106,7 @@ func (p *DvrProxy) GetQueueDesc(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outQueue, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _di, _err)
+					return _published_outQueue, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _di, _err)
 				}
 			case 0:
 			}
@@ -124,36 +125,26 @@ func (p *DvrProxy) GetQueueDesc(
 		}()
 	}
 	if _err != nil {
-		return _outQueue, _err
+		return _published_outQueue, _err
 	}
 	if !_replyOwned {
-		return _outQueue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrGetQueueDesc)
+		return _published_outQueue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrGetQueueDesc)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outQueue, _err
+		return _published_outQueue, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outQueue fmq.MQDescriptor
-		_outQueue = _zero_outQueue
-	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _outQueue, _err
+				return _published_outQueue, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
-					return _outQueue, _err
+					return _published_outQueue, _err
 				}
 			}
 		}
@@ -164,11 +155,11 @@ func (p *DvrProxy) GetQueueDesc(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _outQueue, _err
+						return _published_outQueue, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
-							return _outQueue, _err
+							return _published_outQueue, _err
 						}
 					}
 				}
@@ -257,9 +248,6 @@ func (p *DvrProxy) Configure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -347,9 +335,6 @@ func (p *DvrProxy) AttachFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -437,9 +422,6 @@ func (p *DvrProxy) DetachFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -511,9 +493,6 @@ func (p *DvrProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -585,9 +564,6 @@ func (p *DvrProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -659,9 +635,6 @@ func (p *DvrProxy) Flush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -733,9 +706,6 @@ func (p *DvrProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -811,9 +781,6 @@ func (p *DvrProxy) SetStatusCheckIntervalHint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -880,11 +847,8 @@ func (s *DvrStub) OnTransaction(
 
 	switch code {
 	case TransactionIDvrGetQueueDesc:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_queue fmq.MQDescriptor
 		var _err error
-		_decodeScope.Commit()
 		_arg_queue, _err = s.Impl.GetQueueDesc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -993,10 +957,7 @@ func (s *DvrStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDvrStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1006,10 +967,7 @@ func (s *DvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDvrStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1019,10 +977,7 @@ func (s *DvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDvrFlush:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1032,10 +987,7 @@ func (s *DvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDvrClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1045,13 +997,10 @@ func (s *DvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDvrSetStatusCheckIntervalHint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_milliseconds, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetStatusCheckIntervalHint(ctx, _arg_milliseconds)
 		_reply := parcel.New()
 		if _err != nil {

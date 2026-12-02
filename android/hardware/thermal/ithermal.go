@@ -75,20 +75,21 @@ var _ IThermal = (*ThermalProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalProxy) GetCoolingDevices(
 	ctx context.Context,
-) (_result []CoolingDevice, _err error) {
+) (_published_result []CoolingDevice, _err error) {
+	var _result []CoolingDevice
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetCoolingDevices, binder.MethodMetadata{Code: TransactionIThermalGetCoolingDevices, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -110,7 +111,7 @@ func (p *ThermalProxy) GetCoolingDevices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _di, _err)
 				}
 			}
 		}
@@ -128,34 +129,24 @@ func (p *ThermalProxy) GetCoolingDevices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CoolingDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -164,11 +155,11 @@ func (p *ThermalProxy) GetCoolingDevices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -185,20 +176,21 @@ func (p *ThermalProxy) GetCoolingDevices(
 func (p *ThermalProxy) GetCoolingDevicesWithType(
 	ctx context.Context,
 	type_ CoolingType,
-) (_result []CoolingDevice, _err error) {
+) (_published_result []CoolingDevice, _err error) {
+	var _result []CoolingDevice
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetCoolingDevicesWithType, binder.MethodMetadata{Code: TransactionIThermalGetCoolingDevicesWithType, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -221,7 +213,7 @@ func (p *ThermalProxy) GetCoolingDevicesWithType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(type_))
@@ -241,34 +233,24 @@ func (p *ThermalProxy) GetCoolingDevicesWithType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CoolingDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -277,11 +259,11 @@ func (p *ThermalProxy) GetCoolingDevicesWithType(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -297,20 +279,21 @@ func (p *ThermalProxy) GetCoolingDevicesWithType(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalProxy) GetTemperatures(
 	ctx context.Context,
-) (_result []Temperature, _err error) {
+) (_published_result []Temperature, _err error) {
+	var _result []Temperature
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatures, binder.MethodMetadata{Code: TransactionIThermalGetTemperatures, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _err)
 		}
 	}
 	_data := parcel.New()
@@ -332,7 +315,7 @@ func (p *ThermalProxy) GetTemperatures(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _di, _err)
 				}
 			}
 		}
@@ -350,34 +333,24 @@ func (p *ThermalProxy) GetTemperatures(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetTemperatures)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetTemperatures)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Temperature
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -386,11 +359,11 @@ func (p *ThermalProxy) GetTemperatures(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -407,20 +380,21 @@ func (p *ThermalProxy) GetTemperatures(
 func (p *ThermalProxy) GetTemperaturesWithType(
 	ctx context.Context,
 	type_ TemperatureType,
-) (_result []Temperature, _err error) {
+) (_published_result []Temperature, _err error) {
+	var _result []Temperature
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperaturesWithType, binder.MethodMetadata{Code: TransactionIThermalGetTemperaturesWithType, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -443,7 +417,7 @@ func (p *ThermalProxy) GetTemperaturesWithType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(type_))
@@ -463,34 +437,24 @@ func (p *ThermalProxy) GetTemperaturesWithType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Temperature
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -499,11 +463,11 @@ func (p *ThermalProxy) GetTemperaturesWithType(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -519,20 +483,21 @@ func (p *ThermalProxy) GetTemperaturesWithType(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalProxy) GetTemperatureThresholds(
 	ctx context.Context,
-) (_result []TemperatureThreshold, _err error) {
+) (_published_result []TemperatureThreshold, _err error) {
+	var _result []TemperatureThreshold
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatureThresholds, binder.MethodMetadata{Code: TransactionIThermalGetTemperatureThresholds, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -554,7 +519,7 @@ func (p *ThermalProxy) GetTemperatureThresholds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _di, _err)
 				}
 			}
 		}
@@ -572,34 +537,24 @@ func (p *ThermalProxy) GetTemperatureThresholds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []TemperatureThreshold
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -608,11 +563,11 @@ func (p *ThermalProxy) GetTemperatureThresholds(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -629,20 +584,21 @@ func (p *ThermalProxy) GetTemperatureThresholds(
 func (p *ThermalProxy) GetTemperatureThresholdsWithType(
 	ctx context.Context,
 	type_ TemperatureType,
-) (_result []TemperatureThreshold, _err error) {
+) (_published_result []TemperatureThreshold, _err error) {
+	var _result []TemperatureThreshold
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatureThresholdsWithType, binder.MethodMetadata{Code: TransactionIThermalGetTemperatureThresholdsWithType, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -665,7 +621,7 @@ func (p *ThermalProxy) GetTemperatureThresholdsWithType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(type_))
@@ -685,34 +641,24 @@ func (p *ThermalProxy) GetTemperatureThresholdsWithType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []TemperatureThreshold
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -721,11 +667,11 @@ func (p *ThermalProxy) GetTemperatureThresholdsWithType(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -819,9 +765,6 @@ func (p *ThermalProxy) RegisterThermalChangedCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -913,9 +856,6 @@ func (p *ThermalProxy) RegisterThermalChangedCallbackWithType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1003,9 +943,6 @@ func (p *ThermalProxy) UnregisterThermalChangedCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1097,9 +1034,6 @@ func (p *ThermalProxy) RegisterCoolingDeviceChangedCallbackWithType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1187,9 +1121,6 @@ func (p *ThermalProxy) UnregisterCoolingDeviceChangedCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1260,11 +1191,8 @@ func (s *ThermalStub) OnTransaction(
 
 	switch code {
 	case TransactionIThermalGetCoolingDevices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CoolingDevice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCoolingDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1310,11 +1238,8 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetTemperatures:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Temperature
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTemperatures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1360,11 +1285,8 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetTemperatureThresholds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []TemperatureThreshold
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTemperatureThresholds(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -118,9 +118,6 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -206,9 +203,6 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -294,9 +288,6 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -351,13 +342,10 @@ func (s *SoundTriggerHwCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISoundTriggerHwCallbackModelUnloaded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_model, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ModelUnloaded(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {

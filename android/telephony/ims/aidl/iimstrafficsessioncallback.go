@@ -222,10 +222,7 @@ func (s *ImsTrafficSessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsTrafficSessionCallbackOnReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnReady(ctx)
 		return nil, _err
 	case TransactionIImsTrafficSessionCallbackOnError:

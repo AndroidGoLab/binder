@@ -76,20 +76,21 @@ var _ ISoundTriggerHw = (*SoundTriggerHwProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerHwProxy) GetProperties(
 	ctx context.Context,
-) (_result soundtrigger.Properties, _err error) {
+) (_published_result soundtrigger.Properties, _err error) {
+	var _result soundtrigger.Properties
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetProperties, binder.MethodMetadata{Code: TransactionISoundTriggerHwGetProperties, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _err)
 		}
 	}
 	_data := parcel.New()
@@ -111,7 +112,7 @@ func (p *SoundTriggerHwProxy) GetProperties(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _di, _err)
 				}
 			}
 		}
@@ -129,35 +130,25 @@ func (p *SoundTriggerHwProxy) GetProperties(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result soundtrigger.Properties
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -248,9 +239,6 @@ func (p *SoundTriggerHwProxy) RegisterGlobalCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -348,24 +336,11 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -463,24 +438,11 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -556,9 +518,6 @@ func (p *SoundTriggerHwProxy) UnloadSoundModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -652,9 +611,6 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -730,9 +686,6 @@ func (p *SoundTriggerHwProxy) StopRecognition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -808,9 +761,6 @@ func (p *SoundTriggerHwProxy) ForceRecognitionEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -822,20 +772,21 @@ func (p *SoundTriggerHwProxy) QueryParameter(
 	ctx context.Context,
 	modelHandle int32,
 	modelParam soundtrigger.ModelParameter,
-) (_result soundtrigger.ModelParameterRange, _err error) {
+) (_published_result soundtrigger.ModelParameterRange, _err error) {
+	var _result soundtrigger.ModelParameterRange
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwQueryParameter, binder.MethodMetadata{Code: TransactionISoundTriggerHwQueryParameter, Signature: []string{"I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _err)
 		}
 	}
 	_data := parcel.New()
@@ -859,7 +810,7 @@ func (p *SoundTriggerHwProxy) QueryParameter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(modelHandle)
@@ -881,35 +832,25 @@ func (p *SoundTriggerHwProxy) QueryParameter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result soundtrigger.ModelParameterRange
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -992,24 +933,11 @@ func (p *SoundTriggerHwProxy) GetParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1093,9 +1021,6 @@ func (p *SoundTriggerHwProxy) SetParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1166,11 +1091,8 @@ func (s *SoundTriggerHwStub) OnTransaction(
 
 	switch code {
 	case TransactionISoundTriggerHwGetProperties:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result soundtrigger.Properties
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1317,13 +1239,10 @@ func (s *SoundTriggerHwStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerHwUnloadSoundModel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnloadSoundModel(ctx, _arg_modelHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1369,13 +1288,10 @@ func (s *SoundTriggerHwStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundTriggerHwStopRecognition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopRecognition(ctx, _arg_modelHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1385,13 +1301,10 @@ func (s *SoundTriggerHwStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundTriggerHwForceRecognitionEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ForceRecognitionEvent(ctx, _arg_modelHandle)
 		_reply := parcel.New()
 		if _err != nil {

@@ -1407,8 +1407,6 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputMethodPrivilegedOperationsSetImeWindowStatusAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_vis, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1417,12 +1415,9 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetImeWindowStatusAsync(ctx, _arg_vis, _arg_backDisposition)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsReportStartInputAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_startInputToken binder.IBinder
 		{
 			_startInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1432,7 +1427,6 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 			_arg_startInputToken = _startInputTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReportStartInputAsync(ctx, _arg_startInputToken)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsCreateInputContentUriToken:
@@ -1470,13 +1464,10 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		_err = s.Impl.CreateInputContentUriToken(ctx, _arg_contentUri, _arg_packageName, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsReportFullscreenModeAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fullscreen, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportFullscreenModeAsync(ctx, _arg_fullscreen)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSetInputMethod:
@@ -1612,8 +1603,6 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		_err = s.Impl.ShowMySoftInput(ctx, _arg_statsToken, _arg_flags, _arg_reason, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsUpdateStatusIconAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1622,7 +1611,6 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateStatusIconAsync(ctx, _arg_packageName, _arg_iconId)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod:
@@ -1686,10 +1674,7 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		_err = s.Impl.ShouldOfferSwitchingToNextInputMethod(ctx, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsNotifyUserActionAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyUserActionAsync(ctx)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsApplyImeVisibilityAsync:
@@ -1723,8 +1708,6 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		_err = s.Impl.ApplyImeVisibilityAsync(ctx, _arg_showOrHideInputToken, _arg_setVisible, _arg_statsToken)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsOnStylusHandwritingReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1733,27 +1716,20 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStylusHandwritingReady(ctx, _arg_requestId, _arg_pid)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsResetStylusHandwriting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetStylusHandwriting(ctx, _arg_requestId)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_direction, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SwitchKeyboardLayoutAsync(ctx, _arg_direction)
 		return nil, _err
 	default:

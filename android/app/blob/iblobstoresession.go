@@ -75,26 +75,28 @@ var _ IBlobStoreSession = (*BlobStoreSessionProxy)(nil)
 
 // OpenWrite invokes openWrite on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *BlobStoreSessionProxy) OpenWrite(
 	ctx context.Context,
 	offsetBytes int64,
 	lengthBytes int64,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenWrite)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
 		}
 	}
 	_data := parcel.New()
@@ -118,7 +120,7 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(offsetBytes)
@@ -140,30 +142,21 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -172,24 +165,26 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 
 // OpenRead invokes openRead on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *BlobStoreSessionProxy) OpenRead(
 	ctx context.Context,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenRead)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
 		}
 	}
 	_data := parcel.New()
@@ -211,7 +206,7 @@ func (p *BlobStoreSessionProxy) OpenRead(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _di, _err)
 				}
 			}
 		}
@@ -229,30 +224,21 @@ func (p *BlobStoreSessionProxy) OpenRead(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -334,9 +320,6 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -408,9 +391,6 @@ func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -482,9 +462,6 @@ func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -564,24 +541,11 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -653,24 +617,11 @@ func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -742,24 +693,11 @@ func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -831,24 +769,11 @@ func (p *BlobStoreSessionProxy) GetSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -920,9 +845,6 @@ func (p *BlobStoreSessionProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -994,9 +916,6 @@ func (p *BlobStoreSessionProxy) Abandon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1084,9 +1003,6 @@ func (p *BlobStoreSessionProxy) Commit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1159,8 +1075,6 @@ func (s *BlobStoreSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIBlobStoreSessionOpenWrite:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_offsetBytes, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1170,7 +1084,6 @@ func (s *BlobStoreSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenWrite(ctx, _arg_offsetBytes, _arg_lengthBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1181,11 +1094,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionOpenRead:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenRead(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1196,8 +1106,6 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionAllowPackageAccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1210,7 +1118,6 @@ func (s *BlobStoreSessionStub) OnTransaction(
 			}
 			_arg_certificate = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AllowPackageAccess(ctx, _arg_packageName, _arg_certificate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1220,10 +1127,7 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreSessionAllowSameSignatureAccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AllowSameSignatureAccess(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1233,10 +1137,7 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreSessionAllowPublicAccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AllowPublicAccess(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1246,8 +1147,6 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreSessionIsPackageAccessAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1261,7 +1160,6 @@ func (s *BlobStoreSessionStub) OnTransaction(
 			_arg_certificate = _bytes
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPackageAccessAllowed(ctx, _arg_packageName, _arg_certificate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1272,11 +1170,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionIsSameSignatureAccessAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSameSignatureAccessAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1287,11 +1182,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionIsPublicAccessAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPublicAccessAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1302,11 +1194,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionGetSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1317,10 +1206,7 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1330,10 +1216,7 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreSessionAbandon:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Abandon(ctx)
 		_reply := parcel.New()
 		if _err != nil {

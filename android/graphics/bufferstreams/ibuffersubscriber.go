@@ -489,17 +489,11 @@ func (s *BufferSubscriberStub) OnTransaction(
 		_err = s.Impl.OnNext(ctx, _arg_frame)
 		return nil, _err
 	case TransactionIBufferSubscriberOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx)
 		return nil, _err
 	case TransactionIBufferSubscriberOnComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx)
 		return nil, _err
 	default:

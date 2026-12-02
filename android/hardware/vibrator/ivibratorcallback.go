@@ -146,10 +146,7 @@ func (s *VibratorCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIVibratorCallbackOnComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx)
 		return nil, _err
 	default:

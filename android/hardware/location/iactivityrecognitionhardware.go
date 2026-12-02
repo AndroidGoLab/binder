@@ -63,20 +63,21 @@ var _ IActivityRecognitionHardware = (*ActivityRecognitionHardwareProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareGetSupportedActivities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -98,7 +99,7 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, _di, _err)
 				}
 			}
 		}
@@ -116,34 +117,22 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -151,11 +140,10 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -231,24 +219,11 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -336,24 +311,11 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -441,24 +403,11 @@ func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -542,24 +491,11 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -639,24 +575,11 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -728,24 +651,11 @@ func (p *ActivityRecognitionHardwareProxy) Flush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -808,11 +718,8 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 
 	switch code {
 	case TransactionIActivityRecognitionHardwareGetSupportedActivities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedActivities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -830,14 +737,11 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityRecognitionHardwareIsActivitySupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activityType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsActivitySupported(ctx, _arg_activityType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -922,8 +826,6 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityRecognitionHardwareEnableActivityEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activityType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -937,7 +839,6 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableActivityEvent(ctx, _arg_activityType, _arg_eventType, _arg_reportLatencyNs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -948,8 +849,6 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityRecognitionHardwareDisableActivityEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activityType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -959,7 +858,6 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DisableActivityEvent(ctx, _arg_activityType, _arg_eventType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -970,11 +868,8 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityRecognitionHardwareFlush:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {

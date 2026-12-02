@@ -276,24 +276,15 @@ func (s *KeyguardDismissCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIKeyguardDismissCallbackOnDismissError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDismissError(ctx)
 		return nil, _err
 	case TransactionIKeyguardDismissCallbackOnDismissSucceeded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDismissSucceeded(ctx)
 		return nil, _err
 	case TransactionIKeyguardDismissCallbackOnDismissCancelled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDismissCancelled(ctx)
 		return nil, _err
 	default:

@@ -776,8 +776,6 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 		_err = s.Impl.NotifyRoutesUpdated(ctx, _arg_routes)
 		return nil, _err
 	case TransactionIMediaRouter2ManagerNotifyRequestFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -786,7 +784,6 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyRequestFailed(ctx, _arg_requestId, _arg_reason)
 		return nil, _err
 	default:

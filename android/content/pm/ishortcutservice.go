@@ -196,24 +196,11 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -303,24 +290,11 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -418,9 +392,6 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -500,9 +471,6 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -592,24 +560,11 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -727,9 +682,6 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -837,9 +789,6 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -953,9 +902,6 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1053,9 +999,6 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1135,24 +1078,11 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1232,24 +1162,11 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1329,24 +1246,11 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1426,24 +1330,11 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1527,9 +1418,6 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1601,9 +1489,6 @@ func (p *ShortcutServiceProxy) ResetThrottling(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1682,20 +1567,21 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 func (p *ShortcutServiceProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1718,7 +1604,7 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(user)
@@ -1738,33 +1624,20 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1844,9 +1717,6 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1926,24 +1796,11 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1955,20 +1812,21 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 	ctx context.Context,
 	packageName string,
 	filter content.IntentFilter,
-) (_result ParceledListSlice, _err error) {
+) (_published_result ParceledListSlice, _err error) {
+	var _result ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/IntentFilter;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1989,7 +1847,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -1997,14 +1855,14 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(_identity.UserID)
@@ -2024,35 +1882,25 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2139,24 +1987,11 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2254,9 +2089,6 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2268,20 +2100,21 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 	ctx context.Context,
 	packageName string,
 	matchFlags int32,
-) (_result ParceledListSlice, _err error) {
+) (_published_result ParceledListSlice, _err error) {
+	var _result ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2307,7 +2140,7 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -2331,35 +2164,25 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2452,9 +2275,6 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2617,8 +2437,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIShortcutServiceRemoveDynamicShortcuts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2645,7 +2463,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveDynamicShortcuts(ctx, _arg_packageName, _arg_shortcutIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2655,8 +2472,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIShortcutServiceRemoveAllDynamicShortcuts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2664,7 +2479,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveAllDynamicShortcuts(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2829,8 +2643,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIShortcutServiceDisableShortcuts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2865,7 +2677,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisableShortcuts(ctx, _arg_packageName, _arg_shortcutIds, _arg_disabledMessage, _arg_disabledMessageResId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2887,8 +2698,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIShortcutServiceEnableShortcuts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2915,7 +2724,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableShortcuts(ctx, _arg_packageName, _arg_shortcutIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2925,8 +2733,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIShortcutServiceGetMaxShortcutCountPerActivity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2935,7 +2741,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxShortcutCountPerActivity(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2946,8 +2751,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIShortcutServiceGetRemainingCallCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2956,7 +2759,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemainingCallCount(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2967,8 +2769,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIShortcutServiceGetRateLimitResetTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2977,7 +2777,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRateLimitResetTime(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2988,8 +2787,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIShortcutServiceGetIconMaxDimensions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2998,7 +2795,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIconMaxDimensions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3009,8 +2805,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIShortcutServiceReportShortcutUsed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3022,7 +2816,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportShortcutUsed(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3032,10 +2825,7 @@ func (s *ShortcutServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIShortcutServiceResetThrottling:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetThrottling(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3045,8 +2835,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIShortcutServiceOnApplicationActive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3054,18 +2842,14 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnApplicationActive(ctx, _arg_packageName)
 		return nil, _err
 	case TransactionIShortcutServiceGetBackupPayload:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_user, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackupPayload(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3076,8 +2860,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIShortcutServiceApplyRestore:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_payload []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3090,7 +2872,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ApplyRestore(ctx, _arg_payload, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3100,8 +2881,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIShortcutServiceIsRequestPinItemSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_user, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3111,7 +2890,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsRequestPinItemSupported(ctx, _arg_user, _arg_requestType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3158,8 +2936,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIShortcutServiceHasShareTargets:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3172,7 +2948,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasShareTargets(ctx, _arg_packageName, _arg_packageToCheck)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3183,8 +2958,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIShortcutServiceRemoveLongLivedShortcuts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3211,7 +2984,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveLongLivedShortcuts(ctx, _arg_packageName, _arg_shortcutIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3221,8 +2993,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIShortcutServiceGetShortcuts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3235,7 +3005,6 @@ func (s *ShortcutServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcuts(ctx, _arg_packageName, _arg_matchFlags)
 		_reply := parcel.New()
 		if _err != nil {

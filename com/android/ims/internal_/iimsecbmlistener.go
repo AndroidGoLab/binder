@@ -211,17 +211,11 @@ func (s *ImsEcbmListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsEcbmListenerEnteredECBM:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.EnteredECBM(ctx)
 		return nil, _err
 	case TransactionIImsEcbmListenerExitedECBM:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ExitedECBM(ctx)
 		return nil, _err
 	default:

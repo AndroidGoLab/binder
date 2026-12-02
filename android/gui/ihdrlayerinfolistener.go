@@ -166,8 +166,6 @@ func (s *HdrLayerInfoListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIHdrLayerInfoListenerOnHdrLayerInfoChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_numberOfHdrLayers, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -188,7 +186,6 @@ func (s *HdrLayerInfoListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnHdrLayerInfoChanged(ctx, _arg_numberOfHdrLayers, _arg_maxW, _arg_maxH, _arg_flags, _arg_maxDesiredHdrSdrRatio)
 		return nil, _err
 	default:

@@ -1671,10 +1671,7 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		_err = s.Impl.OnAccessibilityEvent(ctx, _arg_event, _arg_serviceWantsEvent)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnInterrupt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnInterrupt(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnGesture:
@@ -1697,10 +1694,7 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		_err = s.Impl.OnGesture(ctx, _arg_gestureEvent)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientClearAccessibilityCache:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearAccessibilityCache(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnKeyEvent:
@@ -1779,8 +1773,6 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		_err = s.Impl.OnMotionEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnTouchStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1789,22 +1781,16 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTouchStateChanged(ctx, _arg_displayId, _arg_state)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnSoftKeyboardShowModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_showMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSoftKeyboardShowModeChanged(ctx, _arg_showMode)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnPerformGestureResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1813,54 +1799,38 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPerformGestureResult(ctx, _arg_sequence, _arg_completedSuccessfully)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capturing, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFingerprintCapturingGesturesChanged(ctx, _arg_capturing)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnFingerprintGesture:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_gesture, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFingerprintGesture(ctx, _arg_gesture)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnAccessibilityButtonClicked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAccessibilityButtonClicked(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_available, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAccessibilityButtonAvailabilityChanged(ctx, _arg_available)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnSystemActionsChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSystemActionsChanged(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientCreateImeSession:
@@ -1901,17 +1871,11 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		_err = s.Impl.SetImeSessionEnabled(ctx, _arg_session, _arg_enabled)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientBindInput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.BindInput(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientUnbindInput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnbindInput(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientStartInput:

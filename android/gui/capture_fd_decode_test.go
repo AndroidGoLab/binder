@@ -29,11 +29,14 @@ func TestCaptureFenceOwnerFollowsEnclosingDecode(t *testing.T) {
 		scope := p.BeginTypedFDDecode()
 		var result ScreenCaptureResults
 		require.NoError(t, result.UnmarshalParcel(p))
-		defer func() { require.NoError(t, result.Close()) }()
+		owned := result
+		defer func() { require.NoError(t, owned.Close()) }()
 		require.Equal(t, int32(pipe[0]), result.FenceFD)
 		_, err := unix.FcntlInt(uintptr(pipe[0]), unix.F_GETFD, 0)
 		require.NoError(t, err)
 		if discard {
+			// A staged result slot may be reset without revoking the journal's owner.
+			result = ScreenCaptureResults{}
 			err = errors.New("enclosing field rejected")
 			scope.Finish(&err)
 			_, err = unix.FcntlInt(uintptr(pipe[0]), unix.F_GETFD, 0)

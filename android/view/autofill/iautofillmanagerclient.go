@@ -1933,13 +1933,10 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 
 	switch code {
 	case TransactionIAutoFillManagerClientSetState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetState(ctx, _arg_flags)
 		return nil, _err
 	case TransactionIAutoFillManagerClientAutofill:
@@ -2462,8 +2459,6 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 		_err = s.Impl.StartIntentSender(ctx, _arg_intentSender, _arg_intent)
 		return nil, _err
 	case TransactionIAutoFillManagerClientSetSaveUiState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2472,7 +2467,6 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSaveUiState(ctx, _arg_sessionId, _arg_shown)
 		return nil, _err
 	case TransactionIAutoFillManagerClientSetSessionFinished:

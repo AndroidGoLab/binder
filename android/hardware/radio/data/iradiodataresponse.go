@@ -1255,13 +1255,10 @@ func (s *RadioDataResponseStub) OnTransaction(
 
 	switch code {
 	case TransactionIRadioDataResponseAcknowledgeRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeRequest(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioDataResponseAllocatePduSessionIdResponse:

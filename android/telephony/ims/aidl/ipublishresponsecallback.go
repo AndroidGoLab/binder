@@ -226,13 +226,10 @@ func (s *PublishResponseCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIPublishResponseCallbackOnCommandError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCommandError(ctx, _arg_code)
 		return nil, _err
 	case TransactionIPublishResponseCallbackOnNetworkResponse:

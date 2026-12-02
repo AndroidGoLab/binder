@@ -606,13 +606,10 @@ func (s *StorageEventListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIStorageEventListenerOnUsbMassStorageConnectionChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUsbMassStorageConnectionChanged(ctx, _arg_connected)
 		return nil, _err
 	case TransactionIStorageEventListenerOnVolumeStateChanged:
@@ -661,13 +658,10 @@ func (s *StorageEventListenerStub) OnTransaction(
 		_err = s.Impl.OnVolumeRecordChanged(ctx, _arg_rec)
 		return nil, _err
 	case TransactionIStorageEventListenerOnVolumeForgotten:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fsUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeForgotten(ctx, _arg_fsUuid)
 		return nil, _err
 	case TransactionIStorageEventListenerOnDiskScanned:

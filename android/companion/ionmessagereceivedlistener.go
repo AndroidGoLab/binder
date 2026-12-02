@@ -154,8 +154,6 @@ func (s *OnMessageReceivedListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIOnMessageReceivedListenerOnMessageReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -168,7 +166,6 @@ func (s *OnMessageReceivedListenerStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnMessageReceived(ctx, _arg_associationId, _arg_data)
 		return nil, _err
 	default:

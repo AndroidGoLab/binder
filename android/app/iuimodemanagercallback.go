@@ -150,13 +150,10 @@ func (s *UiModeManagerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIUiModeManagerCallbackNotifyContrastChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contrast, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyContrastChanged(ctx, _arg_contrast)
 		return nil, _err
 	default:

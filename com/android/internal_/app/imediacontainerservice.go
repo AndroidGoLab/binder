@@ -139,24 +139,11 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -169,20 +156,21 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	packagePath string,
 	flags int32,
 	abiOverride string,
-) (_result types.PackageInfoLite, _err error) {
+) (_published_result types.PackageInfoLite, _err error) {
+	var _result types.PackageInfoLite
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -207,7 +195,7 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packagePath)
@@ -231,35 +219,25 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.PackageInfoLite
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -273,20 +251,21 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 func (p *MediaContainerServiceProxy) GetObbInfo(
 	ctx context.Context,
 	filename string,
-) (_result res.ObbInfo, _err error) {
+) (_published_result res.ObbInfo, _err error) {
+	var _result res.ObbInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -309,7 +288,7 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(filename)
@@ -329,35 +308,25 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result res.ObbInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -440,24 +409,11 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -554,8 +510,6 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaContainerServiceGetMinimalPackageInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packagePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -569,7 +523,6 @@ func (s *MediaContainerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.PackageInfoLite
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMinimalPackageInfo(ctx, _arg_packagePath, _arg_flags, _arg_abiOverride)
 		_reply := parcel.New()
 		if _err != nil {
@@ -583,14 +536,11 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaContainerServiceGetObbInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_filename, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result res.ObbInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetObbInfo(ctx, _arg_filename)
 		_reply := parcel.New()
 		if _err != nil {
@@ -604,8 +554,6 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaContainerServiceCalculateInstalledSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packagePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -615,7 +563,6 @@ func (s *MediaContainerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CalculateInstalledSize(ctx, _arg_packagePath, _arg_abiOverride)
 		_reply := parcel.New()
 		if _err != nil {

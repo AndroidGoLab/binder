@@ -1709,8 +1709,6 @@ func (s *PermissionControllerStub) OnTransaction(
 		_err = s.Impl.GetAppPermissions(ctx, _arg_packageName, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerRevokeRuntimePermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1719,7 +1717,6 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RevokeRuntimePermission(ctx, _arg_packageName, _arg_permissionName)
 		return nil, _err
 	case TransactionIPermissionControllerCountPermissionApps:
@@ -1843,8 +1840,6 @@ func (s *PermissionControllerStub) OnTransaction(
 		_err = s.Impl.GrantOrUpgradeDefaultRuntimePermissions(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerNotifyOneTimePermissionSessionTimeout:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1853,7 +1848,6 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyOneTimePermissionSessionTimeout(ctx, _arg_packageName, _arg_deviceId)
 		return nil, _err
 	case TransactionIPermissionControllerUpdateUserSensitiveForApp:

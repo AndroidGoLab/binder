@@ -297,10 +297,7 @@ func (s *RecentTasksListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIRecentTasksListenerOnRecentTasksChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRecentTasksChanged(ctx)
 		return nil, _err
 	case TransactionIRecentTasksListenerOnRunningTaskAppeared:

@@ -583,10 +583,7 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 		_err = s.Impl.OnWalletCardSelected(ctx, _arg_request)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceOnWalletDismissed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnWalletDismissed(ctx)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceRegisterWalletServiceEventListener:

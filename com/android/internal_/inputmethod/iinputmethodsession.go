@@ -943,8 +943,6 @@ func (s *InputMethodSessionStub) OnTransaction(
 		_err = s.Impl.UpdateExtractedText(ctx, _arg_token, _arg_text)
 		return nil, _err
 	case TransactionIInputMethodSessionUpdateSelection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_oldSelStart, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -969,17 +967,13 @@ func (s *InputMethodSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateSelection(ctx, _arg_oldSelStart, _arg_oldSelEnd, _arg_newSelStart, _arg_newSelEnd, _arg_candidatesStart, _arg_candidatesEnd)
 		return nil, _err
 	case TransactionIInputMethodSessionViewClicked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_focusChanged, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ViewClicked(ctx, _arg_focusChanged)
 		return nil, _err
 	case TransactionIInputMethodSessionUpdateCursor:
@@ -1057,10 +1051,7 @@ func (s *InputMethodSessionStub) OnTransaction(
 		_err = s.Impl.AppPrivateCommand(ctx, _arg_action, _arg_data)
 		return nil, _err
 	case TransactionIInputMethodSessionFinishSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FinishSession(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionUpdateCursorAnchorInfo:
@@ -1083,17 +1074,11 @@ func (s *InputMethodSessionStub) OnTransaction(
 		_err = s.Impl.UpdateCursorAnchorInfo(ctx, _arg_cursorAnchorInfo)
 		return nil, _err
 	case TransactionIInputMethodSessionRemoveImeSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveImeSurface(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionFinishInput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FinishInput(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionInvalidateInput:

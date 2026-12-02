@@ -673,8 +673,6 @@ func (s *TvAdSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnSessionCreated(ctx, _arg_session)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnLayoutSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_left, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -691,40 +689,25 @@ func (s *TvAdSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutSurface(ctx, _arg_left, _arg_top, _arg_right, _arg_bottom)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestCurrentVideoBounds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentVideoBounds(ctx)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestCurrentChannelUri:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentChannelUri(ctx)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestTrackInfoList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTrackInfoList(ctx)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestCurrentTvInputId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentTvInputId(ctx)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestSigning:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -745,7 +728,6 @@ func (s *TvAdSessionCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestSigning(ctx, _arg_id, _arg_algorithm, _arg_alias, _arg_data)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnTvAdSessionData:

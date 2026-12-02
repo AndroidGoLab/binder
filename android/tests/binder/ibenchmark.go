@@ -46,20 +46,21 @@ var _ IBenchmark = (*BenchmarkProxy)(nil)
 func (p *BenchmarkProxy) SendVec(
 	ctx context.Context,
 	data []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBenchmark, MethodIBenchmarkSendVec)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _err)
 		}
 	}
 	_data := parcel.New()
@@ -86,7 +87,7 @@ func (p *BenchmarkProxy) SendVec(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _di, _err)
 				}
 			case 0:
 				if data == nil {
@@ -110,33 +111,20 @@ func (p *BenchmarkProxy) SendVec(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -187,8 +175,6 @@ func (s *BenchmarkStub) OnTransaction(
 
 	switch code {
 	case TransactionIBenchmarkSendVec:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -199,7 +185,6 @@ func (s *BenchmarkStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SendVec(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {

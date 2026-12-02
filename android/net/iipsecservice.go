@@ -93,19 +93,20 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	destinationAddress string,
 	requestedSpi int32,
 	binder_ binder.IBinder,
-) (_result IpSecSpiResponse, _err error) {
+) (_published_result IpSecSpiResponse, _err error) {
+	var _result IpSecSpiResponse
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
 		}
 	}
 	_data := parcel.New()
@@ -126,14 +127,14 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 		_data.WriteString16(destinationAddress)
 		_data.WriteInt32(requestedSpi)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(destinationAddress)
@@ -141,7 +142,7 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 				_data.WriteInt32(requestedSpi)
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -159,10 +160,10 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -174,28 +175,18 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IpSecSpiResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -274,9 +265,6 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -288,19 +276,20 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	ctx context.Context,
 	port int32,
 	binder_ binder.IBinder,
-) (_result *IpSecUdpEncapResponse, _err error) {
+) (_published_result *IpSecUdpEncapResponse, _err error) {
+	var _result *IpSecUdpEncapResponse
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
 		}
 	}
 	_data := parcel.New()
@@ -320,20 +309,20 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	if _paramMap == nil {
 		_data.WriteInt32(port)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(port)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -351,10 +340,10 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -366,28 +355,18 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *IpSecUdpEncapResponse
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.IpSecUdpEncapResponse _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.IpSecUdpEncapResponse _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -466,9 +445,6 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -482,19 +458,20 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	remoteAddr string,
 	underlyingNetwork Network,
 	binder_ binder.IBinder,
-) (_result IpSecTunnelInterfaceResponse, _err error) {
+) (_published_result IpSecTunnelInterfaceResponse, _err error) {
+	var _result IpSecTunnelInterfaceResponse
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Network;", "Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -517,10 +494,10 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 		_data.WriteString16(remoteAddr)
 		_data.WriteInt32(1)
 		if _err := underlyingNetwork.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
@@ -528,7 +505,7 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(localAddr)
@@ -537,11 +514,11 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := underlyingNetwork.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 4:
 				_data.WriteString16(_identity.PackageName)
@@ -561,10 +538,10 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -576,28 +553,18 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IpSecTunnelInterfaceResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -687,9 +654,6 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -776,9 +740,6 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -868,9 +829,6 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -950,9 +908,6 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -964,22 +919,23 @@ func (p *IpSecServiceProxy) CreateTransform(
 	ctx context.Context,
 	c *IpSecConfig,
 	binder_ binder.IBinder,
-) (_result IpSecTransformResponse, _err error) {
+) (_published_result IpSecTransformResponse, _err error) {
+	var _result IpSecTransformResponse
 	if c != nil {
-		return _result, fmt.Errorf("android.net.IpSecConfig c: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.IpSecConfig c: %w", parcel.ErrIncompleteCodec)
 	}
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/IpSecConfig;", "Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1000,7 +956,7 @@ func (p *IpSecServiceProxy) CreateTransform(
 	if _paramMap == nil {
 		_data.WriteInt32(0)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
@@ -1008,13 +964,13 @@ func (p *IpSecServiceProxy) CreateTransform(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(_identity.PackageName)
@@ -1034,10 +990,10 @@ func (p *IpSecServiceProxy) CreateTransform(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1049,28 +1005,18 @@ func (p *IpSecServiceProxy) CreateTransform(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IpSecTransformResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1161,9 +1107,6 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1239,9 +1182,6 @@ func (p *IpSecServiceProxy) DeleteTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1252,20 +1192,21 @@ func (p *IpSecServiceProxy) DeleteTransform(
 func (p *IpSecServiceProxy) GetTransformState(
 	ctx context.Context,
 	transformId int32,
-) (_result *IpSecTransformState, _err error) {
+) (_published_result *IpSecTransformState, _err error) {
+	var _result *IpSecTransformState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1288,7 +1229,7 @@ func (p *IpSecServiceProxy) GetTransformState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(transformId)
@@ -1308,35 +1249,25 @@ func (p *IpSecServiceProxy) GetTransformState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *IpSecTransformState
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.IpSecTransformState _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.IpSecTransformState _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -1423,9 +1354,6 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1513,9 +1441,6 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1591,9 +1516,6 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1674,8 +1596,6 @@ func (s *IpSecServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIIpSecServiceAllocateSecurityParameterIndex:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_destinationAddress, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1693,7 +1613,6 @@ func (s *IpSecServiceStub) OnTransaction(
 			_arg_binder_ = _binderBinder
 		}
 		var _result IpSecSpiResponse
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AllocateSecurityParameterIndex(ctx, _arg_destinationAddress, _arg_requestedSpi, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1719,13 +1638,10 @@ func (s *IpSecServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIpSecServiceReleaseSecurityParameterIndex:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSecurityParameterIndex(ctx, _arg_resourceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1735,8 +1651,6 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceOpenUdpEncapsulationSocket:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_port, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1750,7 +1664,6 @@ func (s *IpSecServiceStub) OnTransaction(
 			_arg_binder_ = _binderBinder
 		}
 		var _result *IpSecUdpEncapResponse
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenUdpEncapsulationSocket(ctx, _arg_port, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1776,13 +1689,10 @@ func (s *IpSecServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIpSecServiceCloseUdpEncapsulationSocket:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CloseUdpEncapsulationSocket(ctx, _arg_resourceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1941,8 +1851,6 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceDeleteTunnelInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1950,7 +1858,6 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteTunnelInterface(ctx, _arg_resourceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2011,8 +1918,6 @@ func (s *IpSecServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIpSecServiceMigrateTransform:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transformId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2028,7 +1933,6 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MigrateTransform(ctx, _arg_transformId, _arg_newSourceAddress, _arg_newDestinationAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2038,13 +1942,10 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceDeleteTransform:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transformId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteTransform(ctx, _arg_transformId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2054,14 +1955,11 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceGetTransformState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transformId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *IpSecTransformState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTransformState(ctx, _arg_transformId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2099,8 +1997,6 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceApplyTunnelModeTransform:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tunnelResourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2116,7 +2012,6 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ApplyTunnelModeTransform(ctx, _arg_tunnelResourceId, _arg_direction, _arg_transformResourceId)
 		_reply := parcel.New()
 		if _err != nil {

@@ -38,16 +38,7 @@ func (s *ProgramSelector) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	s.ProgramType, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
@@ -58,6 +49,8 @@ func (s *ProgramSelector) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null PrimaryId: cannot skip unknown-size typed object
 		}
 	}
@@ -67,6 +60,8 @@ func (s *ProgramSelector) UnmarshalParcel(
 			return _arrErr
 		}
 		if _arrLen > 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-empty typed_array SecondaryIds: cannot skip
 		}
 	}
@@ -79,5 +74,7 @@ func (s *ProgramSelector) UnmarshalParcel(
 			p.SetPosition(p.Position() + int(_arrLen)*8)
 		}
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

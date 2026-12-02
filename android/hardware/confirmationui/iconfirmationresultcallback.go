@@ -135,9 +135,6 @@ func (p *ConfirmationResultCallbackProxy) Result(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -188,8 +185,6 @@ func (s *ConfirmationResultCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIConfirmationResultCallbackResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -210,7 +205,6 @@ func (s *ConfirmationResultCallbackStub) OnTransaction(
 			}
 			_arg_confirmationToken = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Result(ctx, _arg_error_, _arg_formattedMessage, _arg_confirmationToken)
 		_reply := parcel.New()
 		if _err != nil {

@@ -95,16 +95,7 @@ func (s *NotificationChannel) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	if _, _err = p.ReadInt32(); _err != nil { // skip (byte)1
 		return _err
 	}
@@ -114,6 +105,8 @@ func (s *NotificationChannel) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Id: cannot skip unknown-size typed object
 		}
 	}
@@ -126,6 +119,8 @@ func (s *NotificationChannel) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Name: cannot skip unknown-size typed object
 		}
 	}
@@ -138,6 +133,8 @@ func (s *NotificationChannel) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Desc: cannot skip unknown-size typed object
 		}
 	}
@@ -213,8 +210,12 @@ func (s *NotificationChannel) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Group: cannot skip unknown-size typed object
 		}
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil // opaque AudioAttributes: cannot skip without known wire format
 }

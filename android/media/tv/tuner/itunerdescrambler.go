@@ -136,9 +136,6 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -222,9 +219,6 @@ func (p *TunerDescramblerProxy) SetKeyToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -322,9 +316,6 @@ func (p *TunerDescramblerProxy) AddPid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -422,9 +413,6 @@ func (p *TunerDescramblerProxy) RemovePid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -496,9 +484,6 @@ func (p *TunerDescramblerProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -592,8 +577,6 @@ func (s *TunerDescramblerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerSetKeyToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyToken []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -603,7 +586,6 @@ func (s *TunerDescramblerStub) OnTransaction(
 			_arg_keyToken = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetKeyToken(ctx, _arg_keyToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -707,10 +689,7 @@ func (s *TunerDescramblerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {

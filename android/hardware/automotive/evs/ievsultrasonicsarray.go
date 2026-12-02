@@ -129,9 +129,6 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -141,20 +138,21 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	ctx context.Context,
-) (_result UltrasonicsArrayDesc, _err error) {
+) (_published_result UltrasonicsArrayDesc, _err error) {
+	var _result UltrasonicsArrayDesc
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -176,7 +174,7 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _di, _err)
 				}
 			}
 		}
@@ -194,35 +192,25 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result UltrasonicsArrayDesc
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -301,9 +289,6 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -391,9 +376,6 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -465,9 +447,6 @@ func (p *EvsUltrasonicsArrayProxy) StopStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -551,11 +530,8 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result UltrasonicsArrayDesc
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUltrasonicArrayInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -569,13 +545,10 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArraySetMaxFramesInFlight:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bufferCount, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMaxFramesInFlight(ctx, _arg_bufferCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -620,10 +593,7 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArrayStopStream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {

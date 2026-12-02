@@ -65,20 +65,21 @@ var _ ICarrierConfigLoader = (*CarrierConfigLoaderProxy)(nil)
 func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	ctx context.Context,
 	subId int32,
-) (_result types.PersistableBundle, _err error) {
+) (_published_result types.PersistableBundle, _err error) {
+	var _result types.PersistableBundle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -103,7 +104,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -125,35 +126,25 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.PersistableBundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -167,20 +158,21 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
-) (_result types.PersistableBundle, _err error) {
+) (_published_result types.PersistableBundle, _err error) {
+	var _result types.PersistableBundle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -206,7 +198,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -230,35 +222,25 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.PersistableBundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -351,9 +333,6 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -429,9 +408,6 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -511,9 +487,6 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -585,24 +558,11 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -614,20 +574,21 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
 	carrierConfigs []string,
-) (_result types.PersistableBundle, _err error) {
+) (_published_result types.PersistableBundle, _err error) {
+	var _result types.PersistableBundle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -661,7 +622,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -694,35 +655,25 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.PersistableBundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -788,8 +739,6 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 
 	switch code {
 	case TransactionICarrierConfigLoaderGetConfigForSubId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -798,7 +747,6 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.PersistableBundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigForSubId(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -812,8 +760,6 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICarrierConfigLoaderGetConfigForSubIdWithFeature:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -825,7 +771,6 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.PersistableBundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigForSubIdWithFeature(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -871,13 +816,10 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderNotifyConfigChangedForSubId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyConfigChangedForSubId(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -887,8 +829,6 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderUpdateConfigForPhoneId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -897,7 +837,6 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateConfigForPhoneId(ctx, _arg_phoneId, _arg_simState)
 		_reply := parcel.New()
 		if _err != nil {
@@ -907,11 +846,8 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderGetDefaultCarrierServicePackageName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultCarrierServicePackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -922,8 +858,6 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -954,7 +888,6 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 			}
 		}
 		var _result types.PersistableBundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigSubsetForSubIdWithFeature(ctx, _arg_subId, _arg_carrierConfigs)
 		_reply := parcel.New()
 		if _err != nil {

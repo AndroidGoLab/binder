@@ -240,13 +240,10 @@ func (s *GeocodeCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIGeocodeCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_)
 		return nil, _err
 	case TransactionIGeocodeCallbackOnResults:

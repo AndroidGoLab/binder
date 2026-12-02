@@ -182,19 +182,25 @@ func (p *WindowSessionProxy) AddToDisplay(
 	layerStackId int32,
 	requestedVisibleTypes int32,
 	sizeCompatScaleLen int,
-) (_result int32, _outOutInputChannel InputChannel, _outInsetsState InsetsState, _outActiveControls InsetsSourceControlArray, _outAttachedFrame graphics.Rect, _outSizeCompatScale []float32, _err error) {
+) (_published_result int32, _published_outOutInputChannel InputChannel, _published_outInsetsState InsetsState, _published_outActiveControls InsetsSourceControlArray, _published_outAttachedFrame graphics.Rect, _published_outSizeCompatScale []float32, _err error) {
+	var _result int32
+	var _outOutInputChannel InputChannel
+	var _outInsetsState InsetsState
+	var _outActiveControls InsetsSourceControlArray
+	var _outAttachedFrame graphics.Rect
+	var _outSizeCompatScale []float32
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplay)
 	if _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _err)
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Landroid/view/WindowManager$LayoutParams;", "I", "I", "I", "Landroid/view/InputChannel;", "Landroid/view/InsetsState;", "Landroid/view/InsetsSourceControl$Array;", "Landroid/graphics/Rect;", "[F"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _err)
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _err)
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _err)
 		}
 	}
 	_data := parcel.New()
@@ -213,11 +219,11 @@ func (p *WindowSessionProxy) AddToDisplay(
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attrs.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		_data.WriteInt32(viewVisibility)
 		_data.WriteInt32(layerStackId)
@@ -228,16 +234,16 @@ func (p *WindowSessionProxy) AddToDisplay(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _di, _err)
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attrs.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			case 2:
 				_data.WriteInt32(viewVisibility)
@@ -267,10 +273,10 @@ func (p *WindowSessionProxy) AddToDisplay(
 		}()
 	}
 	if _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	if !_replyOwned {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay)
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -282,93 +288,73 @@ func (p *WindowSessionProxy) AddToDisplay(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		var _zero_outOutInputChannel InputChannel
-		_outOutInputChannel = _zero_outOutInputChannel
-		var _zero_outInsetsState InsetsState
-		_outInsetsState = _zero_outInsetsState
-		var _zero_outActiveControls InsetsSourceControlArray
-		_outActiveControls = _zero_outActiveControls
-		var _zero_outAttachedFrame graphics.Rect
-		_outAttachedFrame = _zero_outAttachedFrame
-		var _zero_outSizeCompatScale []float32
-		_outSizeCompatScale = _zero_outSizeCompatScale
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOutInputChannel.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outInsetsState.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outActiveControls.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outAttachedFrame.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outSizeCompatScale = make([]float32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outSizeCompatScale[_i], _err = _reply.ReadFloat32()
 				if _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		} else {
@@ -381,11 +367,11 @@ func (p *WindowSessionProxy) AddToDisplay(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOutInputChannel.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
@@ -393,11 +379,11 @@ func (p *WindowSessionProxy) AddToDisplay(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outInsetsState.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
@@ -405,11 +391,11 @@ func (p *WindowSessionProxy) AddToDisplay(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outActiveControls.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
@@ -417,28 +403,28 @@ func (p *WindowSessionProxy) AddToDisplay(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outAttachedFrame.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
 			case 9:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outSizeCompatScale = make([]float32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outSizeCompatScale[_i], _err = _reply.ReadFloat32()
 						if _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				} else {
@@ -463,19 +449,25 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	layerStackId int32,
 	requestedVisibleTypes int32,
 	sizeCompatScaleLen int,
-) (_result int32, _outOutInputChannel InputChannel, _outInsetsState InsetsState, _outActiveControls InsetsSourceControlArray, _outAttachedFrame graphics.Rect, _outSizeCompatScale []float32, _err error) {
+) (_published_result int32, _published_outOutInputChannel InputChannel, _published_outInsetsState InsetsState, _published_outActiveControls InsetsSourceControlArray, _published_outAttachedFrame graphics.Rect, _published_outSizeCompatScale []float32, _err error) {
+	var _result int32
+	var _outOutInputChannel InputChannel
+	var _outInsetsState InsetsState
+	var _outActiveControls InsetsSourceControlArray
+	var _outAttachedFrame graphics.Rect
+	var _outSizeCompatScale []float32
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayAsUser)
 	if _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _err)
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Landroid/view/WindowManager$LayoutParams;", "I", "I", "I", "I", "Landroid/view/InputChannel;", "Landroid/view/InsetsState;", "Landroid/view/InsetsSourceControl$Array;", "Landroid/graphics/Rect;", "[F"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _err)
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _err)
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -495,11 +487,11 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attrs.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		_data.WriteInt32(viewVisibility)
 		_data.WriteInt32(layerStackId)
@@ -511,16 +503,16 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _di, _err)
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attrs.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			case 2:
 				_data.WriteInt32(viewVisibility)
@@ -552,10 +544,10 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	if !_replyOwned {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser)
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -567,93 +559,73 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		var _zero_outOutInputChannel InputChannel
-		_outOutInputChannel = _zero_outOutInputChannel
-		var _zero_outInsetsState InsetsState
-		_outInsetsState = _zero_outInsetsState
-		var _zero_outActiveControls InsetsSourceControlArray
-		_outActiveControls = _zero_outActiveControls
-		var _zero_outAttachedFrame graphics.Rect
-		_outAttachedFrame = _zero_outAttachedFrame
-		var _zero_outSizeCompatScale []float32
-		_outSizeCompatScale = _zero_outSizeCompatScale
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOutInputChannel.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outInsetsState.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outActiveControls.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outAttachedFrame.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outSizeCompatScale = make([]float32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outSizeCompatScale[_i], _err = _reply.ReadFloat32()
 				if _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		} else {
@@ -666,11 +638,11 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOutInputChannel.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
@@ -678,11 +650,11 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outInsetsState.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
@@ -690,11 +662,11 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outActiveControls.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
@@ -702,28 +674,28 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outAttachedFrame.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
 			case 10:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outSizeCompatScale = make([]float32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outSizeCompatScale[_i], _err = _reply.ReadFloat32()
 						if _err != nil {
-							return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outOutInputChannel, _published_outInsetsState, _published_outActiveControls, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				} else {
@@ -747,19 +719,23 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	viewVisibility int32,
 	layerStackId int32,
 	sizeCompatScaleLen int,
-) (_result int32, _outInsetsState InsetsState, _outAttachedFrame graphics.Rect, _outSizeCompatScale []float32, _err error) {
+) (_published_result int32, _published_outInsetsState InsetsState, _published_outAttachedFrame graphics.Rect, _published_outSizeCompatScale []float32, _err error) {
+	var _result int32
+	var _outInsetsState InsetsState
+	var _outAttachedFrame graphics.Rect
+	var _outSizeCompatScale []float32
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayWithoutInputChannel)
 	if _err != nil {
-		return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
+		return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Landroid/view/WindowManager$LayoutParams;", "I", "I", "Landroid/view/InsetsState;", "Landroid/graphics/Rect;", "[F"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
+		return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
+			return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -778,11 +754,11 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
-			return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attrs.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		_data.WriteInt32(viewVisibility)
 		_data.WriteInt32(layerStackId)
@@ -792,16 +768,16 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _di, _err)
+					return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
-					return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attrs.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			case 2:
 				_data.WriteInt32(viewVisibility)
@@ -827,10 +803,10 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 		}()
 	}
 	if _err != nil {
-		return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	if !_replyOwned {
-		return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel)
+		return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -842,67 +818,51 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		var _zero_outInsetsState InsetsState
-		_outInsetsState = _zero_outInsetsState
-		var _zero_outAttachedFrame graphics.Rect
-		_outAttachedFrame = _zero_outAttachedFrame
-		var _zero_outSizeCompatScale []float32
-		_outSizeCompatScale = _zero_outSizeCompatScale
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+		return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outInsetsState.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+				return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outAttachedFrame.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		}
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+			return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outSizeCompatScale = make([]float32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outSizeCompatScale[_i], _err = _reply.ReadFloat32()
 				if _err != nil {
-					return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 			}
 		} else {
@@ -915,11 +875,11 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outInsetsState.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
@@ -927,28 +887,28 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+						return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outAttachedFrame.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				}
 			case 6:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+					return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outSizeCompatScale = make([]float32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outSizeCompatScale[_i], _err = _reply.ReadFloat32()
 						if _err != nil {
-							return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
+							return _published_result, _published_outInsetsState, _published_outAttachedFrame, _published_outSizeCompatScale, _err
 						}
 					}
 				} else {
@@ -1045,9 +1005,6 @@ func (p *WindowSessionProxy) Remove(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1065,19 +1022,26 @@ func (p *WindowSessionProxy) Relayout(
 	flags int32,
 	seq int32,
 	lastSyncSeqId int32,
-) (_result int32, _outOutFrames androidWindow.ClientWindowFrames, _outOutMergedConfiguration util.MergedConfiguration, _outOutSurfaceControl SurfaceControl, _outInsetsState InsetsState, _outActiveControls InsetsSourceControlArray, _outBundle types.Bundle, _err error) {
+) (_published_result int32, _published_outOutFrames androidWindow.ClientWindowFrames, _published_outOutMergedConfiguration util.MergedConfiguration, _published_outOutSurfaceControl SurfaceControl, _published_outInsetsState InsetsState, _published_outActiveControls InsetsSourceControlArray, _published_outBundle types.Bundle, _err error) {
+	var _result int32
+	var _outOutFrames androidWindow.ClientWindowFrames
+	var _outOutMergedConfiguration util.MergedConfiguration
+	var _outOutSurfaceControl SurfaceControl
+	var _outInsetsState InsetsState
+	var _outActiveControls InsetsSourceControlArray
+	var _outBundle types.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowSession, MethodIWindowSessionRelayout)
 	if _err != nil {
-		return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _err)
+		return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Landroid/view/WindowManager$LayoutParams;", "I", "I", "I", "I", "I", "I", "Landroid/window/ClientWindowFrames;", "Landroid/util/MergedConfiguration;", "Landroid/view/SurfaceControl;", "Landroid/view/InsetsState;", "Landroid/view/InsetsSourceControl$Array;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _err)
+		return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _err)
+			return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1096,11 +1060,11 @@ func (p *WindowSessionProxy) Relayout(
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
-			return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+			return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 		}
 		_data.WriteInt32(1)
 		if _err := attrs.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+			return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 		}
 		_data.WriteInt32(requestedWidth)
 		_data.WriteInt32(requestedHeight)
@@ -1113,16 +1077,16 @@ func (p *WindowSessionProxy) Relayout(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _di, _err)
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := attrs.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 				}
 			case 2:
 				_data.WriteInt32(requestedWidth)
@@ -1158,10 +1122,10 @@ func (p *WindowSessionProxy) Relayout(
 		}()
 	}
 	if _err != nil {
-		return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+		return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 	}
 	if !_replyOwned {
-		return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
+		return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1173,101 +1137,79 @@ func (p *WindowSessionProxy) Relayout(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+		return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		var _zero_outOutFrames androidWindow.ClientWindowFrames
-		_outOutFrames = _zero_outOutFrames
-		var _zero_outOutMergedConfiguration util.MergedConfiguration
-		_outOutMergedConfiguration = _zero_outOutMergedConfiguration
-		var _zero_outOutSurfaceControl SurfaceControl
-		_outOutSurfaceControl = _zero_outOutSurfaceControl
-		var _zero_outInsetsState InsetsState
-		_outInsetsState = _zero_outInsetsState
-		var _zero_outActiveControls InsetsSourceControlArray
-		_outActiveControls = _zero_outActiveControls
-		var _zero_outBundle types.Bundle
-		_outBundle = _zero_outBundle
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+		return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+				return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOutFrames.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+				return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOutMergedConfiguration.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+				return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOutSurfaceControl.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+				return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outInsetsState.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+				return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outActiveControls.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+				return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outBundle.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+					return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 				}
 			}
 		}
@@ -1278,11 +1220,11 @@ func (p *WindowSessionProxy) Relayout(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+						return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOutFrames.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+							return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 						}
 					}
 				}
@@ -1290,11 +1232,11 @@ func (p *WindowSessionProxy) Relayout(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+						return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOutMergedConfiguration.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+							return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 						}
 					}
 				}
@@ -1302,11 +1244,11 @@ func (p *WindowSessionProxy) Relayout(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+						return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOutSurfaceControl.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+							return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 						}
 					}
 				}
@@ -1314,11 +1256,11 @@ func (p *WindowSessionProxy) Relayout(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+						return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outInsetsState.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+							return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 						}
 					}
 				}
@@ -1326,11 +1268,11 @@ func (p *WindowSessionProxy) Relayout(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+						return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outActiveControls.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+							return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 						}
 					}
 				}
@@ -1338,11 +1280,11 @@ func (p *WindowSessionProxy) Relayout(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+						return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outBundle.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
+							return _published_result, _published_outOutFrames, _published_outOutMergedConfiguration, _published_outOutSurfaceControl, _published_outInsetsState, _published_outActiveControls, _published_outBundle, _err
 						}
 					}
 				}
@@ -1539,24 +1481,11 @@ func (p *WindowSessionProxy) OutOfMemory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1824,24 +1753,11 @@ func (p *WindowSessionProxy) PerformHapticFeedback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2053,25 +1969,12 @@ func (p *WindowSessionProxy) PerformDrag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2167,24 +2070,11 @@ func (p *WindowSessionProxy) DropForAccessibility(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3101,19 +2991,20 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 func (p *WindowSessionProxy) GetWindowId(
 	ctx context.Context,
 	window binder.IBinder,
-) (_result IWindowId, _err error) {
+) (_published_result IWindowId, _err error) {
+	var _result IWindowId
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowSession, MethodIWindowSessionGetWindowId)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3132,18 +3023,18 @@ func (p *WindowSessionProxy) GetWindowId(
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3161,10 +3052,10 @@ func (p *WindowSessionProxy) GetWindowId(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3176,24 +3067,14 @@ func (p *WindowSessionProxy) GetWindowId(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWindowId
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWindowIdProxy(_binder)
@@ -3286,9 +3167,6 @@ func (p *WindowSessionProxy) PokeDrawLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3384,24 +3262,11 @@ func (p *WindowSessionProxy) StartMovingTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3988,19 +3853,20 @@ func (p *WindowSessionProxy) GrantInputChannel(
 	windowToken binder.IBinder,
 	embeddedInputTransferToken androidWindow.InputTransferToken,
 	inputHandleName string,
-) (_outOutInputChannel InputChannel, _err error) {
+) (_published_outOutInputChannel InputChannel, _err error) {
+	var _outOutInputChannel InputChannel
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowSession, MethodIWindowSessionGrantInputChannel)
 	if _err != nil {
-		return _outOutInputChannel, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _err)
+		return _published_outOutInputChannel, fmt.Errorf("resolving %s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/view/SurfaceControl;", "Landroid/os/IBinder;", "Landroid/window/InputTransferToken;", "I", "I", "I", "I", "Landroid/os/IBinder;", "Landroid/window/InputTransferToken;", "Ljava/lang/String;", "Landroid/view/InputChannel;"}, _method.Signature, false)
 	if _err != nil {
-		return _outOutInputChannel, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _err)
+		return _published_outOutInputChannel, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _outOutInputChannel, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _err)
+			return _published_outOutInputChannel, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4021,15 +3887,15 @@ func (p *WindowSessionProxy) GrantInputChannel(
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
-			return _outOutInputChannel, _err
+			return _published_outOutInputChannel, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
-			return _outOutInputChannel, _err
+			return _published_outOutInputChannel, _err
 		}
 		if hostInputTransferToken != nil {
 			_data.WriteInt32(1)
 			if _err := (*hostInputTransferToken).MarshalParcel(ctx, _data); _err != nil {
-				return _outOutInputChannel, _err
+				return _published_outOutInputChannel, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -4039,11 +3905,11 @@ func (p *WindowSessionProxy) GrantInputChannel(
 		_data.WriteInt32(inputFeatures)
 		_data.WriteInt32(type_)
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
-			return _outOutInputChannel, _err
+			return _published_outOutInputChannel, _err
 		}
 		_data.WriteInt32(1)
 		if _err := embeddedInputTransferToken.MarshalParcel(ctx, _data); _err != nil {
-			return _outOutInputChannel, _err
+			return _published_outOutInputChannel, _err
 		}
 		_data.WriteString16(inputHandleName)
 	} else {
@@ -4051,24 +3917,24 @@ func (p *WindowSessionProxy) GrantInputChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outOutInputChannel, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _di, _err)
+					return _published_outOutInputChannel, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
-					return _outOutInputChannel, _err
+					return _published_outOutInputChannel, _err
 				}
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
-					return _outOutInputChannel, _err
+					return _published_outOutInputChannel, _err
 				}
 			case 3:
 				if hostInputTransferToken != nil {
 					_data.WriteInt32(1)
 					if _err := (*hostInputTransferToken).MarshalParcel(ctx, _data); _err != nil {
-						return _outOutInputChannel, _err
+						return _published_outOutInputChannel, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -4083,12 +3949,12 @@ func (p *WindowSessionProxy) GrantInputChannel(
 				_data.WriteInt32(type_)
 			case 8:
 				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
-					return _outOutInputChannel, _err
+					return _published_outOutInputChannel, _err
 				}
 			case 9:
 				_data.WriteInt32(1)
 				if _err := embeddedInputTransferToken.MarshalParcel(ctx, _data); _err != nil {
-					return _outOutInputChannel, _err
+					return _published_outOutInputChannel, _err
 				}
 			case 10:
 				_data.WriteString16(inputHandleName)
@@ -4109,10 +3975,10 @@ func (p *WindowSessionProxy) GrantInputChannel(
 		}()
 	}
 	if _err != nil {
-		return _outOutInputChannel, _err
+		return _published_outOutInputChannel, _err
 	}
 	if !_replyOwned {
-		return _outOutInputChannel, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel)
+		return _published_outOutInputChannel, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4124,29 +3990,19 @@ func (p *WindowSessionProxy) GrantInputChannel(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outOutInputChannel, _err
+		return _published_outOutInputChannel, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outOutInputChannel InputChannel
-		_outOutInputChannel = _zero_outOutInputChannel
-	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _outOutInputChannel, _err
+				return _published_outOutInputChannel, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOutInputChannel.UnmarshalParcel(_reply); _err != nil {
-					return _outOutInputChannel, _err
+					return _published_outOutInputChannel, _err
 				}
 			}
 		}
@@ -4157,11 +4013,11 @@ func (p *WindowSessionProxy) GrantInputChannel(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _outOutInputChannel, _err
+						return _published_outOutInputChannel, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOutInputChannel.UnmarshalParcel(_reply); _err != nil {
-							return _outOutInputChannel, _err
+							return _published_outOutInputChannel, _err
 						}
 					}
 				}
@@ -4374,9 +4230,6 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4634,9 +4487,6 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4724,24 +4574,11 @@ func (p *WindowSessionProxy) CancelDraw(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4833,24 +4670,11 @@ func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5274,8 +5098,6 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionRemove:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientToken binder.IBinder
 		{
 			_clientTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5285,7 +5107,6 @@ func (s *WindowSessionStub) OnTransaction(
 			_arg_clientToken = _clientTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Remove(ctx, _arg_clientToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5586,8 +5407,6 @@ func (s *WindowSessionStub) OnTransaction(
 		_err = s.Impl.FinishDrawing(ctx, _arg_window, _arg_postDrawTransaction, _arg_seqId)
 		return nil, _err
 	case TransactionIWindowSessionPerformHapticFeedback:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_effectId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5601,7 +5420,6 @@ func (s *WindowSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.PerformHapticFeedback(ctx, _arg_effectId, _arg_always, _arg_fromIme)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5612,8 +5430,6 @@ func (s *WindowSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWindowSessionPerformHapticFeedbackAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_effectId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5626,7 +5442,6 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PerformHapticFeedbackAsync(ctx, _arg_effectId, _arg_always, _arg_fromIme)
 		return nil, _err
 	case TransactionIWindowSessionPerformDrag:
@@ -5788,8 +5603,6 @@ func (s *WindowSessionStub) OnTransaction(
 		_err = s.Impl.ReportDropResult(ctx, _arg_window, _arg_consumed)
 		return nil, _err
 	case TransactionIWindowSessionCancelDragAndDrop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_dragToken binder.IBinder
 		{
 			_dragTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5802,7 +5615,6 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelDragAndDrop(ctx, _arg_dragToken, _arg_skipAnimation)
 		return nil, _err
 	case TransactionIWindowSessionDragRecipientEntered:
@@ -5840,8 +5652,6 @@ func (s *WindowSessionStub) OnTransaction(
 		_err = s.Impl.DragRecipientExited(ctx, _arg_window)
 		return nil, _err
 	case TransactionIWindowSessionSetWallpaperPosition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5866,12 +5676,9 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperPosition(ctx, _arg_windowToken, _arg_x, _arg_y, _arg_xstep, _arg_ystep)
 		return nil, _err
 	case TransactionIWindowSessionSetWallpaperZoomOut:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5884,12 +5691,9 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperZoomOut(ctx, _arg_windowToken, _arg_scale)
 		return nil, _err
 	case TransactionIWindowSessionSetShouldZoomOutWallpaper:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5902,12 +5706,9 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetShouldZoomOutWallpaper(ctx, _arg_windowToken, _arg_shouldZoom)
 		return nil, _err
 	case TransactionIWindowSessionWallpaperOffsetsComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window binder.IBinder
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5917,12 +5718,9 @@ func (s *WindowSessionStub) OnTransaction(
 			_arg_window = _windowBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.WallpaperOffsetsComplete(ctx, _arg_window)
 		return nil, _err
 	case TransactionIWindowSessionSetWallpaperDisplayOffset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5939,7 +5737,6 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperDisplayOffset(ctx, _arg_windowToken, _arg_x, _arg_y)
 		return nil, _err
 	case TransactionIWindowSessionSendWallpaperCommand:
@@ -6043,8 +5840,6 @@ func (s *WindowSessionStub) OnTransaction(
 		_err = s.Impl.OnRectangleOnScreenRequested(ctx, _arg_token, _arg_rectangle)
 		return nil, _err
 	case TransactionIWindowSessionGetWindowId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window binder.IBinder
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6055,7 +5850,6 @@ func (s *WindowSessionStub) OnTransaction(
 		}
 		var _result IWindowId
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWindowId(ctx, _arg_window)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6080,8 +5874,6 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionPokeDrawLock:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window binder.IBinder
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6091,7 +5883,6 @@ func (s *WindowSessionStub) OnTransaction(
 			_arg_window = _windowBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PokeDrawLock(ctx, _arg_window)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -280,27 +280,18 @@ func (s *MediaRouterClientStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaRouterClientOnStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStateChanged(ctx)
 		return nil, _err
 	case TransactionIMediaRouterClientOnRestoreRoute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRestoreRoute(ctx)
 		return nil, _err
 	case TransactionIMediaRouterClientOnGroupRouteSelected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_routeId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGroupRouteSelected(ctx, _arg_routeId)
 		return nil, _err
 	default:

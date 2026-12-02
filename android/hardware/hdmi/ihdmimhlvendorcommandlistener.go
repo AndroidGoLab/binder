@@ -162,8 +162,6 @@ func (s *HdmiMhlVendorCommandListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIHdmiMhlVendorCommandListenerOnReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -184,7 +182,6 @@ func (s *HdmiMhlVendorCommandListenerStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnReceived(ctx, _arg_portId, _arg_offset, _arg_length, _arg_data)
 		return nil, _err
 	default:

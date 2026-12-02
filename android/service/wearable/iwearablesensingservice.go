@@ -1349,17 +1349,11 @@ func (s *WearableSensingServiceStub) OnTransaction(
 		_err = s.Impl.StopHotwordRecognition(ctx, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceOnValidatedByHotwordDetectionService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnValidatedByHotwordDetectionService(ctx)
 		return nil, _err
 	case TransactionIWearableSensingServiceStopActiveHotwordAudio:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopActiveHotwordAudio(ctx)
 		return nil, _err
 	case TransactionIWearableSensingServiceStartDetection:
@@ -1409,13 +1403,10 @@ func (s *WearableSensingServiceStub) OnTransaction(
 		_err = s.Impl.StartDetection(ctx, _arg_request, _arg_packageName, _arg_detectionResultCallback, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceStopDetection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopDetection(ctx, _arg_packageName)
 		return nil, _err
 	case TransactionIWearableSensingServiceQueryServiceStatus:
@@ -1460,10 +1451,7 @@ func (s *WearableSensingServiceStub) OnTransaction(
 		_err = s.Impl.QueryServiceStatus(ctx, _arg_eventTypes, _arg_packageName, _arg_callback)
 		return nil, _err
 	case TransactionIWearableSensingServiceKillProcess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.KillProcess(ctx)
 		return nil, _err
 	default:

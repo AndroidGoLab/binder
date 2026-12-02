@@ -122,24 +122,11 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -149,20 +136,21 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetOtherDeviceIds, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -184,7 +172,7 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _di, _err)
 				}
 			}
 		}
@@ -202,34 +190,22 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -237,11 +213,10 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -317,24 +292,11 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -345,20 +307,21 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
-) (_result []OccupantZoneInfo, _err error) {
+) (_published_result []OccupantZoneInfo, _err error) {
+	var _result []OccupantZoneInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetOccupantZonesForDevice, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -381,7 +344,7 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(androidDeviceId)
@@ -401,34 +364,24 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []OccupantZoneInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -437,11 +390,11 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -457,20 +410,21 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	ctx context.Context,
-) (_result EndpointInfo, _err error) {
+) (_published_result EndpointInfo, _err error) {
+	var _result EndpointInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetMyEndpointInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -492,7 +446,7 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _di, _err)
 				}
 			}
 		}
@@ -510,35 +464,25 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result EndpointInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -552,20 +496,21 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
-) (_result EndpointInfo, _err error) {
+) (_published_result EndpointInfo, _err error) {
+	var _result EndpointInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetEndpointInfoForDevice, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -588,7 +533,7 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(androidDeviceId)
@@ -608,35 +553,25 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result EndpointInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -700,11 +635,8 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 
 	switch code {
 	case TransactionIIvnAndroidDeviceGetMyDeviceId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMyDeviceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -715,11 +647,8 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIvnAndroidDeviceGetOtherDeviceIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOtherDeviceIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -735,14 +664,11 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIvnAndroidDeviceGetDeviceIdForOccupantZone:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_zoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceIdForOccupantZone(ctx, _arg_zoneId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -753,14 +679,11 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIvnAndroidDeviceGetOccupantZonesForDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_androidDeviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []OccupantZoneInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOccupantZonesForDevice(ctx, _arg_androidDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -779,11 +702,8 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIvnAndroidDeviceGetMyEndpointInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result EndpointInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMyEndpointInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -797,14 +717,11 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIvnAndroidDeviceGetEndpointInfoForDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_androidDeviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result EndpointInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEndpointInfoForDevice(ctx, _arg_androidDeviceId)
 		_reply := parcel.New()
 		if _err != nil {

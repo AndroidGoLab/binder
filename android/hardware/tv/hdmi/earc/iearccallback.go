@@ -250,8 +250,6 @@ func (s *EArcCallbackStub) OnTransaction(
 		_err = s.Impl.OnStateChange(ctx, _arg_status, _arg_portId)
 		return nil, _err
 	case TransactionIEArcCallbackOnCapabilitiesReported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_rawCapabilities []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -264,7 +262,6 @@ func (s *EArcCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCapabilitiesReported(ctx, _arg_rawCapabilities, _arg_portId)
 		return nil, _err
 	default:

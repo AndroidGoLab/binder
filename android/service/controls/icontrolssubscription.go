@@ -215,20 +215,14 @@ func (s *ControlsSubscriptionStub) OnTransaction(
 
 	switch code {
 	case TransactionIControlsSubscriptionRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_n, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Request(ctx, _arg_n)
 		return nil, _err
 	case TransactionIControlsSubscriptionCancel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Cancel(ctx)
 		return nil, _err
 	default:

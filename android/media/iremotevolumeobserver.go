@@ -154,8 +154,6 @@ func (s *RemoteVolumeObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteVolumeObserverDispatchRemoteVolumeUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_direction, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -164,7 +162,6 @@ func (s *RemoteVolumeObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DispatchRemoteVolumeUpdate(ctx, _arg_direction, _arg_value)
 		return nil, _err
 	default:

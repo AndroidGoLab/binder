@@ -272,13 +272,10 @@ func (s *AmbientContextObserverStub) OnTransaction(
 		_err = s.Impl.OnEvents(ctx, _arg_events)
 		return nil, _err
 	case TransactionIAmbientContextObserverOnRegistrationComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_statusCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRegistrationComplete(ctx, _arg_statusCode)
 		return nil, _err
 	default:

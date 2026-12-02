@@ -58,19 +58,20 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	ctx context.Context,
 	surface Surface,
 	callbacks IScrollCaptureCallbacks,
-) (_result types.ICancellationSignal, _err error) {
+) (_published_result types.ICancellationSignal, _err error) {
+	var _result types.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/Surface;", "Landroid/view/IScrollCaptureCallbacks;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _err)
 		}
 	}
 	_data := parcel.New()
@@ -90,26 +91,26 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -127,10 +128,10 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -142,24 +143,14 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = types.NewCancellationSignalProxy(_binder)
@@ -175,19 +166,20 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 func (p *ScrollCaptureConnectionProxy) RequestImage(
 	ctx context.Context,
 	captureArea graphics.Rect,
-) (_result types.ICancellationSignal, _err error) {
+) (_published_result types.ICancellationSignal, _err error) {
+	var _result types.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/Rect;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -207,19 +199,19 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := captureArea.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := captureArea.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -237,10 +229,10 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -252,24 +244,14 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = types.NewCancellationSignalProxy(_binder)
@@ -284,19 +266,20 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ScrollCaptureConnectionProxy) EndCapture(
 	ctx context.Context,
-) (_result types.ICancellationSignal, _err error) {
+) (_published_result types.ICancellationSignal, _err error) {
+	var _result types.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionEndCapture)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _err)
 		}
 	}
 	_data := parcel.New()
@@ -319,7 +302,7 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _di, _err)
 				}
 			}
 		}
@@ -337,10 +320,10 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -352,24 +335,14 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = types.NewCancellationSignalProxy(_binder)
@@ -583,11 +556,8 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIScrollCaptureConnectionEndCapture:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result types.ICancellationSignal
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.EndCapture(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -612,10 +582,7 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIScrollCaptureConnectionClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		return nil, _err
 	default:

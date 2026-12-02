@@ -160,24 +160,11 @@ func (p *GameManagerServiceProxy) GetGameMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -261,9 +248,6 @@ func (p *GameManagerServiceProxy) SetGameMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -274,20 +258,21 @@ func (p *GameManagerServiceProxy) SetGameMode(
 func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	ctx context.Context,
 	packageName string,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetAvailableGameModes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -312,7 +297,7 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -334,34 +319,22 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -369,11 +342,10 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -453,24 +425,11 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -550,9 +509,6 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -642,9 +598,6 @@ func (p *GameManagerServiceProxy) SetGameState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -655,20 +608,21 @@ func (p *GameManagerServiceProxy) SetGameState(
 func (p *GameManagerServiceProxy) GetGameModeInfo(
 	ctx context.Context,
 	packageName string,
-) (_result GameModeInfo, _err error) {
+) (_published_result GameModeInfo, _err error) {
+	var _result GameModeInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameModeInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -693,7 +647,7 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -715,35 +669,25 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result GameModeInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -822,9 +766,6 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -912,9 +853,6 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -998,24 +936,11 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1105,9 +1030,6 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1195,9 +1117,6 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1285,9 +1204,6 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1375,9 +1291,6 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1465,9 +1378,6 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1543,9 +1453,6 @@ func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1626,8 +1533,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIGameManagerServiceGetGameMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1636,7 +1541,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGameMode(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1647,8 +1551,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIGameManagerServiceSetGameMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1660,7 +1562,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetGameMode(ctx, _arg_packageName, _arg_gameMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1670,8 +1571,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGameManagerServiceGetAvailableGameModes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1680,7 +1579,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableGameModes(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1698,8 +1596,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGameManagerServiceIsAngleEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1708,7 +1604,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAngleEnabled(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1719,8 +1614,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGameManagerServiceNotifyGraphicsEnvironmentSetup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1728,7 +1621,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyGraphicsEnvironmentSetup(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1769,8 +1661,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGameManagerServiceGetGameModeInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1779,7 +1669,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result GameModeInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGameModeInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1793,13 +1682,10 @@ func (s *GameManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGameManagerServiceSetGameServiceProvider:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetGameServiceProvider(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1809,8 +1695,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGameManagerServiceUpdateResolutionScalingFactor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1826,7 +1710,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateResolutionScalingFactor(ctx, _arg_packageName, _arg_gameMode, _arg_scalingFactor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1836,8 +1719,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGameManagerServiceGetResolutionScalingFactor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1850,7 +1731,6 @@ func (s *GameManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result float32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetResolutionScalingFactor(ctx, _arg_packageName, _arg_gameMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2032,13 +1912,10 @@ func (s *GameManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGameManagerServiceToggleGameDefaultFrameRate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isEnabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ToggleGameDefaultFrameRate(ctx, _arg_isEnabled)
 		_reply := parcel.New()
 		if _err != nil {

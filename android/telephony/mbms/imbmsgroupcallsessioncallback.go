@@ -381,8 +381,6 @@ func (s *MbmsGroupCallSessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIMbmsGroupCallSessionCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -391,7 +389,6 @@ func (s *MbmsGroupCallSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_errorCode, _arg_message)
 		return nil, _err
 	case TransactionIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated:
@@ -428,8 +425,6 @@ func (s *MbmsGroupCallSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnAvailableSaisUpdated(ctx, _arg_currentSai, _arg_availableSais)
 		return nil, _err
 	case TransactionIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_interfaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -438,14 +433,10 @@ func (s *MbmsGroupCallSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnServiceInterfaceAvailable(ctx, _arg_interfaceName, _arg_index)
 		return nil, _err
 	case TransactionIMbmsGroupCallSessionCallbackOnMiddlewareReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnMiddlewareReady(ctx)
 		return nil, _err
 	default:

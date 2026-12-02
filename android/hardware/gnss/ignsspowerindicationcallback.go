@@ -123,9 +123,6 @@ func (p *GnssPowerIndicationCallbackProxy) SetCapabilitiesCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -248,13 +245,10 @@ func (s *GnssPowerIndicationCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIGnssPowerIndicationCallbackSetCapabilitiesCb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capabilities, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetCapabilitiesCb(ctx, _arg_capabilities)
 		_reply := parcel.New()
 		if _err != nil {

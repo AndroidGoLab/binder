@@ -957,25 +957,17 @@ func (s *RecognitionListenerStub) OnTransaction(
 		_err = s.Impl.OnReadyForSpeech(ctx, _arg_params)
 		return nil, _err
 	case TransactionIRecognitionListenerOnBeginningOfSpeech:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBeginningOfSpeech(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnRmsChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rmsdB, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRmsChanged(ctx, _arg_rmsdB)
 		return nil, _err
 	case TransactionIRecognitionListenerOnBufferReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_buffer []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -985,24 +977,17 @@ func (s *RecognitionListenerStub) OnTransaction(
 			_arg_buffer = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBufferReceived(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionIRecognitionListenerOnEndOfSpeech:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnEndOfSpeech(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_)
 		return nil, _err
 	case TransactionIRecognitionListenerOnResults:
@@ -1063,10 +1048,7 @@ func (s *RecognitionListenerStub) OnTransaction(
 		_err = s.Impl.OnSegmentResults(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnEndOfSegmentedSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnEndOfSegmentedSession(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnLanguageDetection:

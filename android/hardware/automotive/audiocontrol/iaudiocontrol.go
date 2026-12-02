@@ -822,9 +822,6 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -896,9 +893,6 @@ func (p *AudioControlProxy) ClearModuleChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1071,23 +1065,17 @@ func (s *AudioControlStub) OnTransaction(
 		_err = s.Impl.RegisterFocusListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIAudioControlSetBalanceTowardRight:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBalanceTowardRight(ctx, _arg_value)
 		return nil, _err
 	case TransactionIAudioControlSetFadeTowardFront:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetFadeTowardFront(ctx, _arg_value)
 		return nil, _err
 	case TransactionIAudioControlOnAudioFocusChangeWithMetaData:
@@ -1223,10 +1211,7 @@ func (s *AudioControlStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioControlClearModuleChangeCallback:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearModuleChangeCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {

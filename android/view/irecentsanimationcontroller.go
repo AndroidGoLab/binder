@@ -78,20 +78,21 @@ var _ IRecentsAnimationController = (*RecentsAnimationControllerProxy)(nil)
 func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 	ctx context.Context,
 	taskId int32,
-) (_result window.TaskSnapshot, _err error) {
+) (_published_result window.TaskSnapshot, _err error) {
+	var _result window.TaskSnapshot
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _err)
 		}
 	}
 	_data := parcel.New()
@@ -114,7 +115,7 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(taskId)
@@ -134,35 +135,25 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result window.TaskSnapshot
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -261,9 +252,6 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -359,9 +347,6 @@ func (p *RecentsAnimationControllerProxy) Finish(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -437,9 +422,6 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -515,9 +497,6 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -589,9 +568,6 @@ func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -671,9 +647,6 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -749,9 +722,6 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -827,24 +797,11 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -920,9 +877,6 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -998,9 +952,6 @@ func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1071,14 +1022,11 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 
 	switch code {
 	case TransactionIRecentsAnimationControllerScreenshotTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result window.TaskSnapshot
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ScreenshotTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1174,13 +1122,10 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerSetInputConsumerEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetInputConsumerEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1190,13 +1135,10 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_behindSystemBars, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAnimationTargetsBehindSystemBars(ctx, _arg_behindSystemBars)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1206,10 +1148,7 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerCleanupScreenshot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CleanupScreenshot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1219,8 +1158,6 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerSetDeferCancelUntilNextTransition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_defer_, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1229,7 +1166,6 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDeferCancelUntilNextTransition(ctx, _arg_defer_, _arg_screenshot)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1239,13 +1175,10 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerSetWillFinishToHome:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_willFinishToHome, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetWillFinishToHome(ctx, _arg_willFinishToHome)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1255,14 +1188,11 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerRemoveTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1273,13 +1203,10 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerDetachNavigationBarFromApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_moveHomeToTop, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DetachNavigationBarFromApp(ctx, _arg_moveHomeToTop)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1289,13 +1216,10 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerAnimateNavigationBarToApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_duration, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AnimateNavigationBarToApp(ctx, _arg_duration)
 		_reply := parcel.New()
 		if _err != nil {

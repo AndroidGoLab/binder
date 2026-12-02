@@ -162,9 +162,6 @@ func (p *SensorsProxy) Activate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -248,9 +245,6 @@ func (p *SensorsProxy) Batch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -334,24 +328,11 @@ func (p *SensorsProxy) ConfigDirectReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -427,9 +408,6 @@ func (p *SensorsProxy) Flush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -439,20 +417,21 @@ func (p *SensorsProxy) Flush(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) GetSensorsList(
 	ctx context.Context,
-) (_result []SensorInfo, _err error) {
+) (_published_result []SensorInfo, _err error) {
+	var _result []SensorInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsGetSensorsList, binder.MethodMetadata{Code: TransactionISensorsGetSensorsList, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -474,7 +453,7 @@ func (p *SensorsProxy) GetSensorsList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _di, _err)
 				}
 			}
 		}
@@ -492,34 +471,24 @@ func (p *SensorsProxy) GetSensorsList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensors+"."+MethodISensorsGetSensorsList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensors+"."+MethodISensorsGetSensorsList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SensorInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -528,11 +497,11 @@ func (p *SensorsProxy) GetSensorsList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -646,9 +615,6 @@ func (p *SensorsProxy) Initialize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -730,9 +696,6 @@ func (p *SensorsProxy) InjectSensorData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -814,24 +777,11 @@ func (p *SensorsProxy) RegisterDirectChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -907,9 +857,6 @@ func (p *SensorsProxy) SetOperationMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -985,9 +932,6 @@ func (p *SensorsProxy) UnregisterDirectChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1056,8 +1000,6 @@ func (s *SensorsStub) OnTransaction(
 
 	switch code {
 	case TransactionISensorsActivate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1066,7 +1008,6 @@ func (s *SensorsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Activate(ctx, _arg_sensorHandle, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1076,8 +1017,6 @@ func (s *SensorsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorsBatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1090,7 +1029,6 @@ func (s *SensorsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Batch(ctx, _arg_sensorHandle, _arg_samplingPeriodNs, _arg_maxReportLatencyNs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1127,13 +1065,10 @@ func (s *SensorsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISensorsFlush:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Flush(ctx, _arg_sensorHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1143,11 +1078,8 @@ func (s *SensorsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorsGetSensorsList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SensorInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorsList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1294,13 +1226,10 @@ func (s *SensorsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorsUnregisterDirectChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_channelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnregisterDirectChannel(ctx, _arg_channelHandle)
 		_reply := parcel.New()
 		if _err != nil {

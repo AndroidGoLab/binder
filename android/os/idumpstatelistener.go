@@ -431,50 +431,35 @@ func (s *DumpstateListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDumpstateListenerOnProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_progress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProgress(ctx, _arg_progress)
 		return nil, _err
 	case TransactionIDumpstateListenerOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_errorCode)
 		return nil, _err
 	case TransactionIDumpstateListenerOnFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bugreportFile, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFinished(ctx, _arg_bugreportFile)
 		return nil, _err
 	case TransactionIDumpstateListenerOnScreenshotTaken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_success, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnScreenshotTaken(ctx, _arg_success)
 		return nil, _err
 	case TransactionIDumpstateListenerOnUiIntensiveBugreportDumpsFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUiIntensiveBugreportDumpsFinished(ctx)
 		return nil, _err
 	default:

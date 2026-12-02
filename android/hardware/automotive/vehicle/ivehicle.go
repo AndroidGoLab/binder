@@ -68,20 +68,21 @@ var _ IVehicle = (*VehicleProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VehicleProxy) GetAllPropConfigs(
 	ctx context.Context,
-) (_result VehiclePropConfigs, _err error) {
+) (_published_result VehiclePropConfigs, _err error) {
+	var _result VehiclePropConfigs
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetAllPropConfigs, binder.MethodMetadata{Code: TransactionIVehicleGetAllPropConfigs, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -103,7 +104,7 @@ func (p *VehicleProxy) GetAllPropConfigs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _di, _err)
 				}
 			}
 		}
@@ -121,35 +122,25 @@ func (p *VehicleProxy) GetAllPropConfigs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VehiclePropConfigs
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -163,20 +154,21 @@ func (p *VehicleProxy) GetAllPropConfigs(
 func (p *VehicleProxy) GetPropConfigs(
 	ctx context.Context,
 	props []int32,
-) (_result VehiclePropConfigs, _err error) {
+) (_published_result VehiclePropConfigs, _err error) {
+	var _result VehiclePropConfigs
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetPropConfigs, binder.MethodMetadata{Code: TransactionIVehicleGetPropConfigs, Signature: []string{"[I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -204,7 +196,7 @@ func (p *VehicleProxy) GetPropConfigs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _di, _err)
 				}
 			case 0:
 				{
@@ -229,35 +221,25 @@ func (p *VehicleProxy) GetPropConfigs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VehiclePropConfigs
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -358,9 +340,6 @@ func (p *VehicleProxy) GetValues(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -458,9 +437,6 @@ func (p *VehicleProxy) SetValues(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -572,9 +548,6 @@ func (p *VehicleProxy) Subscribe(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -676,9 +649,6 @@ func (p *VehicleProxy) Unsubscribe(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -770,9 +740,6 @@ func (p *VehicleProxy) ReturnSharedMemory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -835,11 +802,8 @@ func (s *VehicleStub) OnTransaction(
 
 	switch code {
 	case TransactionIVehicleGetAllPropConfigs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result VehiclePropConfigs
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPropConfigs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -853,8 +817,6 @@ func (s *VehicleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVehicleGetPropConfigs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_props []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -876,7 +838,6 @@ func (s *VehicleStub) OnTransaction(
 		}
 		var _result VehiclePropConfigs
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPropConfigs(ctx, _arg_props)
 		_reply := parcel.New()
 		if _err != nil {

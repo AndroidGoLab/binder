@@ -430,8 +430,6 @@ func (s *LayoutResultCallbackStub) OnTransaction(
 		_err = s.Impl.OnLayoutFinished(ctx, _arg_info, _arg_changed, _arg_sequence)
 		return nil, _err
 	case TransactionILayoutResultCallbackOnLayoutFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -440,17 +438,13 @@ func (s *LayoutResultCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutFailed(ctx, _arg_error_, _arg_sequence)
 		return nil, _err
 	case TransactionILayoutResultCallbackOnLayoutCanceled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutCanceled(ctx, _arg_sequence)
 		return nil, _err
 	default:

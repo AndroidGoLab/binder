@@ -971,37 +971,25 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsRegistrationListenerRegistrationConnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RegistrationConnected(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationProgressing:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RegistrationProgressing(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationConnectedWithRadioTech:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imsRadioTech, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RegistrationConnectedWithRadioTech(ctx, _arg_imsRadioTech)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationProgressingWithRadioTech:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imsRadioTech, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RegistrationProgressingWithRadioTech(ctx, _arg_imsRadioTech)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationDisconnected:
@@ -1024,22 +1012,14 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 		_err = s.Impl.RegistrationDisconnected(ctx, _arg_imsReasonInfo)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationResumed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RegistrationResumed(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationSuspended:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RegistrationSuspended(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationServiceCapabilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceClass, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1048,12 +1028,9 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RegistrationServiceCapabilityChanged(ctx, _arg_serviceClass, _arg_event)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationFeatureCapabilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceClass, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1096,17 +1073,13 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RegistrationFeatureCapabilityChanged(ctx, _arg_serviceClass, _arg_enabledFeatures, _arg_disabledFeatures)
 		return nil, _err
 	case TransactionIImsRegistrationListenerVoiceMessageCountUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_count, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.VoiceMessageCountUpdate(ctx, _arg_count)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationAssociatedUriChanged:

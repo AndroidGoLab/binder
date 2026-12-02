@@ -155,9 +155,6 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -169,20 +166,21 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 	ctx context.Context,
 	keyId []byte,
 	data []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginCalcIcv, binder.MethodMetadata{Code: TransactionIMacsecPskPluginCalcIcv, Signature: []string{"[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
 		}
 	}
 	_data := parcel.New()
@@ -214,7 +212,7 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _di, _err)
 				}
 			case 0:
 				if keyId == nil {
@@ -244,33 +242,20 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -283,20 +268,21 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 	keyId []byte,
 	data []byte,
 	sakLength int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginGenerateSak, binder.MethodMetadata{Code: TransactionIMacsecPskPluginGenerateSak, Signature: []string{"[B", "[B", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
 		}
 	}
 	_data := parcel.New()
@@ -329,7 +315,7 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _di, _err)
 				}
 			case 0:
 				if keyId == nil {
@@ -361,33 +347,20 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -399,20 +372,21 @@ func (p *MacsecPskPluginProxy) WrapSak(
 	ctx context.Context,
 	keyId []byte,
 	sak []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginWrapSak, binder.MethodMetadata{Code: TransactionIMacsecPskPluginWrapSak, Signature: []string{"[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
 		}
 	}
 	_data := parcel.New()
@@ -444,7 +418,7 @@ func (p *MacsecPskPluginProxy) WrapSak(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _di, _err)
 				}
 			case 0:
 				if keyId == nil {
@@ -474,33 +448,20 @@ func (p *MacsecPskPluginProxy) WrapSak(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -512,20 +473,21 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 	ctx context.Context,
 	keyId []byte,
 	sak []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginUnwrapSak, binder.MethodMetadata{Code: TransactionIMacsecPskPluginUnwrapSak, Signature: []string{"[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
 		}
 	}
 	_data := parcel.New()
@@ -557,7 +519,7 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _di, _err)
 				}
 			case 0:
 				if keyId == nil {
@@ -587,33 +549,20 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -672,8 +621,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 
 	switch code {
 	case TransactionIMacsecPskPluginAddTestKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -699,7 +646,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			_arg_CKN = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AddTestKey(ctx, _arg_keyId, _arg_CAK, _arg_CKN)
 		_reply := parcel.New()
 		if _err != nil {
@@ -709,8 +655,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMacsecPskPluginCalcIcv:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -729,7 +673,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CalcIcv(ctx, _arg_keyId, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
@@ -744,8 +687,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMacsecPskPluginGenerateSak:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -767,7 +708,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GenerateSak(ctx, _arg_keyId, _arg_data, _arg_sakLength)
 		_reply := parcel.New()
 		if _err != nil {
@@ -782,8 +722,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMacsecPskPluginWrapSak:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -802,7 +740,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.WrapSak(ctx, _arg_keyId, _arg_sak)
 		_reply := parcel.New()
 		if _err != nil {
@@ -817,8 +754,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMacsecPskPluginUnwrapSak:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -837,7 +772,6 @@ func (s *MacsecPskPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.UnwrapSak(ctx, _arg_keyId, _arg_sak)
 		_reply := parcel.New()
 		if _err != nil {

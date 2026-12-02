@@ -159,9 +159,6 @@ func (p *FrontendProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -243,9 +240,6 @@ func (p *FrontendProxy) Tune(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -317,9 +311,6 @@ func (p *FrontendProxy) StopTune(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -391,9 +382,6 @@ func (p *FrontendProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -479,9 +467,6 @@ func (p *FrontendProxy) Scan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -553,9 +538,6 @@ func (p *FrontendProxy) StopScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -566,20 +548,21 @@ func (p *FrontendProxy) StopScan(
 func (p *FrontendProxy) GetStatus(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,
-) (_result []FrontendStatus, _err error) {
+) (_published_result []FrontendStatus, _err error) {
+	var _result []FrontendStatus
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetStatus, binder.MethodMetadata{Code: TransactionIFrontendGetStatus, Signature: []string{"[I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -607,7 +590,7 @@ func (p *FrontendProxy) GetStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _di, _err)
 				}
 			case 0:
 				{
@@ -632,34 +615,24 @@ func (p *FrontendProxy) GetStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFrontend+"."+MethodIFrontendGetStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFrontend+"."+MethodIFrontendGetStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []FrontendStatus
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -668,11 +641,11 @@ func (p *FrontendProxy) GetStatus(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -754,9 +727,6 @@ func (p *FrontendProxy) SetLnb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -832,24 +802,11 @@ func (p *FrontendProxy) LinkCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -925,9 +882,6 @@ func (p *FrontendProxy) UnlinkCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -999,24 +953,11 @@ func (p *FrontendProxy) GetHardwareInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1092,9 +1033,6 @@ func (p *FrontendProxy) RemoveOutputPid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1105,20 +1043,21 @@ func (p *FrontendProxy) RemoveOutputPid(
 func (p *FrontendProxy) GetFrontendStatusReadiness(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,
-) (_result []FrontendStatusReadiness, _err error) {
+) (_published_result []FrontendStatusReadiness, _err error) {
+	var _result []FrontendStatusReadiness
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetFrontendStatusReadiness, binder.MethodMetadata{Code: TransactionIFrontendGetFrontendStatusReadiness, Signature: []string{"[I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1146,7 +1085,7 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _di, _err)
 				}
 			case 0:
 				{
@@ -1171,34 +1110,24 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []FrontendStatusReadiness
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1206,7 +1135,7 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = FrontendStatusReadiness(_raw)
 		}
@@ -1346,10 +1275,7 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendStopTune:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopTune(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1359,10 +1285,7 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1401,10 +1324,7 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendStopScan:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1457,13 +1377,10 @@ func (s *FrontendStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFrontendSetLnb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lnbId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLnb(ctx, _arg_lnbId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1473,14 +1390,11 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendLinkCiCam:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ciCamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.LinkCiCam(ctx, _arg_ciCamId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1491,13 +1405,10 @@ func (s *FrontendStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIFrontendUnlinkCiCam:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ciCamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnlinkCiCam(ctx, _arg_ciCamId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1507,11 +1418,8 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendGetHardwareInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHardwareInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1522,13 +1430,10 @@ func (s *FrontendStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIFrontendRemoveOutputPid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveOutputPid(ctx, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {

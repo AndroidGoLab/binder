@@ -141,9 +141,6 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -231,34 +228,33 @@ func (p *WallpaperConnectionProxy) EngineShown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
 
 // SetWallpaper invokes setWallpaper on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *WallpaperConnectionProxy) SetWallpaper(
 	ctx context.Context,
 	name string,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _err)
 		}
 	}
 	_data := parcel.New()
@@ -281,7 +277,7 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -301,30 +297,21 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -412,9 +399,6 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -510,9 +494,6 @@ func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -644,14 +625,11 @@ func (s *WallpaperConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperConnectionSetWallpaper:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetWallpaper(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {

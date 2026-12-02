@@ -1268,23 +1268,17 @@ func (s *DataServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIDataServiceCreateDataServiceProvider:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateDataServiceProvider(ctx, _arg_slotId)
 		return nil, _err
 	case TransactionIDataServiceRemoveDataServiceProvider:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveDataServiceProvider(ctx, _arg_slotId)
 		return nil, _err
 	case TransactionIDataServiceSetupDataCall:

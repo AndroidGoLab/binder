@@ -164,8 +164,6 @@ func (s *AudioRoutingCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_appUids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -186,7 +184,6 @@ func (s *AudioRoutingCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnAppsNeedingAudioRoutingChanged(ctx, _arg_appUids)
 		return nil, _err
 	default:

@@ -68,20 +68,21 @@ func (p *EffectProxy) Open(
 	ctx context.Context,
 	common ParameterCommon,
 	specific *ParameterSpecific,
-) (_result IEffectOpenEffectReturn, _err error) {
+) (_published_result IEffectOpenEffectReturn, _err error) {
+	var _result IEffectOpenEffectReturn
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectOpen, binder.MethodMetadata{Code: TransactionIEffectOpen, Signature: []string{"Landroid/hardware/audio/effect/Parameter$Common;", "Landroid/hardware/audio/effect/Parameter$Specific;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectOpen, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectOpen, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/effect/Parameter$Common;", "Landroid/hardware/audio/effect/Parameter$Specific;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectOpen, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectOpen, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectOpen, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectOpen, _err)
 		}
 	}
 	_data := parcel.New()
@@ -100,12 +101,12 @@ func (p *EffectProxy) Open(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := common.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if specific != nil {
 			_data.WriteInt32(1)
 			if _err := (*specific).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -115,18 +116,18 @@ func (p *EffectProxy) Open(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectOpen, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectOpen, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := common.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if specific != nil {
 					_data.WriteInt32(1)
 					if _err := (*specific).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -147,35 +148,25 @@ func (p *EffectProxy) Open(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectOpen)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectOpen)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IEffectOpenEffectReturn
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -250,9 +241,6 @@ func (p *EffectProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -262,20 +250,21 @@ func (p *EffectProxy) Close(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) GetDescriptor(
 	ctx context.Context,
-) (_result Descriptor, _err error) {
+) (_published_result Descriptor, _err error) {
+	var _result Descriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetDescriptor, binder.MethodMetadata{Code: TransactionIEffectGetDescriptor, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectGetDescriptor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectGetDescriptor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetDescriptor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetDescriptor, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetDescriptor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetDescriptor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -297,7 +286,7 @@ func (p *EffectProxy) GetDescriptor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetDescriptor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetDescriptor, _di, _err)
 				}
 			}
 		}
@@ -315,35 +304,25 @@ func (p *EffectProxy) GetDescriptor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetDescriptor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetDescriptor)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Descriptor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -422,9 +401,6 @@ func (p *EffectProxy) Command(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -434,20 +410,21 @@ func (p *EffectProxy) Command(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) GetState(
 	ctx context.Context,
-) (_result State, _err error) {
+) (_published_result State, _err error) {
+	var _result State
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetState, binder.MethodMetadata{Code: TransactionIEffectGetState, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectGetState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectGetState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -469,7 +446,7 @@ func (p *EffectProxy) GetState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetState, _di, _err)
 				}
 			}
 		}
@@ -487,31 +464,21 @@ func (p *EffectProxy) GetState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result State
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = State(_raw)
 	_decodeScope.Commit()
@@ -596,9 +563,6 @@ func (p *EffectProxy) SetParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -609,20 +573,21 @@ func (p *EffectProxy) SetParameter(
 func (p *EffectProxy) GetParameter(
 	ctx context.Context,
 	paramId ParameterId,
-) (_result Parameter, _err error) {
+) (_published_result Parameter, _err error) {
+	var _result Parameter
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetParameter, binder.MethodMetadata{Code: TransactionIEffectGetParameter, Signature: []string{"Landroid/hardware/audio/effect/Parameter$Id;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectGetParameter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectGetParameter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/effect/Parameter$Id;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetParameter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetParameter, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetParameter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectGetParameter, _err)
 		}
 	}
 	_data := parcel.New()
@@ -641,19 +606,19 @@ func (p *EffectProxy) GetParameter(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := paramId.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetParameter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetParameter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := paramId.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -671,35 +636,25 @@ func (p *EffectProxy) GetParameter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetParameter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetParameter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Parameter
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -712,20 +667,21 @@ func (p *EffectProxy) GetParameter(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Reopen(
 	ctx context.Context,
-) (_result IEffectOpenEffectReturn, _err error) {
+) (_published_result IEffectOpenEffectReturn, _err error) {
+	var _result IEffectOpenEffectReturn
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectReopen, binder.MethodMetadata{Code: TransactionIEffectReopen, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectReopen, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEffect+"."+MethodIEffectReopen, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectReopen, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectReopen, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectReopen, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEffect+"."+MethodIEffectReopen, _err)
 		}
 	}
 	_data := parcel.New()
@@ -747,7 +703,7 @@ func (p *EffectProxy) Reopen(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectReopen, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectReopen, _di, _err)
 				}
 			}
 		}
@@ -765,35 +721,25 @@ func (p *EffectProxy) Reopen(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectReopen)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectReopen)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IEffectOpenEffectReturn
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -904,10 +850,7 @@ func (s *EffectStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEffectClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -917,11 +860,8 @@ func (s *EffectStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEffectGetDescriptor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Descriptor
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDescriptor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -952,11 +892,8 @@ func (s *EffectStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEffectGetState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result State
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1022,11 +959,8 @@ func (s *EffectStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEffectReopen:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IEffectOpenEffectReturn
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Reopen(ctx)
 		_reply := parcel.New()
 		if _err != nil {

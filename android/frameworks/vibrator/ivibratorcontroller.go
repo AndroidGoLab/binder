@@ -162,8 +162,6 @@ func (s *VibratorControllerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVibratorControllerRequestVibrationParams:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_typesMask, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -180,7 +178,6 @@ func (s *VibratorControllerStub) OnTransaction(
 			}
 			_arg_requestToken = _requestTokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RequestVibrationParams(ctx, _arg_typesMask, _arg_deadlineElapsedRealtimeMillis, _arg_requestToken)
 		return nil, _err
 	default:

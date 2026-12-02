@@ -50,20 +50,21 @@ var _ IFontManager = (*FontManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FontManagerProxy) GetFontConfig(
 	ctx context.Context,
-) (_result text.FontConfig, _err error) {
+) (_published_result text.FontConfig, _err error) {
+	var _result text.FontConfig
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFontManager, MethodIFontManagerGetFontConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -85,7 +86,7 @@ func (p *FontManagerProxy) GetFontConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _di, _err)
 				}
 			}
 		}
@@ -103,35 +104,25 @@ func (p *FontManagerProxy) GetFontConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result text.FontConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -234,24 +225,11 @@ func (p *FontManagerProxy) UpdateFontFamily(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -304,11 +282,8 @@ func (s *FontManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIFontManagerGetFontConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result text.FontConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFontConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {

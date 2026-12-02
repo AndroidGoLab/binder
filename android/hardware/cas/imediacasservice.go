@@ -58,19 +58,20 @@ var _ IMediaCasService = (*MediaCasServiceProxy)(nil)
 func (p *MediaCasServiceProxy) CreateDescrambler(
 	ctx context.Context,
 	CA_system_id int32,
-) (_result IDescrambler, _err error) {
+) (_published_result IDescrambler, _err error) {
+	var _result IDescrambler
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceCreateDescrambler, binder.MethodMetadata{Code: TransactionIMediaCasServiceCreateDescrambler, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _err)
 		}
 	}
 	_data := parcel.New()
@@ -94,7 +95,7 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(CA_system_id)
@@ -114,10 +115,10 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -129,24 +130,14 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IDescrambler
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewDescramblerProxy(_binder)
@@ -163,19 +154,20 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 	ctx context.Context,
 	CA_system_id int32,
 	listener ICasListener,
-) (_result ICas, _err error) {
+) (_published_result ICas, _err error) {
+	var _result ICas
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceCreatePlugin, binder.MethodMetadata{Code: TransactionIMediaCasServiceCreatePlugin, Signature: []string{"I", "Landroid/hardware/cas/ICasListener;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/cas/ICasListener;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _err)
 		}
 	}
 	_data := parcel.New()
@@ -195,20 +187,20 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 	if _paramMap == nil {
 		_data.WriteInt32(CA_system_id)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(CA_system_id)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -226,10 +218,10 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -241,24 +233,14 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ICas
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewCasProxy(_binder)
@@ -273,20 +255,21 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCasServiceProxy) EnumeratePlugins(
 	ctx context.Context,
-) (_result []AidlCasPluginDescriptor, _err error) {
+) (_published_result []AidlCasPluginDescriptor, _err error) {
+	var _result []AidlCasPluginDescriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceEnumeratePlugins, binder.MethodMetadata{Code: TransactionIMediaCasServiceEnumeratePlugins, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _err)
 		}
 	}
 	_data := parcel.New()
@@ -308,7 +291,7 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _di, _err)
 				}
 			}
 		}
@@ -326,34 +309,24 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AidlCasPluginDescriptor
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -362,11 +335,11 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -448,24 +421,11 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -541,24 +501,11 @@ func (p *MediaCasServiceProxy) IsSystemIdSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -617,14 +564,11 @@ func (s *MediaCasServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaCasServiceCreateDescrambler:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_CA_system_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IDescrambler
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateDescrambler(ctx, _arg_CA_system_id)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -691,11 +635,8 @@ func (s *MediaCasServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaCasServiceEnumeratePlugins:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []AidlCasPluginDescriptor
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.EnumeratePlugins(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -714,14 +655,11 @@ func (s *MediaCasServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaCasServiceIsDescramblerSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_CA_system_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDescramblerSupported(ctx, _arg_CA_system_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -732,14 +670,11 @@ func (s *MediaCasServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIMediaCasServiceIsSystemIdSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_CA_system_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSystemIdSupported(ctx, _arg_CA_system_id)
 		_reply := parcel.New()
 		if _err != nil {

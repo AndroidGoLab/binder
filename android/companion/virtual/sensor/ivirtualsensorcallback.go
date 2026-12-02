@@ -456,13 +456,10 @@ func (s *VirtualSensorCallbackStub) OnTransaction(
 		_err = s.Impl.OnDirectChannelCreated(ctx, _arg_channelHandle, _arg_sharedMemory)
 		return nil, _err
 	case TransactionIVirtualSensorCallbackOnDirectChannelDestroyed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_channelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDirectChannelDestroyed(ctx, _arg_channelHandle)
 		return nil, _err
 	case TransactionIVirtualSensorCallbackOnDirectChannelConfigured:

@@ -1364,13 +1364,10 @@ func (s *BackupAgentStub) OnTransaction(
 		_err = s.Impl.DoRestoreFinished(ctx, _arg_token, _arg_callbackBinder)
 		return nil, _err
 	case TransactionIBackupAgentFail:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Fail(ctx, _arg_message)
 		return nil, _err
 	case TransactionIBackupAgentGetLoggerResults:
@@ -1412,10 +1409,7 @@ func (s *BackupAgentStub) OnTransaction(
 		_err = s.Impl.GetOperationType(ctx, _arg_operationTypeFuture)
 		return nil, _err
 	case TransactionIBackupAgentClearBackupRestoreEventLogger:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearBackupRestoreEventLogger(ctx)
 		return nil, _err
 	default:

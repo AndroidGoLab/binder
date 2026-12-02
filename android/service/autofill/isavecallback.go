@@ -129,9 +129,6 @@ func (p *SaveCallbackProxy) OnSuccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -215,9 +212,6 @@ func (p *SaveCallbackProxy) OnFailure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -307,13 +301,10 @@ func (s *SaveCallbackStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISaveCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_message)
 		_reply := parcel.New()
 		_replyOwned := true

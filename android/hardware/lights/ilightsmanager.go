@@ -57,20 +57,21 @@ var _ ILightsManager = (*LightsManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LightsManagerProxy) GetLights(
 	ctx context.Context,
-) (_result []Light, _err error) {
+) (_published_result []Light, _err error) {
+	var _result []Light
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILightsManager, MethodILightsManagerGetLights)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
 		}
 	}
 	_data := parcel.New()
@@ -92,7 +93,7 @@ func (p *LightsManagerProxy) GetLights(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _di, _err)
 				}
 			}
 		}
@@ -110,34 +111,24 @@ func (p *LightsManagerProxy) GetLights(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerGetLights)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerGetLights)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Light
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -146,11 +137,11 @@ func (p *LightsManagerProxy) GetLights(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -167,20 +158,21 @@ func (p *LightsManagerProxy) GetLights(
 func (p *LightsManagerProxy) GetLightState(
 	ctx context.Context,
 	lightId int32,
-) (_result LightState, _err error) {
+) (_published_result LightState, _err error) {
+	var _result LightState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILightsManager, MethodILightsManagerGetLightState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -203,7 +195,7 @@ func (p *LightsManagerProxy) GetLightState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(lightId)
@@ -223,35 +215,25 @@ func (p *LightsManagerProxy) GetLightState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerGetLightState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerGetLightState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LightState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -346,9 +328,6 @@ func (p *LightsManagerProxy) OpenSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -436,9 +415,6 @@ func (p *LightsManagerProxy) CloseSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -568,9 +544,6 @@ func (p *LightsManagerProxy) SetLightStates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -629,11 +602,8 @@ func (s *LightsManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionILightsManagerGetLights:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Light
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLights(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -654,14 +624,11 @@ func (s *LightsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILightsManagerGetLightState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lightId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result LightState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLightState(ctx, _arg_lightId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -675,8 +642,6 @@ func (s *LightsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILightsManagerOpenSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -689,7 +654,6 @@ func (s *LightsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OpenSession(ctx, _arg_sessionToken, _arg_priority)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -711,8 +675,6 @@ func (s *LightsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILightsManagerCloseSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -722,7 +684,6 @@ func (s *LightsManagerStub) OnTransaction(
 			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CloseSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true

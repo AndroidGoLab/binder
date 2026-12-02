@@ -831,8 +831,6 @@ func (s *VoldListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoldListenerOnDiskCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_diskId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -841,22 +839,16 @@ func (s *VoldListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDiskCreated(ctx, _arg_diskId, _arg_flags)
 		return nil, _err
 	case TransactionIVoldListenerOnDiskScanned:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_diskId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDiskScanned(ctx, _arg_diskId)
 		return nil, _err
 	case TransactionIVoldListenerOnDiskMetadataChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_diskId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -873,22 +865,16 @@ func (s *VoldListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDiskMetadataChanged(ctx, _arg_diskId, _arg_sizeBytes, _arg_label, _arg_sysPath)
 		return nil, _err
 	case TransactionIVoldListenerOnDiskDestroyed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_diskId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDiskDestroyed(ctx, _arg_diskId)
 		return nil, _err
 	case TransactionIVoldListenerOnVolumeCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -908,12 +894,9 @@ func (s *VoldListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeCreated(ctx, _arg_volId, _arg_type_, _arg_diskId, _arg_partGuid)
 		return nil, _err
 	case TransactionIVoldListenerOnVolumeStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -925,12 +908,9 @@ func (s *VoldListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeStateChanged(ctx, _arg_volId, _arg_state)
 		return nil, _err
 	case TransactionIVoldListenerOnVolumeMetadataChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -947,12 +927,9 @@ func (s *VoldListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeMetadataChanged(ctx, _arg_volId, _arg_fsType, _arg_fsUuid, _arg_fsLabel)
 		return nil, _err
 	case TransactionIVoldListenerOnVolumePathChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -961,12 +938,9 @@ func (s *VoldListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVolumePathChanged(ctx, _arg_volId, _arg_path)
 		return nil, _err
 	case TransactionIVoldListenerOnVolumeInternalPathChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -975,17 +949,13 @@ func (s *VoldListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeInternalPathChanged(ctx, _arg_volId, _arg_internalPath)
 		return nil, _err
 	case TransactionIVoldListenerOnVolumeDestroyed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeDestroyed(ctx, _arg_volId)
 		return nil, _err
 	default:

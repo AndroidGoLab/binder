@@ -853,33 +853,24 @@ func (s *DataServiceCallbackStub) OnTransaction(
 		_err = s.Impl.OnSetupDataCallComplete(ctx, _arg_result, _arg_dataCallResponse)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnDeactivateDataCallComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDeactivateDataCallComplete(ctx, _arg_result)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnSetInitialAttachApnComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetInitialAttachApnComplete(ctx, _arg_result)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnSetDataProfileComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetDataProfileComplete(ctx, _arg_result)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnRequestDataCallListComplete:
@@ -952,33 +943,24 @@ func (s *DataServiceCallbackStub) OnTransaction(
 		_err = s.Impl.OnDataCallListChanged(ctx, _arg_dataCallList)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnHandoverStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnHandoverStarted(ctx, _arg_result)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnHandoverCancelled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnHandoverCancelled(ctx, _arg_result)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnApnUnthrottled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_apn, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnApnUnthrottled(ctx, _arg_apn)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnDataProfileUnthrottled:

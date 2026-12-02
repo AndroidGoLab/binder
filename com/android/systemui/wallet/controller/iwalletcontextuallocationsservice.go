@@ -126,9 +126,6 @@ func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -218,9 +215,6 @@ func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsState
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -308,8 +302,6 @@ func (s *WalletContextualLocationsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_storeLocations []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -330,7 +322,6 @@ func (s *WalletContextualLocationsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnWalletContextualLocationsStateUpdated(ctx, _arg_storeLocations)
 		_reply := parcel.New()
 		if _err != nil {

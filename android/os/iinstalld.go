@@ -293,9 +293,6 @@ func (p *InstalldProxy) CreateUserData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -379,9 +376,6 @@ func (p *InstalldProxy) DestroyUserData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -453,9 +447,6 @@ func (p *InstalldProxy) SetFirstBoot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -466,20 +457,21 @@ func (p *InstalldProxy) SetFirstBoot(
 func (p *InstalldProxy) CreateAppData(
 	ctx context.Context,
 	args CreateAppDataArgs,
-) (_result CreateAppDataResult, _err error) {
+) (_published_result CreateAppDataResult, _err error) {
+	var _result CreateAppDataResult
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldCreateAppData)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/CreateAppDataArgs;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _err)
 		}
 	}
 	_data := parcel.New()
@@ -498,19 +490,19 @@ func (p *InstalldProxy) CreateAppData(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -528,35 +520,25 @@ func (p *InstalldProxy) CreateAppData(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldCreateAppData)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldCreateAppData)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CreateAppDataResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -570,20 +552,21 @@ func (p *InstalldProxy) CreateAppData(
 func (p *InstalldProxy) CreateAppDataBatched(
 	ctx context.Context,
 	args []CreateAppDataArgs,
-) (_result []CreateAppDataResult, _err error) {
+) (_published_result []CreateAppDataResult, _err error) {
+	var _result []CreateAppDataResult
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldCreateAppDataBatched)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/os/CreateAppDataArgs;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _err)
 		}
 	}
 	_data := parcel.New()
@@ -605,7 +588,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 			for _, _item := range args {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -614,7 +597,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _di, _err)
 				}
 			case 0:
 				{
@@ -622,7 +605,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 					for _, _item := range args {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -642,34 +625,24 @@ func (p *InstalldProxy) CreateAppDataBatched(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CreateAppDataResult
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -678,11 +651,11 @@ func (p *InstalldProxy) CreateAppDataBatched(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -770,9 +743,6 @@ func (p *InstalldProxy) ReconcileSdkData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -868,9 +838,6 @@ func (p *InstalldProxy) RestoreconAppData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -958,9 +925,6 @@ func (p *InstalldProxy) MigrateAppData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1052,9 +1016,6 @@ func (p *InstalldProxy) ClearAppData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1146,9 +1107,6 @@ func (p *InstalldProxy) DestroyAppData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1228,9 +1186,6 @@ func (p *InstalldProxy) FixupAppData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1246,20 +1201,21 @@ func (p *InstalldProxy) GetAppSize(
 	appId int32,
 	ceDataInodes []int64,
 	codePaths []string,
-) (_result []int64, _err error) {
+) (_published_result []int64, _err error) {
+	var _result []int64
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldGetAppSize)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[Ljava/lang/String;", "I", "I", "I", "[J", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1304,7 +1260,7 @@ func (p *InstalldProxy) GetAppSize(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(uuid)
@@ -1351,34 +1307,22 @@ func (p *InstalldProxy) GetAppSize(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetAppSize)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetAppSize)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int64
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1386,11 +1330,10 @@ func (p *InstalldProxy) GetAppSize(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt64()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1403,20 +1346,21 @@ func (p *InstalldProxy) GetUserSize(
 	uuid string,
 	flags int32,
 	appIds []int32,
-) (_result []int64, _err error) {
+) (_published_result []int64, _err error) {
+	var _result []int64
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldGetUserSize)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1448,7 +1392,7 @@ func (p *InstalldProxy) GetUserSize(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(uuid)
@@ -1479,34 +1423,22 @@ func (p *InstalldProxy) GetUserSize(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetUserSize)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetUserSize)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int64
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1514,11 +1446,10 @@ func (p *InstalldProxy) GetUserSize(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt64()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1531,20 +1462,21 @@ func (p *InstalldProxy) GetExternalSize(
 	uuid string,
 	flags int32,
 	appIds []int32,
-) (_result []int64, _err error) {
+) (_published_result []int64, _err error) {
+	var _result []int64
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldGetExternalSize)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1576,7 +1508,7 @@ func (p *InstalldProxy) GetExternalSize(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(uuid)
@@ -1607,34 +1539,22 @@ func (p *InstalldProxy) GetExternalSize(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int64
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1642,11 +1562,10 @@ func (p *InstalldProxy) GetExternalSize(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt64()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1658,20 +1577,21 @@ func (p *InstalldProxy) GetAppCrates(
 	ctx context.Context,
 	uuid string,
 	packageNames []string,
-) (_result []storage.CrateMetadata, _err error) {
+) (_published_result []storage.CrateMetadata, _err error) {
+	var _result []storage.CrateMetadata
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldGetAppCrates)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1702,7 +1622,7 @@ func (p *InstalldProxy) GetAppCrates(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(uuid)
@@ -1731,34 +1651,24 @@ func (p *InstalldProxy) GetAppCrates(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []storage.CrateMetadata
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1767,11 +1677,11 @@ func (p *InstalldProxy) GetAppCrates(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1788,20 +1698,21 @@ func (p *InstalldProxy) GetAppCrates(
 func (p *InstalldProxy) GetUserCrates(
 	ctx context.Context,
 	uuid string,
-) (_result []storage.CrateMetadata, _err error) {
+) (_published_result []storage.CrateMetadata, _err error) {
+	var _result []storage.CrateMetadata
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldGetUserCrates)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1826,7 +1737,7 @@ func (p *InstalldProxy) GetUserCrates(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(uuid)
@@ -1848,34 +1759,24 @@ func (p *InstalldProxy) GetUserCrates(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []storage.CrateMetadata
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1884,11 +1785,11 @@ func (p *InstalldProxy) GetUserCrates(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1982,9 +1883,6 @@ func (p *InstalldProxy) SetAppQuota(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2084,9 +1982,6 @@ func (p *InstalldProxy) MoveCompleteApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2222,24 +2117,11 @@ func (p *InstalldProxy) Dexopt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2315,9 +2197,6 @@ func (p *InstalldProxy) ControlDexOptBlocking(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2397,9 +2276,6 @@ func (p *InstalldProxy) Rmdex(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2483,24 +2359,11 @@ func (p *InstalldProxy) MergeProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2592,24 +2455,11 @@ func (p *InstalldProxy) DumpProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2697,24 +2547,11 @@ func (p *InstalldProxy) CopySystemProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2794,9 +2631,6 @@ func (p *InstalldProxy) ClearAppProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2872,9 +2706,6 @@ func (p *InstalldProxy) DestroyAppProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2954,9 +2785,6 @@ func (p *InstalldProxy) DeleteReferenceProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3044,24 +2872,11 @@ func (p *InstalldProxy) CreateProfileSnapshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3141,9 +2956,6 @@ func (p *InstalldProxy) DestroyProfileSnapshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3223,9 +3035,6 @@ func (p *InstalldProxy) RmPackageDir(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3309,9 +3118,6 @@ func (p *InstalldProxy) FreeCache(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3399,9 +3205,6 @@ func (p *InstalldProxy) LinkNativeLibraryDirectory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3485,9 +3288,6 @@ func (p *InstalldProxy) CreateOatDir(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3575,9 +3375,6 @@ func (p *InstalldProxy) LinkFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3665,9 +3462,6 @@ func (p *InstalldProxy) MoveAb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3755,24 +3549,11 @@ func (p *InstalldProxy) DeleteOdex(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3878,24 +3659,11 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3910,20 +3678,21 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 	uid int32,
 	volumeUuid string,
 	storageFlag int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldHashSecondaryDexFile)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3950,7 +3719,7 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(dexPath)
@@ -3978,33 +3747,20 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4076,9 +3832,6 @@ func (p *InstalldProxy) InvalidateMounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4154,24 +3907,11 @@ func (p *InstalldProxy) IsQuotaSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4267,24 +4007,11 @@ func (p *InstalldProxy) PrepareAppProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4376,24 +4103,11 @@ func (p *InstalldProxy) SnapshotAppData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4493,9 +4207,6 @@ func (p *InstalldProxy) RestoreAppDataSnapshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4591,9 +4302,6 @@ func (p *InstalldProxy) DestroyAppDataSnapshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4687,9 +4395,6 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4765,9 +4470,6 @@ func (p *InstalldProxy) TryMountDataMirror(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4843,9 +4545,6 @@ func (p *InstalldProxy) OnPrivateVolumeRemoved(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4917,9 +4616,6 @@ func (p *InstalldProxy) MigrateLegacyObbData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5003,9 +4699,6 @@ func (p *InstalldProxy) CleanupInvalidPackageDirs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5093,24 +4786,11 @@ func (p *InstalldProxy) GetOdexVisibility(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5122,19 +4802,20 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 	ctx context.Context,
 	authFd int32,
 	uid int32,
-) (_result IInstalldIFsveritySetupAuthToken, _err error) {
+) (_published_result IInstalldIFsveritySetupAuthToken, _err error) {
+	var _result IInstalldIFsveritySetupAuthToken
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInstalld, MethodIInstalldCreateFsveritySetupAuthToken)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5159,7 +4840,7 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _di, _err)
 				}
 			case 0:
 				_data.WriteParcelFileDescriptor(authFd)
@@ -5181,10 +4862,10 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -5196,24 +4877,14 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IInstalldIFsveritySetupAuthToken
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewInstalldIFsveritySetupAuthTokenProxy(_binder)
@@ -5314,24 +4985,11 @@ func (p *InstalldProxy) EnableFsverity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5484,8 +5142,6 @@ func (s *InstalldStub) OnTransaction(
 
 	switch code {
 	case TransactionIInstalldCreateUserData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5501,7 +5157,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateUserData(ctx, _arg_uuid, _arg_userSerial, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5511,8 +5166,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldDestroyUserData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5524,7 +5177,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyUserData(ctx, _arg_uuid, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5534,10 +5186,7 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldSetFirstBoot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetFirstBoot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5651,8 +5300,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldRestoreconAppData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5676,7 +5323,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreconAppData(ctx, _arg_uuid, _arg_packageName, _arg_flags, _arg_appId, _arg_seInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5686,8 +5332,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldMigrateAppData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5703,7 +5347,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MigrateAppData(ctx, _arg_uuid, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5713,8 +5356,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldClearAppData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5734,7 +5375,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearAppData(ctx, _arg_uuid, _arg_packageName, _arg_flags, _arg_ceDataInode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5744,8 +5384,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldDestroyAppData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5765,7 +5403,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyAppData(ctx, _arg_uuid, _arg_packageName, _arg_flags, _arg_ceDataInode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5775,8 +5412,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldFixupAppData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5785,7 +5420,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FixupAppData(ctx, _arg_uuid, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5795,8 +5429,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldGetAppSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5870,7 +5502,6 @@ func (s *InstalldStub) OnTransaction(
 			}
 		}
 		var _result []int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppSize(ctx, _arg_uuid, _arg_packageNames, _arg_flags, _arg_appId, _arg_ceDataInodes, _arg_codePaths)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5886,8 +5517,6 @@ func (s *InstalldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInstalldGetUserSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5919,7 +5548,6 @@ func (s *InstalldStub) OnTransaction(
 			}
 		}
 		var _result []int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserSize(ctx, _arg_uuid, _arg_flags, _arg_appIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5935,8 +5563,6 @@ func (s *InstalldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInstalldGetExternalSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5968,7 +5594,6 @@ func (s *InstalldStub) OnTransaction(
 			}
 		}
 		var _result []int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExternalSize(ctx, _arg_uuid, _arg_flags, _arg_appIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5984,8 +5609,6 @@ func (s *InstalldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInstalldGetAppCrates:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6013,7 +5636,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []storage.CrateMetadata
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppCrates(ctx, _arg_uuid, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6032,8 +5654,6 @@ func (s *InstalldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInstalldGetUserCrates:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6042,7 +5662,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []storage.CrateMetadata
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserCrates(ctx, _arg_uuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6061,8 +5680,6 @@ func (s *InstalldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInstalldSetAppQuota:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6078,7 +5695,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAppQuota(ctx, _arg_uuid, _arg_appId, _arg_cacheQuota)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6088,8 +5704,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldMoveCompleteApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fromUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6118,7 +5732,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MoveCompleteApp(ctx, _arg_fromUuid, _arg_toUuid, _arg_packageName, _arg_appId, _arg_seInfo, _arg_targetSdkVersion, _arg_fromCodePath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6128,8 +5741,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldDexopt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_apkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6195,7 +5806,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Dexopt(ctx, _arg_apkPath, _arg_uid, _arg_packageName, _arg_instructionSet, _arg_dexoptNeeded, _arg_outputPath, _arg_dexFlags, _arg_compilerFilter, _arg_uuid, _arg_sharedLibraries, _arg_seInfo, _arg_downgrade, _arg_targetSdkVersion, _arg_profileName, _arg_dexMetadataPath, _arg_compilationReason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6206,13 +5816,10 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInstalldControlDexOptBlocking:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_block, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ControlDexOptBlocking(ctx, _arg_block)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6222,8 +5829,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldRmdex:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_codePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6232,7 +5837,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Rmdex(ctx, _arg_codePath, _arg_instructionSet)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6242,8 +5846,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldMergeProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6257,7 +5859,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.MergeProfiles(ctx, _arg_uid, _arg_packageName, _arg_profileName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6268,8 +5869,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIInstalldDumpProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6291,7 +5890,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DumpProfiles(ctx, _arg_uid, _arg_packageName, _arg_profileName, _arg_codePath, _arg_dumpClassesAndMethods)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6302,8 +5900,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInstalldCopySystemProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_systemProfile, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6321,7 +5917,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CopySystemProfile(ctx, _arg_systemProfile, _arg_uid, _arg_packageName, _arg_profileName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6332,8 +5927,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInstalldClearAppProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6342,7 +5935,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearAppProfiles(ctx, _arg_packageName, _arg_profileName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6352,13 +5944,10 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldDestroyAppProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyAppProfiles(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6368,8 +5957,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldDeleteReferenceProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6378,7 +5965,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteReferenceProfile(ctx, _arg_packageName, _arg_profileName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6388,8 +5974,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldCreateProfileSnapshot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6407,7 +5991,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateProfileSnapshot(ctx, _arg_appId, _arg_packageName, _arg_profileName, _arg_classpath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6418,8 +6001,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInstalldDestroyProfileSnapshot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6428,7 +6009,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyProfileSnapshot(ctx, _arg_packageName, _arg_profileName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6438,8 +6018,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldRmPackageDir:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6448,7 +6026,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RmPackageDir(ctx, _arg_packageName, _arg_packageDir)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6458,8 +6035,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldFreeCache:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6472,7 +6047,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FreeCache(ctx, _arg_uuid, _arg_targetFreeBytes, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6482,8 +6056,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldLinkNativeLibraryDirectory:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6499,7 +6071,6 @@ func (s *InstalldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.LinkNativeLibraryDirectory(ctx, _arg_uuid, _arg_packageName, _arg_nativeLibPath32)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6509,8 +6080,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldCreateOatDir:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6523,7 +6092,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateOatDir(ctx, _arg_packageName, _arg_oatDir, _arg_instructionSet)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6533,8 +6101,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldLinkFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6551,7 +6117,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.LinkFile(ctx, _arg_packageName, _arg_relativePath, _arg_fromBase, _arg_toBase)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6561,8 +6126,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldMoveAb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6579,7 +6142,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MoveAb(ctx, _arg_packageName, _arg_apkPath, _arg_instructionSet, _arg_outputPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6589,8 +6151,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldDeleteOdex:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6608,7 +6168,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteOdex(ctx, _arg_packageName, _arg_apkPath, _arg_instructionSet, _arg_outputPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6619,8 +6178,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIInstalldReconcileSecondaryDexFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dexPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6661,7 +6218,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ReconcileSecondaryDexFile(ctx, _arg_dexPath, _arg_pkgName, _arg_uid, _arg_isas, _arg_volume_uuid, _arg_storage_flag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6672,8 +6228,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInstalldHashSecondaryDexFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dexPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6695,7 +6249,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HashSecondaryDexFile(ctx, _arg_dexPath, _arg_pkgName, _arg_uid, _arg_volumeUuid, _arg_storageFlag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6710,10 +6263,7 @@ func (s *InstalldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInstalldInvalidateMounts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.InvalidateMounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6723,14 +6273,11 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldIsQuotaSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsQuotaSupported(ctx, _arg_uuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6741,8 +6288,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInstalldPrepareAppProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6767,7 +6312,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.PrepareAppProfile(ctx, _arg_packageName, _arg_appId, _arg_profileName, _arg_codePath, _arg_dexMetadata)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6778,8 +6322,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInstalldSnapshotAppData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6800,7 +6342,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SnapshotAppData(ctx, _arg_uuid, _arg_packageName, _arg_snapshotId, _arg_storageFlags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6811,8 +6352,6 @@ func (s *InstalldStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIInstalldRestoreAppDataSnapshot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6841,7 +6380,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreAppDataSnapshot(ctx, _arg_uuid, _arg_packageName, _arg_appId, _arg_seInfo, _arg_user, _arg_snapshotId, _arg_storageflags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6851,8 +6389,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldDestroyAppDataSnapshot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6876,7 +6412,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyAppDataSnapshot(ctx, _arg_uuid, _arg_packageName, _arg_ceSnapshotInode, _arg_snapshotId, _arg_storageFlags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6886,8 +6421,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldDestroyCeSnapshotsNotSpecified:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6914,7 +6447,6 @@ func (s *InstalldStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyCeSnapshotsNotSpecified(ctx, _arg_uuid, _arg_retainSnapshotIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6924,13 +6456,10 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldTryMountDataMirror:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TryMountDataMirror(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6940,13 +6469,10 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldOnPrivateVolumeRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPrivateVolumeRemoved(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6956,10 +6482,7 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldMigrateLegacyObbData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.MigrateLegacyObbData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6969,8 +6492,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldCleanupInvalidPackageDirs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6982,7 +6503,6 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CleanupInvalidPackageDirs(ctx, _arg_uuid, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6992,8 +6512,6 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldGetOdexVisibility:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7011,7 +6529,6 @@ func (s *InstalldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOdexVisibility(ctx, _arg_packageName, _arg_apkPath, _arg_instructionSet, _arg_outputPath)
 		_reply := parcel.New()
 		if _err != nil {

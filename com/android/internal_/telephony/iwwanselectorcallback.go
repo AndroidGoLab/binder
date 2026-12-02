@@ -361,8 +361,6 @@ func (s *WwanSelectorCallbackStub) OnTransaction(
 		_err = s.Impl.OnRequestEmergencyNetworkScan(ctx, _arg_preferredNetworks, _arg_scanType, _arg_resetScan, _arg_cb)
 		return nil, _err
 	case TransactionIWwanSelectorCallbackOnDomainSelected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_domain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -371,14 +369,10 @@ func (s *WwanSelectorCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDomainSelected(ctx, _arg_domain, _arg_useEmergencyPdn)
 		return nil, _err
 	case TransactionIWwanSelectorCallbackOnCancel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCancel(ctx)
 		return nil, _err
 	default:

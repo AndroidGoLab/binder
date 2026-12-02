@@ -2329,8 +2329,6 @@ func (s *AutoFillManagerStub) OnTransaction(
 		_err = s.Impl.SetAutofillFailure(ctx, _arg_sessionId, _arg_ids)
 		return nil, _err
 	case TransactionIAutoFillManagerFinishSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2342,12 +2340,9 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FinishSession(ctx, _arg_sessionId, _arg_commitReason)
 		return nil, _err
 	case TransactionIAutoFillManagerCancelSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2355,7 +2350,6 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelSession(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIAutoFillManagerSetAuthenticationResult:
@@ -2388,8 +2382,6 @@ func (s *AutoFillManagerStub) OnTransaction(
 		_err = s.Impl.SetAuthenticationResult(ctx, _arg_data, _arg_sessionId, _arg_authenticationId)
 		return nil, _err
 	case TransactionIAutoFillManagerSetHasCallback:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2401,17 +2393,13 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetHasCallback(ctx, _arg_sessionId, _arg_hasIt)
 		return nil, _err
 	case TransactionIAutoFillManagerDisableOwnedAutofillServices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DisableOwnedAutofillServices(ctx)
 		return nil, _err
 	case TransactionIAutoFillManagerIsServiceSupported:
@@ -2458,8 +2446,6 @@ func (s *AutoFillManagerStub) OnTransaction(
 		_err = s.Impl.IsServiceEnabled(ctx, _arg_packageName, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerOnPendingSaveUi:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_operation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2472,7 +2458,6 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPendingSaveUi(ctx, _arg_operation, _arg_token)
 		return nil, _err
 	case TransactionIAutoFillManagerGetUserData:

@@ -157,9 +157,6 @@ func (p *AdbManagerProxy) AllowDebugging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -231,9 +228,6 @@ func (p *AdbManagerProxy) DenyDebugging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -305,9 +299,6 @@ func (p *AdbManagerProxy) ClearDebuggingKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -387,9 +378,6 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -461,9 +449,6 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -473,20 +458,21 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AdbManagerProxy) GetPairedDevices(
 	ctx context.Context,
-) (_result []FingerprintAndPairDevice, _err error) {
+) (_published_result []FingerprintAndPairDevice, _err error) {
+	var _result []FingerprintAndPairDevice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -508,7 +494,7 @@ func (p *AdbManagerProxy) GetPairedDevices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _di, _err)
 				}
 			}
 		}
@@ -526,34 +512,24 @@ func (p *AdbManagerProxy) GetPairedDevices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []FingerprintAndPairDevice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -562,11 +538,11 @@ func (p *AdbManagerProxy) GetPairedDevices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -648,9 +624,6 @@ func (p *AdbManagerProxy) UnpairDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -722,9 +695,6 @@ func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -804,9 +774,6 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -878,24 +845,11 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -967,9 +921,6 @@ func (p *AdbManagerProxy) DisablePairing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1041,24 +992,11 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1130,24 +1068,11 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1235,9 +1160,6 @@ func (p *AdbManagerProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1325,9 +1247,6 @@ func (p *AdbManagerProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1406,8 +1325,6 @@ func (s *AdbManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIAdbManagerAllowDebugging:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alwaysAllow, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1416,7 +1333,6 @@ func (s *AdbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AllowDebugging(ctx, _arg_alwaysAllow, _arg_publicKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1426,10 +1342,7 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerDenyDebugging:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DenyDebugging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1439,10 +1352,7 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerClearDebuggingKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearDebuggingKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1452,8 +1362,6 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerAllowWirelessDebugging:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alwaysAllow, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1462,7 +1370,6 @@ func (s *AdbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AllowWirelessDebugging(ctx, _arg_alwaysAllow, _arg_bssid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1472,10 +1379,7 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerDenyWirelessDebugging:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DenyWirelessDebugging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1485,11 +1389,8 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerGetPairedDevices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []FingerprintAndPairDevice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPairedDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1510,13 +1411,10 @@ func (s *AdbManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdbManagerUnpairDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fingerprint, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnpairDevice(ctx, _arg_fingerprint)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1526,10 +1424,7 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerEnablePairingByPairingCode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.EnablePairingByPairingCode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1539,8 +1434,6 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerEnablePairingByQrCode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1549,7 +1442,6 @@ func (s *AdbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnablePairingByQrCode(ctx, _arg_serviceName, _arg_password)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1559,11 +1451,8 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerGetAdbWirelessPort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAdbWirelessPort(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1574,10 +1463,7 @@ func (s *AdbManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAdbManagerDisablePairing:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DisablePairing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1587,11 +1473,8 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerIsAdbWifiSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAdbWifiSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1602,11 +1485,8 @@ func (s *AdbManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAdbManagerIsAdbWifiQrSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAdbWifiQrSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {

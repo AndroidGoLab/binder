@@ -158,24 +158,11 @@ func (p *BlobStoreManagerProxy) CreateSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -187,19 +174,20 @@ func (p *BlobStoreManagerProxy) OpenSession(
 	ctx context.Context,
 	sessionId int64,
 	packageName string,
-) (_result IBlobStoreSession, _err error) {
+) (_published_result IBlobStoreSession, _err error) {
+	var _result IBlobStoreSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -224,7 +212,7 @@ func (p *BlobStoreManagerProxy) OpenSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(sessionId)
@@ -246,10 +234,10 @@ func (p *BlobStoreManagerProxy) OpenSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -261,24 +249,14 @@ func (p *BlobStoreManagerProxy) OpenSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBlobStoreSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewBlobStoreSessionProxy(_binder)
@@ -290,26 +268,28 @@ func (p *BlobStoreManagerProxy) OpenSession(
 
 // OpenBlob invokes openBlob on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *BlobStoreManagerProxy) OpenBlob(
 	ctx context.Context,
 	handle BlobHandle,
 	packageName string,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
 		}
 	}
 	_data := parcel.New()
@@ -328,7 +308,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
@@ -336,12 +316,12 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
@@ -361,30 +341,21 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -466,9 +437,6 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -574,9 +542,6 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -662,9 +627,6 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -740,9 +702,6 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -818,24 +777,11 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -925,9 +871,6 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -937,20 +880,21 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	ctx context.Context,
-) (_result []BlobInfo, _err error) {
+) (_published_result []BlobInfo, _err error) {
+	var _result []BlobInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -974,7 +918,7 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -994,34 +938,24 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BlobInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1030,11 +964,11 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1116,9 +1050,6 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1129,20 +1060,21 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	ctx context.Context,
 	packageName string,
-) (_result []BlobHandle, _err error) {
+) (_published_result []BlobHandle, _err error) {
+	var _result []BlobHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1165,7 +1097,7 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -1185,34 +1117,24 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []BlobHandle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1221,11 +1143,11 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1243,20 +1165,21 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 	ctx context.Context,
 	blobHandle BlobHandle,
 	packageName string,
-) (_result LeaseInfo, _err error) {
+) (_published_result LeaseInfo, _err error) {
+	var _result LeaseInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1275,7 +1198,7 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := blobHandle.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
@@ -1283,12 +1206,12 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := blobHandle.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
@@ -1308,35 +1231,25 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LeaseInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1444,8 +1357,6 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBlobStoreManagerOpenSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1455,7 +1366,6 @@ func (s *BlobStoreManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IBlobStoreSession
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSession(ctx, _arg_sessionId, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1510,8 +1420,6 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIBlobStoreManagerAbandonSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1520,7 +1428,6 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AbandonSession(ctx, _arg_sessionId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1610,13 +1517,10 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreManagerReleaseAllLeases:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAllLeases(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1626,14 +1530,11 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreManagerGetRemainingLeaseQuotaBytes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemainingLeaseQuotaBytes(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1681,14 +1582,11 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBlobStoreManagerQueryBlobsForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []BlobInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryBlobsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1709,13 +1607,10 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBlobStoreManagerDeleteBlob:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_blobId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteBlob(ctx, _arg_blobId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1725,14 +1620,11 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreManagerGetLeasedBlobs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []BlobHandle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLeasedBlobs(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

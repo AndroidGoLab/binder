@@ -141,9 +141,6 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -423,9 +420,6 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -578,8 +572,6 @@ func (s *LauncherUnlockAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherUnlockAnimationControllerSetUnlockAmount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_amount, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
@@ -588,12 +580,9 @@ func (s *LauncherUnlockAnimationControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUnlockAmount(ctx, _arg_amount, _arg_forceIfAnimating)
 		return nil, _err
 	case TransactionILauncherUnlockAnimationControllerPlayUnlockAnimation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_unlocked, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -606,27 +595,20 @@ func (s *LauncherUnlockAnimationControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PlayUnlockAnimation(ctx, _arg_unlocked, _arg_duration, _arg_startDelay)
 		return nil, _err
 	case TransactionILauncherUnlockAnimationControllerSetSmartspaceSelectedPage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_selectedPage, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSmartspaceSelectedPage(ctx, _arg_selectedPage)
 		return nil, _err
 	case TransactionILauncherUnlockAnimationControllerSetSmartspaceVisibility:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visibility, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSmartspaceVisibility(ctx, _arg_visibility)
 		_reply := parcel.New()
 		if _err != nil {
@@ -636,10 +618,7 @@ func (s *LauncherUnlockAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DispatchSmartspaceStateToSysui(ctx)
 		return nil, _err
 	default:

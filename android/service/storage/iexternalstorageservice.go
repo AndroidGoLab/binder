@@ -638,8 +638,6 @@ func (s *ExternalStorageServiceStub) OnTransaction(
 		_err = s.Impl.FreeCache(ctx, _arg_sessionId, _arg_volumeUuid, _arg_bytes, _arg_callback)
 		return nil, _err
 	case TransactionIExternalStorageServiceNotifyAnrDelayStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -656,7 +654,6 @@ func (s *ExternalStorageServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyAnrDelayStarted(ctx, _arg_packageName, _arg_uid, _arg_tid, _arg_reason)
 		return nil, _err
 	default:

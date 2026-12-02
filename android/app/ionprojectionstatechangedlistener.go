@@ -168,8 +168,6 @@ func (s *OnProjectionStateChangedListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIOnProjectionStateChangedListenerOnProjectionStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activeProjectionTypes, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -193,7 +191,6 @@ func (s *OnProjectionStateChangedListenerStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProjectionStateChanged(ctx, _arg_activeProjectionTypes, _arg_projectingPackages)
 		return nil, _err
 	default:

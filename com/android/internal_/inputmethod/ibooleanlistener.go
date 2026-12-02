@@ -150,13 +150,10 @@ func (s *BooleanListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIBooleanListenerOnResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnResult(ctx, _arg_value)
 		return nil, _err
 	default:

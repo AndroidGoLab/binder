@@ -420,8 +420,6 @@ func (s *AugmentedAutofillServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIAugmentedAutofillServiceOnConnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_debug, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -430,14 +428,10 @@ func (s *AugmentedAutofillServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx, _arg_debug, _arg_verbose)
 		return nil, _err
 	case TransactionIAugmentedAutofillServiceOnDisconnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionIAugmentedAutofillServiceOnFillRequest:
@@ -525,10 +519,7 @@ func (s *AugmentedAutofillServiceStub) OnTransaction(
 		_err = s.Impl.OnFillRequest(ctx, _arg_sessionId, _arg_autofillManagerClient, _arg_taskId, _arg_activityComponent, _arg_focusedId, _arg_focusedValue, _arg_requestTime, _arg_inlineSuggestionsRequest, _arg_callback)
 		return nil, _err
 	case TransactionIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDestroyAllFillWindowsRequest(ctx)
 		return nil, _err
 	default:

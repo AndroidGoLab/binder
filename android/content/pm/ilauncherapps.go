@@ -250,9 +250,6 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -340,9 +337,6 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -354,20 +348,21 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 	ctx context.Context,
 	packageName string,
 	user os.UserHandle,
-) (_result ParceledListSlice, _err error) {
+) (_published_result ParceledListSlice, _err error) {
+	var _result ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherActivities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -389,14 +384,14 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -405,7 +400,7 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -423,35 +418,25 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -466,20 +451,21 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	ctx context.Context,
 	component content.ComponentName,
 	user os.UserHandle,
-) (_result LauncherActivityInfoInternal, _err error) {
+) (_published_result LauncherActivityInfoInternal, _err error) {
+	var _result LauncherActivityInfoInternal
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsResolveLauncherActivityInternal)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -500,30 +486,30 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := component.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -541,35 +527,25 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LauncherActivityInfoInternal
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -707,9 +683,6 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -844,9 +817,6 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -858,19 +828,20 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	ctx context.Context,
 	component content.ComponentName,
 	user os.UserHandle,
-) (_result app.PendingIntent, _err error) {
+) (_published_result app.PendingIntent, _err error) {
+	var _result app.PendingIntent
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -892,30 +863,30 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := component.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -933,10 +904,10 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -948,28 +919,18 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result app.PendingIntent
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -983,20 +944,21 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	ctx context.Context,
 	user os.UserHandle,
-) (_result LauncherUserInfo, _err error) {
+) (_published_result LauncherUserInfo, _err error) {
+	var _result LauncherUserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherUserInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1015,19 +977,19 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1045,35 +1007,25 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LauncherUserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1087,20 +1039,21 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	ctx context.Context,
 	user os.UserHandle,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetPreInstalledSystemPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1119,19 +1072,19 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1149,34 +1102,22 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1184,11 +1125,10 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1200,19 +1140,20 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	ctx context.Context,
 	packageName string,
 	user os.UserHandle,
-) (_result content.IntentSender, _err error) {
+) (_published_result content.IntentSender, _err error) {
+	var _result content.IntentSender
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1235,14 +1176,14 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -1251,7 +1192,7 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1269,10 +1210,10 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1284,28 +1225,18 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.IntentSender
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1318,19 +1249,20 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	ctx context.Context,
-) (_result content.IntentSender, _err error) {
+) (_published_result content.IntentSender, _err error) {
+	var _result content.IntentSender
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetPrivateSpaceSettingsIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1353,7 +1285,7 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _di, _err)
 				}
 			}
 		}
@@ -1371,10 +1303,10 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1386,28 +1318,18 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.IntentSender
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1545,9 +1467,6 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1637,24 +1556,11 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1666,19 +1572,20 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	ctx context.Context,
 	packageName string,
 	user os.UserHandle,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetSuspendedPackageLauncherExtras)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1699,21 +1606,21 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1731,10 +1638,10 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1746,28 +1653,18 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1866,24 +1763,11 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1896,20 +1780,21 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 	packageName string,
 	flags int32,
 	user os.UserHandle,
-) (_result ApplicationInfo, _err error) {
+) (_published_result ApplicationInfo, _err error) {
+	var _result ApplicationInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetApplicationInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1932,14 +1817,14 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -1950,7 +1835,7 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 			case 3:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1968,35 +1853,25 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ApplicationInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2011,20 +1886,21 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 	ctx context.Context,
 	packageName string,
 	user os.UserHandle,
-) (_result LauncherAppsAppUsageLimit, _err error) {
+) (_published_result LauncherAppsAppUsageLimit, _err error) {
+	var _result LauncherAppsAppUsageLimit
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppUsageLimit)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2046,14 +1922,14 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -2062,7 +1938,7 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2080,35 +1956,25 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LauncherAppsAppUsageLimit
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2123,20 +1989,21 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	ctx context.Context,
 	query ShortcutQueryWrapper,
 	user os.UserHandle,
-) (_result ParceledListSlice, _err error) {
+) (_published_result ParceledListSlice, _err error) {
+	var _result ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcuts)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutQueryWrapper;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2157,30 +2024,30 @@ func (p *LauncherAppsProxy) GetShortcuts(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := query.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := query.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2198,35 +2065,25 @@ func (p *LauncherAppsProxy) GetShortcuts(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2335,9 +2192,6 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2445,9 +2299,6 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2566,24 +2417,11 @@ func (p *LauncherAppsProxy) StartShortcut(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2670,50 +2508,39 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
 
 // GetShortcutIconFd invokes getShortcutIconFd on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *LauncherAppsProxy) GetShortcutIconFd(
 	ctx context.Context,
 	packageName string,
 	id string,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2740,7 +2567,7 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -2766,30 +2593,21 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -2867,24 +2685,11 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2970,24 +2775,11 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2999,20 +2791,21 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	ctx context.Context,
 	packageName string,
 	user os.UserHandle,
-) (_result ParceledListSlice, _err error) {
+) (_published_result ParceledListSlice, _err error) {
+	var _result ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3034,14 +2827,14 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -3050,7 +2843,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3068,35 +2861,25 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3111,19 +2894,20 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	ctx context.Context,
 	component content.ComponentName,
 	user os.UserHandle,
-) (_result content.IntentSender, _err error) {
+) (_published_result content.IntentSender, _err error) {
+	var _result content.IntentSender
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3145,30 +2929,30 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := component.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3186,10 +2970,10 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3201,28 +2985,18 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.IntentSender
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3239,19 +3013,20 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	shortcutId string,
 	opts os.Bundle,
 	user os.UserHandle,
-) (_result app.PendingIntent, _err error) {
+) (_published_result app.PendingIntent, _err error) {
+	var _result app.PendingIntent
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3275,18 +3050,18 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 		_data.WriteString16(shortcutId)
 		_data.WriteInt32(1)
 		if _err := opts.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -3297,12 +3072,12 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 			case 3:
 				_data.WriteInt32(1)
 				if _err := opts.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 4:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3320,10 +3095,10 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3335,28 +3110,18 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result app.PendingIntent
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3451,9 +3216,6 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3463,20 +3225,21 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LauncherAppsProxy) GetAllSessions(
 	ctx context.Context,
-) (_result ParceledListSlice, _err error) {
+) (_published_result ParceledListSlice, _err error) {
+	var _result ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAllSessions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3500,7 +3263,7 @@ func (p *LauncherAppsProxy) GetAllSessions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -3520,35 +3283,25 @@ func (p *LauncherAppsProxy) GetAllSessions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3653,9 +3406,6 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3747,9 +3497,6 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3861,9 +3608,6 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3975,9 +3719,6 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4064,24 +3805,11 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4091,20 +3819,21 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LauncherAppsProxy) GetActivityOverrides(
 	ctx context.Context,
-) (_result map[string]LauncherActivityInfoInternal, _err error) {
+) (_published_result map[string]LauncherActivityInfoInternal, _err error) {
+	var _result map[string]LauncherActivityInfoInternal
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityOverrides)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -4129,7 +3858,7 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -4151,32 +3880,22 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[string]LauncherActivityInfoInternal
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]LauncherActivityInfoInternal, _mapCount)
@@ -4185,24 +3904,24 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				var _mv LauncherActivityInfoInternal
 				{
 					_present, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					if _present != 0 {
 						if _err = _mv.UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -4304,9 +4023,6 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4394,9 +4110,6 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4476,9 +4189,6 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4488,20 +4198,21 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LauncherAppsProxy) GetUserProfiles(
 	ctx context.Context,
-) (_result []os.UserHandle, _err error) {
+) (_published_result []os.UserHandle, _err error) {
+	var _result []os.UserHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetUserProfiles)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4523,7 +4234,7 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _di, _err)
 				}
 			}
 		}
@@ -4541,34 +4252,24 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.UserHandle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4577,11 +4278,11 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -5217,11 +4918,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetPrivateSpaceSettingsIntent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.IntentSender
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrivateSpaceSettingsIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5747,8 +5445,6 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutIconResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5764,7 +5460,6 @@ func (s *LauncherAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutIconResId(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5775,8 +5470,6 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutIconFd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5792,7 +5485,6 @@ func (s *LauncherAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutIconFd(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5803,14 +5495,11 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionILauncherAppsHasShortcutHostPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasShortcutHostPermission(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6046,14 +5735,11 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetAllSessions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result ParceledListSlice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6263,8 +5949,6 @@ func (s *LauncherAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutIconUri:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -6280,7 +5964,6 @@ func (s *LauncherAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutIconUri(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6291,8 +5974,6 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILauncherAppsGetActivityOverrides:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -6301,7 +5982,6 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result map[string]LauncherActivityInfoInternal
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActivityOverrides(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6393,8 +6073,6 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsSetArchiveCompatibilityOptions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enableIconOverlay, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6403,7 +6081,6 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetArchiveCompatibilityOptions(ctx, _arg_enableIconOverlay, _arg_enableUnarchivalConfirmation)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6413,11 +6090,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherAppsGetUserProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []os.UserHandle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {

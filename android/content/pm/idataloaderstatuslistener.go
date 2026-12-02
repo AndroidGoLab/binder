@@ -167,8 +167,6 @@ func (s *DataLoaderStatusListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDataLoaderStatusListenerOnStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataLoaderId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -177,7 +175,6 @@ func (s *DataLoaderStatusListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStatusChanged(ctx, _arg_dataLoaderId, _arg_status)
 		return nil, _err
 	default:

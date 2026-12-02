@@ -360,17 +360,11 @@ func (s *WifiEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnFailure(ctx, _arg_status)
 		return nil, _err
 	case TransactionIWifiEventCallbackOnStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStart(ctx)
 		return nil, _err
 	case TransactionIWifiEventCallbackOnStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStop(ctx)
 		return nil, _err
 	case TransactionIWifiEventCallbackOnSubsystemRestart:

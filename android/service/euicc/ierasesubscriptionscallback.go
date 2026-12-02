@@ -150,13 +150,10 @@ func (s *EraseSubscriptionsCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIEraseSubscriptionsCallbackOnComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx, _arg_result)
 		return nil, _err
 	default:

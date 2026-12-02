@@ -45,19 +45,20 @@ var _ IStatusBarNotificationHolder = (*StatusBarNotificationHolderProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarNotificationHolderProxy) Get(
 	ctx context.Context,
-) (_result StatusBarNotification, _err error) {
+) (_published_result StatusBarNotification, _err error) {
+	var _result StatusBarNotification
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStatusBarNotificationHolder, MethodIStatusBarNotificationHolderGet)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _err)
 		}
 	}
 	_data := parcel.New()
@@ -80,7 +81,7 @@ func (p *StatusBarNotificationHolderProxy) Get(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _di, _err)
 				}
 			}
 		}
@@ -98,10 +99,10 @@ func (p *StatusBarNotificationHolderProxy) Get(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -113,28 +114,18 @@ func (p *StatusBarNotificationHolderProxy) Get(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result StatusBarNotification
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -188,11 +179,8 @@ func (s *StatusBarNotificationHolderStub) OnTransaction(
 
 	switch code {
 	case TransactionIStatusBarNotificationHolderGet:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result StatusBarNotification
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Get(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

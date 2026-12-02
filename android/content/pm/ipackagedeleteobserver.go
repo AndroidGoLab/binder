@@ -154,8 +154,6 @@ func (s *PackageDeleteObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIPackageDeleteObserverPackageDeleted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -164,7 +162,6 @@ func (s *PackageDeleteObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PackageDeleted(ctx, _arg_packageName, _arg_returnCode)
 		return nil, _err
 	default:

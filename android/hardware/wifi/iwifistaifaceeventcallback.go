@@ -970,13 +970,10 @@ func (s *WifiStaIfaceEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnBackgroundFullScanResult(ctx, _arg_cmdId, _arg_bucketsScanned, _arg_result)
 		return nil, _err
 	case TransactionIWifiStaIfaceEventCallbackOnBackgroundScanFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBackgroundScanFailure(ctx, _arg_cmdId)
 		return nil, _err
 	case TransactionIWifiStaIfaceEventCallbackOnBackgroundScanResults:
@@ -1016,8 +1013,6 @@ func (s *WifiStaIfaceEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnBackgroundScanResults(ctx, _arg_cmdId, _arg_scanDatas)
 		return nil, _err
 	case TransactionIWifiStaIfaceEventCallbackOnRssiThresholdBreached:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1034,7 +1029,6 @@ func (s *WifiStaIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRssiThresholdBreached(ctx, _arg_cmdId, _arg_currBssid, _arg_currRssi)
 		return nil, _err
 	case TransactionIWifiStaIfaceEventCallbackOnTwtFailure:
@@ -1142,8 +1136,6 @@ func (s *WifiStaIfaceEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnTwtSessionStats(ctx, _arg_cmdId, _arg_twtSessionId, _arg_twtSessionStats)
 		return nil, _err
 	case TransactionIWifiStaIfaceEventCallbackOnTwtSessionSuspend:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1152,12 +1144,9 @@ func (s *WifiStaIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTwtSessionSuspend(ctx, _arg_cmdId, _arg_twtSessionId)
 		return nil, _err
 	case TransactionIWifiStaIfaceEventCallbackOnTwtSessionResume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1166,7 +1155,6 @@ func (s *WifiStaIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTwtSessionResume(ctx, _arg_cmdId, _arg_twtSessionId)
 		return nil, _err
 	default:

@@ -83,20 +83,21 @@ var _ IComponent = (*ComponentProxy)(nil)
 func (p *ComponentProxy) ConfigureVideoTunnel(
 	ctx context.Context,
 	avSyncHwId int32,
-) (_result common.NativeHandle, _err error) {
+) (_published_result common.NativeHandle, _err error) {
+	var _result common.NativeHandle
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentConfigureVideoTunnel, binder.MethodMetadata{Code: TransactionIComponentConfigureVideoTunnel, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -119,7 +120,7 @@ func (p *ComponentProxy) ConfigureVideoTunnel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(avSyncHwId)
@@ -139,35 +140,25 @@ func (p *ComponentProxy) ConfigureVideoTunnel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentConfigureVideoTunnel)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.NativeHandle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -181,19 +172,20 @@ func (p *ComponentProxy) ConfigureVideoTunnel(
 func (p *ComponentProxy) CreateBlockPool(
 	ctx context.Context,
 	allocator IComponentBlockPoolAllocator,
-) (_result IComponentBlockPool, _err error) {
+) (_published_result IComponentBlockPool, _err error) {
+	var _result IComponentBlockPool
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentCreateBlockPool, binder.MethodMetadata{Code: TransactionIComponentCreateBlockPool, Signature: []string{"Landroid/hardware/media/c2/IComponent$BlockPoolAllocator;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentCreateBlockPool, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentCreateBlockPool, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/IComponent$BlockPoolAllocator;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentCreateBlockPool, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentCreateBlockPool, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentCreateBlockPool, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentCreateBlockPool, _err)
 		}
 	}
 	_data := parcel.New()
@@ -213,19 +205,19 @@ func (p *ComponentProxy) CreateBlockPool(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := allocator.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentCreateBlockPool, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentCreateBlockPool, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := allocator.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -243,10 +235,10 @@ func (p *ComponentProxy) CreateBlockPool(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentCreateBlockPool)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentCreateBlockPool)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -258,28 +250,18 @@ func (p *ComponentProxy) CreateBlockPool(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IComponentBlockPool
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -358,9 +340,6 @@ func (p *ComponentProxy) DestroyBlockPool(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -436,9 +415,6 @@ func (p *ComponentProxy) Drain(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -448,20 +424,21 @@ func (p *ComponentProxy) Drain(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) Flush(
 	ctx context.Context,
-) (_result WorkBundle, _err error) {
+) (_published_result WorkBundle, _err error) {
+	var _result WorkBundle
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentFlush, binder.MethodMetadata{Code: TransactionIComponentFlush, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentFlush, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentFlush, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentFlush, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentFlush, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentFlush, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentFlush, _err)
 		}
 	}
 	_data := parcel.New()
@@ -483,7 +460,7 @@ func (p *ComponentProxy) Flush(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentFlush, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentFlush, _di, _err)
 				}
 			}
 		}
@@ -501,35 +478,25 @@ func (p *ComponentProxy) Flush(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentFlush)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentFlush)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WorkBundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -542,19 +509,20 @@ func (p *ComponentProxy) Flush(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) GetInterface(
 	ctx context.Context,
-) (_result IComponentInterface, _err error) {
+) (_published_result IComponentInterface, _err error) {
+	var _result IComponentInterface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentGetInterface, binder.MethodMetadata{Code: TransactionIComponentGetInterface, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentGetInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentGetInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentGetInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentGetInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentGetInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentGetInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -577,7 +545,7 @@ func (p *ComponentProxy) GetInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentGetInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentGetInterface, _di, _err)
 				}
 			}
 		}
@@ -595,10 +563,10 @@ func (p *ComponentProxy) GetInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentGetInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentGetInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -610,24 +578,14 @@ func (p *ComponentProxy) GetInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IComponentInterface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewComponentInterfaceProxy(_binder)
@@ -714,9 +672,6 @@ func (p *ComponentProxy) Queue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -788,9 +743,6 @@ func (p *ComponentProxy) Release(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -862,9 +814,6 @@ func (p *ComponentProxy) Reset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -936,9 +885,6 @@ func (p *ComponentProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1010,9 +956,6 @@ func (p *ComponentProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1023,19 +966,20 @@ func (p *ComponentProxy) Stop(
 func (p *ComponentProxy) ConnectToInputSurface(
 	ctx context.Context,
 	inputSurface IInputSurface,
-) (_result IInputSurfaceConnection, _err error) {
+) (_published_result IInputSurfaceConnection, _err error) {
+	var _result IInputSurfaceConnection
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentConnectToInputSurface, binder.MethodMetadata{Code: TransactionIComponentConnectToInputSurface, Signature: []string{"Landroid/hardware/media/c2/IInputSurface;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/IInputSurface;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1054,18 +998,18 @@ func (p *ComponentProxy) ConnectToInputSurface(
 	_data.WriteInterfaceToken(DescriptorIComponent)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputSurface), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputSurface), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1083,10 +1027,10 @@ func (p *ComponentProxy) ConnectToInputSurface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentConnectToInputSurface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1098,24 +1042,14 @@ func (p *ComponentProxy) ConnectToInputSurface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IInputSurfaceConnection
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewInputSurfaceConnectionProxy(_binder)
@@ -1130,19 +1064,20 @@ func (p *ComponentProxy) ConnectToInputSurface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) AsInputSink(
 	ctx context.Context,
-) (_result IInputSink, _err error) {
+) (_published_result IInputSink, _err error) {
+	var _result IInputSink
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentAsInputSink, binder.MethodMetadata{Code: TransactionIComponentAsInputSink, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentAsInputSink, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComponent+"."+MethodIComponentAsInputSink, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentAsInputSink, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentAsInputSink, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentAsInputSink, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComponent+"."+MethodIComponentAsInputSink, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1165,7 +1100,7 @@ func (p *ComponentProxy) AsInputSink(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentAsInputSink, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponent+"."+MethodIComponentAsInputSink, _di, _err)
 				}
 			}
 		}
@@ -1183,10 +1118,10 @@ func (p *ComponentProxy) AsInputSink(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentAsInputSink)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponent+"."+MethodIComponentAsInputSink)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1198,24 +1133,14 @@ func (p *ComponentProxy) AsInputSink(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IInputSink
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewInputSinkProxy(_binder)
@@ -1295,14 +1220,11 @@ func (s *ComponentStub) OnTransaction(
 
 	switch code {
 	case TransactionIComponentConfigureVideoTunnel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_avSyncHwId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.NativeHandle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ConfigureVideoTunnel(ctx, _arg_avSyncHwId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1358,13 +1280,10 @@ func (s *ComponentStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentDestroyBlockPool:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_blockPoolId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyBlockPool(ctx, _arg_blockPoolId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1374,13 +1293,10 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentDrain:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_withEos, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Drain(ctx, _arg_withEos)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1390,11 +1306,8 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentFlush:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result WorkBundle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1408,11 +1321,8 @@ func (s *ComponentStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComponentGetInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IComponentInterface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1462,10 +1372,7 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentRelease:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1475,10 +1382,7 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1488,10 +1392,7 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1501,10 +1402,7 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1553,11 +1451,8 @@ func (s *ComponentStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentAsInputSink:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IInputSink
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AsInputSink(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

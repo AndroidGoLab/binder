@@ -205,9 +205,6 @@ func (p *MmsProxy) SendMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -337,9 +334,6 @@ func (p *MmsProxy) DownloadMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -356,19 +350,20 @@ func (p *MmsProxy) ImportTextMessage(
 	timestampMillis int64,
 	seen bool,
 	read bool,
-) (_result types.Uri, _err error) {
+) (_published_result types.Uri, _err error) {
+	var _result types.Uri
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsImportTextMessage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;", "J", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -398,7 +393,7 @@ func (p *MmsProxy) ImportTextMessage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -430,10 +425,10 @@ func (p *MmsProxy) ImportTextMessage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMms+"."+MethodIMmsImportTextMessage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMms+"."+MethodIMmsImportTextMessage)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -445,28 +440,18 @@ func (p *MmsProxy) ImportTextMessage(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.Uri
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -485,19 +470,20 @@ func (p *MmsProxy) ImportMultimediaMessage(
 	timestampSecs int64,
 	seen bool,
 	read bool,
-) (_result types.Uri, _err error) {
+) (_published_result types.Uri, _err error) {
+	var _result types.Uri
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsImportMultimediaMessage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "Ljava/lang/String;", "J", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -518,7 +504,7 @@ func (p *MmsProxy) ImportMultimediaMessage(
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
 		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(messageId)
 		_data.WriteInt64(timestampSecs)
@@ -529,14 +515,14 @@ func (p *MmsProxy) ImportMultimediaMessage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(messageId)
@@ -562,10 +548,10 @@ func (p *MmsProxy) ImportMultimediaMessage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -577,28 +563,18 @@ func (p *MmsProxy) ImportMultimediaMessage(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.Uri
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -695,24 +671,11 @@ func (p *MmsProxy) DeleteStoredMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -792,24 +755,11 @@ func (p *MmsProxy) DeleteStoredConversation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -913,24 +863,11 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1014,24 +951,11 @@ func (p *MmsProxy) ArchiveStoredConversation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1044,19 +968,20 @@ func (p *MmsProxy) AddTextMessageDraft(
 	callingPkg string,
 	address string,
 	text string,
-) (_result types.Uri, _err error) {
+) (_published_result types.Uri, _err error) {
+	var _result types.Uri
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsAddTextMessageDraft)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1082,7 +1007,7 @@ func (p *MmsProxy) AddTextMessageDraft(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -1106,10 +1031,10 @@ func (p *MmsProxy) AddTextMessageDraft(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1121,28 +1046,18 @@ func (p *MmsProxy) AddTextMessageDraft(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.Uri
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1157,19 +1072,20 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 	ctx context.Context,
 	callingPkg string,
 	contentUri types.Uri,
-) (_result types.Uri, _err error) {
+) (_published_result types.Uri, _err error) {
+	var _result types.Uri
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsAddMultimediaMessageDraft)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1190,21 +1106,21 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
 		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1222,10 +1138,10 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1237,28 +1153,18 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.Uri
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1379,9 +1285,6 @@ func (p *MmsProxy) SendStoredMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1461,9 +1364,6 @@ func (p *MmsProxy) SetAutoPersisting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1535,24 +1435,11 @@ func (p *MmsProxy) GetAutoPersisting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1785,8 +1672,6 @@ func (s *MmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMmsImportTextMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1816,7 +1701,6 @@ func (s *MmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.Uri
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ImportTextMessage(ctx, _arg_callingPkg, _arg_address, _arg_type_, _arg_text, _arg_timestampMillis, _arg_seen, _arg_read)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1945,8 +1829,6 @@ func (s *MmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMmsDeleteStoredConversation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1956,7 +1838,6 @@ func (s *MmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteStoredConversation(ctx, _arg_callingPkg, _arg_conversationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2021,8 +1902,6 @@ func (s *MmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMmsArchiveStoredConversation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2036,7 +1915,6 @@ func (s *MmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ArchiveStoredConversation(ctx, _arg_callingPkg, _arg_conversationId, _arg_archived)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2047,8 +1925,6 @@ func (s *MmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIMmsAddTextMessageDraft:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2062,7 +1938,6 @@ func (s *MmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.Uri
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddTextMessageDraft(ctx, _arg_callingPkg, _arg_address, _arg_text)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2201,8 +2076,6 @@ func (s *MmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMmsSetAutoPersisting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2211,7 +2084,6 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAutoPersisting(ctx, _arg_callingPkg, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2221,11 +2093,8 @@ func (s *MmsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMmsGetAutoPersisting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutoPersisting(ctx)
 		_reply := parcel.New()
 		if _err != nil {

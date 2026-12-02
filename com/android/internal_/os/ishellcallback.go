@@ -42,27 +42,29 @@ var _ IShellCallback = (*ShellCallbackProxy)(nil)
 
 // OpenFile invokes openFile on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *ShellCallbackProxy) OpenFile(
 	ctx context.Context,
 	path string,
 	seLinuxContext string,
 	mode string,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShellCallback, MethodIShellCallbackOpenFile)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -87,7 +89,7 @@ func (p *ShellCallbackProxy) OpenFile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(path)
@@ -111,30 +113,21 @@ func (p *ShellCallbackProxy) OpenFile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -187,8 +180,6 @@ func (s *ShellCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIShellCallbackOpenFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -202,7 +193,6 @@ func (s *ShellCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenFile(ctx, _arg_path, _arg_seLinuxContext, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {

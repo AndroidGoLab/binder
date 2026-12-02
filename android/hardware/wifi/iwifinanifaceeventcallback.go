@@ -3125,13 +3125,10 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		_err = s.Impl.EventDataPathScheduleUpdate(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathTerminated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ndpInstanceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EventDataPathTerminated(ctx, _arg_ndpInstanceId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDisabled:
@@ -3192,8 +3189,6 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		_err = s.Impl.EventMatch(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventMatchExpired:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_discoverySessionId, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -3202,7 +3197,6 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EventMatchExpired(ctx, _arg_discoverySessionId, _arg_peerId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventPublishTerminated:

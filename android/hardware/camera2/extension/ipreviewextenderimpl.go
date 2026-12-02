@@ -180,9 +180,6 @@ func (p *PreviewExtenderImplProxy) OnInit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -270,9 +267,6 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -282,20 +276,21 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) OnPresetSession(
 	ctx context.Context,
-) (_result CaptureStageImpl, _err error) {
+) (_published_result CaptureStageImpl, _err error) {
+	var _result CaptureStageImpl
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -317,7 +312,7 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _di, _err)
 				}
 			}
 		}
@@ -335,35 +330,25 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CaptureStageImpl
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -376,20 +361,21 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) OnEnableSession(
 	ctx context.Context,
-) (_result CaptureStageImpl, _err error) {
+) (_published_result CaptureStageImpl, _err error) {
+	var _result CaptureStageImpl
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -411,7 +397,7 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _di, _err)
 				}
 			}
 		}
@@ -429,35 +415,25 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CaptureStageImpl
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -470,20 +446,21 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) OnDisableSession(
 	ctx context.Context,
-) (_result CaptureStageImpl, _err error) {
+) (_published_result CaptureStageImpl, _err error) {
+	var _result CaptureStageImpl
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -505,7 +482,7 @@ func (p *PreviewExtenderImplProxy) OnDisableSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _di, _err)
 				}
 			}
 		}
@@ -523,35 +500,25 @@ func (p *PreviewExtenderImplProxy) OnDisableSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CaptureStageImpl
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -640,9 +607,6 @@ func (p *PreviewExtenderImplProxy) Init(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -728,24 +692,11 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -755,20 +706,21 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetCaptureStage(
 	ctx context.Context,
-) (_result CaptureStageImpl, _err error) {
+) (_published_result CaptureStageImpl, _err error) {
+	var _result CaptureStageImpl
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -790,7 +742,7 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _di, _err)
 				}
 			}
 		}
@@ -808,35 +760,25 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CaptureStageImpl
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -911,24 +853,11 @@ func (p *PreviewExtenderImplProxy) GetSessionType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1000,24 +929,11 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1027,19 +943,20 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	ctx context.Context,
-) (_result IPreviewImageProcessorImpl, _err error) {
+) (_published_result IPreviewImageProcessorImpl, _err error) {
+	var _result IPreviewImageProcessorImpl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1062,7 +979,7 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _di, _err)
 				}
 			}
 		}
@@ -1080,10 +997,10 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1095,24 +1012,14 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IPreviewImageProcessorImpl
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewPreviewImageProcessorImplProxy(_binder)
@@ -1127,19 +1034,20 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	ctx context.Context,
-) (_result IRequestUpdateProcessorImpl, _err error) {
+) (_published_result IRequestUpdateProcessorImpl, _err error) {
+	var _result IRequestUpdateProcessorImpl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1162,7 +1070,7 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _di, _err)
 				}
 			}
 		}
@@ -1180,10 +1088,10 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1195,24 +1103,14 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IRequestUpdateProcessorImpl
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewRequestUpdateProcessorImplProxy(_binder)
@@ -1227,20 +1125,21 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 	ctx context.Context,
-) (_result []SizeList, _err error) {
+) (_published_result []SizeList, _err error) {
+	var _result []SizeList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1262,7 +1161,7 @@ func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _di, _err)
 				}
 			}
 		}
@@ -1280,34 +1179,24 @@ func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SizeList
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1316,11 +1205,11 @@ func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1449,8 +1338,6 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnDeInit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1460,7 +1347,6 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDeInit(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1482,11 +1368,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnPresetSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OnPresetSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1500,11 +1383,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnEnableSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OnEnableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1518,11 +1398,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnDisableSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OnDisableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1594,11 +1471,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetCaptureStage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaptureStage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1612,11 +1486,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetSessionType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1627,11 +1498,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetProcessorType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProcessorType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1642,11 +1510,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetPreviewImageProcessor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IPreviewImageProcessorImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreviewImageProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1671,11 +1536,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetRequestUpdateProcessor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IRequestUpdateProcessorImpl
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRequestUpdateProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1700,11 +1562,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetSupportedResolutions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SizeList
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedResolutions(ctx)
 		_reply := parcel.New()
 		if _err != nil {

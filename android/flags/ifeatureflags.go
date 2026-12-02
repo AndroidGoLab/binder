@@ -61,20 +61,21 @@ var _ IFeatureFlags = (*FeatureFlagsProxy)(nil)
 func (p *FeatureFlagsProxy) SyncFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
-) (_result []SyncableFlag, _err error) {
+) (_published_result []SyncableFlag, _err error) {
+	var _result []SyncableFlag
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsSyncFlags)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, _err)
 		}
 	}
 	_data := parcel.New()
@@ -98,7 +99,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 			for _, _item := range flagList {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -107,7 +108,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, _di, _err)
 				}
 			case 0:
 				if flagList == nil {
@@ -117,7 +118,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 					for _, _item := range flagList {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -137,34 +138,24 @@ func (p *FeatureFlagsProxy) SyncFlags(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SyncableFlag
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -173,11 +164,11 @@ func (p *FeatureFlagsProxy) SyncFlags(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -271,9 +262,6 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -361,9 +349,6 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -374,20 +359,21 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 func (p *FeatureFlagsProxy) QueryFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
-) (_result []SyncableFlag, _err error) {
+) (_published_result []SyncableFlag, _err error) {
+	var _result []SyncableFlag
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsQueryFlags)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, _err)
 		}
 	}
 	_data := parcel.New()
@@ -411,7 +397,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 			for _, _item := range flagList {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -420,7 +406,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, _di, _err)
 				}
 			case 0:
 				if flagList == nil {
@@ -430,7 +416,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 					for _, _item := range flagList {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -450,34 +436,24 @@ func (p *FeatureFlagsProxy) QueryFlags(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SyncableFlag
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -486,11 +462,11 @@ func (p *FeatureFlagsProxy) QueryFlags(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -578,9 +554,6 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -662,9 +635,6 @@ func (p *FeatureFlagsProxy) ResetFlag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }

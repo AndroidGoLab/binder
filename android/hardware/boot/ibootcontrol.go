@@ -142,24 +142,11 @@ func (p *BootControlProxy) GetActiveBootSlot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -231,24 +218,11 @@ func (p *BootControlProxy) GetCurrentSlot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -320,24 +294,11 @@ func (p *BootControlProxy) GetNumberSlots(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -347,20 +308,21 @@ func (p *BootControlProxy) GetNumberSlots(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BootControlProxy) GetSnapshotMergeStatus(
 	ctx context.Context,
-) (_result MergeStatus, _err error) {
+) (_published_result MergeStatus, _err error) {
+	var _result MergeStatus
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, binder.MethodMetadata{Code: TransactionIBootControlGetSnapshotMergeStatus, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -382,7 +344,7 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _di, _err)
 				}
 			}
 		}
@@ -400,31 +362,21 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MergeStatus
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = MergeStatus(_raw)
 	_decodeScope.Commit()
@@ -503,24 +455,11 @@ func (p *BootControlProxy) GetSuffix(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -596,24 +535,11 @@ func (p *BootControlProxy) IsSlotBootable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -689,24 +615,11 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -778,9 +691,6 @@ func (p *BootControlProxy) MarkBootSuccessful(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -856,9 +766,6 @@ func (p *BootControlProxy) SetActiveBootSlot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -934,9 +841,6 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1012,9 +916,6 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1085,11 +986,8 @@ func (s *BootControlStub) OnTransaction(
 
 	switch code {
 	case TransactionIBootControlGetActiveBootSlot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveBootSlot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1100,11 +998,8 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBootControlGetCurrentSlot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentSlot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1115,11 +1010,8 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBootControlGetNumberSlots:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNumberSlots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1130,11 +1022,8 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBootControlGetSnapshotMergeStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result MergeStatus
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSnapshotMergeStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1145,14 +1034,11 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIBootControlGetSuffix:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSuffix(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1163,14 +1049,11 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBootControlIsSlotBootable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSlotBootable(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1181,14 +1064,11 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBootControlIsSlotMarkedSuccessful:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSlotMarkedSuccessful(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1199,10 +1079,7 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBootControlMarkBootSuccessful:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.MarkBootSuccessful(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1212,13 +1089,10 @@ func (s *BootControlStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBootControlSetActiveBootSlot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetActiveBootSlot(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1228,13 +1102,10 @@ func (s *BootControlStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBootControlSetSlotAsUnbootable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSlotAsUnbootable(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {

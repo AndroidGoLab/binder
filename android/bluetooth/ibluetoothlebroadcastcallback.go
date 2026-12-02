@@ -736,8 +736,6 @@ func (s *BluetoothLeBroadcastCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothLeBroadcastCallbackOnBroadcastStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -746,22 +744,16 @@ func (s *BluetoothLeBroadcastCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastStarted(ctx, _arg_reason, _arg_broadcastId)
 		return nil, _err
 	case TransactionIBluetoothLeBroadcastCallbackOnBroadcastStartFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastStartFailed(ctx, _arg_reason)
 		return nil, _err
 	case TransactionIBluetoothLeBroadcastCallbackOnBroadcastStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -770,22 +762,16 @@ func (s *BluetoothLeBroadcastCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastStopped(ctx, _arg_reason, _arg_broadcastId)
 		return nil, _err
 	case TransactionIBluetoothLeBroadcastCallbackOnBroadcastStopFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastStopFailed(ctx, _arg_reason)
 		return nil, _err
 	case TransactionIBluetoothLeBroadcastCallbackOnPlaybackStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -794,12 +780,9 @@ func (s *BluetoothLeBroadcastCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPlaybackStarted(ctx, _arg_reason, _arg_broadcastId)
 		return nil, _err
 	case TransactionIBluetoothLeBroadcastCallbackOnPlaybackStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -808,12 +791,9 @@ func (s *BluetoothLeBroadcastCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPlaybackStopped(ctx, _arg_reason, _arg_broadcastId)
 		return nil, _err
 	case TransactionIBluetoothLeBroadcastCallbackOnBroadcastUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -822,12 +802,9 @@ func (s *BluetoothLeBroadcastCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastUpdated(ctx, _arg_reason, _arg_broadcastId)
 		return nil, _err
 	case TransactionIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -836,7 +813,6 @@ func (s *BluetoothLeBroadcastCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastUpdateFailed(ctx, _arg_reason, _arg_broadcastId)
 		return nil, _err
 	case TransactionIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged:

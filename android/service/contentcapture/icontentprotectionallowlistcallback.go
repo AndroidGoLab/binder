@@ -164,8 +164,6 @@ func (s *ContentProtectionAllowlistCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIContentProtectionAllowlistCallbackSetAllowlist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packages []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -186,7 +184,6 @@ func (s *ContentProtectionAllowlistCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetAllowlist(ctx, _arg_packages)
 		return nil, _err
 	default:

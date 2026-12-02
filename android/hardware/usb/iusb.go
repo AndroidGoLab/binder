@@ -683,8 +683,6 @@ func (s *UsbStub) OnTransaction(
 
 	switch code {
 	case TransactionIUsbEnableContaminantPresenceDetection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -697,12 +695,9 @@ func (s *UsbStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableContaminantPresenceDetection(ctx, _arg_portName, _arg_enable, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbEnableUsbData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -715,12 +710,9 @@ func (s *UsbStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableUsbData(ctx, _arg_portName, _arg_enable, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbEnableUsbDataWhileDocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -729,17 +721,13 @@ func (s *UsbStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableUsbDataWhileDocked(ctx, _arg_portName, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbQueryPortStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transactionId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.QueryPortStatus(ctx, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbSetCallback:
@@ -786,8 +774,6 @@ func (s *UsbStub) OnTransaction(
 		_err = s.Impl.SwitchRole(ctx, _arg_portName, _arg_role, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbLimitPowerTransfer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -800,12 +786,9 @@ func (s *UsbStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.LimitPowerTransfer(ctx, _arg_portName, _arg_limit, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbResetUsbPort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -814,7 +797,6 @@ func (s *UsbStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetUsbPort(ctx, _arg_portName, _arg_transactionId)
 		return nil, _err
 	default:

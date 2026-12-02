@@ -1041,8 +1041,6 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 		_err = s.Impl.UpdateState(ctx, _arg_options, _arg_sharedMemory, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateAudioFlinger:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_audioFlinger binder.IBinder
 		{
 			_audioFlingerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1052,7 +1050,6 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			_arg_audioFlinger = _audioFlingerBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateAudioFlinger(ctx, _arg_audioFlinger)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateContentCaptureManager:
@@ -1119,10 +1116,7 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 		_err = s.Impl.Ping(ctx, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceStopDetection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopDetection(ctx)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceRegisterRemoteStorageService:

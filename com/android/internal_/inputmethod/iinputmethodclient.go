@@ -945,8 +945,6 @@ func (s *InputMethodClientStub) OnTransaction(
 		_err = s.Impl.OnBindAccessibilityService(ctx, _arg_res, _arg_id)
 		return nil, _err
 	case TransactionIInputMethodClientOnUnbindMethod:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -955,12 +953,9 @@ func (s *InputMethodClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnbindMethod(ctx, _arg_sequence, _arg_unbindReason)
 		return nil, _err
 	case TransactionIInputMethodClientOnUnbindAccessibilityService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -969,12 +964,9 @@ func (s *InputMethodClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnbindAccessibilityService(ctx, _arg_sequence, _arg_id)
 		return nil, _err
 	case TransactionIInputMethodClientSetActive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -983,12 +975,9 @@ func (s *InputMethodClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetActive(ctx, _arg_active, _arg_fullscreen)
 		return nil, _err
 	case TransactionIInputMethodClientSetInteractive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -997,47 +986,34 @@ func (s *InputMethodClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetInteractive(ctx, _arg_active, _arg_fullscreen)
 		return nil, _err
 	case TransactionIInputMethodClientScheduleStartInputIfNecessary:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fullscreen, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ScheduleStartInputIfNecessary(ctx, _arg_fullscreen)
 		return nil, _err
 	case TransactionIInputMethodClientReportFullscreenMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fullscreen, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportFullscreenMode(ctx, _arg_fullscreen)
 		return nil, _err
 	case TransactionIInputMethodClientSetImeTraceEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetImeTraceEnabled(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionIInputMethodClientThrowExceptionFromSystem:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ThrowExceptionFromSystem(ctx, _arg_message)
 		return nil, _err
 	default:

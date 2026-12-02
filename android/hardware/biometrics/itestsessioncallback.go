@@ -219,23 +219,17 @@ func (s *TestSessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITestSessionCallbackOnCleanupStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCleanupStarted(ctx)
 		return nil, _err
 	case TransactionITestSessionCallbackOnCleanupFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCleanupFinished(ctx)
 		return nil, _err
 	default:

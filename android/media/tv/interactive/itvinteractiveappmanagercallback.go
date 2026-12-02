@@ -444,33 +444,24 @@ func (s *TvInteractiveAppManagerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iAppServiceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInteractiveAppServiceAdded(ctx, _arg_iAppServiceId)
 		return nil, _err
 	case TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iAppServiceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInteractiveAppServiceRemoved(ctx, _arg_iAppServiceId)
 		return nil, _err
 	case TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iAppServiceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInteractiveAppServiceUpdated(ctx, _arg_iAppServiceId)
 		return nil, _err
 	case TransactionITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated:
@@ -493,8 +484,6 @@ func (s *TvInteractiveAppManagerCallbackStub) OnTransaction(
 		_err = s.Impl.OnTvInteractiveAppServiceInfoUpdated(ctx, _arg_tvIAppInfo)
 		return nil, _err
 	case TransactionITvInteractiveAppManagerCallbackOnStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iAppServiceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -511,7 +500,6 @@ func (s *TvInteractiveAppManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStateChanged(ctx, _arg_iAppServiceId, _arg_type_, _arg_state, _arg_err)
 		return nil, _err
 	default:

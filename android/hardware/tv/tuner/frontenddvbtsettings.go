@@ -68,16 +68,7 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	_endPos, _err := parcel.ReadParcelableHeader(p)
 	if _err != nil {
 		return _err
@@ -85,19 +76,14 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	_previousLimit := p.ReadLimit()
 	p.SetReadLimit(_endPos)
 	defer
-	// Restore the enclosing extent and settle the sized body.
+	// Restore the enclosing extent and decrement the sized body's depth.
 	//
 	// Example: leave a failed read at its current position for the caller.
-	func() {
-		p.SetReadLimit(_previousLimit)
-		if _err != nil {
-			parcel.SkipToParcelableEnd(p, p.Position())
-			return
-		}
-		parcel.SkipToParcelableEnd(p, _endPos)
-	}()
+	func() { p.SetReadLimit(_previousLimit); parcel.SkipToParcelableEnd(p, p.Position()) }()
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -107,6 +93,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -116,6 +104,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -126,6 +116,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.Inversion = FrontendSpectralInversion(_inversionRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -136,6 +128,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.TransmissionMode = FrontendDvbtTransmissionMode(_transmissionModeRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -146,6 +140,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.Bandwidth = FrontendDvbtBandwidth(_bandwidthRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -156,6 +152,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.Constellation = FrontendDvbtConstellation(_constellationRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -166,6 +164,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.Hierarchy = FrontendDvbtHierarchy(_hierarchyRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -176,6 +176,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.HpCoderate = FrontendDvbtCoderate(_hpCoderateRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -186,6 +188,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.LpCoderate = FrontendDvbtCoderate(_lpCoderateRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -196,6 +200,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.GuardInterval = FrontendDvbtGuardInterval(_guardIntervalRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -205,6 +211,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -215,6 +223,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.Standard = FrontendDvbtStandard(_standardRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -224,6 +234,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -234,6 +246,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	s.PlpMode = FrontendDvbtPlpMode(_plpModeRaw)
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -243,6 +257,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -251,5 +267,8 @@ func (s *FrontendDvbtSettings) UnmarshalParcel(
 		return _err
 	}
 
+	p.SetPosition(_endPos)
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

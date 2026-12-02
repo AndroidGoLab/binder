@@ -164,9 +164,6 @@ func (p *SessionProxy) GenerateChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -242,9 +239,6 @@ func (p *SessionProxy) RevokeChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -255,20 +249,21 @@ func (p *SessionProxy) RevokeChallenge(
 func (p *SessionProxy) GetEnrollmentConfig(
 	ctx context.Context,
 	enrollmentType EnrollmentType,
-) (_result []EnrollmentStageConfig, _err error) {
+) (_published_result []EnrollmentStageConfig, _err error) {
+	var _result []EnrollmentStageConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISession, MethodISessionGetEnrollmentConfig, binder.MethodMetadata{Code: TransactionISessionGetEnrollmentConfig, Signature: []string{"B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -291,7 +286,7 @@ func (p *SessionProxy) GetEnrollmentConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _di, _err)
 				}
 			case 0:
 				_data.WritePaddedByte(byte(enrollmentType))
@@ -311,34 +306,24 @@ func (p *SessionProxy) GetEnrollmentConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionGetEnrollmentConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionGetEnrollmentConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []EnrollmentStageConfig
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -347,11 +332,11 @@ func (p *SessionProxy) GetEnrollmentConfig(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -371,19 +356,20 @@ func (p *SessionProxy) Enroll(
 	type_ EnrollmentType,
 	features []Feature,
 	previewSurface *hardwareCommon.NativeHandle,
-) (_result common.ICancellationSignal, _err error) {
+) (_published_result common.ICancellationSignal, _err error) {
+	var _result common.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISession, MethodISessionEnroll, binder.MethodMetadata{Code: TransactionISessionEnroll, Signature: []string{"Landroid/hardware/keymaster/HardwareAuthToken;", "B", "[B", "Landroid/hardware/common/NativeHandle;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionEnroll, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionEnroll, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/keymaster/HardwareAuthToken;", "B", "[B", "Landroid/hardware/common/NativeHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnroll, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnroll, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnroll, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnroll, _err)
 		}
 	}
 	_data := parcel.New()
@@ -403,7 +389,7 @@ func (p *SessionProxy) Enroll(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WritePaddedByte(byte(type_))
 		{
@@ -415,7 +401,7 @@ func (p *SessionProxy) Enroll(
 		if previewSurface != nil {
 			_data.WriteInt32(1)
 			if _err := (*previewSurface).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -425,12 +411,12 @@ func (p *SessionProxy) Enroll(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnroll, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnroll, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WritePaddedByte(byte(type_))
@@ -445,7 +431,7 @@ func (p *SessionProxy) Enroll(
 				if previewSurface != nil {
 					_data.WriteInt32(1)
 					if _err := (*previewSurface).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -466,10 +452,10 @@ func (p *SessionProxy) Enroll(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionEnroll)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionEnroll)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -481,24 +467,14 @@ func (p *SessionProxy) Enroll(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = common.NewCancellationSignalProxy(_binder)
@@ -514,19 +490,20 @@ func (p *SessionProxy) Enroll(
 func (p *SessionProxy) Authenticate(
 	ctx context.Context,
 	operationId int64,
-) (_result common.ICancellationSignal, _err error) {
+) (_published_result common.ICancellationSignal, _err error) {
+	var _result common.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISession, MethodISessionAuthenticate, binder.MethodMetadata{Code: TransactionISessionAuthenticate, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionAuthenticate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionAuthenticate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionAuthenticate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionAuthenticate, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionAuthenticate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionAuthenticate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -550,7 +527,7 @@ func (p *SessionProxy) Authenticate(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionAuthenticate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionAuthenticate, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(operationId)
@@ -570,10 +547,10 @@ func (p *SessionProxy) Authenticate(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionAuthenticate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionAuthenticate)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -585,24 +562,14 @@ func (p *SessionProxy) Authenticate(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = common.NewCancellationSignalProxy(_binder)
@@ -617,19 +584,20 @@ func (p *SessionProxy) Authenticate(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) DetectInteraction(
 	ctx context.Context,
-) (_result common.ICancellationSignal, _err error) {
+) (_published_result common.ICancellationSignal, _err error) {
+	var _result common.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISession, MethodISessionDetectInteraction, binder.MethodMetadata{Code: TransactionISessionDetectInteraction, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionDetectInteraction, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionDetectInteraction, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionDetectInteraction, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionDetectInteraction, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionDetectInteraction, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionDetectInteraction, _err)
 		}
 	}
 	_data := parcel.New()
@@ -652,7 +620,7 @@ func (p *SessionProxy) DetectInteraction(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionDetectInteraction, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionDetectInteraction, _di, _err)
 				}
 			}
 		}
@@ -670,10 +638,10 @@ func (p *SessionProxy) DetectInteraction(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionDetectInteraction)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionDetectInteraction)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -685,24 +653,14 @@ func (p *SessionProxy) DetectInteraction(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = common.NewCancellationSignalProxy(_binder)
@@ -779,9 +737,6 @@ func (p *SessionProxy) EnumerateEnrollments(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -867,9 +822,6 @@ func (p *SessionProxy) RemoveEnrollments(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -941,9 +893,6 @@ func (p *SessionProxy) GetFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1033,9 +982,6 @@ func (p *SessionProxy) SetFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1107,9 +1053,6 @@ func (p *SessionProxy) GetAuthenticatorId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1181,9 +1124,6 @@ func (p *SessionProxy) InvalidateAuthenticatorId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1265,9 +1205,6 @@ func (p *SessionProxy) ResetLockout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1339,9 +1276,6 @@ func (p *SessionProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1353,19 +1287,20 @@ func (p *SessionProxy) AuthenticateWithContext(
 	ctx context.Context,
 	operationId int64,
 	context_ common.OperationContext,
-) (_result common.ICancellationSignal, _err error) {
+) (_published_result common.ICancellationSignal, _err error) {
+	var _result common.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISession, MethodISessionAuthenticateWithContext, binder.MethodMetadata{Code: TransactionISessionAuthenticateWithContext, Signature: []string{"J", "Landroid/hardware/biometrics/common/OperationContext;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/hardware/biometrics/common/OperationContext;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1386,21 +1321,21 @@ func (p *SessionProxy) AuthenticateWithContext(
 		_data.WriteInt64(operationId)
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(operationId)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1418,10 +1353,10 @@ func (p *SessionProxy) AuthenticateWithContext(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionAuthenticateWithContext)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionAuthenticateWithContext)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1433,24 +1368,14 @@ func (p *SessionProxy) AuthenticateWithContext(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = common.NewCancellationSignalProxy(_binder)
@@ -1470,19 +1395,20 @@ func (p *SessionProxy) EnrollWithContext(
 	features []Feature,
 	previewSurface *hardwareCommon.NativeHandle,
 	context_ common.OperationContext,
-) (_result common.ICancellationSignal, _err error) {
+) (_published_result common.ICancellationSignal, _err error) {
+	var _result common.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISession, MethodISessionEnrollWithContext, binder.MethodMetadata{Code: TransactionISessionEnrollWithContext, Signature: []string{"Landroid/hardware/keymaster/HardwareAuthToken;", "B", "[B", "Landroid/hardware/common/NativeHandle;", "Landroid/hardware/biometrics/common/OperationContext;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/keymaster/HardwareAuthToken;", "B", "[B", "Landroid/hardware/common/NativeHandle;", "Landroid/hardware/biometrics/common/OperationContext;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1502,7 +1428,7 @@ func (p *SessionProxy) EnrollWithContext(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WritePaddedByte(byte(type_))
 		{
@@ -1514,26 +1440,26 @@ func (p *SessionProxy) EnrollWithContext(
 		if previewSurface != nil {
 			_data.WriteInt32(1)
 			if _err := (*previewSurface).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
 		}
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WritePaddedByte(byte(type_))
@@ -1548,7 +1474,7 @@ func (p *SessionProxy) EnrollWithContext(
 				if previewSurface != nil {
 					_data.WriteInt32(1)
 					if _err := (*previewSurface).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -1556,7 +1482,7 @@ func (p *SessionProxy) EnrollWithContext(
 			case 4:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1574,10 +1500,10 @@ func (p *SessionProxy) EnrollWithContext(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionEnrollWithContext)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionEnrollWithContext)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1589,24 +1515,14 @@ func (p *SessionProxy) EnrollWithContext(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = common.NewCancellationSignalProxy(_binder)
@@ -1622,19 +1538,20 @@ func (p *SessionProxy) EnrollWithContext(
 func (p *SessionProxy) DetectInteractionWithContext(
 	ctx context.Context,
 	context_ common.OperationContext,
-) (_result common.ICancellationSignal, _err error) {
+) (_published_result common.ICancellationSignal, _err error) {
+	var _result common.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISession, MethodISessionDetectInteractionWithContext, binder.MethodMetadata{Code: TransactionISessionDetectInteractionWithContext, Signature: []string{"Landroid/hardware/biometrics/common/OperationContext;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/common/OperationContext;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1654,19 +1571,19 @@ func (p *SessionProxy) DetectInteractionWithContext(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1684,10 +1601,10 @@ func (p *SessionProxy) DetectInteractionWithContext(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionDetectInteractionWithContext)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionDetectInteractionWithContext)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1699,24 +1616,14 @@ func (p *SessionProxy) DetectInteractionWithContext(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = common.NewCancellationSignalProxy(_binder)
@@ -1803,9 +1710,6 @@ func (p *SessionProxy) OnContextChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1816,19 +1720,20 @@ func (p *SessionProxy) OnContextChanged(
 func (p *SessionProxy) EnrollWithOptions(
 	ctx context.Context,
 	options FaceEnrollOptions,
-) (_result common.ICancellationSignal, _err error) {
+) (_published_result common.ICancellationSignal, _err error) {
+	var _result common.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISession, MethodISessionEnrollWithOptions, binder.MethodMetadata{Code: TransactionISessionEnrollWithOptions, Signature: []string{"Landroid/hardware/biometrics/face/FaceEnrollOptions;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/face/FaceEnrollOptions;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1848,19 +1753,19 @@ func (p *SessionProxy) EnrollWithOptions(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := options.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := options.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1878,10 +1783,10 @@ func (p *SessionProxy) EnrollWithOptions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionEnrollWithOptions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISession+"."+MethodISessionEnrollWithOptions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1893,24 +1798,14 @@ func (p *SessionProxy) EnrollWithOptions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = common.NewCancellationSignalProxy(_binder)
@@ -2002,10 +1897,7 @@ func (s *SessionStub) OnTransaction(
 
 	switch code {
 	case TransactionISessionGenerateChallenge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.GenerateChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2015,13 +1907,10 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionRevokeChallenge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_challenge, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RevokeChallenge(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2136,14 +2025,11 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionAuthenticate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_operationId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.ICancellationSignal
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Authenticate(ctx, _arg_operationId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2168,11 +2054,8 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionDetectInteraction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result common.ICancellationSignal
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DetectInteraction(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2197,10 +2080,7 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionEnumerateEnrollments:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.EnumerateEnrollments(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2210,8 +2090,6 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionRemoveEnrollments:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_enrollmentIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -2232,7 +2110,6 @@ func (s *SessionStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveEnrollments(ctx, _arg_enrollmentIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2242,10 +2119,7 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionGetFeatures:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.GetFeatures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2288,10 +2162,7 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionGetAuthenticatorId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.GetAuthenticatorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2301,10 +2172,7 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionInvalidateAuthenticatorId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.InvalidateAuthenticatorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2339,10 +2207,7 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {

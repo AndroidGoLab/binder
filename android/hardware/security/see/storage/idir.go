@@ -46,20 +46,21 @@ var _ IDir = (*DirProxy)(nil)
 func (p *DirProxy) ReadNextFilenames(
 	ctx context.Context,
 	maxCount int32,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDir, MethodIDirReadNextFilenames)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDir+"."+MethodIDirReadNextFilenames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDir+"."+MethodIDirReadNextFilenames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDir+"."+MethodIDirReadNextFilenames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDir+"."+MethodIDirReadNextFilenames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDir+"."+MethodIDirReadNextFilenames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDir+"."+MethodIDirReadNextFilenames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -82,7 +83,7 @@ func (p *DirProxy) ReadNextFilenames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDir+"."+MethodIDirReadNextFilenames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDir+"."+MethodIDirReadNextFilenames, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(maxCount)
@@ -102,34 +103,22 @@ func (p *DirProxy) ReadNextFilenames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDir+"."+MethodIDirReadNextFilenames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDir+"."+MethodIDirReadNextFilenames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -137,11 +126,10 @@ func (p *DirProxy) ReadNextFilenames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -192,14 +180,11 @@ func (s *DirStub) OnTransaction(
 
 	switch code {
 	case TransactionIDirReadNextFilenames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxCount, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ReadNextFilenames(ctx, _arg_maxCount)
 		_reply := parcel.New()
 		if _err != nil {

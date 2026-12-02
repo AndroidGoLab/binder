@@ -154,9 +154,6 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -242,9 +239,6 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -255,20 +249,21 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	ctx context.Context,
 	opPkgName string,
-) (_result []os.ParcelUuid, _err error) {
+) (_published_result []os.ParcelUuid, _err error) {
+	var _result []os.ParcelUuid
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetConfiguredSubscriptionGroups)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _err)
 		}
 	}
 	_data := parcel.New()
@@ -291,7 +286,7 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(opPkgName)
@@ -311,34 +306,24 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.ParcelUuid
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -347,11 +332,11 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -445,9 +430,6 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -535,9 +517,6 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -549,26 +528,27 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	ctx context.Context,
 	nc *net.NetworkCapabilities,
 	lp *net.LinkProperties,
-) (_result VcnUnderlyingNetworkPolicy, _err error) {
+) (_published_result VcnUnderlyingNetworkPolicy, _err error) {
+	var _result VcnUnderlyingNetworkPolicy
 	if nc != nil {
-		return _result, fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
 	}
 	if lp != nil {
-		return _result, fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkCapabilities;", "Landroid/net/LinkProperties;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -592,7 +572,7 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -614,35 +594,25 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VcnUnderlyingNetworkPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -747,9 +717,6 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -837,9 +804,6 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -972,14 +936,11 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVcnManagementServiceGetConfiguredSubscriptionGroups:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_opPkgName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []os.ParcelUuid
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfiguredSubscriptionGroups(ctx, _arg_opPkgName)
 		_reply := parcel.New()
 		if _err != nil {

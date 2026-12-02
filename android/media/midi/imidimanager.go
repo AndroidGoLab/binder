@@ -83,20 +83,21 @@ var _ IMidiManager = (*MidiManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) GetDevices(
 	ctx context.Context,
-) (_result []MidiDeviceInfo, _err error) {
+) (_published_result []MidiDeviceInfo, _err error) {
+	var _result []MidiDeviceInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiManager, MethodIMidiManagerGetDevices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -118,7 +119,7 @@ func (p *MidiManagerProxy) GetDevices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _di, _err)
 				}
 			}
 		}
@@ -136,34 +137,24 @@ func (p *MidiManagerProxy) GetDevices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []MidiDeviceInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -172,11 +163,11 @@ func (p *MidiManagerProxy) GetDevices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -193,20 +184,21 @@ func (p *MidiManagerProxy) GetDevices(
 func (p *MidiManagerProxy) GetDevicesForTransport(
 	ctx context.Context,
 	transport int32,
-) (_result []MidiDeviceInfo, _err error) {
+) (_published_result []MidiDeviceInfo, _err error) {
+	var _result []MidiDeviceInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiManager, MethodIMidiManagerGetDevicesForTransport)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _err)
 		}
 	}
 	_data := parcel.New()
@@ -229,7 +221,7 @@ func (p *MidiManagerProxy) GetDevicesForTransport(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(transport)
@@ -249,34 +241,24 @@ func (p *MidiManagerProxy) GetDevicesForTransport(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []MidiDeviceInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -285,11 +267,11 @@ func (p *MidiManagerProxy) GetDevicesForTransport(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -391,9 +373,6 @@ func (p *MidiManagerProxy) RegisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -489,9 +468,6 @@ func (p *MidiManagerProxy) UnregisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -597,9 +573,6 @@ func (p *MidiManagerProxy) OpenDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -705,9 +678,6 @@ func (p *MidiManagerProxy) OpenBluetoothDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -803,9 +773,6 @@ func (p *MidiManagerProxy) CloseDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -823,19 +790,20 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 	properties os.Bundle,
 	type_ int32,
 	defaultProtocol int32,
-) (_result MidiDeviceInfo, _err error) {
+) (_published_result MidiDeviceInfo, _err error) {
+	var _result MidiDeviceInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiManager, MethodIMidiManagerRegisterDeviceServer)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/IMidiDeviceServer;", "I", "I", "[Ljava/lang/String;", "[Ljava/lang/String;", "Landroid/os/Bundle;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _err)
 		}
 	}
 	_data := parcel.New()
@@ -854,7 +822,7 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 	_data.WriteInterfaceToken(DescriptorIMidiManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(server), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(numInputPorts)
 		_data.WriteInt32(numOutputPorts)
@@ -876,7 +844,7 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 		}
 		_data.WriteInt32(1)
 		if _err := properties.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(type_)
 		_data.WriteInt32(defaultProtocol)
@@ -885,11 +853,11 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(server), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(numInputPorts)
@@ -916,7 +884,7 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 			case 5:
 				_data.WriteInt32(1)
 				if _err := properties.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 6:
 				_data.WriteInt32(type_)
@@ -938,10 +906,10 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -953,28 +921,18 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MidiDeviceInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1065,9 +1023,6 @@ func (p *MidiManagerProxy) UnregisterDeviceServer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1079,20 +1034,21 @@ func (p *MidiManagerProxy) GetServiceDeviceInfo(
 	ctx context.Context,
 	packageName string,
 	className string,
-) (_result MidiDeviceInfo, _err error) {
+) (_published_result MidiDeviceInfo, _err error) {
+	var _result MidiDeviceInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiManager, MethodIMidiManagerGetServiceDeviceInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1116,7 +1072,7 @@ func (p *MidiManagerProxy) GetServiceDeviceInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -1138,35 +1094,25 @@ func (p *MidiManagerProxy) GetServiceDeviceInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MidiDeviceInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1180,20 +1126,21 @@ func (p *MidiManagerProxy) GetServiceDeviceInfo(
 func (p *MidiManagerProxy) GetDeviceStatus(
 	ctx context.Context,
 	deviceInfo MidiDeviceInfo,
-) (_result MidiDeviceStatus, _err error) {
+) (_published_result MidiDeviceStatus, _err error) {
+	var _result MidiDeviceStatus
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiManager, MethodIMidiManagerGetDeviceStatus)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/MidiDeviceInfo;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1212,19 +1159,19 @@ func (p *MidiManagerProxy) GetDeviceStatus(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1242,35 +1189,25 @@ func (p *MidiManagerProxy) GetDeviceStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MidiDeviceStatus
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1371,9 +1308,6 @@ func (p *MidiManagerProxy) SetDeviceStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1469,9 +1403,6 @@ func (p *MidiManagerProxy) UpdateTotalBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1546,11 +1477,8 @@ func (s *MidiManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIMidiManagerGetDevices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []MidiDeviceInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1571,14 +1499,11 @@ func (s *MidiManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMidiManagerGetDevicesForTransport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transport, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []MidiDeviceInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicesForTransport(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1795,8 +1720,6 @@ func (s *MidiManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMidiManagerCloseDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientToken binder.IBinder
 		{
 			_clientTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1814,7 +1737,6 @@ func (s *MidiManagerStub) OnTransaction(
 			_arg_deviceToken = _deviceTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CloseDevice(ctx, _arg_clientToken, _arg_deviceToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1976,8 +1898,6 @@ func (s *MidiManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMidiManagerGetServiceDeviceInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1987,7 +1907,6 @@ func (s *MidiManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result MidiDeviceInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetServiceDeviceInfo(ctx, _arg_packageName, _arg_className)
 		_reply := parcel.New()
 		if _err != nil {

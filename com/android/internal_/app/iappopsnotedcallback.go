@@ -174,8 +174,6 @@ func (s *AppOpsNotedCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIAppOpsNotedCallbackOpNoted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_op, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -203,7 +201,6 @@ func (s *AppOpsNotedCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OpNoted(ctx, _arg_op, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_flags, _arg_mode)
 		return nil, _err
 	default:

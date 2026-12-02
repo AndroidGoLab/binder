@@ -165,24 +165,11 @@ func (p *UceServiceProxy) StartService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -254,24 +241,11 @@ func (p *UceServiceProxy) StopService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -343,24 +317,11 @@ func (p *UceServiceProxy) IsServiceStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -372,20 +333,23 @@ func (p *UceServiceProxy) CreateOptionsService(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
 	optionsServiceListenerHdl common.UceLong,
-) (_result int32, _outOptionsServiceListenerHdl common.UceLong, _err error) {
+) (_published_result int32, _published_outOptionsServiceListenerHdl common.UceLong, _err error) {
+	var _result int32
+	var _outOptionsServiceListenerHdl common.UceLong
 	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	_published_outOptionsServiceListenerHdl = optionsServiceListenerHdl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsService)
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
+			return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
 		}
 	}
 	_data := parcel.New()
@@ -404,27 +368,27 @@ func (p *UceServiceProxy) CreateOptionsService(
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, _err
+			return _published_result, _published_outOptionsServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
 		if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, _err
+			return _published_result, _published_outOptionsServiceListenerHdl, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _di, _err)
+					return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -442,10 +406,10 @@ func (p *UceServiceProxy) CreateOptionsService(
 		}()
 	}
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -457,36 +421,25 @@ func (p *UceServiceProxy) CreateOptionsService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		_outOptionsServiceListenerHdl = optionsServiceListenerHdl
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
 		_outOptionsServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOptionsServiceListenerHdl, _err
+				return _published_result, _published_outOptionsServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -498,11 +451,11 @@ func (p *UceServiceProxy) CreateOptionsService(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOptionsServiceListenerHdl, _err
+						return _published_result, _published_outOptionsServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOptionsServiceListenerHdl, _err
+							return _published_result, _published_outOptionsServiceListenerHdl, _err
 						}
 					}
 				}
@@ -522,20 +475,23 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	optionsListener options.IOptionsListener,
 	optionsServiceListenerHdl common.UceLong,
 	iccId string,
-) (_result int32, _outOptionsServiceListenerHdl common.UceLong, _err error) {
+) (_published_result int32, _published_outOptionsServiceListenerHdl common.UceLong, _err error) {
+	var _result int32
+	var _outOptionsServiceListenerHdl common.UceLong
 	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	_published_outOptionsServiceListenerHdl = optionsServiceListenerHdl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription)
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
+			return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
 		}
 	}
 	_data := parcel.New()
@@ -554,11 +510,11 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, _err
+			return _published_result, _published_outOptionsServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
 		if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outOptionsServiceListenerHdl, _err
+			return _published_result, _published_outOptionsServiceListenerHdl, _err
 		}
 		_data.WriteString16(iccId)
 	} else {
@@ -566,16 +522,16 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _di, _err)
+					return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			case 2:
 				_data.WriteString16(iccId)
@@ -595,10 +551,10 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		}()
 	}
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription)
+		return _published_result, _published_outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -610,36 +566,25 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		_outOptionsServiceListenerHdl = optionsServiceListenerHdl
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, _err
+		return _published_result, _published_outOptionsServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
 		_outOptionsServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outOptionsServiceListenerHdl, _err
+				return _published_result, _published_outOptionsServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outOptionsServiceListenerHdl, _err
+					return _published_result, _published_outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -651,11 +596,11 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outOptionsServiceListenerHdl, _err
+						return _published_result, _published_outOptionsServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outOptionsServiceListenerHdl, _err
+							return _published_result, _published_outOptionsServiceListenerHdl, _err
 						}
 					}
 				}
@@ -738,9 +683,6 @@ func (p *UceServiceProxy) DestroyOptionsService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -752,20 +694,23 @@ func (p *UceServiceProxy) CreatePresenceService(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
 	presenceServiceListenerHdl common.UceLong,
-) (_result int32, _outPresenceServiceListenerHdl common.UceLong, _err error) {
+) (_published_result int32, _published_outPresenceServiceListenerHdl common.UceLong, _err error) {
+	var _result int32
+	var _outPresenceServiceListenerHdl common.UceLong
 	_outPresenceServiceListenerHdl = presenceServiceListenerHdl
+	_published_outPresenceServiceListenerHdl = presenceServiceListenerHdl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceService)
 	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
+		return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/presence/IPresenceListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
+		return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
+			return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
 		}
 	}
 	_data := parcel.New()
@@ -784,27 +729,27 @@ func (p *UceServiceProxy) CreatePresenceService(
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-			return _result, _outPresenceServiceListenerHdl, _err
+			return _published_result, _published_outPresenceServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
 		if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outPresenceServiceListenerHdl, _err
+			return _published_result, _published_outPresenceServiceListenerHdl, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _di, _err)
+					return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-					return _result, _outPresenceServiceListenerHdl, _err
+					return _published_result, _published_outPresenceServiceListenerHdl, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outPresenceServiceListenerHdl, _err
+					return _published_result, _published_outPresenceServiceListenerHdl, _err
 				}
 			}
 		}
@@ -822,10 +767,10 @@ func (p *UceServiceProxy) CreatePresenceService(
 		}()
 	}
 	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, _err
+		return _published_result, _published_outPresenceServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService)
+		return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -837,36 +782,25 @@ func (p *UceServiceProxy) CreatePresenceService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outPresenceServiceListenerHdl, _err
+		return _published_result, _published_outPresenceServiceListenerHdl, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		_outPresenceServiceListenerHdl = presenceServiceListenerHdl
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, _err
+		return _published_result, _published_outPresenceServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
 		_outPresenceServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outPresenceServiceListenerHdl, _err
+				return _published_result, _published_outPresenceServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outPresenceServiceListenerHdl, _err
+					return _published_result, _published_outPresenceServiceListenerHdl, _err
 				}
 			}
 		}
@@ -878,11 +812,11 @@ func (p *UceServiceProxy) CreatePresenceService(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outPresenceServiceListenerHdl, _err
+						return _published_result, _published_outPresenceServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outPresenceServiceListenerHdl, _err
+							return _published_result, _published_outPresenceServiceListenerHdl, _err
 						}
 					}
 				}
@@ -902,20 +836,23 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	presenceServiceListener presence.IPresenceListener,
 	presenceServiceListenerHdl common.UceLong,
 	iccId string,
-) (_result int32, _outPresenceServiceListenerHdl common.UceLong, _err error) {
+) (_published_result int32, _published_outPresenceServiceListenerHdl common.UceLong, _err error) {
+	var _result int32
+	var _outPresenceServiceListenerHdl common.UceLong
 	_outPresenceServiceListenerHdl = presenceServiceListenerHdl
+	_published_outPresenceServiceListenerHdl = presenceServiceListenerHdl
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription)
 	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
+		return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/presence/IPresenceListener;", "Lcom/android/ims/internal/uce/common/UceLong;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
+		return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
+			return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
 		}
 	}
 	_data := parcel.New()
@@ -934,11 +871,11 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-			return _result, _outPresenceServiceListenerHdl, _err
+			return _published_result, _published_outPresenceServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
 		if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outPresenceServiceListenerHdl, _err
+			return _published_result, _published_outPresenceServiceListenerHdl, _err
 		}
 		_data.WriteString16(iccId)
 	} else {
@@ -946,16 +883,16 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _di, _err)
+					return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-					return _result, _outPresenceServiceListenerHdl, _err
+					return _published_result, _published_outPresenceServiceListenerHdl, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outPresenceServiceListenerHdl, _err
+					return _published_result, _published_outPresenceServiceListenerHdl, _err
 				}
 			case 2:
 				_data.WriteString16(iccId)
@@ -975,10 +912,10 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		}()
 	}
 	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, _err
+		return _published_result, _published_outPresenceServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription)
+		return _published_result, _published_outPresenceServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -990,36 +927,25 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outPresenceServiceListenerHdl, _err
+		return _published_result, _published_outPresenceServiceListenerHdl, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		_outPresenceServiceListenerHdl = presenceServiceListenerHdl
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, _err
+		return _published_result, _published_outPresenceServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
 		_outPresenceServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outPresenceServiceListenerHdl, _err
+				return _published_result, _published_outPresenceServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outPresenceServiceListenerHdl, _err
+					return _published_result, _published_outPresenceServiceListenerHdl, _err
 				}
 			}
 		}
@@ -1031,11 +957,11 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outPresenceServiceListenerHdl, _err
+						return _published_result, _published_outPresenceServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outPresenceServiceListenerHdl, _err
+							return _published_result, _published_outPresenceServiceListenerHdl, _err
 						}
 					}
 				}
@@ -1118,9 +1044,6 @@ func (p *UceServiceProxy) DestroyPresenceService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1192,24 +1115,11 @@ func (p *UceServiceProxy) GetServiceStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1219,19 +1129,20 @@ func (p *UceServiceProxy) GetServiceStatus(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) GetPresenceService(
 	ctx context.Context,
-) (_result presence.IPresenceService, _err error) {
+) (_published_result presence.IPresenceService, _err error) {
+	var _result presence.IPresenceService
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetPresenceService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1254,7 +1165,7 @@ func (p *UceServiceProxy) GetPresenceService(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _di, _err)
 				}
 			}
 		}
@@ -1272,10 +1183,10 @@ func (p *UceServiceProxy) GetPresenceService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1287,24 +1198,14 @@ func (p *UceServiceProxy) GetPresenceService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result presence.IPresenceService
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = presence.NewPresenceServiceProxy(_binder)
@@ -1320,19 +1221,20 @@ func (p *UceServiceProxy) GetPresenceService(
 func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	ctx context.Context,
 	iccId string,
-) (_result presence.IPresenceService, _err error) {
+) (_published_result presence.IPresenceService, _err error) {
+	var _result presence.IPresenceService
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1356,7 +1258,7 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(iccId)
@@ -1376,10 +1278,10 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1391,24 +1293,14 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result presence.IPresenceService
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = presence.NewPresenceServiceProxy(_binder)
@@ -1423,19 +1315,20 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) GetOptionsService(
 	ctx context.Context,
-) (_result options.IOptionsService, _err error) {
+) (_published_result options.IOptionsService, _err error) {
+	var _result options.IOptionsService
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetOptionsService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1458,7 +1351,7 @@ func (p *UceServiceProxy) GetOptionsService(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _di, _err)
 				}
 			}
 		}
@@ -1476,10 +1369,10 @@ func (p *UceServiceProxy) GetOptionsService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1491,24 +1384,14 @@ func (p *UceServiceProxy) GetOptionsService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result options.IOptionsService
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = options.NewOptionsServiceProxy(_binder)
@@ -1524,19 +1407,20 @@ func (p *UceServiceProxy) GetOptionsService(
 func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	ctx context.Context,
 	iccId string,
-) (_result options.IOptionsService, _err error) {
+) (_published_result options.IOptionsService, _err error) {
+	var _result options.IOptionsService
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1560,7 +1444,7 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(iccId)
@@ -1580,10 +1464,10 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1595,24 +1479,14 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result options.IOptionsService
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = options.NewOptionsServiceProxy(_binder)
@@ -1731,11 +1605,8 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceStopService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StopService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1746,11 +1617,8 @@ func (s *UceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUceServiceIsServiceStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsServiceStarted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1870,13 +1738,10 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceDestroyOptionsService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyOptionsService(ctx, _arg_optionsServiceHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1995,13 +1860,10 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceDestroyPresenceService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyPresenceService(ctx, _arg_presenceServiceHdl)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2011,11 +1873,8 @@ func (s *UceServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUceServiceGetServiceStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetServiceStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2026,11 +1885,8 @@ func (s *UceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUceServiceGetPresenceService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result presence.IPresenceService
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPresenceService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2055,14 +1911,11 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetPresenceServiceForSubscription:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iccId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result presence.IPresenceService
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPresenceServiceForSubscription(ctx, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2087,11 +1940,8 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetOptionsService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result options.IOptionsService
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOptionsService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2116,14 +1966,11 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetOptionsServiceForSubscription:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iccId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result options.IOptionsService
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOptionsServiceForSubscription(ctx, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true

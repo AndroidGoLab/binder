@@ -159,9 +159,6 @@ func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -259,24 +256,11 @@ func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -378,25 +362,12 @@ func (p *WindowOrganizerControllerProxy) StartNewTransition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -502,9 +473,6 @@ func (p *WindowOrganizerControllerProxy) StartTransition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -616,24 +584,11 @@ func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -739,9 +694,6 @@ func (p *WindowOrganizerControllerProxy) FinishTransition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -751,19 +703,20 @@ func (p *WindowOrganizerControllerProxy) FinishTransition(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 	ctx context.Context,
-) (_result ITaskOrganizerController, _err error) {
+) (_published_result ITaskOrganizerController, _err error) {
+	var _result ITaskOrganizerController
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTaskOrganizerController)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
 		}
 	}
 	_data := parcel.New()
@@ -786,7 +739,7 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _di, _err)
 				}
 			}
 		}
@@ -804,10 +757,10 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -819,24 +772,14 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ITaskOrganizerController
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewTaskOrganizerControllerProxy(_binder)
@@ -851,19 +794,20 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 	ctx context.Context,
-) (_result IDisplayAreaOrganizerController, _err error) {
+) (_published_result IDisplayAreaOrganizerController, _err error) {
+	var _result IDisplayAreaOrganizerController
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
 		}
 	}
 	_data := parcel.New()
@@ -886,7 +830,7 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _di, _err)
 				}
 			}
 		}
@@ -904,10 +848,10 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -919,24 +863,14 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IDisplayAreaOrganizerController
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewDisplayAreaOrganizerControllerProxy(_binder)
@@ -951,19 +885,20 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 	ctx context.Context,
-) (_result ITaskFragmentOrganizerController, _err error) {
+) (_published_result ITaskFragmentOrganizerController, _err error) {
+	var _result ITaskFragmentOrganizerController
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
 		}
 	}
 	_data := parcel.New()
@@ -986,7 +921,7 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _di, _err)
 				}
 			}
 		}
@@ -1004,10 +939,10 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1019,24 +954,14 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ITaskFragmentOrganizerController
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewTaskFragmentOrganizerControllerProxy(_binder)
@@ -1129,9 +1054,6 @@ func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1141,19 +1063,20 @@ func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 	ctx context.Context,
-) (_result ITransitionMetricsReporter, _err error) {
+) (_published_result ITransitionMetricsReporter, _err error) {
+	var _result ITransitionMetricsReporter
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTransitionMetricsReporter)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1176,7 +1099,7 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _di, _err)
 				}
 			}
 		}
@@ -1194,10 +1117,10 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1209,24 +1132,14 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ITransitionMetricsReporter
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewTransitionMetricsReporterProxy(_binder)
@@ -1311,25 +1224,12 @@ func (p *WindowOrganizerControllerProxy) GetApplyToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1689,11 +1589,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetTaskOrganizerController:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ITaskOrganizerController
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTaskOrganizerController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1718,11 +1615,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetDisplayAreaOrganizerController:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IDisplayAreaOrganizerController
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayAreaOrganizerController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1747,11 +1641,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetTaskFragmentOrganizerController:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ITaskFragmentOrganizerController
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTaskFragmentOrganizerController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1811,11 +1702,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetTransitionMetricsReporter:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ITransitionMetricsReporter
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTransitionMetricsReporter(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1840,11 +1728,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetApplyToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result binder.IBinder
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplyToken(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

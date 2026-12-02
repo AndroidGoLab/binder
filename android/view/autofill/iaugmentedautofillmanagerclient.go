@@ -63,20 +63,21 @@ var _ IAugmentedAutofillManagerClient = (*AugmentedAutofillManagerClientProxy)(n
 func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	ctx context.Context,
 	id AutofillId,
-) (_result graphics.Rect, _err error) {
+) (_published_result graphics.Rect, _err error) {
+	var _result graphics.Rect
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewCoordinates)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/autofill/AutofillId;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
 		}
 	}
 	_data := parcel.New()
@@ -95,19 +96,19 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := id.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := id.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -125,35 +126,25 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result graphics.Rect
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -167,20 +158,21 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	ctx context.Context,
 	id AutofillId,
-) (_result assist.AssistStructureViewNodeParcelable, _err error) {
+) (_published_result assist.AssistStructureViewNodeParcelable, _err error) {
+	var _result assist.AssistStructureViewNodeParcelable
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewNodeParcelable)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/autofill/AutofillId;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
 		}
 	}
 	_data := parcel.New()
@@ -199,19 +191,19 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := id.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := id.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -229,35 +221,25 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result assist.AssistStructureViewNodeParcelable
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -388,9 +370,6 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -510,9 +489,6 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -598,9 +574,6 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -686,24 +659,11 @@ func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }

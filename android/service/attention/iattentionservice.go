@@ -416,10 +416,7 @@ func (s *AttentionServiceStub) OnTransaction(
 		_err = s.Impl.OnStartProximityUpdates(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAttentionServiceOnStopProximityUpdates:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopProximityUpdates(ctx)
 		return nil, _err
 	default:

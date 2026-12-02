@@ -115,9 +115,6 @@ func (p *TokenCountCallbackProxy) OnSuccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -207,9 +204,6 @@ func (p *TokenCountCallbackProxy) OnFailure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -262,13 +256,10 @@ func (s *TokenCountCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITokenCountCallbackOnSuccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tokenCount, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSuccess(ctx, _arg_tokenCount)
 		_reply := parcel.New()
 		if _err != nil {

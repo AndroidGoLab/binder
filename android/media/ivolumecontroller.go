@@ -568,18 +568,13 @@ func (s *VolumeControllerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVolumeControllerDisplaySafeVolumeWarning:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisplaySafeVolumeWarning(ctx, _arg_flags)
 		return nil, _err
 	case TransactionIVolumeControllerVolumeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -588,49 +583,34 @@ func (s *VolumeControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.VolumeChanged(ctx, _arg_streamType, _arg_flags)
 		return nil, _err
 	case TransactionIVolumeControllerMasterMuteChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MasterMuteChanged(ctx, _arg_flags)
 		return nil, _err
 	case TransactionIVolumeControllerSetLayoutDirection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_layoutDirection, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLayoutDirection(ctx, _arg_layoutDirection)
 		return nil, _err
 	case TransactionIVolumeControllerDismiss:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Dismiss(ctx)
 		return nil, _err
 	case TransactionIVolumeControllerSetA11yMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetA11yMode(ctx, _arg_mode)
 		return nil, _err
 	case TransactionIVolumeControllerDisplayCsdWarning:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_warning, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -639,7 +619,6 @@ func (s *VolumeControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisplayCsdWarning(ctx, _arg_warning, _arg_displayDurationMs)
 		return nil, _err
 	default:

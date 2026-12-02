@@ -219,15 +219,10 @@ func (s *ClearCredentialStateCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIClearCredentialStateCallbackOnSuccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSuccess(ctx)
 		return nil, _err
 	case TransactionIClearCredentialStateCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -236,7 +231,6 @@ func (s *ClearCredentialStateCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_errorType, _arg_message)
 		return nil, _err
 	default:

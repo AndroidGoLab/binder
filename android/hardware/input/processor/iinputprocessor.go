@@ -53,20 +53,21 @@ var _ IInputProcessor = (*InputProcessorProxy)(nil)
 func (p *InputProcessorProxy) Classify(
 	ctx context.Context,
 	event common.MotionEvent,
-) (_result common.Classification, _err error) {
+) (_published_result common.Classification, _err error) {
+	var _result common.Classification
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorClassify, binder.MethodMetadata{Code: TransactionIInputProcessorClassify, Signature: []string{"Landroid/hardware/input/common/MotionEvent;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/common/MotionEvent;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
 		}
 	}
 	_data := parcel.New()
@@ -85,19 +86,19 @@ func (p *InputProcessorProxy) Classify(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -115,31 +116,21 @@ func (p *InputProcessorProxy) Classify(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.Classification
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = common.Classification(_raw)
 	_decodeScope.Commit()
@@ -214,9 +205,6 @@ func (p *InputProcessorProxy) Reset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -292,9 +280,6 @@ func (p *InputProcessorProxy) ResetDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -376,10 +361,7 @@ func (s *InputProcessorStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIInputProcessorReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -389,13 +371,10 @@ func (s *InputProcessorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputProcessorResetDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {

@@ -52,20 +52,21 @@ var _ IInputSurface = (*InputSurfaceProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputSurfaceProxy) GetSurface(
 	ctx context.Context,
-) (_result view.Surface, _err error) {
+) (_published_result view.Surface, _err error) {
+	var _result view.Surface
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceGetSurface, binder.MethodMetadata{Code: TransactionIInputSurfaceGetSurface, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -87,7 +88,7 @@ func (p *InputSurfaceProxy) GetSurface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _di, _err)
 				}
 			}
 		}
@@ -105,35 +106,25 @@ func (p *InputSurfaceProxy) GetSurface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.Surface
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -146,19 +137,20 @@ func (p *InputSurfaceProxy) GetSurface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputSurfaceProxy) GetConfigurable(
 	ctx context.Context,
-) (_result IConfigurable, _err error) {
+) (_published_result IConfigurable, _err error) {
+	var _result IConfigurable
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceGetConfigurable, binder.MethodMetadata{Code: TransactionIInputSurfaceGetConfigurable, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _err)
 		}
 	}
 	_data := parcel.New()
@@ -181,7 +173,7 @@ func (p *InputSurfaceProxy) GetConfigurable(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _di, _err)
 				}
 			}
 		}
@@ -199,10 +191,10 @@ func (p *InputSurfaceProxy) GetConfigurable(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -214,24 +206,14 @@ func (p *InputSurfaceProxy) GetConfigurable(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IConfigurable
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewConfigurableProxy(_binder)
@@ -247,19 +229,20 @@ func (p *InputSurfaceProxy) GetConfigurable(
 func (p *InputSurfaceProxy) Connect(
 	ctx context.Context,
 	sink IInputSink,
-) (_result IInputSurfaceConnection, _err error) {
+) (_published_result IInputSurfaceConnection, _err error) {
+	var _result IInputSurfaceConnection
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceConnect, binder.MethodMetadata{Code: TransactionIInputSurfaceConnect, Signature: []string{"Landroid/hardware/media/c2/IInputSink;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/IInputSink;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _err)
 		}
 	}
 	_data := parcel.New()
@@ -278,18 +261,18 @@ func (p *InputSurfaceProxy) Connect(
 	_data.WriteInterfaceToken(DescriptorIInputSurface)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sink), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sink), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -307,10 +290,10 @@ func (p *InputSurfaceProxy) Connect(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -322,24 +305,14 @@ func (p *InputSurfaceProxy) Connect(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IInputSurfaceConnection
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewInputSurfaceConnectionProxy(_binder)
@@ -399,11 +372,8 @@ func (s *InputSurfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputSurfaceGetSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result view.Surface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -417,11 +387,8 @@ func (s *InputSurfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputSurfaceGetConfigurable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IConfigurable
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigurable(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

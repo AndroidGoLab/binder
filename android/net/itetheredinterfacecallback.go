@@ -215,20 +215,14 @@ func (s *TetheredInterfaceCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITetheredInterfaceCallbackOnAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAvailable(ctx, _arg_iface)
 		return nil, _err
 	case TransactionITetheredInterfaceCallbackOnUnavailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnavailable(ctx)
 		return nil, _err
 	default:

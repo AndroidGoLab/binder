@@ -279,13 +279,10 @@ func (s *ContextHubTransactionCallbackStub) OnTransaction(
 		_err = s.Impl.OnQueryResponse(ctx, _arg_result, _arg_nanoappList)
 		return nil, _err
 	case TransactionIContextHubTransactionCallbackOnTransactionComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTransactionComplete(ctx, _arg_result)
 		return nil, _err
 	default:

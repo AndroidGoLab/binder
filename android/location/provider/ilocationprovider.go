@@ -410,10 +410,7 @@ func (s *LocationProviderStub) OnTransaction(
 		_err = s.Impl.SetRequest(ctx, _arg_request)
 		return nil, _err
 	case TransactionILocationProviderFlush:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Flush(ctx)
 		return nil, _err
 	case TransactionILocationProviderSendExtraCommand:

@@ -51,19 +51,20 @@ var _ IFooProvider = (*FooProviderProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FooProviderProxy) CreateFoo(
 	ctx context.Context,
-) (_result IFoo, _err error) {
+) (_published_result IFoo, _err error) {
+	var _result IFoo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFooProvider, MethodIFooProviderCreateFoo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -86,7 +87,7 @@ func (p *FooProviderProxy) CreateFoo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _di, _err)
 				}
 			}
 		}
@@ -104,10 +105,10 @@ func (p *FooProviderProxy) CreateFoo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -119,24 +120,14 @@ func (p *FooProviderProxy) CreateFoo(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IFoo
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewFooProxy(_binder)
@@ -213,24 +204,11 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -345,11 +323,8 @@ func (s *FooProviderStub) OnTransaction(
 
 	switch code {
 	case TransactionIFooProviderCreateFoo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IFoo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateFoo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -374,11 +349,8 @@ func (s *FooProviderStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFooProviderIsFooGarbageCollected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsFooGarbageCollected(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -389,10 +361,7 @@ func (s *FooProviderStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFooProviderKillProcess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.KillProcess(ctx)
 		return nil, _err
 	default:

@@ -60,20 +60,22 @@ var _ IProcessStats = (*ProcessStatsProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProcessStatsProxy) GetCurrentStats(
 	ctx context.Context,
-) (_result []byte, _outHistoric []int32, _err error) {
+) (_published_result []byte, _published_outHistoric []int32, _err error) {
+	var _result []byte
+	var _outHistoric []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats)
 	if _err != nil {
-		return _result, _outHistoric, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
+		return _published_result, _published_outHistoric, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outHistoric, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
+		return _published_result, _published_outHistoric, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outHistoric, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
+			return _published_result, _published_outHistoric, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -95,7 +97,7 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outHistoric, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _di, _err)
+					return _published_result, _published_outHistoric, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _di, _err)
 				}
 			case 0:
 			}
@@ -114,48 +116,36 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _outHistoric, _err
+		return _published_result, _published_outHistoric, _err
 	}
 	if !_replyOwned {
-		return _result, _outHistoric, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats)
+		return _published_result, _published_outHistoric, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outHistoric, _err
+		return _published_result, _published_outHistoric, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-		var _zero_outHistoric []int32
-		_outHistoric = _zero_outHistoric
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _outHistoric, _err
+		return _published_result, _published_outHistoric, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outHistoric, _err
+			return _published_result, _published_outHistoric, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outHistoric, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outHistoric, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outHistoric = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outHistoric[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 				if _err != nil {
-					return _result, _outHistoric, _err
+					return _published_result, _published_outHistoric, _err
 				}
 			}
 		} else {
@@ -167,17 +157,17 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 			case 0:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outHistoric, _err
+					return _published_result, _published_outHistoric, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outHistoric, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outHistoric, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outHistoric = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outHistoric[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 						if _err != nil {
-							return _result, _outHistoric, _err
+							return _published_result, _published_outHistoric, _err
 						}
 					}
 				} else {
@@ -193,25 +183,27 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 
 // GetStatsOverTime invokes getStatsOverTime on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *ProcessStatsProxy) GetStatsOverTime(
 	ctx context.Context,
 	minTime int64,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
 		}
 	}
 	_data := parcel.New()
@@ -234,7 +226,7 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(minTime)
@@ -254,30 +246,21 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -351,24 +334,11 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -381,20 +351,22 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-) (_result int64, _outCommittedStats []int32, _err error) {
+) (_published_result int64, _published_outCommittedStats []int32, _err error) {
+	var _result int64
+	var _outCommittedStats []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats)
 	if _err != nil {
-		return _result, _outCommittedStats, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
+		return _published_result, _published_outCommittedStats, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "Z", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outCommittedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
+		return _published_result, _published_outCommittedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outCommittedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
+			return _published_result, _published_outCommittedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -419,7 +391,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outCommittedStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _di, _err)
+					return _published_result, _published_outCommittedStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(highWaterMarkMs)
@@ -444,48 +416,36 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _outCommittedStats, _err
+		return _published_result, _published_outCommittedStats, _err
 	}
 	if !_replyOwned {
-		return _result, _outCommittedStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats)
+		return _published_result, _published_outCommittedStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outCommittedStats, _err
+		return _published_result, _published_outCommittedStats, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-		var _zero_outCommittedStats []int32
-		_outCommittedStats = _zero_outCommittedStats
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _outCommittedStats, _err
+		return _published_result, _published_outCommittedStats, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outCommittedStats, _err
+			return _published_result, _published_outCommittedStats, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outCommittedStats, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outCommittedStats, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outCommittedStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outCommittedStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 				if _err != nil {
-					return _result, _outCommittedStats, _err
+					return _published_result, _published_outCommittedStats, _err
 				}
 			}
 		} else {
@@ -497,17 +457,17 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outCommittedStats, _err
+					return _published_result, _published_outCommittedStats, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outCommittedStats, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outCommittedStats, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outCommittedStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outCommittedStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 						if _err != nil {
-							return _result, _outCommittedStats, _err
+							return _published_result, _published_outCommittedStats, _err
 						}
 					}
 				} else {
@@ -529,20 +489,23 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-) (_result int64, _outCommittedStats []int32, _outMergedStats ProcessStats, _err error) {
+) (_published_result int64, _published_outCommittedStats []int32, _published_outMergedStats ProcessStats, _err error) {
+	var _result int64
+	var _outCommittedStats []int32
+	var _outMergedStats ProcessStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged)
 	if _err != nil {
-		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
+		return _published_result, _published_outCommittedStats, _published_outMergedStats, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "Z", "Ljava/util/List;", "Lcom/android/internal/app/procstats/ProcessStats;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
+		return _published_result, _published_outCommittedStats, _published_outMergedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
+			return _published_result, _published_outCommittedStats, _published_outMergedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
 		}
 	}
 	_data := parcel.New()
@@ -567,7 +530,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _di, _err)
+					return _published_result, _published_outCommittedStats, _published_outMergedStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(highWaterMarkMs)
@@ -593,50 +556,36 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		}()
 	}
 	if _err != nil {
-		return _result, _outCommittedStats, _outMergedStats, _err
+		return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 	}
 	if !_replyOwned {
-		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
+		return _published_result, _published_outCommittedStats, _published_outMergedStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outCommittedStats, _outMergedStats, _err
+		return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-		var _zero_outCommittedStats []int32
-		_outCommittedStats = _zero_outCommittedStats
-		var _zero_outMergedStats ProcessStats
-		_outMergedStats = _zero_outMergedStats
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _outCommittedStats, _outMergedStats, _err
+		return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outCommittedStats, _outMergedStats, _err
+			return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outCommittedStats, _published_outMergedStats, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outCommittedStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outCommittedStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 				if _err != nil {
-					return _result, _outCommittedStats, _outMergedStats, _err
+					return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 				}
 			}
 		} else {
@@ -645,11 +594,11 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outCommittedStats, _outMergedStats, _err
+				return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outMergedStats.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outCommittedStats, _outMergedStats, _err
+					return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 				}
 			}
 		}
@@ -659,17 +608,17 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outCommittedStats, _outMergedStats, _err
+					return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outCommittedStats, _published_outMergedStats, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outCommittedStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outCommittedStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 						if _err != nil {
-							return _result, _outCommittedStats, _outMergedStats, _err
+							return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 						}
 					}
 				} else {
@@ -679,11 +628,11 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outCommittedStats, _outMergedStats, _err
+						return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outMergedStats.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outCommittedStats, _outMergedStats, _err
+							return _published_result, _published_outCommittedStats, _published_outMergedStats, _err
 						}
 					}
 				}
@@ -762,24 +711,11 @@ func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -840,12 +776,9 @@ func (s *ProcessStatsStub) OnTransaction(
 
 	switch code {
 	case TransactionIProcessStatsGetCurrentStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _arg_historic []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _arg_historic, _err = s.Impl.GetCurrentStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -864,14 +797,11 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessStatsGetStatsOverTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_minTime, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStatsOverTime(ctx, _arg_minTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -882,11 +812,8 @@ func (s *ProcessStatsStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIProcessStatsGetCurrentMemoryState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentMemoryState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -897,8 +824,6 @@ func (s *ProcessStatsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIProcessStatsGetCommittedStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_highWaterMarkMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -913,7 +838,6 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		var _result int64
 		var _arg_committedStats []int32
-		_decodeScope.Commit()
 		_result, _arg_committedStats, _err = s.Impl.GetCommittedStats(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -932,8 +856,6 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessStatsGetCommittedStatsMerged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_highWaterMarkMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -949,7 +871,6 @@ func (s *ProcessStatsStub) OnTransaction(
 		var _result int64
 		var _arg_committedStats []int32
 		var _arg_mergedStats ProcessStats
-		_decodeScope.Commit()
 		_result, _arg_committedStats, _arg_mergedStats, _err = s.Impl.GetCommittedStatsMerged(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -972,11 +893,8 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessStatsGetMinAssociationDumpDuration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMinAssociationDumpDuration(ctx)
 		_reply := parcel.New()
 		if _err != nil {

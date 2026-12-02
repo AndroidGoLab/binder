@@ -654,18 +654,13 @@ func (s *ImsVideoCallCallbackStub) OnTransaction(
 		_err = s.Impl.ReceiveSessionModifyResponse(ctx, _arg_status, _arg_requestedProfile, _arg_responseProfile)
 		return nil, _err
 	case TransactionIImsVideoCallCallbackHandleCallSessionEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HandleCallSessionEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIImsVideoCallCallbackChangePeerDimensions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -674,17 +669,13 @@ func (s *ImsVideoCallCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ChangePeerDimensions(ctx, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionIImsVideoCallCallbackChangeCallDataUsage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataUsage, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ChangeCallDataUsage(ctx, _arg_dataUsage)
 		return nil, _err
 	case TransactionIImsVideoCallCallbackChangeCameraCapabilities:
@@ -707,13 +698,10 @@ func (s *ImsVideoCallCallbackStub) OnTransaction(
 		_err = s.Impl.ChangeCameraCapabilities(ctx, _arg_cameraCapabilities)
 		return nil, _err
 	case TransactionIImsVideoCallCallbackChangeVideoQuality:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_videoQuality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ChangeVideoQuality(ctx, _arg_videoQuality)
 		return nil, _err
 	default:

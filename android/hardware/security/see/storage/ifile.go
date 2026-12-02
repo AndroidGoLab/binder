@@ -59,20 +59,21 @@ func (p *FileProxy) Read(
 	ctx context.Context,
 	size int64,
 	offset int64,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFile, MethodIFileRead)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFile+"."+MethodIFileRead, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFile+"."+MethodIFileRead, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileRead, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileRead, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileRead, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileRead, _err)
 		}
 	}
 	_data := parcel.New()
@@ -96,7 +97,7 @@ func (p *FileProxy) Read(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileRead, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileRead, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(size)
@@ -118,33 +119,20 @@ func (p *FileProxy) Read(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFile+"."+MethodIFileRead)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFile+"."+MethodIFileRead)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -232,24 +220,11 @@ func (p *FileProxy) Write(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -321,24 +296,11 @@ func (p *FileProxy) GetSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -414,9 +376,6 @@ func (p *FileProxy) SetSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -496,9 +455,6 @@ func (p *FileProxy) Rename(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -557,8 +513,6 @@ func (s *FileStub) OnTransaction(
 
 	switch code {
 	case TransactionIFileRead:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_size, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -568,7 +522,6 @@ func (s *FileStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Read(ctx, _arg_size, _arg_offset)
 		_reply := parcel.New()
 		if _err != nil {
@@ -583,8 +536,6 @@ func (s *FileStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFileWrite:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_offset, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -598,7 +549,6 @@ func (s *FileStub) OnTransaction(
 			_arg_buffer = _bytes
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Write(ctx, _arg_offset, _arg_buffer)
 		_reply := parcel.New()
 		if _err != nil {
@@ -609,11 +559,8 @@ func (s *FileStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIFileGetSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -624,13 +571,10 @@ func (s *FileStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIFileSetSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newSize, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSize(ctx, _arg_newSize)
 		_reply := parcel.New()
 		if _err != nil {

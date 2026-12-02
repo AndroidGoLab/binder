@@ -539,10 +539,7 @@ func (s *ContentCaptureServiceCallbackStub) OnTransaction(
 		_err = s.Impl.SetContentCaptureConditions(ctx, _arg_packageName, _arg_conditions)
 		return nil, _err
 	case TransactionIContentCaptureServiceCallbackDisableSelf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DisableSelf(ctx)
 		return nil, _err
 	case TransactionIContentCaptureServiceCallbackWriteSessionFlush:

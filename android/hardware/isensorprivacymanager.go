@@ -160,24 +160,11 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -265,9 +252,6 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -355,9 +339,6 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -445,9 +426,6 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -535,9 +513,6 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -609,24 +584,11 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -702,24 +664,11 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -799,24 +748,11 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -892,9 +828,6 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -982,9 +915,6 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1072,9 +1002,6 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1084,20 +1011,21 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	ctx context.Context,
-) (_result []CameraPrivacyAllowlistEntry, _err error) {
+) (_published_result []CameraPrivacyAllowlistEntry, _err error) {
+	var _result []CameraPrivacyAllowlistEntry
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1119,7 +1047,7 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _di, _err)
 				}
 			}
 		}
@@ -1137,34 +1065,24 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CameraPrivacyAllowlistEntry
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1173,11 +1091,11 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1263,24 +1181,11 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1368,9 +1273,6 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1458,9 +1360,6 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1536,24 +1435,11 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1634,8 +1520,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionISensorPrivacyManagerSupportsSensorToggle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_toggleType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1645,7 +1529,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsSensorToggle(ctx, _arg_toggleType, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1796,11 +1679,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISensorPrivacyManagerIsSensorPrivacyEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSensorPrivacyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1811,14 +1691,11 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensor, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCombinedToggleSensorPrivacyEnabled(ctx, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1829,8 +1706,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerIsToggleSensorPrivacyEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_toggleType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1840,7 +1715,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsToggleSensorPrivacyEnabled(ctx, _arg_toggleType, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1851,13 +1725,10 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerSetSensorPrivacy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSensorPrivacy(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1867,8 +1738,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerSetToggleSensorPrivacy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1884,7 +1753,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetToggleSensorPrivacy(ctx, _arg_source, _arg_sensor, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1894,8 +1762,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1911,7 +1777,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetToggleSensorPrivacyForProfileGroup(ctx, _arg_source, _arg_sensor, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1921,11 +1786,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerGetCameraPrivacyAllowlist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CameraPrivacyAllowlistEntry
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraPrivacyAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1946,8 +1808,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISensorPrivacyManagerGetToggleSensorPrivacyState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_toggleType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1957,7 +1817,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetToggleSensorPrivacyState(ctx, _arg_toggleType, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1968,8 +1827,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerSetToggleSensorPrivacyState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1985,7 +1842,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetToggleSensorPrivacyState(ctx, _arg_source, _arg_sensor, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1995,8 +1851,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2012,7 +1866,6 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetToggleSensorPrivacyStateForProfileGroup(ctx, _arg_source, _arg_sensor, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2022,14 +1875,11 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerIsCameraPrivacyEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCameraPrivacyEnabled(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

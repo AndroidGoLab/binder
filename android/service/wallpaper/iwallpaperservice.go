@@ -353,8 +353,6 @@ func (s *WallpaperServiceStub) OnTransaction(
 		_err = s.Impl.Attach(ctx, _arg_connection, _arg_windowToken, _arg_windowType, _arg_isPreview, _arg_reqWidth, _arg_reqHeight, _arg_padding, _arg_displayId, _arg_which, _arg_info)
 		return nil, _err
 	case TransactionIWallpaperServiceDetach:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -364,7 +362,6 @@ func (s *WallpaperServiceStub) OnTransaction(
 			_arg_windowToken = _windowTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Detach(ctx, _arg_windowToken)
 		return nil, _err
 	default:

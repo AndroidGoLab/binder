@@ -598,13 +598,10 @@ func (s *TunerCallbackStub) OnTransaction(
 		_err = s.Impl.OnProgramListUpdated(ctx, _arg_chunk)
 		return nil, _err
 	case TransactionITunerCallbackOnAntennaStateChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAntennaStateChange(ctx, _arg_connected)
 		return nil, _err
 	case TransactionITunerCallbackOnConfigFlagUpdated:

@@ -186,19 +186,20 @@ var _ INfcAdapter = (*NfcAdapterProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcTagInterface(
 	ctx context.Context,
-) (_result INfcTag, _err error) {
+) (_published_result INfcTag, _err error) {
+	var _result INfcTag
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcTagInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -221,7 +222,7 @@ func (p *NfcAdapterProxy) GetNfcTagInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface, _di, _err)
 				}
 			}
 		}
@@ -239,10 +240,10 @@ func (p *NfcAdapterProxy) GetNfcTagInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcTagInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -254,24 +255,14 @@ func (p *NfcAdapterProxy) GetNfcTagInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result INfcTag
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewNfcTagProxy(_binder)
@@ -286,19 +277,20 @@ func (p *NfcAdapterProxy) GetNfcTagInterface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcCardEmulationInterface(
 	ctx context.Context,
-) (_result INfcCardEmulation, _err error) {
+) (_published_result INfcCardEmulation, _err error) {
+	var _result INfcCardEmulation
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcCardEmulationInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -321,7 +313,7 @@ func (p *NfcAdapterProxy) GetNfcCardEmulationInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface, _di, _err)
 				}
 			}
 		}
@@ -339,10 +331,10 @@ func (p *NfcAdapterProxy) GetNfcCardEmulationInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcCardEmulationInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -354,24 +346,14 @@ func (p *NfcAdapterProxy) GetNfcCardEmulationInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result INfcCardEmulation
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewNfcCardEmulationProxy(_binder)
@@ -386,19 +368,20 @@ func (p *NfcAdapterProxy) GetNfcCardEmulationInterface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcFCardEmulationInterface(
 	ctx context.Context,
-) (_result INfcFCardEmulation, _err error) {
+) (_published_result INfcFCardEmulation, _err error) {
+	var _result INfcFCardEmulation
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcFCardEmulationInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -421,7 +404,7 @@ func (p *NfcAdapterProxy) GetNfcFCardEmulationInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface, _di, _err)
 				}
 			}
 		}
@@ -439,10 +422,10 @@ func (p *NfcAdapterProxy) GetNfcFCardEmulationInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcFCardEmulationInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -454,24 +437,14 @@ func (p *NfcAdapterProxy) GetNfcFCardEmulationInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result INfcFCardEmulation
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewNfcFCardEmulationProxy(_binder)
@@ -487,19 +460,20 @@ func (p *NfcAdapterProxy) GetNfcFCardEmulationInterface(
 func (p *NfcAdapterProxy) GetNfcAdapterExtrasInterface(
 	ctx context.Context,
 	pkg string,
-) (_result INfcAdapterExtras, _err error) {
+) (_published_result INfcAdapterExtras, _err error) {
+	var _result INfcAdapterExtras
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcAdapterExtrasInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -523,7 +497,7 @@ func (p *NfcAdapterProxy) GetNfcAdapterExtrasInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -543,10 +517,10 @@ func (p *NfcAdapterProxy) GetNfcAdapterExtrasInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAdapterExtrasInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -558,24 +532,14 @@ func (p *NfcAdapterProxy) GetNfcAdapterExtrasInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result INfcAdapterExtras
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewNfcAdapterExtrasProxy(_binder)
@@ -591,19 +555,20 @@ func (p *NfcAdapterProxy) GetNfcAdapterExtrasInterface(
 func (p *NfcAdapterProxy) GetNfcDtaInterface(
 	ctx context.Context,
 	pkg string,
-) (_result INfcDta, _err error) {
+) (_published_result INfcDta, _err error) {
+	var _result INfcDta
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcDtaInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -627,7 +592,7 @@ func (p *NfcAdapterProxy) GetNfcDtaInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -647,10 +612,10 @@ func (p *NfcAdapterProxy) GetNfcDtaInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcDtaInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -662,24 +627,14 @@ func (p *NfcAdapterProxy) GetNfcDtaInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result INfcDta
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewNfcDtaProxy(_binder)
@@ -756,24 +711,11 @@ func (p *NfcAdapterProxy) GetState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -849,24 +791,11 @@ func (p *NfcAdapterProxy) Disable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -938,24 +867,11 @@ func (p *NfcAdapterProxy) Enable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1031,9 +947,6 @@ func (p *NfcAdapterProxy) PausePolling(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1105,9 +1018,6 @@ func (p *NfcAdapterProxy) ResumePolling(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1231,9 +1141,6 @@ func (p *NfcAdapterProxy) SetForegroundDispatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1321,9 +1228,6 @@ func (p *NfcAdapterProxy) SetAppCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1419,24 +1323,11 @@ func (p *NfcAdapterProxy) Ignore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1526,9 +1417,6 @@ func (p *NfcAdapterProxy) Dispatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1638,9 +1526,6 @@ func (p *NfcAdapterProxy) SetReaderMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1746,9 +1631,6 @@ func (p *NfcAdapterProxy) AddNfcUnlockHandler(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1836,9 +1718,6 @@ func (p *NfcAdapterProxy) RemoveNfcUnlockHandler(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1910,9 +1789,6 @@ func (p *NfcAdapterProxy) VerifyNfcPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1984,24 +1860,11 @@ func (p *NfcAdapterProxy) IsNfcSecureEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2073,24 +1936,11 @@ func (p *NfcAdapterProxy) DeviceSupportsNfcSecure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2166,24 +2016,11 @@ func (p *NfcAdapterProxy) SetNfcSecure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2193,20 +2030,21 @@ func (p *NfcAdapterProxy) SetNfcSecure(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcAntennaInfo(
 	ctx context.Context,
-) (_result NfcAntennaInfo, _err error) {
+) (_published_result NfcAntennaInfo, _err error) {
+	var _result NfcAntennaInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcAntennaInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2228,7 +2066,7 @@ func (p *NfcAdapterProxy) GetNfcAntennaInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo, _di, _err)
 				}
 			}
 		}
@@ -2246,35 +2084,25 @@ func (p *NfcAdapterProxy) GetNfcAntennaInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetNfcAntennaInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NfcAntennaInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2353,24 +2181,11 @@ func (p *NfcAdapterProxy) SetControllerAlwaysOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2442,24 +2257,11 @@ func (p *NfcAdapterProxy) IsControllerAlwaysOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2531,24 +2333,11 @@ func (p *NfcAdapterProxy) IsControllerAlwaysOnSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2636,9 +2425,6 @@ func (p *NfcAdapterProxy) RegisterControllerAlwaysOnListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2726,9 +2512,6 @@ func (p *NfcAdapterProxy) UnregisterControllerAlwaysOnListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2800,24 +2583,11 @@ func (p *NfcAdapterProxy) IsTagIntentAppPreferenceSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2827,20 +2597,21 @@ func (p *NfcAdapterProxy) IsTagIntentAppPreferenceSupported(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetTagIntentAppPreferenceForUser(
 	ctx context.Context,
-) (_result map[any]any, _err error) {
+) (_published_result map[any]any, _err error) {
+	var _result map[any]any
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetTagIntentAppPreferenceForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2864,7 +2635,7 @@ func (p *NfcAdapterProxy) GetTagIntentAppPreferenceForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2884,32 +2655,22 @@ func (p *NfcAdapterProxy) GetTagIntentAppPreferenceForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetTagIntentAppPreferenceForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[any]any
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
@@ -2918,16 +2679,16 @@ func (p *NfcAdapterProxy) GetTagIntentAppPreferenceForUser(
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_mv, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -3025,24 +2786,11 @@ func (p *NfcAdapterProxy) SetTagIntentAppPreferenceForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3114,24 +2862,11 @@ func (p *NfcAdapterProxy) IsReaderOptionEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3203,24 +2938,11 @@ func (p *NfcAdapterProxy) IsReaderOptionSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3296,24 +3018,11 @@ func (p *NfcAdapterProxy) EnableReaderOption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3385,24 +3094,11 @@ func (p *NfcAdapterProxy) IsObserveModeSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3474,24 +3170,11 @@ func (p *NfcAdapterProxy) IsObserveModeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3567,24 +3250,11 @@ func (p *NfcAdapterProxy) SetObserveMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3660,24 +3330,11 @@ func (p *NfcAdapterProxy) SetWlcEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3749,24 +3406,11 @@ func (p *NfcAdapterProxy) IsWlcEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3854,9 +3498,6 @@ func (p *NfcAdapterProxy) RegisterWlcStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3944,9 +3585,6 @@ func (p *NfcAdapterProxy) UnregisterWlcStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3956,20 +3594,21 @@ func (p *NfcAdapterProxy) UnregisterWlcStateListener(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetWlcListenerDeviceInfo(
 	ctx context.Context,
-) (_result WlcListenerDeviceInfo, _err error) {
+) (_published_result WlcListenerDeviceInfo, _err error) {
+	var _result WlcListenerDeviceInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetWlcListenerDeviceInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3991,7 +3630,7 @@ func (p *NfcAdapterProxy) GetWlcListenerDeviceInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo, _di, _err)
 				}
 			}
 		}
@@ -4009,35 +3648,25 @@ func (p *NfcAdapterProxy) GetWlcListenerDeviceInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapter+"."+MethodINfcAdapterGetWlcListenerDeviceInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WlcListenerDeviceInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4136,9 +3765,6 @@ func (p *NfcAdapterProxy) UpdateDiscoveryTechnology(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4228,9 +3854,6 @@ func (p *NfcAdapterProxy) NotifyPollingLoop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4302,9 +3925,6 @@ func (p *NfcAdapterProxy) NotifyHceDeactivated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4392,24 +4012,11 @@ func (p *NfcAdapterProxy) SendVendorNciMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4497,9 +4104,6 @@ func (p *NfcAdapterProxy) RegisterVendorExtensionCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4587,9 +4191,6 @@ func (p *NfcAdapterProxy) UnregisterVendorExtensionCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4732,11 +4333,8 @@ func (s *NfcAdapterStub) OnTransaction(
 
 	switch code {
 	case TransactionINfcAdapterGetNfcTagInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result INfcTag
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNfcTagInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4761,11 +4359,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetNfcCardEmulationInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result INfcCardEmulation
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNfcCardEmulationInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4790,11 +4385,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetNfcFCardEmulationInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result INfcFCardEmulation
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNfcFCardEmulationInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4819,14 +4411,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetNfcAdapterExtrasInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result INfcAdapterExtras
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNfcAdapterExtrasInterface(ctx, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4851,14 +4440,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetNfcDtaInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result INfcDta
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNfcDtaInterface(ctx, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4883,11 +4469,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4898,14 +4481,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINfcAdapterDisable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_saveState, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Disable(ctx, _arg_saveState)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4916,11 +4496,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterEnable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Enable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4931,13 +4508,10 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterPausePolling:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeoutInMs, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PausePolling(ctx, _arg_timeoutInMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4947,10 +4521,7 @@ func (s *NfcAdapterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcAdapterResumePolling:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResumePolling(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5298,10 +4869,7 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterVerifyNfcPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.VerifyNfcPermission(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5311,11 +4879,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcAdapterIsNfcSecureEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNfcSecureEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5326,11 +4891,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterDeviceSupportsNfcSecure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DeviceSupportsNfcSecure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5341,14 +4903,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterSetNfcSecure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetNfcSecure(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5359,11 +4918,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterGetNfcAntennaInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result NfcAntennaInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNfcAntennaInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5377,14 +4933,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINfcAdapterSetControllerAlwaysOn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetControllerAlwaysOn(ctx, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5395,11 +4948,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsControllerAlwaysOn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsControllerAlwaysOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5410,11 +4960,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsControllerAlwaysOnSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsControllerAlwaysOnSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5495,11 +5042,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterIsTagIntentAppPreferenceSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTagIntentAppPreferenceSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5510,14 +5054,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterGetTagIntentAppPreferenceForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result map[any]any
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTagIntentAppPreferenceForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5536,8 +5077,6 @@ func (s *NfcAdapterStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINfcAdapterSetTagIntentAppPreferenceForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5550,7 +5089,6 @@ func (s *NfcAdapterStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetTagIntentAppPreferenceForUser(ctx, _arg_pkg, _arg_allow)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5561,11 +5099,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsReaderOptionEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsReaderOptionEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5576,11 +5111,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsReaderOptionSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsReaderOptionSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5591,14 +5123,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterEnableReaderOption:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableReaderOption(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5609,11 +5138,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsObserveModeSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsObserveModeSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5624,11 +5150,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsObserveModeEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsObserveModeEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5639,14 +5162,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterSetObserveMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetObserveMode(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5657,14 +5177,11 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterSetWlcEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetWlcEnabled(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5675,11 +5192,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsWlcEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWlcEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5760,11 +5274,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetWlcListenerDeviceInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result WlcListenerDeviceInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWlcListenerDeviceInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5778,8 +5289,6 @@ func (s *NfcAdapterStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINfcAdapterUpdateDiscoveryTechnology:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_b binder.IBinder
 		{
 			_bBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5796,7 +5305,6 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateDiscoveryTechnology(ctx, _arg_b, _arg_pollFlags, _arg_listenFlags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5855,10 +5363,7 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterNotifyHceDeactivated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyHceDeactivated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5868,8 +5373,6 @@ func (s *NfcAdapterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcAdapterSendVendorNciMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mt, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5891,7 +5394,6 @@ func (s *NfcAdapterStub) OnTransaction(
 			_arg_payload = _bytes
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SendVendorNciMessage(ctx, _arg_mt, _arg_gid, _arg_oid, _arg_payload)
 		_reply := parcel.New()
 		if _err != nil {

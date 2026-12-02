@@ -150,13 +150,10 @@ func (s *UnhandledDragCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIUnhandledDragCallbackNotifyUnhandledDropComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyUnhandledDropComplete(ctx, _arg_handled)
 		return nil, _err
 	default:

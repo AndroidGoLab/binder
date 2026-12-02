@@ -46,19 +46,20 @@ var _ ITelecomLoader = (*TelecomLoaderProxy)(nil)
 func (p *TelecomLoaderProxy) CreateTelecomService(
 	ctx context.Context,
 	retriever IInternalServiceRetriever,
-) (_result ITelecomService, _err error) {
+) (_published_result ITelecomService, _err error) {
+	var _result ITelecomService
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITelecomLoader, MethodITelecomLoaderCreateTelecomService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/telecom/IInternalServiceRetriever;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService, _err)
 		}
 	}
 	_data := parcel.New()
@@ -77,18 +78,18 @@ func (p *TelecomLoaderProxy) CreateTelecomService(
 	_data.WriteInterfaceToken(DescriptorITelecomLoader)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(retriever), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(retriever), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -106,10 +107,10 @@ func (p *TelecomLoaderProxy) CreateTelecomService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomLoader+"."+MethodITelecomLoaderCreateTelecomService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -121,24 +122,14 @@ func (p *TelecomLoaderProxy) CreateTelecomService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ITelecomService
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewTelecomServiceProxy(_binder)

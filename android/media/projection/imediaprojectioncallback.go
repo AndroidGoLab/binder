@@ -288,15 +288,10 @@ func (s *MediaProjectionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaProjectionCallbackOnStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStop(ctx)
 		return nil, _err
 	case TransactionIMediaProjectionCallbackOnCapturedContentResize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -305,17 +300,13 @@ func (s *MediaProjectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCapturedContentResize(ctx, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionIMediaProjectionCallbackOnCapturedContentVisibilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isVisible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCapturedContentVisibilityChanged(ctx, _arg_isVisible)
 		return nil, _err
 	default:

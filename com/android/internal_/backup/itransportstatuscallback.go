@@ -215,20 +215,14 @@ func (s *TransportStatusCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITransportStatusCallbackOnOperationCompleteWithStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnOperationCompleteWithStatus(ctx, _arg_status)
 		return nil, _err
 	case TransactionITransportStatusCallbackOnOperationComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnOperationComplete(ctx)
 		return nil, _err
 	default:

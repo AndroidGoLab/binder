@@ -50,20 +50,21 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	ctx context.Context,
 	pids []int32,
 	statesLen int,
-) (_outStates []int32, _err error) {
+) (_published_outStates []int32, _err error) {
+	var _outStates []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids)
 	if _err != nil {
-		return _outStates, fmt.Errorf("resolving %s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
+		return _published_outStates, fmt.Errorf("resolving %s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _outStates, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
+		return _published_outStates, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _outStates, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
+			return _published_outStates, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
 		}
 	}
 	_data := parcel.New()
@@ -94,7 +95,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outStates, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _di, _err)
+					return _published_outStates, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _di, _err)
 				}
 			case 0:
 				if pids == nil {
@@ -123,41 +124,29 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 		}()
 	}
 	if _err != nil {
-		return _outStates, _err
+		return _published_outStates, _err
 	}
 	if !_replyOwned {
-		return _outStates, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids)
+		return _published_outStates, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outStates, _err
+		return _published_outStates, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outStates []int32
-		_outStates = _zero_outStates
-	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _outStates, _err
+			return _published_outStates, _err
 		}
 		if _outCount0 > 1000000 {
-			return _outStates, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_outStates, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outStates = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outStates[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _outStates, _err
+					return _published_outStates, _err
 				}
 			}
 		} else {
@@ -169,17 +158,17 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _outStates, _err
+					return _published_outStates, _err
 				}
 				if _outCount1 > 1000000 {
-					return _outStates, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_outStates, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outStates = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outStates[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _outStates, _err
+							return _published_outStates, _err
 						}
 					}
 				} else {
@@ -188,7 +177,6 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _outStates, nil
 }
@@ -201,20 +189,22 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	pids []int32,
 	statesLen int,
 	scoresLen int,
-) (_outStates []int32, _outScores []int32, _err error) {
+) (_published_outStates []int32, _published_outScores []int32, _err error) {
+	var _outStates []int32
+	var _outScores []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
 	if _err != nil {
-		return _outStates, _outScores, fmt.Errorf("resolving %s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
+		return _published_outStates, _published_outScores, fmt.Errorf("resolving %s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "[I", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _outStates, _outScores, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
+		return _published_outStates, _published_outScores, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _outStates, _outScores, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
+			return _published_outStates, _published_outScores, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
 		}
 	}
 	_data := parcel.New()
@@ -246,7 +236,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outStates, _outScores, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _di, _err)
+					return _published_outStates, _published_outScores, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _di, _err)
 				}
 			case 0:
 				if pids == nil {
@@ -277,43 +267,29 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		}()
 	}
 	if _err != nil {
-		return _outStates, _outScores, _err
+		return _published_outStates, _published_outScores, _err
 	}
 	if !_replyOwned {
-		return _outStates, _outScores, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
+		return _published_outStates, _published_outScores, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outStates, _outScores, _err
+		return _published_outStates, _published_outScores, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outStates []int32
-		_outStates = _zero_outStates
-		var _zero_outScores []int32
-		_outScores = _zero_outScores
-	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _outStates, _outScores, _err
+			return _published_outStates, _published_outScores, _err
 		}
 		if _outCount0 > 1000000 {
-			return _outStates, _outScores, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_outStates, _published_outScores, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outStates = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outStates[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _outStates, _outScores, _err
+					return _published_outStates, _published_outScores, _err
 				}
 			}
 		} else {
@@ -321,17 +297,17 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		}
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _outStates, _outScores, _err
+			return _published_outStates, _published_outScores, _err
 		}
 		if _outCount1 > 1000000 {
-			return _outStates, _outScores, fmt.Errorf("array count too large: %d", _outCount1)
+			return _published_outStates, _published_outScores, fmt.Errorf("array count too large: %d", _outCount1)
 		}
 		if _outCount1 >= 0 {
 			_outScores = make([]int32, _outCount1)
 			for _i := int32(0); _i < _outCount1; _i++ {
 				_outScores[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _outStates, _outScores, _err
+					return _published_outStates, _published_outScores, _err
 				}
 			}
 		} else {
@@ -343,17 +319,17 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 			case 1:
 				_outCount2, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _outStates, _outScores, _err
+					return _published_outStates, _published_outScores, _err
 				}
 				if _outCount2 > 1000000 {
-					return _outStates, _outScores, fmt.Errorf("array count too large: %d", _outCount2)
+					return _published_outStates, _published_outScores, fmt.Errorf("array count too large: %d", _outCount2)
 				}
 				if _outCount2 >= 0 {
 					_outStates = make([]int32, _outCount2)
 					for _i := int32(0); _i < _outCount2; _i++ {
 						_outStates[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _outStates, _outScores, _err
+							return _published_outStates, _published_outScores, _err
 						}
 					}
 				} else {
@@ -362,17 +338,17 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 			case 2:
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _outStates, _outScores, _err
+					return _published_outStates, _published_outScores, _err
 				}
 				if _outCount3 > 1000000 {
-					return _outStates, _outScores, fmt.Errorf("array count too large: %d", _outCount3)
+					return _published_outStates, _published_outScores, fmt.Errorf("array count too large: %d", _outCount3)
 				}
 				if _outCount3 >= 0 {
 					_outScores = make([]int32, _outCount3)
 					for _i := int32(0); _i < _outCount3; _i++ {
 						_outScores[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _outStates, _outScores, _err
+							return _published_outStates, _published_outScores, _err
 						}
 					}
 				} else {
@@ -381,7 +357,6 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _outStates, _outScores, nil
 }
@@ -434,8 +409,6 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIProcessInfoServiceGetProcessStatesFromPids:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -468,7 +441,6 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 		}
 		var _arg_states []int32
 		var _err error
-		_decodeScope.Commit()
 		_arg_states, _err = s.Impl.GetProcessStatesFromPids(ctx, _arg_pids, _arg_statesLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -486,8 +458,6 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessInfoServiceGetProcessStatesAndOomScoresFromPids:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -532,7 +502,6 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 		var _arg_states []int32
 		var _arg_scores []int32
 		var _err error
-		_decodeScope.Commit()
 		_arg_states, _arg_scores, _err = s.Impl.GetProcessStatesAndOomScoresFromPids(ctx, _arg_pids, _arg_statesLen, _arg_scoresLen)
 		_reply := parcel.New()
 		if _err != nil {

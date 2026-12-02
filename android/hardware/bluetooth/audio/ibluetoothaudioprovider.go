@@ -158,9 +158,6 @@ func (p *BluetoothAudioProviderProxy) EndSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -173,19 +170,20 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 	hostIf IBluetoothAudioPort,
 	audioConfig AudioConfiguration,
 	supportedLatencyModes []LatencyMode,
-) (_result fmq.MQDescriptor, _err error) {
+) (_published_result fmq.MQDescriptor, _err error) {
+	var _result fmq.MQDescriptor
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStartSession, binder.MethodMetadata{Code: TransactionIBluetoothAudioProviderStartSession, Signature: []string{"Landroid/hardware/bluetooth/audio/IBluetoothAudioPort;", "Landroid/hardware/bluetooth/audio/AudioConfiguration;", "[I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/audio/IBluetoothAudioPort;", "Landroid/hardware/bluetooth/audio/AudioConfiguration;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -204,11 +202,11 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hostIf), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := audioConfig.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		{
 			_data.WriteInt32(int32(len(supportedLatencyModes)))
@@ -221,16 +219,16 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hostIf), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := audioConfig.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				{
@@ -255,10 +253,10 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -270,28 +268,18 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result fmq.MQDescriptor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -370,9 +358,6 @@ func (p *BluetoothAudioProviderProxy) StreamStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -448,9 +433,6 @@ func (p *BluetoothAudioProviderProxy) StreamSuspended(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -532,9 +514,6 @@ func (p *BluetoothAudioProviderProxy) UpdateAudioConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -610,9 +589,6 @@ func (p *BluetoothAudioProviderProxy) SetLowLatencyModeAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -624,20 +600,22 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 	ctx context.Context,
 	codecId CodecId,
 	configuration []byte,
-) (_result A2dpStatus, _outCodecParameters CodecParameters, _err error) {
+) (_published_result A2dpStatus, _published_outCodecParameters CodecParameters, _err error) {
+	var _result A2dpStatus
+	var _outCodecParameters CodecParameters
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, binder.MethodMetadata{Code: TransactionIBluetoothAudioProviderParseA2dpConfiguration, Signature: []string{"Landroid/hardware/bluetooth/audio/CodecId;", "[B", "Landroid/hardware/bluetooth/audio/CodecParameters;"}})
 	if _err != nil {
-		return _result, _outCodecParameters, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
+		return _published_result, _published_outCodecParameters, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/audio/CodecId;", "[B", "Landroid/hardware/bluetooth/audio/CodecParameters;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outCodecParameters, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
+		return _published_result, _published_outCodecParameters, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outCodecParameters, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
+			return _published_result, _published_outCodecParameters, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -656,7 +634,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outCodecParameters, _err
+			return _published_result, _published_outCodecParameters, _err
 		}
 		if configuration == nil {
 			_data.WriteInt32(0)
@@ -668,12 +646,12 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outCodecParameters, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _di, _err)
+					return _published_result, _published_outCodecParameters, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outCodecParameters, _err
+					return _published_result, _published_outCodecParameters, _err
 				}
 			case 1:
 				if configuration == nil {
@@ -698,44 +676,32 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _outCodecParameters, _err
+		return _published_result, _published_outCodecParameters, _err
 	}
 	if !_replyOwned {
-		return _result, _outCodecParameters, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration)
+		return _published_result, _published_outCodecParameters, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outCodecParameters, _err
+		return _published_result, _published_outCodecParameters, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result A2dpStatus
-		_result = _zero_result
-		var _zero_outCodecParameters CodecParameters
-		_outCodecParameters = _zero_outCodecParameters
-	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _outCodecParameters, _err
+		return _published_result, _published_outCodecParameters, _err
 	}
 	_result = A2dpStatus(_raw)
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outCodecParameters, _err
+				return _published_result, _published_outCodecParameters, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outCodecParameters.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outCodecParameters, _err
+					return _published_result, _published_outCodecParameters, _err
 				}
 			}
 		}
@@ -746,11 +712,11 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outCodecParameters, _err
+						return _published_result, _published_outCodecParameters, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outCodecParameters.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outCodecParameters, _err
+							return _published_result, _published_outCodecParameters, _err
 						}
 					}
 				}
@@ -769,20 +735,21 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 	ctx context.Context,
 	remoteA2dpCapabilities []A2dpRemoteCapabilities,
 	hint A2dpConfigurationHint,
-) (_result A2dpConfiguration, _err error) {
+) (_published_result A2dpConfiguration, _err error) {
+	var _result A2dpConfiguration
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetA2dpConfiguration, binder.MethodMetadata{Code: TransactionIBluetoothAudioProviderGetA2dpConfiguration, Signature: []string{"[Landroid/hardware/bluetooth/audio/A2dpRemoteCapabilities;", "Landroid/hardware/bluetooth/audio/A2dpConfigurationHint;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/bluetooth/audio/A2dpRemoteCapabilities;", "Landroid/hardware/bluetooth/audio/A2dpConfigurationHint;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -804,20 +771,20 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 			for _, _item := range remoteA2dpCapabilities {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
 		if _err := hint.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _di, _err)
 				}
 			case 0:
 				{
@@ -825,14 +792,14 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 					for _, _item := range remoteA2dpCapabilities {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := hint.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -850,35 +817,25 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result A2dpConfiguration
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -967,9 +924,6 @@ func (p *BluetoothAudioProviderProxy) SetCodecPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -982,20 +936,21 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 	remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities,
 	remoteSourceAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities,
 	requirements []IBluetoothAudioProviderLeAudioConfigurationRequirement,
-) (_result []IBluetoothAudioProviderLeAudioAseConfigurationSetting, _err error) {
+) (_published_result []IBluetoothAudioProviderLeAudioAseConfigurationSetting, _err error) {
+	var _result []IBluetoothAudioProviderLeAudioAseConfigurationSetting
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, binder.MethodMetadata{Code: TransactionIBluetoothAudioProviderGetLeAudioAseConfiguration, Signature: []string{"[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioDeviceCapabilities;", "[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioDeviceCapabilities;", "[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioConfigurationRequirement;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioDeviceCapabilities;", "[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioDeviceCapabilities;", "[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioConfigurationRequirement;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1019,7 +974,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 			for _, _item := range remoteSinkAudioCapabilities {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1030,7 +985,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 			for _, _item := range remoteSourceAudioCapabilities {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1039,7 +994,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 			for _, _item := range requirements {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1048,7 +1003,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _di, _err)
 				}
 			case 0:
 				if remoteSinkAudioCapabilities == nil {
@@ -1058,7 +1013,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 					for _, _item := range remoteSinkAudioCapabilities {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -1070,7 +1025,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 					for _, _item := range remoteSourceAudioCapabilities {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -1080,7 +1035,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 					for _, _item := range requirements {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -1100,34 +1055,24 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []IBluetoothAudioProviderLeAudioAseConfigurationSetting
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1136,11 +1081,11 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1157,20 +1102,21 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 	ctx context.Context,
 	qosRequirement IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement,
-) (_result IBluetoothAudioProviderLeAudioAseQosConfigurationPair, _err error) {
+) (_published_result IBluetoothAudioProviderLeAudioAseQosConfigurationPair, _err error) {
+	var _result IBluetoothAudioProviderLeAudioAseQosConfigurationPair
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, binder.MethodMetadata{Code: TransactionIBluetoothAudioProviderGetLeAudioAseQosConfiguration, Signature: []string{"Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioAseQosConfigurationRequirement;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioAseQosConfigurationRequirement;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1189,19 +1135,19 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := qosRequirement.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := qosRequirement.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1219,35 +1165,25 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothAudioProviderLeAudioAseQosConfigurationPair
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1262,20 +1198,21 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 	ctx context.Context,
 	sinkConfig *IBluetoothAudioProviderStreamConfig,
 	sourceConfig *IBluetoothAudioProviderStreamConfig,
-) (_result IBluetoothAudioProviderLeAudioDataPathConfigurationPair, _err error) {
+) (_published_result IBluetoothAudioProviderLeAudioDataPathConfigurationPair, _err error) {
+	var _result IBluetoothAudioProviderLeAudioDataPathConfigurationPair
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, binder.MethodMetadata{Code: TransactionIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, Signature: []string{"Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$StreamConfig;", "Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$StreamConfig;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$StreamConfig;", "Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$StreamConfig;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1295,7 +1232,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 		if sinkConfig != nil {
 			_data.WriteInt32(1)
 			if _err := (*sinkConfig).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -1303,7 +1240,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 		if sourceConfig != nil {
 			_data.WriteInt32(1)
 			if _err := (*sourceConfig).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -1313,13 +1250,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _di, _err)
 				}
 			case 0:
 				if sinkConfig != nil {
 					_data.WriteInt32(1)
 					if _err := (*sinkConfig).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -1328,7 +1265,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 				if sourceConfig != nil {
 					_data.WriteInt32(1)
 					if _err := (*sourceConfig).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -1349,35 +1286,25 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothAudioProviderLeAudioDataPathConfigurationPair
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1488,9 +1415,6 @@ func (p *BluetoothAudioProviderProxy) OnSinkAseMetadataChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1598,9 +1522,6 @@ func (p *BluetoothAudioProviderProxy) OnSourceAseMetadataChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1612,20 +1533,21 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 	ctx context.Context,
 	remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities,
 	requirement IBluetoothAudioProviderLeAudioBroadcastConfigurationRequirement,
-) (_result IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting, _err error) {
+) (_published_result IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting, _err error) {
+	var _result IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, binder.MethodMetadata{Code: TransactionIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, Signature: []string{"[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioDeviceCapabilities;", "Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioBroadcastConfigurationRequirement;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioDeviceCapabilities;", "Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioBroadcastConfigurationRequirement;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1649,20 +1571,20 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 			for _, _item := range remoteSinkAudioCapabilities {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
 		if _err := requirement.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _di, _err)
 				}
 			case 0:
 				if remoteSinkAudioCapabilities == nil {
@@ -1672,14 +1594,14 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 					for _, _item := range remoteSinkAudioCapabilities {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := requirement.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1697,35 +1619,25 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1740,20 +1652,21 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 	ctx context.Context,
 	audioContext AudioContext,
 	streamMap []LeAudioBroadcastConfigurationBroadcastStreamMap,
-) (_result IBluetoothAudioProviderLeAudioDataPathConfiguration, _err error) {
+) (_published_result IBluetoothAudioProviderLeAudioDataPathConfiguration, _err error) {
+	var _result IBluetoothAudioProviderLeAudioDataPathConfiguration
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, binder.MethodMetadata{Code: TransactionIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, Signature: []string{"Landroid/hardware/bluetooth/audio/AudioContext;", "[Landroid/hardware/bluetooth/audio/LeAudioBroadcastConfiguration$BroadcastStreamMap;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/audio/AudioContext;", "[Landroid/hardware/bluetooth/audio/LeAudioBroadcastConfiguration$BroadcastStreamMap;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1772,14 +1685,14 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := audioContext.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		{
 			_data.WriteInt32(int32(len(streamMap)))
 			for _, _item := range streamMap {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1788,12 +1701,12 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := audioContext.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				{
@@ -1801,7 +1714,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 					for _, _item := range streamMap {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -1821,35 +1734,25 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothAudioProviderLeAudioDataPathConfiguration
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1933,10 +1836,7 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothAudioProviderEndSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.EndSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2077,13 +1977,10 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothAudioProviderSetLowLatencyModeAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_allowed, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLowLatencyModeAllowed(ctx, _arg_allowed)
 		_reply := parcel.New()
 		if _err != nil {

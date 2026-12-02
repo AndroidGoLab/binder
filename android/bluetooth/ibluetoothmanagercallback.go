@@ -349,8 +349,6 @@ func (s *BluetoothManagerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothManagerCallbackOnBluetoothServiceUp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bluetoothService binder.IBinder
 		{
 			_bluetoothServiceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -360,28 +358,18 @@ func (s *BluetoothManagerCallbackStub) OnTransaction(
 			_arg_bluetoothService = _bluetoothServiceBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBluetoothServiceUp(ctx, _arg_bluetoothService)
 		return nil, _err
 	case TransactionIBluetoothManagerCallbackOnBluetoothServiceDown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBluetoothServiceDown(ctx)
 		return nil, _err
 	case TransactionIBluetoothManagerCallbackOnBluetoothOn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBluetoothOn(ctx)
 		return nil, _err
 	case TransactionIBluetoothManagerCallbackOnBluetoothOff:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnBluetoothOff(ctx)
 		return nil, _err
 	default:

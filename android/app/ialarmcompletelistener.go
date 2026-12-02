@@ -123,9 +123,6 @@ func (p *AlarmCompleteListenerProxy) AlarmComplete(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -176,8 +173,6 @@ func (s *AlarmCompleteListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIAlarmCompleteListenerAlarmComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_who binder.IBinder
 		{
 			_whoBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -187,7 +182,6 @@ func (s *AlarmCompleteListenerStub) OnTransaction(
 			_arg_who = _whoBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AlarmComplete(ctx, _arg_who)
 		_reply := parcel.New()
 		_replyOwned := true

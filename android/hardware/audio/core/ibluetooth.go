@@ -49,20 +49,21 @@ var _ IBluetooth = (*BluetoothProxy)(nil)
 func (p *BluetoothProxy) SetScoConfig(
 	ctx context.Context,
 	config IBluetoothScoConfig,
-) (_result IBluetoothScoConfig, _err error) {
+) (_published_result IBluetoothScoConfig, _err error) {
+	var _result IBluetoothScoConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetooth, MethodIBluetoothSetScoConfig, binder.MethodMetadata{Code: TransactionIBluetoothSetScoConfig, Signature: []string{"Landroid/hardware/audio/core/IBluetooth$ScoConfig;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/IBluetooth$ScoConfig;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -81,19 +82,19 @@ func (p *BluetoothProxy) SetScoConfig(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -111,35 +112,25 @@ func (p *BluetoothProxy) SetScoConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetooth+"."+MethodIBluetoothSetScoConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothScoConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -153,20 +144,21 @@ func (p *BluetoothProxy) SetScoConfig(
 func (p *BluetoothProxy) SetHfpConfig(
 	ctx context.Context,
 	config IBluetoothHfpConfig,
-) (_result IBluetoothHfpConfig, _err error) {
+) (_published_result IBluetoothHfpConfig, _err error) {
+	var _result IBluetoothHfpConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetooth, MethodIBluetoothSetHfpConfig, binder.MethodMetadata{Code: TransactionIBluetoothSetHfpConfig, Signature: []string{"Landroid/hardware/audio/core/IBluetooth$HfpConfig;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/IBluetooth$HfpConfig;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -185,19 +177,19 @@ func (p *BluetoothProxy) SetHfpConfig(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -215,35 +207,25 @@ func (p *BluetoothProxy) SetHfpConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetooth+"."+MethodIBluetoothSetHfpConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothHfpConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()

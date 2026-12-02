@@ -68,16 +68,7 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	_endPos, _err := parcel.ReadParcelableHeader(p)
 	if _err != nil {
 		return _err
@@ -85,19 +76,14 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	_previousLimit := p.ReadLimit()
 	p.SetReadLimit(_endPos)
 	defer
-	// Restore the enclosing extent and settle the sized body.
+	// Restore the enclosing extent and decrement the sized body's depth.
 	//
 	// Example: leave a failed read at its current position for the caller.
-	func() {
-		p.SetReadLimit(_previousLimit)
-		if _err != nil {
-			parcel.SkipToParcelableEnd(p, p.Position())
-			return
-		}
-		parcel.SkipToParcelableEnd(p, _endPos)
-	}()
+	func() { p.SetReadLimit(_previousLimit); parcel.SkipToParcelableEnd(p, p.Position()) }()
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -107,6 +93,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -116,6 +104,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -125,6 +115,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -135,6 +127,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	s.Binder = _binderBinder
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -144,6 +138,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -163,6 +159,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -172,6 +170,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -181,6 +181,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -190,6 +192,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
+		_fdScope.Commit()
+		*_original = _staged
 		return nil
 	}
 
@@ -199,5 +203,8 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 	}
 	s.GretEnum = GenericDataParcelableJustSomeEnum(_gretEnumRaw)
 
+	p.SetPosition(_endPos)
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

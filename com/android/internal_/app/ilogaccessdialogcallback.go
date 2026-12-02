@@ -227,8 +227,6 @@ func (s *LogAccessDialogCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionILogAccessDialogCallbackApproveAccessForClient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -237,12 +235,9 @@ func (s *LogAccessDialogCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ApproveAccessForClient(ctx, _arg_uid, _arg_packageName)
 		return nil, _err
 	case TransactionILogAccessDialogCallbackDeclineAccessForClient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -251,7 +246,6 @@ func (s *LogAccessDialogCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeclineAccessForClient(ctx, _arg_uid, _arg_packageName)
 		return nil, _err
 	default:

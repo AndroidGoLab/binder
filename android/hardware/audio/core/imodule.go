@@ -245,9 +245,6 @@ func (p *ModuleProxy) SetModuleDebug(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -257,19 +254,20 @@ func (p *ModuleProxy) SetModuleDebug(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetTelephony(
 	ctx context.Context,
-) (_result ITelephony, _err error) {
+) (_published_result ITelephony, _err error) {
+	var _result ITelephony
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetTelephony, binder.MethodMetadata{Code: TransactionIModuleGetTelephony, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _err)
 		}
 	}
 	_data := parcel.New()
@@ -292,7 +290,7 @@ func (p *ModuleProxy) GetTelephony(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _di, _err)
 				}
 			}
 		}
@@ -310,10 +308,10 @@ func (p *ModuleProxy) GetTelephony(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetTelephony)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetTelephony)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -325,24 +323,14 @@ func (p *ModuleProxy) GetTelephony(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ITelephony
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewTelephonyProxy(_binder)
@@ -357,19 +345,20 @@ func (p *ModuleProxy) GetTelephony(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetBluetooth(
 	ctx context.Context,
-) (_result IBluetooth, _err error) {
+) (_published_result IBluetooth, _err error) {
+	var _result IBluetooth
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetooth, binder.MethodMetadata{Code: TransactionIModuleGetBluetooth, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _err)
 		}
 	}
 	_data := parcel.New()
@@ -392,7 +381,7 @@ func (p *ModuleProxy) GetBluetooth(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _di, _err)
 				}
 			}
 		}
@@ -410,10 +399,10 @@ func (p *ModuleProxy) GetBluetooth(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetBluetooth)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetBluetooth)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -425,24 +414,14 @@ func (p *ModuleProxy) GetBluetooth(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetooth
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewBluetoothProxy(_binder)
@@ -457,19 +436,20 @@ func (p *ModuleProxy) GetBluetooth(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetBluetoothA2dp(
 	ctx context.Context,
-) (_result IBluetoothA2dp, _err error) {
+) (_published_result IBluetoothA2dp, _err error) {
+	var _result IBluetoothA2dp
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetoothA2dp, binder.MethodMetadata{Code: TransactionIModuleGetBluetoothA2dp, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _err)
 		}
 	}
 	_data := parcel.New()
@@ -492,7 +472,7 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _di, _err)
 				}
 			}
 		}
@@ -510,10 +490,10 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -525,24 +505,14 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothA2dp
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewBluetoothA2dpProxy(_binder)
@@ -557,19 +527,20 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetBluetoothLe(
 	ctx context.Context,
-) (_result IBluetoothLe, _err error) {
+) (_published_result IBluetoothLe, _err error) {
+	var _result IBluetoothLe
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetoothLe, binder.MethodMetadata{Code: TransactionIModuleGetBluetoothLe, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _err)
 		}
 	}
 	_data := parcel.New()
@@ -592,7 +563,7 @@ func (p *ModuleProxy) GetBluetoothLe(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _di, _err)
 				}
 			}
 		}
@@ -610,10 +581,10 @@ func (p *ModuleProxy) GetBluetoothLe(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetBluetoothLe)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetBluetoothLe)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -625,24 +596,14 @@ func (p *ModuleProxy) GetBluetoothLe(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothLe
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewBluetoothLeProxy(_binder)
@@ -658,20 +619,21 @@ func (p *ModuleProxy) GetBluetoothLe(
 func (p *ModuleProxy) ConnectExternalDevice(
 	ctx context.Context,
 	templateIdAndAdditionalData common.AudioPort,
-) (_result common.AudioPort, _err error) {
+) (_published_result common.AudioPort, _err error) {
+	var _result common.AudioPort
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleConnectExternalDevice, binder.MethodMetadata{Code: TransactionIModuleConnectExternalDevice, Signature: []string{"Landroid/media/audio/common/AudioPort;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audio/common/AudioPort;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -690,19 +652,19 @@ func (p *ModuleProxy) ConnectExternalDevice(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := templateIdAndAdditionalData.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := templateIdAndAdditionalData.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -720,35 +682,25 @@ func (p *ModuleProxy) ConnectExternalDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleConnectExternalDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleConnectExternalDevice)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.AudioPort
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -827,9 +779,6 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -839,20 +788,21 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioPatches(
 	ctx context.Context,
-) (_result []AudioPatch, _err error) {
+) (_published_result []AudioPatch, _err error) {
+	var _result []AudioPatch
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPatches, binder.MethodMetadata{Code: TransactionIModuleGetAudioPatches, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _err)
 		}
 	}
 	_data := parcel.New()
@@ -874,7 +824,7 @@ func (p *ModuleProxy) GetAudioPatches(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _di, _err)
 				}
 			}
 		}
@@ -892,34 +842,24 @@ func (p *ModuleProxy) GetAudioPatches(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioPatches)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioPatches)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AudioPatch
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -928,11 +868,11 @@ func (p *ModuleProxy) GetAudioPatches(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -949,20 +889,21 @@ func (p *ModuleProxy) GetAudioPatches(
 func (p *ModuleProxy) GetAudioPort(
 	ctx context.Context,
 	portId int32,
-) (_result common.AudioPort, _err error) {
+) (_published_result common.AudioPort, _err error) {
+	var _result common.AudioPort
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPort, binder.MethodMetadata{Code: TransactionIModuleGetAudioPort, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _err)
 		}
 	}
 	_data := parcel.New()
@@ -985,7 +926,7 @@ func (p *ModuleProxy) GetAudioPort(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(portId)
@@ -1005,35 +946,25 @@ func (p *ModuleProxy) GetAudioPort(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioPort)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioPort)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.AudioPort
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1046,20 +977,21 @@ func (p *ModuleProxy) GetAudioPort(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioPortConfigs(
 	ctx context.Context,
-) (_result []common.AudioPortConfig, _err error) {
+) (_published_result []common.AudioPortConfig, _err error) {
+	var _result []common.AudioPortConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPortConfigs, binder.MethodMetadata{Code: TransactionIModuleGetAudioPortConfigs, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1081,7 +1013,7 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _di, _err)
 				}
 			}
 		}
@@ -1099,34 +1031,24 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []common.AudioPortConfig
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1135,11 +1057,11 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1155,20 +1077,21 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioPorts(
 	ctx context.Context,
-) (_result []common.AudioPort, _err error) {
+) (_published_result []common.AudioPort, _err error) {
+	var _result []common.AudioPort
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPorts, binder.MethodMetadata{Code: TransactionIModuleGetAudioPorts, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1190,7 +1113,7 @@ func (p *ModuleProxy) GetAudioPorts(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _di, _err)
 				}
 			}
 		}
@@ -1208,34 +1131,24 @@ func (p *ModuleProxy) GetAudioPorts(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioPorts)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioPorts)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []common.AudioPort
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1244,11 +1157,11 @@ func (p *ModuleProxy) GetAudioPorts(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1264,20 +1177,21 @@ func (p *ModuleProxy) GetAudioPorts(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioRoutes(
 	ctx context.Context,
-) (_result []AudioRoute, _err error) {
+) (_published_result []AudioRoute, _err error) {
+	var _result []AudioRoute
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioRoutes, binder.MethodMetadata{Code: TransactionIModuleGetAudioRoutes, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1299,7 +1213,7 @@ func (p *ModuleProxy) GetAudioRoutes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _di, _err)
 				}
 			}
 		}
@@ -1317,34 +1231,24 @@ func (p *ModuleProxy) GetAudioRoutes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioRoutes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioRoutes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AudioRoute
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1353,11 +1257,11 @@ func (p *ModuleProxy) GetAudioRoutes(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1374,20 +1278,21 @@ func (p *ModuleProxy) GetAudioRoutes(
 func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 	ctx context.Context,
 	portId int32,
-) (_result []AudioRoute, _err error) {
+) (_published_result []AudioRoute, _err error) {
+	var _result []AudioRoute
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioRoutesForAudioPort, binder.MethodMetadata{Code: TransactionIModuleGetAudioRoutesForAudioPort, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1410,7 +1315,7 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(portId)
@@ -1430,34 +1335,24 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AudioRoute
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1466,11 +1361,11 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1487,19 +1382,20 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 func (p *ModuleProxy) OpenInputStream(
 	ctx context.Context,
 	args IModuleOpenInputStreamArguments,
-) (_result IModuleOpenInputStreamReturn, _err error) {
+) (_published_result IModuleOpenInputStreamReturn, _err error) {
+	var _result IModuleOpenInputStreamReturn
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleOpenInputStream, binder.MethodMetadata{Code: TransactionIModuleOpenInputStream, Signature: []string{"Landroid/hardware/audio/core/IModule$OpenInputStreamArguments;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/IModule$OpenInputStreamArguments;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1519,19 +1415,19 @@ func (p *ModuleProxy) OpenInputStream(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1549,10 +1445,10 @@ func (p *ModuleProxy) OpenInputStream(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleOpenInputStream)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleOpenInputStream)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1564,28 +1460,18 @@ func (p *ModuleProxy) OpenInputStream(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IModuleOpenInputStreamReturn
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1599,19 +1485,20 @@ func (p *ModuleProxy) OpenInputStream(
 func (p *ModuleProxy) OpenOutputStream(
 	ctx context.Context,
 	args IModuleOpenOutputStreamArguments,
-) (_result IModuleOpenOutputStreamReturn, _err error) {
+) (_published_result IModuleOpenOutputStreamReturn, _err error) {
+	var _result IModuleOpenOutputStreamReturn
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleOpenOutputStream, binder.MethodMetadata{Code: TransactionIModuleOpenOutputStream, Signature: []string{"Landroid/hardware/audio/core/IModule$OpenOutputStreamArguments;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/IModule$OpenOutputStreamArguments;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1631,19 +1518,19 @@ func (p *ModuleProxy) OpenOutputStream(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1661,10 +1548,10 @@ func (p *ModuleProxy) OpenOutputStream(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleOpenOutputStream)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleOpenOutputStream)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1676,28 +1563,18 @@ func (p *ModuleProxy) OpenOutputStream(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IModuleOpenOutputStreamReturn
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1710,20 +1587,21 @@ func (p *ModuleProxy) OpenOutputStream(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 	ctx context.Context,
-) (_result IModuleSupportedPlaybackRateFactors, _err error) {
+) (_published_result IModuleSupportedPlaybackRateFactors, _err error) {
+	var _result IModuleSupportedPlaybackRateFactors
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetSupportedPlaybackRateFactors, binder.MethodMetadata{Code: TransactionIModuleGetSupportedPlaybackRateFactors, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1745,7 +1623,7 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _di, _err)
 				}
 			}
 		}
@@ -1763,35 +1641,25 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IModuleSupportedPlaybackRateFactors
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1805,20 +1673,21 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 func (p *ModuleProxy) SetAudioPatch(
 	ctx context.Context,
 	requested AudioPatch,
-) (_result AudioPatch, _err error) {
+) (_published_result AudioPatch, _err error) {
+	var _result AudioPatch
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetAudioPatch, binder.MethodMetadata{Code: TransactionIModuleSetAudioPatch, Signature: []string{"Landroid/hardware/audio/core/AudioPatch;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/AudioPatch;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1837,19 +1706,19 @@ func (p *ModuleProxy) SetAudioPatch(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := requested.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := requested.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1867,35 +1736,25 @@ func (p *ModuleProxy) SetAudioPatch(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleSetAudioPatch)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleSetAudioPatch)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AudioPatch
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1909,20 +1768,22 @@ func (p *ModuleProxy) SetAudioPatch(
 func (p *ModuleProxy) SetAudioPortConfig(
 	ctx context.Context,
 	requested common.AudioPortConfig,
-) (_result bool, _outSuggested common.AudioPortConfig, _err error) {
+) (_published_result bool, _published_outSuggested common.AudioPortConfig, _err error) {
+	var _result bool
+	var _outSuggested common.AudioPortConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetAudioPortConfig, binder.MethodMetadata{Code: TransactionIModuleSetAudioPortConfig, Signature: []string{"Landroid/media/audio/common/AudioPortConfig;", "Landroid/media/audio/common/AudioPortConfig;"}})
 	if _err != nil {
-		return _result, _outSuggested, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _err)
+		return _published_result, _published_outSuggested, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audio/common/AudioPortConfig;", "Landroid/media/audio/common/AudioPortConfig;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outSuggested, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _err)
+		return _published_result, _published_outSuggested, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outSuggested, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _err)
+			return _published_result, _published_outSuggested, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1941,19 +1802,19 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := requested.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outSuggested, _err
+			return _published_result, _published_outSuggested, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outSuggested, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _di, _err)
+					return _published_result, _published_outSuggested, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := requested.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outSuggested, _err
+					return _published_result, _published_outSuggested, _err
 				}
 			case 1:
 			}
@@ -1972,43 +1833,31 @@ func (p *ModuleProxy) SetAudioPortConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _outSuggested, _err
+		return _published_result, _published_outSuggested, _err
 	}
 	if !_replyOwned {
-		return _result, _outSuggested, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig)
+		return _published_result, _published_outSuggested, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outSuggested, _err
+		return _published_result, _published_outSuggested, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outSuggested common.AudioPortConfig
-		_outSuggested = _zero_outSuggested
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outSuggested, _err
+		return _published_result, _published_outSuggested, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outSuggested, _err
+				return _published_result, _published_outSuggested, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outSuggested.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outSuggested, _err
+					return _published_result, _published_outSuggested, _err
 				}
 			}
 		}
@@ -2019,11 +1868,11 @@ func (p *ModuleProxy) SetAudioPortConfig(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outSuggested, _err
+						return _published_result, _published_outSuggested, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outSuggested.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outSuggested, _err
+							return _published_result, _published_outSuggested, _err
 						}
 					}
 				}
@@ -2106,9 +1955,6 @@ func (p *ModuleProxy) ResetAudioPatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2184,9 +2030,6 @@ func (p *ModuleProxy) ResetAudioPortConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2258,24 +2101,11 @@ func (p *ModuleProxy) GetMasterMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2351,9 +2181,6 @@ func (p *ModuleProxy) SetMasterMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2425,24 +2252,11 @@ func (p *ModuleProxy) GetMasterVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2518,9 +2332,6 @@ func (p *ModuleProxy) SetMasterVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2592,24 +2403,11 @@ func (p *ModuleProxy) GetMicMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2685,9 +2483,6 @@ func (p *ModuleProxy) SetMicMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2697,20 +2492,21 @@ func (p *ModuleProxy) SetMicMute(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetMicrophones(
 	ctx context.Context,
-) (_result []common.MicrophoneInfo, _err error) {
+) (_published_result []common.MicrophoneInfo, _err error) {
+	var _result []common.MicrophoneInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMicrophones, binder.MethodMetadata{Code: TransactionIModuleGetMicrophones, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2732,7 +2528,7 @@ func (p *ModuleProxy) GetMicrophones(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _di, _err)
 				}
 			}
 		}
@@ -2750,34 +2546,24 @@ func (p *ModuleProxy) GetMicrophones(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetMicrophones)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetMicrophones)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []common.MicrophoneInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2786,11 +2572,11 @@ func (p *ModuleProxy) GetMicrophones(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2872,9 +2658,6 @@ func (p *ModuleProxy) UpdateAudioMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2950,9 +2733,6 @@ func (p *ModuleProxy) UpdateScreenRotation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3028,9 +2808,6 @@ func (p *ModuleProxy) UpdateScreenState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3040,19 +2817,20 @@ func (p *ModuleProxy) UpdateScreenState(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetSoundDose(
 	ctx context.Context,
-) (_result sounddose.ISoundDose, _err error) {
+) (_published_result sounddose.ISoundDose, _err error) {
+	var _result sounddose.ISoundDose
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetSoundDose, binder.MethodMetadata{Code: TransactionIModuleGetSoundDose, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3075,7 +2853,7 @@ func (p *ModuleProxy) GetSoundDose(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _di, _err)
 				}
 			}
 		}
@@ -3093,10 +2871,10 @@ func (p *ModuleProxy) GetSoundDose(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetSoundDose)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetSoundDose)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3108,24 +2886,14 @@ func (p *ModuleProxy) GetSoundDose(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result sounddose.ISoundDose
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = sounddose.NewSoundDoseProxy(_binder)
@@ -3202,24 +2970,11 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3230,20 +2985,21 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 func (p *ModuleProxy) GetVendorParameters(
 	ctx context.Context,
 	ids []string,
-) (_result []VendorParameter, _err error) {
+) (_published_result []VendorParameter, _err error) {
+	var _result []VendorParameter
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetVendorParameters, binder.MethodMetadata{Code: TransactionIModuleGetVendorParameters, Signature: []string{"[Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3271,7 +3027,7 @@ func (p *ModuleProxy) GetVendorParameters(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _di, _err)
 				}
 			case 0:
 				{
@@ -3296,34 +3052,24 @@ func (p *ModuleProxy) GetVendorParameters(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetVendorParameters)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetVendorParameters)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []VendorParameter
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3332,11 +3078,11 @@ func (p *ModuleProxy) GetVendorParameters(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -3438,9 +3184,6 @@ func (p *ModuleProxy) SetVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3532,9 +3275,6 @@ func (p *ModuleProxy) AddDeviceEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3626,9 +3366,6 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3639,20 +3376,21 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 func (p *ModuleProxy) GetMmapPolicyInfos(
 	ctx context.Context,
 	mmapPolicyType common.AudioMMapPolicyType,
-) (_result []common.AudioMMapPolicyInfo, _err error) {
+) (_published_result []common.AudioMMapPolicyInfo, _err error) {
+	var _result []common.AudioMMapPolicyInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMmapPolicyInfos, binder.MethodMetadata{Code: TransactionIModuleGetMmapPolicyInfos, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3675,7 +3413,7 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(mmapPolicyType))
@@ -3695,34 +3433,24 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []common.AudioMMapPolicyInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3731,11 +3459,11 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -3813,24 +3541,11 @@ func (p *ModuleProxy) SupportsVariableLatency(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3902,24 +3617,11 @@ func (p *ModuleProxy) GetAAudioMixerBurstCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3991,24 +3693,11 @@ func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4084,9 +3773,6 @@ func (p *ModuleProxy) PrepareToDisconnectExternalDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4242,11 +3928,8 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetTelephony:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ITelephony
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTelephony(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4271,11 +3954,8 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetooth:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IBluetooth
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBluetooth(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4300,11 +3980,8 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetoothA2dp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IBluetoothA2dp
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBluetoothA2dp(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4329,11 +4006,8 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetoothLe:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IBluetoothLe
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBluetoothLe(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4388,13 +4062,10 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleDisconnectExternalDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisconnectExternalDevice(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4404,11 +4075,8 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetAudioPatches:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []AudioPatch
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioPatches(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4427,14 +4095,11 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleGetAudioPort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.AudioPort
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioPort(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4448,11 +4113,8 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleGetAudioPortConfigs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.AudioPortConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioPortConfigs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4471,11 +4133,8 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleGetAudioPorts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.AudioPort
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioPorts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4494,11 +4153,8 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleGetAudioRoutes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []AudioRoute
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioRoutes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4517,14 +4173,11 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleGetAudioRoutesForAudioPort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []AudioRoute
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioRoutesForAudioPort(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4627,11 +4280,8 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetSupportedPlaybackRateFactors:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IModuleSupportedPlaybackRateFactors
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedPlaybackRateFactors(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4707,13 +4357,10 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleResetAudioPatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_patchId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetAudioPatch(ctx, _arg_patchId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4723,13 +4370,10 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleResetAudioPortConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portConfigId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetAudioPortConfig(ctx, _arg_portConfigId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4739,11 +4383,8 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetMasterMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMasterMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4754,13 +4395,10 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIModuleSetMasterMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mute, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMasterMute(ctx, _arg_mute)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4770,11 +4408,8 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetMasterVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMasterVolume(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4785,13 +4420,10 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIModuleSetMasterVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volume, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMasterVolume(ctx, _arg_volume)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4801,11 +4433,8 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetMicMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMicMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4816,13 +4445,10 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIModuleSetMicMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mute, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMicMute(ctx, _arg_mute)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4832,11 +4458,8 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetMicrophones:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.MicrophoneInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMicrophones(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4889,13 +4512,10 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleUpdateScreenState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isTurnedOn, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateScreenState(ctx, _arg_isTurnedOn)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4905,11 +4525,8 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetSoundDose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result sounddose.ISoundDose
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSoundDose(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4934,11 +4551,8 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGenerateHwAvSyncId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GenerateHwAvSyncId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4949,8 +4563,6 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIModuleGetVendorParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ids []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -4972,7 +4584,6 @@ func (s *ModuleStub) OnTransaction(
 		}
 		var _result []VendorParameter
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVendorParameters(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5136,11 +4747,8 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleSupportsVariableLatency:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsVariableLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5151,11 +4759,8 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIModuleGetAAudioMixerBurstCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAAudioMixerBurstCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5166,11 +4771,8 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIModuleGetAAudioHardwareBurstMinUsec:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAAudioHardwareBurstMinUsec(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5181,13 +4783,10 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIModulePrepareToDisconnectExternalDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PrepareToDisconnectExternalDevice(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {

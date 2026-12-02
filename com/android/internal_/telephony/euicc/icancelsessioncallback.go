@@ -154,8 +154,6 @@ func (s *CancelSessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionICancelSessionCallbackOnComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resultCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -168,7 +166,6 @@ func (s *CancelSessionCallbackStub) OnTransaction(
 			}
 			_arg_response = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx, _arg_resultCode, _arg_response)
 		return nil, _err
 	default:

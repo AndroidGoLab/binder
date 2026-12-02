@@ -356,27 +356,18 @@ func (s *VoiceInteractionSessionListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionShown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnVoiceSessionShown(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionHidden:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnVoiceSessionHidden(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVoiceSessionWindowVisibilityChanged(ctx, _arg_visible)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionListenerOnSetUiHints:

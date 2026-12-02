@@ -268,10 +268,7 @@ func (s *NetworkScoreCacheStub) OnTransaction(
 		_err = s.Impl.UpdateScores(ctx, _arg_networks)
 		return nil, _err
 	case TransactionINetworkScoreCacheClearScores:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearScores(ctx)
 		return nil, _err
 	default:

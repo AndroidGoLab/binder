@@ -126,9 +126,6 @@ func (p *ImsMultiEndpointProxy) SetListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -200,9 +197,6 @@ func (p *ImsMultiEndpointProxy) RequestImsExternalCallStateInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -290,10 +284,7 @@ func (s *ImsMultiEndpointStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMultiEndpointRequestImsExternalCallStateInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RequestImsExternalCallStateInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {

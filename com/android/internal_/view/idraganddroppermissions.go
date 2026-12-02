@@ -129,9 +129,6 @@ func (p *DragAndDropPermissionsProxy) Take(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -203,9 +200,6 @@ func (p *DragAndDropPermissionsProxy) TakeTransient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -277,9 +271,6 @@ func (p *DragAndDropPermissionsProxy) Release(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -334,8 +325,6 @@ func (s *DragAndDropPermissionsStub) OnTransaction(
 
 	switch code {
 	case TransactionIDragAndDropPermissionsTake:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -345,7 +334,6 @@ func (s *DragAndDropPermissionsStub) OnTransaction(
 			_arg_activityToken = _activityTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Take(ctx, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -367,10 +355,7 @@ func (s *DragAndDropPermissionsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDragAndDropPermissionsTakeTransient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TakeTransient(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -380,10 +365,7 @@ func (s *DragAndDropPermissionsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDragAndDropPermissionsRelease:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -189,24 +189,11 @@ func (p *ImsServiceProxy) Open(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -282,9 +269,6 @@ func (p *ImsServiceProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -368,24 +352,11 @@ func (p *ImsServiceProxy) IsConnected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -461,24 +432,11 @@ func (p *ImsServiceProxy) IsOpened(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -570,9 +528,6 @@ func (p *ImsServiceProxy) SetRegistrationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -668,9 +623,6 @@ func (p *ImsServiceProxy) AddRegistrationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -683,20 +635,21 @@ func (p *ImsServiceProxy) CreateCallProfile(
 	serviceId int32,
 	serviceType int32,
 	callType int32,
-) (_result ims.ImsCallProfile, _err error) {
+) (_published_result ims.ImsCallProfile, _err error) {
+	var _result ims.ImsCallProfile
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsService, MethodIImsServiceCreateCallProfile)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -721,7 +674,7 @@ func (p *ImsServiceProxy) CreateCallProfile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(serviceId)
@@ -745,35 +698,25 @@ func (p *ImsServiceProxy) CreateCallProfile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ims.ImsCallProfile
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -789,19 +732,20 @@ func (p *ImsServiceProxy) CreateCallSession(
 	serviceId int32,
 	profile ims.ImsCallProfile,
 	listener IImsCallSessionListener,
-) (_result IImsCallSession, _err error) {
+) (_published_result IImsCallSession, _err error) {
+	var _result IImsCallSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsService, MethodIImsServiceCreateCallSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/ImsCallProfile;", "Lcom/android/ims/internal/IImsCallSessionListener;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -822,28 +766,28 @@ func (p *ImsServiceProxy) CreateCallSession(
 		_data.WriteInt32(serviceId)
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -861,10 +805,10 @@ func (p *ImsServiceProxy) CreateCallSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -876,24 +820,14 @@ func (p *ImsServiceProxy) CreateCallSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IImsCallSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewImsCallSessionProxy(_binder)
@@ -910,19 +844,20 @@ func (p *ImsServiceProxy) GetPendingCallSession(
 	ctx context.Context,
 	serviceId int32,
 	callId string,
-) (_result IImsCallSession, _err error) {
+) (_published_result IImsCallSession, _err error) {
+	var _result IImsCallSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsService, MethodIImsServiceGetPendingCallSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -947,7 +882,7 @@ func (p *ImsServiceProxy) GetPendingCallSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(serviceId)
@@ -969,10 +904,10 @@ func (p *ImsServiceProxy) GetPendingCallSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -984,24 +919,14 @@ func (p *ImsServiceProxy) GetPendingCallSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IImsCallSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewImsCallSessionProxy(_binder)
@@ -1017,19 +942,20 @@ func (p *ImsServiceProxy) GetPendingCallSession(
 func (p *ImsServiceProxy) GetUtInterface(
 	ctx context.Context,
 	serviceId int32,
-) (_result IImsUt, _err error) {
+) (_published_result IImsUt, _err error) {
+	var _result IImsUt
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsService, MethodIImsServiceGetUtInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1053,7 +979,7 @@ func (p *ImsServiceProxy) GetUtInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(serviceId)
@@ -1073,10 +999,10 @@ func (p *ImsServiceProxy) GetUtInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1088,24 +1014,14 @@ func (p *ImsServiceProxy) GetUtInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IImsUt
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewImsUtProxy(_binder)
@@ -1121,19 +1037,20 @@ func (p *ImsServiceProxy) GetUtInterface(
 func (p *ImsServiceProxy) GetConfigInterface(
 	ctx context.Context,
 	phoneId int32,
-) (_result IImsConfig, _err error) {
+) (_published_result IImsConfig, _err error) {
+	var _result IImsConfig
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsService, MethodIImsServiceGetConfigInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1157,7 +1074,7 @@ func (p *ImsServiceProxy) GetConfigInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(phoneId)
@@ -1177,10 +1094,10 @@ func (p *ImsServiceProxy) GetConfigInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1192,24 +1109,14 @@ func (p *ImsServiceProxy) GetConfigInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IImsConfig
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewImsConfigProxy(_binder)
@@ -1290,9 +1197,6 @@ func (p *ImsServiceProxy) TurnOnIms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1368,9 +1272,6 @@ func (p *ImsServiceProxy) TurnOffIms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1381,19 +1282,20 @@ func (p *ImsServiceProxy) TurnOffIms(
 func (p *ImsServiceProxy) GetEcbmInterface(
 	ctx context.Context,
 	serviceId int32,
-) (_result IImsEcbm, _err error) {
+) (_published_result IImsEcbm, _err error) {
+	var _result IImsEcbm
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsService, MethodIImsServiceGetEcbmInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1417,7 +1319,7 @@ func (p *ImsServiceProxy) GetEcbmInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(serviceId)
@@ -1437,10 +1339,10 @@ func (p *ImsServiceProxy) GetEcbmInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1452,24 +1354,14 @@ func (p *ImsServiceProxy) GetEcbmInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IImsEcbm
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewImsEcbmProxy(_binder)
@@ -1564,9 +1456,6 @@ func (p *ImsServiceProxy) SetUiTTYMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1577,19 +1466,20 @@ func (p *ImsServiceProxy) SetUiTTYMode(
 func (p *ImsServiceProxy) GetMultiEndpointInterface(
 	ctx context.Context,
 	serviceId int32,
-) (_result IImsMultiEndpoint, _err error) {
+) (_published_result IImsMultiEndpoint, _err error) {
+	var _result IImsMultiEndpoint
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsService, MethodIImsServiceGetMultiEndpointInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1613,7 +1503,7 @@ func (p *ImsServiceProxy) GetMultiEndpointInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(serviceId)
@@ -1633,10 +1523,10 @@ func (p *ImsServiceProxy) GetMultiEndpointInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1648,24 +1538,14 @@ func (p *ImsServiceProxy) GetMultiEndpointInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IImsMultiEndpoint
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewImsMultiEndpointProxy(_binder)
@@ -1807,13 +1687,10 @@ func (s *ImsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1823,8 +1700,6 @@ func (s *ImsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsServiceIsConnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1838,7 +1713,6 @@ func (s *ImsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsConnected(ctx, _arg_serviceId, _arg_serviceType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1849,14 +1723,11 @@ func (s *ImsServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsServiceIsOpened:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsOpened(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1947,8 +1818,6 @@ func (s *ImsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceCreateCallProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1962,7 +1831,6 @@ func (s *ImsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ims.ImsCallProfile
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateCallProfile(ctx, _arg_serviceId, _arg_serviceType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2030,8 +1898,6 @@ func (s *ImsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceGetPendingCallSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2041,7 +1907,6 @@ func (s *ImsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IImsCallSession
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPendingCallSession(ctx, _arg_serviceId, _arg_callId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2066,14 +1931,11 @@ func (s *ImsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceGetUtInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IImsUt
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUtInterface(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2098,14 +1960,11 @@ func (s *ImsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceGetConfigInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IImsConfig
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigInterface(ctx, _arg_phoneId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2130,13 +1989,10 @@ func (s *ImsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceTurnOnIms:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TurnOnIms(ctx, _arg_phoneId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2146,13 +2002,10 @@ func (s *ImsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsServiceTurnOffIms:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TurnOffIms(ctx, _arg_phoneId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2162,14 +2015,11 @@ func (s *ImsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsServiceGetEcbmInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IImsEcbm
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEcbmInterface(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2226,14 +2076,11 @@ func (s *ImsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsServiceGetMultiEndpointInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IImsMultiEndpoint
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMultiEndpointInterface(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		_replyOwned := true

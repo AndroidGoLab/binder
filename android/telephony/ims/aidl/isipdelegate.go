@@ -394,18 +394,13 @@ func (s *SipDelegateStub) OnTransaction(
 		_err = s.Impl.SendMessage(ctx, _arg_sipMessage, _arg_configVersion)
 		return nil, _err
 	case TransactionISipDelegateNotifyMessageReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_viaTransactionId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyMessageReceived(ctx, _arg_viaTransactionId)
 		return nil, _err
 	case TransactionISipDelegateNotifyMessageReceiveError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_viaTransactionId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -414,17 +409,13 @@ func (s *SipDelegateStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyMessageReceiveError(ctx, _arg_viaTransactionId, _arg_reason)
 		return nil, _err
 	case TransactionISipDelegateCleanupSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CleanupSession(ctx, _arg_callId)
 		return nil, _err
 	default:

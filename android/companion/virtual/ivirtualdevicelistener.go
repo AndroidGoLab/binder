@@ -219,23 +219,17 @@ func (s *VirtualDeviceListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVirtualDeviceListenerOnVirtualDeviceCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVirtualDeviceCreated(ctx, _arg_deviceId)
 		return nil, _err
 	case TransactionIVirtualDeviceListenerOnVirtualDeviceClosed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVirtualDeviceClosed(ctx, _arg_deviceId)
 		return nil, _err
 	default:

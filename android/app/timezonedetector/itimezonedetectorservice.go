@@ -70,20 +70,21 @@ var _ ITimeZoneDetectorService = (*TimeZoneDetectorServiceProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
-) (_result time.TimeZoneCapabilitiesAndConfig, _err error) {
+) (_published_result time.TimeZoneCapabilitiesAndConfig, _err error) {
+	var _result time.TimeZoneCapabilitiesAndConfig
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -105,7 +106,7 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _di, _err)
 				}
 			}
 		}
@@ -123,35 +124,25 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result time.TimeZoneCapabilitiesAndConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -242,9 +233,6 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -332,9 +320,6 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -416,24 +401,11 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -443,20 +415,21 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	ctx context.Context,
-) (_result time.TimeZoneState, _err error) {
+) (_published_result time.TimeZoneState, _err error) {
+	var _result time.TimeZoneState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -478,7 +451,7 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _di, _err)
 				}
 			}
 		}
@@ -496,35 +469,25 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result time.TimeZoneState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -603,24 +566,11 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -702,24 +652,11 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -801,24 +738,11 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -900,9 +824,6 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -969,11 +890,8 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionITimeZoneDetectorServiceGetCapabilitiesAndConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result time.TimeZoneCapabilitiesAndConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilitiesAndConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1084,11 +1002,8 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITimeZoneDetectorServiceGetTimeZoneState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result time.TimeZoneState
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTimeZoneState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1102,14 +1017,11 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITimeZoneDetectorServiceConfirmTimeZone:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeZoneId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ConfirmTimeZone(ctx, _arg_timeZoneId)
 		_reply := parcel.New()
 		if _err != nil {

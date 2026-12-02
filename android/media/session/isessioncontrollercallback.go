@@ -694,10 +694,7 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 		_err = s.Impl.OnEvent(ctx, _arg_event, _arg_extras)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnSessionDestroyed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSessionDestroyed(ctx)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnPlaybackStateChanged:
@@ -758,13 +755,10 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 		_err = s.Impl.OnQueueChanged(ctx, _arg_queue)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnQueueTitleChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_title, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnQueueTitleChanged(ctx, _arg_title)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnExtrasChanged:

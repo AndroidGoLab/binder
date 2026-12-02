@@ -665,31 +665,19 @@ func (s *VoiceInteractionServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceInteractionServiceReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Ready(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceSoundModelsChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SoundModelsChanged(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceShutdown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Shutdown(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.LaunchVoiceAssistFromKeyguard(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceGetActiveServiceSupportedActions:
@@ -770,8 +758,6 @@ func (s *VoiceInteractionServiceStub) OnTransaction(
 		_err = s.Impl.ShowSessionFailed(ctx, _arg_args)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceDetectorRemoteExceptionOccurred:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -784,7 +770,6 @@ func (s *VoiceInteractionServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DetectorRemoteExceptionOccurred(ctx, _arg_token, _arg_detectorType)
 		return nil, _err
 	default:

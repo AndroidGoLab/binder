@@ -354,15 +354,10 @@ func (s *IncidentReportStatusListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIIncidentReportStatusListenerOnReportStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnReportStarted(ctx)
 		return nil, _err
 	case TransactionIIncidentReportStatusListenerOnReportSectionStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_section, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -371,21 +366,14 @@ func (s *IncidentReportStatusListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnReportSectionStatus(ctx, _arg_section, _arg_status)
 		return nil, _err
 	case TransactionIIncidentReportStatusListenerOnReportFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnReportFinished(ctx)
 		return nil, _err
 	case TransactionIIncidentReportStatusListenerOnReportFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnReportFailed(ctx)
 		return nil, _err
 	default:

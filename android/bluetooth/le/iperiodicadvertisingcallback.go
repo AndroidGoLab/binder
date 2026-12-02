@@ -530,13 +530,10 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 		_err = s.Impl.OnPeriodicAdvertisingReport(ctx, _arg_report)
 		return nil, _err
 	case TransactionIPeriodicAdvertisingCallbackOnSyncLost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_syncHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSyncLost(ctx, _arg_syncHandle)
 		return nil, _err
 	case TransactionIPeriodicAdvertisingCallbackOnSyncTransferred:
@@ -562,8 +559,6 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 		_err = s.Impl.OnSyncTransferred(ctx, _arg_device, _arg_status)
 		return nil, _err
 	case TransactionIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_syncHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -572,7 +567,6 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnBigInfoAdvertisingReport(ctx, _arg_syncHandle, _arg_encrypted)
 		return nil, _err
 	default:

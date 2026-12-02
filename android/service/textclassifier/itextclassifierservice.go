@@ -1263,13 +1263,10 @@ func (s *TextClassifierServiceStub) OnTransaction(
 		_err = s.Impl.OnSuggestConversationActions(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnConnectedStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnConnectedStateChanged(ctx, _arg_connected)
 		return nil, _err
 	default:

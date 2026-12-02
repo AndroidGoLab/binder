@@ -1094,8 +1094,6 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 
 	switch code {
 	case TransactionITvRemoteServiceInputOpenInputBridge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1120,12 +1118,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OpenInputBridge(ctx, _arg_token, _arg_name, _arg_width, _arg_height, _arg_maxPointers)
 		return nil, _err
 	case TransactionITvRemoteServiceInputCloseInputBridge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1135,12 +1130,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CloseInputBridge(ctx, _arg_token)
 		return nil, _err
 	case TransactionITvRemoteServiceInputClearInputBridge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1150,12 +1142,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearInputBridge(ctx, _arg_token)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendTimestamp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1168,12 +1157,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendTimestamp(ctx, _arg_token, _arg_timestamp)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendKeyDown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1186,12 +1172,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendKeyDown(ctx, _arg_token, _arg_keyCode)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendKeyUp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1204,12 +1187,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendKeyUp(ctx, _arg_token, _arg_keyCode)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendPointerDown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1230,12 +1210,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendPointerDown(ctx, _arg_token, _arg_pointerId, _arg_x, _arg_y)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendPointerUp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1248,12 +1225,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendPointerUp(ctx, _arg_token, _arg_pointerId)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendPointerSync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1263,12 +1237,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SendPointerSync(ctx, _arg_token)
 		return nil, _err
 	case TransactionITvRemoteServiceInputOpenGamepadBridge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1281,12 +1252,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OpenGamepadBridge(ctx, _arg_token, _arg_name)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendGamepadKeyDown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1299,12 +1267,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendGamepadKeyDown(ctx, _arg_token, _arg_keyCode)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendGamepadKeyUp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1317,12 +1282,9 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendGamepadKeyUp(ctx, _arg_token, _arg_keyCode)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendGamepadAxisValue:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1339,7 +1301,6 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendGamepadAxisValue(ctx, _arg_token, _arg_axis, _arg_value)
 		return nil, _err
 	default:

@@ -123,9 +123,6 @@ func (p *EArcProxy) SetEArcEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -197,24 +194,11 @@ func (p *EArcProxy) IsEArcEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -302,9 +286,6 @@ func (p *EArcProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -315,20 +296,21 @@ func (p *EArcProxy) SetCallback(
 func (p *EArcProxy) GetState(
 	ctx context.Context,
 	portId int32,
-) (_result IEArcStatus, _err error) {
+) (_published_result IEArcStatus, _err error) {
+	var _result IEArcStatus
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetState, binder.MethodMetadata{Code: TransactionIEArcGetState, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -351,7 +333,7 @@ func (p *EArcProxy) GetState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcGetState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcGetState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(portId)
@@ -371,31 +353,21 @@ func (p *EArcProxy) GetState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcGetState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcGetState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IEArcStatus
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = IEArcStatus(_raw)
 	_decodeScope.Commit()
@@ -409,20 +381,21 @@ func (p *EArcProxy) GetState(
 func (p *EArcProxy) GetLastReportedAudioCapabilities(
 	ctx context.Context,
 	portId int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, binder.MethodMetadata{Code: TransactionIEArcGetLastReportedAudioCapabilities, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -445,7 +418,7 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(portId)
@@ -465,33 +438,20 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -550,13 +510,10 @@ func (s *EArcStub) OnTransaction(
 
 	switch code {
 	case TransactionIEArcSetEArcEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEArcEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -566,11 +523,8 @@ func (s *EArcStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEArcIsEArcEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsEArcEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -616,14 +570,11 @@ func (s *EArcStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEArcGetState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IEArcStatus
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetState(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -634,14 +585,11 @@ func (s *EArcStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIEArcGetLastReportedAudioCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastReportedAudioCapabilities(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {

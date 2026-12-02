@@ -471,13 +471,10 @@ func (s *SubscribeResponseCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISubscribeResponseCallbackOnCommandError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCommandError(ctx, _arg_code)
 		return nil, _err
 	case TransactionISubscribeResponseCallbackOnNetworkResponse:
@@ -500,8 +497,6 @@ func (s *SubscribeResponseCallbackStub) OnTransaction(
 		_err = s.Impl.OnNetworkResponse(ctx, _arg_detail)
 		return nil, _err
 	case TransactionISubscribeResponseCallbackOnNotifyCapabilitiesUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pidfXmls []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -522,7 +517,6 @@ func (s *SubscribeResponseCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnNotifyCapabilitiesUpdate(ctx, _arg_pidfXmls)
 		return nil, _err
 	case TransactionISubscribeResponseCallbackOnResourceTerminated:
@@ -559,8 +553,6 @@ func (s *SubscribeResponseCallbackStub) OnTransaction(
 		_err = s.Impl.OnResourceTerminated(ctx, _arg_uriTerminatedReason)
 		return nil, _err
 	case TransactionISubscribeResponseCallbackOnTerminated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -569,7 +561,6 @@ func (s *SubscribeResponseCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTerminated(ctx, _arg_reason, _arg_retryAfterMilliseconds)
 		return nil, _err
 	default:

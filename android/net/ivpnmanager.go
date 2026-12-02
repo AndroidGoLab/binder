@@ -192,24 +192,11 @@ func (p *VpnManagerProxy) PrepareVpn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -293,33 +280,32 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
 
 // EstablishVpn invokes establishVpn on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *VpnManagerProxy) EstablishVpn(
 	ctx context.Context,
 	config internalNet.VpnConfig,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/net/VpnConfig;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
 		}
 	}
 	_data := parcel.New()
@@ -339,19 +325,19 @@ func (p *VpnManagerProxy) EstablishVpn(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -369,10 +355,10 @@ func (p *VpnManagerProxy) EstablishVpn(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -384,23 +370,14 @@ func (p *VpnManagerProxy) EstablishVpn(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -482,24 +459,11 @@ func (p *VpnManagerProxy) AddVpnAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -579,24 +543,11 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -692,24 +643,11 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -795,24 +733,11 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -888,9 +813,6 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -966,24 +888,11 @@ func (p *VpnManagerProxy) StartVpnProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1059,9 +968,6 @@ func (p *VpnManagerProxy) StopVpnProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1072,20 +978,21 @@ func (p *VpnManagerProxy) StopVpnProfile(
 func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	ctx context.Context,
 	packageName string,
-) (_result VpnProfileState, _err error) {
+) (_published_result VpnProfileState, _err error) {
+	var _result VpnProfileState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1108,7 +1015,7 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -1128,35 +1035,25 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VpnProfileState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1257,24 +1154,11 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1285,20 +1169,21 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 func (p *VpnManagerProxy) GetAppExclusionList(
 	ctx context.Context,
 	vpnPackage string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1323,7 +1208,7 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1345,34 +1230,22 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1380,11 +1253,10 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1464,24 +1336,11 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1583,24 +1442,11 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1676,24 +1522,11 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1769,24 +1602,11 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1796,20 +1616,21 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1833,7 +1654,7 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1853,34 +1674,22 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1888,11 +1697,10 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1964,24 +1772,11 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2053,24 +1848,11 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2152,9 +1934,6 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2164,19 +1943,20 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	ctx context.Context,
-) (_result internalNet.LegacyVpnInfo, _err error) {
+) (_published_result internalNet.LegacyVpnInfo, _err error) {
+	var _result internalNet.LegacyVpnInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2201,7 +1981,7 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2221,10 +2001,10 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2236,28 +2016,18 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result internalNet.LegacyVpnInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2332,24 +2102,11 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2359,19 +2116,20 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VpnManagerProxy) GetVpnConfig(
 	ctx context.Context,
-) (_result internalNet.VpnConfig, _err error) {
+) (_published_result internalNet.VpnConfig, _err error) {
+	var _result internalNet.VpnConfig
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2396,7 +2154,7 @@ func (p *VpnManagerProxy) GetVpnConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2416,10 +2174,10 @@ func (p *VpnManagerProxy) GetVpnConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2431,28 +2189,18 @@ func (p *VpnManagerProxy) GetVpnConfig(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result internalNet.VpnConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2527,9 +2275,6 @@ func (p *VpnManagerProxy) FactoryReset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2628,8 +2373,6 @@ func (s *VpnManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVpnManagerPrepareVpn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_oldPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2642,7 +2385,6 @@ func (s *VpnManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.PrepareVpn(ctx, _arg_oldPackage, _arg_newPackage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2653,8 +2395,6 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerSetVpnPackageAuthorization:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2666,7 +2406,6 @@ func (s *VpnManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetVpnPackageAuthorization(ctx, _arg_packageName, _arg_vpnType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2715,8 +2454,6 @@ func (s *VpnManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVpnManagerAddVpnAddress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2726,7 +2463,6 @@ func (s *VpnManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddVpnAddress(ctx, _arg_address, _arg_prefixLength)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2737,8 +2473,6 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerRemoveVpnAddress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2748,7 +2482,6 @@ func (s *VpnManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveVpnAddress(ctx, _arg_address, _arg_prefixLength)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2830,13 +2563,10 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerDeleteVpnProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteVpnProfile(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2846,14 +2576,11 @@ func (s *VpnManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVpnManagerStartVpnProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StartVpnProfile(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2864,13 +2591,10 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIVpnManagerStopVpnProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopVpnProfile(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2880,14 +2604,11 @@ func (s *VpnManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVpnManagerGetProvisionedVpnProfileState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result VpnProfileState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProvisionedVpnProfileState(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2901,8 +2622,6 @@ func (s *VpnManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVpnManagerSetAppExclusionList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2930,7 +2649,6 @@ func (s *VpnManagerStub) OnTransaction(
 			}
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetAppExclusionList(ctx, _arg_vpnPackage, _arg_excludedApps)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2941,8 +2659,6 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerGetAppExclusionList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2951,7 +2667,6 @@ func (s *VpnManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppExclusionList(ctx, _arg_vpnPackage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2969,8 +2684,6 @@ func (s *VpnManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVpnManagerIsAlwaysOnVpnPackageSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2979,7 +2692,6 @@ func (s *VpnManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAlwaysOnVpnPackageSupported(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2990,8 +2702,6 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerSetAlwaysOnVpnPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -3023,7 +2733,6 @@ func (s *VpnManagerStub) OnTransaction(
 			}
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetAlwaysOnVpnPackage(ctx, _arg_packageName, _arg_lockdown, _arg_lockdownAllowlist)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3034,14 +2743,11 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerGetAlwaysOnVpnPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAlwaysOnVpnPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3052,14 +2758,11 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIVpnManagerIsVpnLockdownEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsVpnLockdownEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3070,14 +2773,11 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerGetVpnLockdownAllowlist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVpnLockdownAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3095,11 +2795,8 @@ func (s *VpnManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCallerCurrentAlwaysOnVpnApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3110,11 +2807,8 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCallerCurrentAlwaysOnVpnLockdownApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3150,14 +2844,11 @@ func (s *VpnManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVpnManagerGetLegacyVpnInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result internalNet.LegacyVpnInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLegacyVpnInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3183,11 +2874,8 @@ func (s *VpnManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVpnManagerUpdateLockdownVpn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateLockdownVpn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3198,14 +2886,11 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerGetVpnConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result internalNet.VpnConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVpnConfig(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3231,10 +2916,7 @@ func (s *VpnManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVpnManagerFactoryReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FactoryReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {

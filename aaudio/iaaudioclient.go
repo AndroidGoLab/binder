@@ -158,8 +158,6 @@ func (s *AAudioClientStub) OnTransaction(
 
 	switch code {
 	case TransactionIAAudioClientOnStreamChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -172,7 +170,6 @@ func (s *AAudioClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStreamChange(ctx, _arg_handle, _arg_opcode, _arg_value)
 		return nil, _err
 	default:

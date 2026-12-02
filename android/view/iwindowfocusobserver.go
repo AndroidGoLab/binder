@@ -227,8 +227,6 @@ func (s *WindowFocusObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIWindowFocusObserverFocusGained:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inputToken binder.IBinder
 		{
 			_inputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -238,12 +236,9 @@ func (s *WindowFocusObserverStub) OnTransaction(
 			_arg_inputToken = _inputTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FocusGained(ctx, _arg_inputToken)
 		return nil, _err
 	case TransactionIWindowFocusObserverFocusLost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inputToken binder.IBinder
 		{
 			_inputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -253,7 +248,6 @@ func (s *WindowFocusObserverStub) OnTransaction(
 			_arg_inputToken = _inputTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FocusLost(ctx, _arg_inputToken)
 		return nil, _err
 	default:

@@ -1037,8 +1037,6 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 		_err = s.Impl.OnClientAttached(ctx, _arg_token, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnClientDetached:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1048,7 +1046,6 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnClientDetached(ctx, _arg_token)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnSoundModelLoaded:
@@ -1217,10 +1214,7 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 		_err = s.Impl.OnSoundModelUnloaded(ctx, _arg_modelSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnPreempted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnPreempted(ctx)
 		return nil, _err
 	default:

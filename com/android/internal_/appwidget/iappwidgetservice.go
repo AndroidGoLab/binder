@@ -147,19 +147,20 @@ func (p *AppWidgetServiceProxy) StartListening(
 	host IAppWidgetHost,
 	hostId int32,
 	appWidgetIds []int32,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/appwidget/IAppWidgetHost;", "Ljava/lang/String;", "I", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -179,7 +180,7 @@ func (p *AppWidgetServiceProxy) StartListening(
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(host), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(hostId)
@@ -196,11 +197,11 @@ func (p *AppWidgetServiceProxy) StartListening(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(host), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
@@ -231,10 +232,10 @@ func (p *AppWidgetServiceProxy) StartListening(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -246,28 +247,18 @@ func (p *AppWidgetServiceProxy) StartListening(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -350,9 +341,6 @@ func (p *AppWidgetServiceProxy) StopListening(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -432,24 +420,11 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -529,9 +504,6 @@ func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -611,9 +583,6 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -685,9 +654,6 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -698,20 +664,21 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	ctx context.Context,
 	appWidgetId int32,
-) (_result widget.RemoteViews, _err error) {
+) (_published_result widget.RemoteViews, _err error) {
+	var _result widget.RemoteViews
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetViews)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -736,7 +703,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -758,35 +725,25 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result widget.RemoteViews
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -800,20 +757,21 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	ctx context.Context,
 	hostId int32,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIdsForHost)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -838,7 +796,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -860,34 +818,22 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -895,11 +841,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -979,9 +924,6 @@ func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -993,19 +935,20 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	ctx context.Context,
 	appWidgetId int32,
 	intentFlags int32,
-) (_result content.IntentSender, _err error) {
+) (_published_result content.IntentSender, _err error) {
+	var _result content.IntentSender
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1032,7 +975,7 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -1056,10 +999,10 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1071,28 +1014,18 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.IntentSender
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1199,9 +1132,6 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1299,9 +1229,6 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1312,19 +1239,20 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	ctx context.Context,
 	appWidgetId int32,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetOptions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1350,7 +1278,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -1372,10 +1300,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1387,28 +1315,18 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1515,9 +1433,6 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1609,9 +1524,6 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1697,9 +1609,6 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1797,9 +1706,6 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1812,20 +1718,21 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 	categoryFilter int32,
 	profileId int32,
 	packageName string,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetInstalledProvidersForProfile)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1850,7 +1757,7 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(categoryFilter)
@@ -1874,35 +1781,25 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1916,20 +1813,21 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	ctx context.Context,
 	appWidgetId int32,
-) (_result androidAppwidget.AppWidgetProviderInfo, _err error) {
+) (_published_result androidAppwidget.AppWidgetProviderInfo, _err error) {
+	var _result androidAppwidget.AppWidgetProviderInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1954,7 +1852,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -1976,35 +1874,25 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result androidAppwidget.AppWidgetProviderInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2087,24 +1975,11 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2188,9 +2063,6 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2302,24 +2174,11 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2445,24 +2304,11 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2558,9 +2404,6 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2571,20 +2414,21 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	ctx context.Context,
 	providerComponent content.ComponentName,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2603,19 +2447,19 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2633,34 +2477,22 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2668,11 +2500,10 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2752,24 +2583,11 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2883,24 +2701,11 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2972,24 +2777,11 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3153,9 +2945,6 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3168,20 +2957,21 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	providerComponent content.ComponentName,
 	profileId int32,
 	widgetCategory int32,
-) (_result widget.RemoteViews, _err error) {
+) (_published_result widget.RemoteViews, _err error) {
+	var _result widget.RemoteViews
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetWidgetPreview)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3202,7 +2992,7 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(profileId)
 		_data.WriteInt32(widgetCategory)
@@ -3211,14 +3001,14 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(profileId)
@@ -3240,35 +3030,25 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result widget.RemoteViews
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3357,9 +3137,6 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3537,8 +3314,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceStopListening:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3546,7 +3321,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopListening(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3556,8 +3330,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceAllocateAppWidgetId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3566,7 +3338,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AllocateAppWidgetId(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3577,8 +3348,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppWidgetServiceDeleteAppWidgetId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3586,7 +3355,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteAppWidgetId(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3596,8 +3364,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceDeleteHost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3606,7 +3372,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteHost(ctx, _arg_packageName, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3616,10 +3381,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceDeleteAllHosts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteAllHosts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3629,8 +3391,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetViews:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3639,7 +3399,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result widget.RemoteViews
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetViews(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3653,8 +3412,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetIdsForHost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3663,7 +3420,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetIdsForHost(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3681,8 +3437,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceSetAppWidgetHidden:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3690,7 +3444,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAppWidgetHidden(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3700,8 +3453,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceCreateAppWidgetConfigIntentSender:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3714,7 +3465,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result content.IntentSender
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateAppWidgetConfigIntentSender(ctx, _arg_appWidgetId, _arg_intentFlags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3830,8 +3580,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetOptions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3840,7 +3588,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result os.Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetOptions(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3978,8 +3725,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceNotifyAppWidgetViewDataChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4007,7 +3752,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyAppWidgetViewDataChanged(ctx, _arg_packageName, _arg_appWidgetIds, _arg_viewId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4017,8 +3761,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetInstalledProvidersForProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_categoryFilter, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4032,7 +3774,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInstalledProvidersForProfile(ctx, _arg_categoryFilter, _arg_profileId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4046,8 +3787,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4056,7 +3795,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result androidAppwidget.AppWidgetProviderInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetInfo(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4070,8 +3808,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceHasBindAppWidgetPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4080,7 +3816,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasBindAppWidgetPermission(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4091,8 +3826,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppWidgetServiceSetBindAppWidgetPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4104,7 +3837,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBindAppWidgetPermission(ctx, _arg_packageName, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4325,8 +4057,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceIsBoundWidgetPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4335,7 +4065,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBoundWidgetPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4412,11 +4141,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceIsRequestPinAppWidgetSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsRequestPinAppWidgetSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4427,8 +4153,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppWidgetServiceNoteAppWidgetTapped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4436,7 +4160,6 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NoteAppWidgetTapped(ctx, _arg_appWidgetId)
 		return nil, _err
 	case TransactionIAppWidgetServiceSetWidgetPreview:

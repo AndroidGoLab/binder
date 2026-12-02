@@ -243,9 +243,6 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -333,9 +330,6 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -427,9 +421,6 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -440,19 +431,20 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 func (p *MediaRouterServiceProxy) GetState(
 	ctx context.Context,
 	client IMediaRouterClient,
-) (_result MediaRouterClientState, _err error) {
+) (_published_result MediaRouterClientState, _err error) {
+	var _result MediaRouterClientState
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouterClient;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -471,18 +463,18 @@ func (p *MediaRouterServiceProxy) GetState(
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -500,10 +492,10 @@ func (p *MediaRouterServiceProxy) GetState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -515,28 +507,18 @@ func (p *MediaRouterServiceProxy) GetState(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MediaRouterClientState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -627,24 +609,11 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -736,9 +705,6 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -834,9 +800,6 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -932,9 +895,6 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1030,9 +990,6 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1128,9 +1085,6 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1140,19 +1094,20 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	ctx context.Context,
-) (_result []MediaRoute2Info, _err error) {
+) (_published_result []MediaRoute2Info, _err error) {
+	var _result []MediaRoute2Info
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemRoutes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1175,7 +1130,7 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _di, _err)
 				}
 			}
 		}
@@ -1193,10 +1148,10 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1208,27 +1163,17 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []MediaRoute2Info
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1237,11 +1182,11 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1257,20 +1202,21 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 	ctx context.Context,
-) (_result RoutingSessionInfo, _err error) {
+) (_published_result RoutingSessionInfo, _err error) {
+	var _result RoutingSessionInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1292,7 +1238,7 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _di, _err)
 				}
 			}
 		}
@@ -1310,35 +1256,25 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result RoutingSessionInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1433,9 +1369,6 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1523,9 +1456,6 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1617,9 +1547,6 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1717,9 +1644,6 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1825,9 +1749,6 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1929,9 +1850,6 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2079,9 +1997,6 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2183,9 +2098,6 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2287,9 +2199,6 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2391,9 +2300,6 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2489,9 +2395,6 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2583,9 +2486,6 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2596,19 +2496,20 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
-) (_result []RoutingSessionInfo, _err error) {
+) (_published_result []RoutingSessionInfo, _err error) {
+	var _result []RoutingSessionInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2Manager;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2627,18 +2528,18 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2656,10 +2557,10 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2671,27 +2572,17 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []RoutingSessionInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2700,11 +2591,11 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2721,20 +2612,21 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 	ctx context.Context,
 	packageName string,
-) (_result RoutingSessionInfo, _err error) {
+) (_published_result RoutingSessionInfo, _err error) {
+	var _result RoutingSessionInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfoForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2757,7 +2649,7 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -2777,35 +2669,25 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result RoutingSessionInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2900,9 +2782,6 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3008,9 +2887,6 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3098,9 +2974,6 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3206,9 +3079,6 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3300,9 +3170,6 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3436,9 +3303,6 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3544,9 +3408,6 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3652,9 +3513,6 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3774,9 +3632,6 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3876,9 +3731,6 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3974,9 +3826,6 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4052,24 +3901,11 @@ func (p *MediaRouterServiceProxy) ShowMediaOutputSwitcher(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4591,11 +4427,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemRoutes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []MediaRoute2Info
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemRoutes(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4628,11 +4461,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemSessionInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result RoutingSessionInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemSessionInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5274,14 +5104,11 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemSessionInfoForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result RoutingSessionInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemSessionInfoForPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5859,14 +5686,11 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceShowMediaOutputSwitcher:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ShowMediaOutputSwitcher(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

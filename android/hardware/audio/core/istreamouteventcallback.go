@@ -238,8 +238,6 @@ func (s *StreamOutEventCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIStreamOutEventCallbackOnCodecFormatChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_audioMetadata []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -249,7 +247,6 @@ func (s *StreamOutEventCallbackStub) OnTransaction(
 			_arg_audioMetadata = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCodecFormatChanged(ctx, _arg_audioMetadata)
 		return nil, _err
 	case TransactionIStreamOutEventCallbackOnRecommendedLatencyModeChanged:

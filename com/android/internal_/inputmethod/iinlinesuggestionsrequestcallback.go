@@ -635,10 +635,7 @@ func (s *InlineSuggestionsRequestCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnInlineSuggestionsUnsupported(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest:
@@ -690,41 +687,26 @@ func (s *InlineSuggestionsRequestCallbackStub) OnTransaction(
 		_err = s.Impl.OnInputMethodStartInput(ctx, _arg_imeFieldId)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestResult, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputMethodShowInputRequested(ctx, _arg_requestResult)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodStartInputView:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputMethodStartInputView(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputMethodFinishInputView(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodFinishInput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnInputMethodFinishInput(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnInlineSuggestionsSessionInvalidated(ctx)
 		return nil, _err
 	default:

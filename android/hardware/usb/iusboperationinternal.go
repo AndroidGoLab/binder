@@ -150,13 +150,10 @@ func (s *UsbOperationInternalStub) OnTransaction(
 
 	switch code {
 	case TransactionIUsbOperationInternalOnOperationComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnOperationComplete(ctx, _arg_status)
 		return nil, _err
 	default:

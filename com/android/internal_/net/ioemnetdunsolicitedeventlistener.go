@@ -146,10 +146,7 @@ func (s *OemNetdUnsolicitedEventListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIOemNetdUnsolicitedEventListenerOnRegistered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRegistered(ctx)
 		return nil, _err
 	default:

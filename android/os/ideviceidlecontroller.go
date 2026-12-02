@@ -174,9 +174,6 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -266,24 +263,11 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -359,9 +343,6 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -437,9 +418,6 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -515,9 +493,6 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -527,20 +502,21 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -562,7 +538,7 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _di, _err)
 				}
 			}
 		}
@@ -580,34 +556,22 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -615,11 +579,10 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -629,20 +592,21 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
 		}
 	}
 	_data := parcel.New()
@@ -664,7 +628,7 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _di, _err)
 				}
 			}
 		}
@@ -682,34 +646,22 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -717,11 +669,10 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -731,20 +682,21 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -766,7 +718,7 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _di, _err)
 				}
 			}
 		}
@@ -784,34 +736,22 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -819,11 +759,10 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -833,20 +772,21 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -868,7 +808,7 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _di, _err)
 				}
 			}
 		}
@@ -886,34 +826,22 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -921,11 +849,10 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -935,20 +862,21 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
 		}
 	}
 	_data := parcel.New()
@@ -970,7 +898,7 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _di, _err)
 				}
 			}
 		}
@@ -988,34 +916,22 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1023,11 +939,10 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1037,20 +952,21 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1072,7 +988,7 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _di, _err)
 				}
 			}
 		}
@@ -1090,34 +1006,22 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1125,11 +1029,10 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1139,20 +1042,21 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1174,7 +1078,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _di, _err)
 				}
 			}
 		}
@@ -1192,34 +1096,22 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1227,11 +1119,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1241,20 +1132,21 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1276,7 +1168,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _di, _err)
 				}
 			}
 		}
@@ -1294,34 +1186,22 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1329,11 +1209,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1343,20 +1222,21 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1378,7 +1258,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _di, _err)
 				}
 			}
 		}
@@ -1396,34 +1276,22 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1431,11 +1299,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1445,20 +1312,21 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1480,7 +1348,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _di, _err)
 				}
 			}
 		}
@@ -1498,34 +1366,22 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1533,11 +1389,10 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1613,24 +1468,11 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1706,24 +1548,11 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1815,9 +1644,6 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1905,24 +1731,11 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2010,24 +1823,11 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2115,24 +1915,11 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2208,9 +1995,6 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2303,13 +2087,10 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDeviceIdleControllerAddPowerSaveWhitelistApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddPowerSaveWhitelistApp(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2319,8 +2100,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerAddPowerSaveWhitelistApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packageNames []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -2342,7 +2121,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddPowerSaveWhitelistApps(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2353,13 +2131,10 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerRemovePowerSaveWhitelistApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemovePowerSaveWhitelistApp(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2369,13 +2144,10 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerRemoveSystemPowerWhitelistApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveSystemPowerWhitelistApp(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2385,13 +2157,10 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerRestoreSystemPowerWhitelistApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreSystemPowerWhitelistApp(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2401,11 +2170,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemovedSystemPowerWhitelistApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2423,11 +2189,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemPowerWhitelistExceptIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2445,11 +2208,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetSystemPowerWhitelist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemPowerWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2467,11 +2227,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetUserPowerWhitelist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserPowerWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2489,11 +2246,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetFullPowerWhitelistExceptIdle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFullPowerWhitelistExceptIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2511,11 +2265,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetFullPowerWhitelist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFullPowerWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2533,11 +2284,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetAppIdWhitelistExceptIdle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppIdWhitelistExceptIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2555,11 +2303,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetAppIdWhitelist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppIdWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2577,11 +2322,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetAppIdUserWhitelist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppIdUserWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2599,11 +2341,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetAppIdTempWhitelist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppIdTempWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2621,14 +2360,11 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPowerSaveWhitelistExceptIdleApp(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2639,14 +2375,11 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerIsPowerSaveWhitelistApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPowerSaveWhitelistApp(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2657,8 +2390,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2678,7 +2409,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddPowerSaveTempWhitelistApp(ctx, _arg_name, _arg_duration, _arg_reasonCode, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2688,8 +2418,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2706,7 +2434,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddPowerSaveTempWhitelistAppForMms(ctx, _arg_name, _arg_reasonCode, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2717,8 +2444,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2735,7 +2460,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddPowerSaveTempWhitelistAppForSms(ctx, _arg_name, _arg_reasonCode, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2746,8 +2470,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerWhitelistAppTemporarily:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2764,7 +2486,6 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.WhitelistAppTemporarily(ctx, _arg_name, _arg_reasonCode, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2775,13 +2496,10 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerExitIdle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ExitIdle(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {

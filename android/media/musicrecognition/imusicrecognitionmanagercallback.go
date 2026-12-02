@@ -333,20 +333,14 @@ func (s *MusicRecognitionManagerCallbackStub) OnTransaction(
 		_err = s.Impl.OnRecognitionSucceeded(ctx, _arg_result, _arg_extras)
 		return nil, _err
 	case TransactionIMusicRecognitionManagerCallbackOnRecognitionFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_failureCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionFailed(ctx, _arg_failureCode)
 		return nil, _err
 	case TransactionIMusicRecognitionManagerCallbackOnAudioStreamClosed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnAudioStreamClosed(ctx)
 		return nil, _err
 	default:

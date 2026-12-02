@@ -146,10 +146,7 @@ func (s *TagRemovedCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITagRemovedCallbackOnTagRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnTagRemoved(ctx)
 		return nil, _err
 	default:

@@ -188,9 +188,6 @@ func (p *UiAutomationConnectionProxy) Connect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -262,9 +259,6 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -354,24 +348,11 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -453,9 +434,6 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -531,9 +509,6 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -609,24 +584,11 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -718,24 +680,11 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -827,24 +776,11 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -920,24 +856,11 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -948,20 +871,21 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
-) (_result view.WindowContentFrameStats, _err error) {
+) (_published_result view.WindowContentFrameStats, _err error) {
+	var _result view.WindowContentFrameStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -984,7 +908,7 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(windowId)
@@ -1004,35 +928,25 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.WindowContentFrameStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1107,9 +1021,6 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1119,20 +1030,21 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	ctx context.Context,
-) (_result view.WindowAnimationFrameStats, _err error) {
+) (_published_result view.WindowAnimationFrameStats, _err error) {
+	var _result view.WindowAnimationFrameStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1154,7 +1066,7 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _di, _err)
 				}
 			}
 		}
@@ -1172,35 +1084,25 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.WindowAnimationFrameStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1287,9 +1189,6 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1373,9 +1272,6 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1459,9 +1355,6 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1555,9 +1448,6 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1629,9 +1519,6 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1779,9 +1666,6 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1791,20 +1675,21 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1826,7 +1711,7 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _di, _err)
 				}
 			}
 		}
@@ -1844,34 +1729,22 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1879,11 +1752,10 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2010,10 +1882,7 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUiAutomationConnectionDisconnect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2082,13 +1951,10 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionSyncInputTransactions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_waitForAnimations, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SyncInputTransactions(ctx, _arg_waitForAnimations)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2098,14 +1964,11 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionSetRotation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rotation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetRotation(ctx, _arg_rotation)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2194,14 +2057,11 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionClearWindowContentFrameStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_windowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ClearWindowContentFrameStats(ctx, _arg_windowId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2212,14 +2072,11 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionGetWindowContentFrameStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_windowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result view.WindowContentFrameStats
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWindowContentFrameStats(ctx, _arg_windowId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2233,10 +2090,7 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUiAutomationConnectionClearWindowAnimationFrameStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearWindowAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2246,11 +2100,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionGetWindowAnimationFrameStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result view.WindowAnimationFrameStats
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWindowAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2288,8 +2139,6 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionGrantRuntimePermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2301,7 +2150,6 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GrantRuntimePermission(ctx, _arg_packageName, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2311,8 +2159,6 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionRevokeRuntimePermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2324,7 +2170,6 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RevokeRuntimePermission(ctx, _arg_packageName, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2334,8 +2179,6 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionAdoptShellPermissionIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2359,7 +2202,6 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AdoptShellPermissionIdentity(ctx, _arg_uid, _arg_permissions)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2369,10 +2211,7 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionDropShellPermissionIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DropShellPermissionIdentity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2382,10 +2221,7 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionShutdown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Shutdown(ctx)
 		return nil, _err
 	case TransactionIUiAutomationConnectionExecuteShellCommandWithStderr:
@@ -2417,11 +2253,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionGetAdoptedShellPermissions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAdoptedShellPermissions(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -1360,18 +1360,13 @@ func (s *RadioDataStub) OnTransaction(
 
 	switch code {
 	case TransactionIRadioDataAllocatePduSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AllocatePduSessionId(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioDataCancelHandover:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1380,7 +1375,6 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelHandover(ctx, _arg_serial, _arg_callId)
 		return nil, _err
 	case TransactionIRadioDataDeactivateDataCall:
@@ -1403,28 +1397,20 @@ func (s *RadioDataStub) OnTransaction(
 		_err = s.Impl.DeactivateDataCall(ctx, _arg_serial, _arg_cid, _arg_reason)
 		return nil, _err
 	case TransactionIRadioDataGetDataCallList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetDataCallList(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioDataGetSlicingConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetSlicingConfig(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioDataReleasePduSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1433,19 +1419,13 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleasePduSessionId(ctx, _arg_serial, _arg_id)
 		return nil, _err
 	case TransactionIRadioDataResponseAcknowledgement:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioDataSetDataAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1454,7 +1434,6 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDataAllowed(ctx, _arg_serial, _arg_allow)
 		return nil, _err
 	case TransactionIRadioDataSetDataProfile:
@@ -1665,8 +1644,6 @@ func (s *RadioDataStub) OnTransaction(
 		_err = s.Impl.SetupDataCall(ctx, _arg_serial, _arg_accessNetwork, _arg_dataProfileInfo, _arg_roamingAllowed, _arg_reason, _arg_addresses, _arg_dnses, _arg_pduSessionId, _arg_sliceInfo, _arg_matchAllRuleAllowed)
 		return nil, _err
 	case TransactionIRadioDataStartHandover:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1675,7 +1652,6 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartHandover(ctx, _arg_serial, _arg_callId)
 		return nil, _err
 	case TransactionIRadioDataStartKeepalive:
@@ -1701,8 +1677,6 @@ func (s *RadioDataStub) OnTransaction(
 		_err = s.Impl.StartKeepalive(ctx, _arg_serial, _arg_keepalive)
 		return nil, _err
 	case TransactionIRadioDataStopKeepalive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1711,7 +1685,6 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopKeepalive(ctx, _arg_serial, _arg_sessionHandle)
 		return nil, _err
 	default:

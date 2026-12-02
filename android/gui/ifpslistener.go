@@ -150,13 +150,10 @@ func (s *FpsListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIFpsListenerOnFpsReported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fps, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFpsReported(ctx, _arg_fps)
 		return nil, _err
 	default:

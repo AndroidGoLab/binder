@@ -179,24 +179,11 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -272,24 +259,11 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -369,24 +343,11 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -458,24 +419,11 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -547,24 +495,11 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -636,24 +571,11 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -729,24 +651,11 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -818,24 +727,11 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -911,24 +807,11 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1000,24 +883,11 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1089,24 +959,11 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1182,24 +1039,11 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1209,20 +1053,21 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	ctx context.Context,
-) (_result Time, _err error) {
+) (_published_result Time, _err error) {
+	var _result Time
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1244,7 +1089,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _di, _err)
 				}
 			}
 		}
@@ -1262,35 +1107,25 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Time
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1375,24 +1210,11 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1402,20 +1224,21 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	ctx context.Context,
-) (_result Time, _err error) {
+) (_published_result Time, _err error) {
+	var _result Time
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1437,7 +1260,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _di, _err)
 				}
 			}
 		}
@@ -1455,35 +1278,25 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Time
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1568,24 +1381,11 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1657,24 +1457,11 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1750,9 +1537,6 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1824,24 +1608,11 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1917,24 +1688,11 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2006,24 +1764,11 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2099,24 +1844,11 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2188,24 +1920,11 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2281,24 +2000,11 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2370,24 +2076,11 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2486,11 +2179,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIColorDisplayManagerIsDeviceColorManaged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDeviceColorManaged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2501,14 +2191,11 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetSaturationLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_saturationLevel, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetSaturationLevel(ctx, _arg_saturationLevel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2519,8 +2206,6 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetAppSaturationLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2530,7 +2215,6 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetAppSaturationLevel(ctx, _arg_packageName, _arg_saturationLevel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2541,11 +2225,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerIsSaturationActivated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSaturationActivated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2556,11 +2237,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetTransformCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTransformCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2571,11 +2249,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerIsNightDisplayActivated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNightDisplayActivated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2586,14 +2261,11 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetNightDisplayActivated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activated, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetNightDisplayActivated(ctx, _arg_activated)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2604,11 +2276,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayColorTemperature:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNightDisplayColorTemperature(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2619,14 +2288,11 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetNightDisplayColorTemperature:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_temperature, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetNightDisplayColorTemperature(ctx, _arg_temperature)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2637,11 +2303,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayAutoMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNightDisplayAutoMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2652,11 +2315,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayAutoModeRaw:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNightDisplayAutoModeRaw(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2667,14 +2327,11 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetNightDisplayAutoMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_autoMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetNightDisplayAutoMode(ctx, _arg_autoMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2685,11 +2342,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayCustomStartTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Time
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNightDisplayCustomStartTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2730,11 +2384,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayCustomEndTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Time
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNightDisplayCustomEndTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2775,11 +2426,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetColorMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetColorMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2790,13 +2438,10 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetColorMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_colorMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetColorMode(ctx, _arg_colorMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2806,11 +2451,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIColorDisplayManagerIsDisplayWhiteBalanceEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDisplayWhiteBalanceEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2821,14 +2463,11 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetDisplayWhiteBalanceEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetDisplayWhiteBalanceEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2839,11 +2478,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerIsReduceBrightColorsActivated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsReduceBrightColorsActivated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2854,14 +2490,11 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetReduceBrightColorsActivated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activated, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetReduceBrightColorsActivated(ctx, _arg_activated)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2872,11 +2505,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetReduceBrightColorsStrength:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReduceBrightColorsStrength(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2887,14 +2517,11 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerSetReduceBrightColorsStrength:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strength, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetReduceBrightColorsStrength(ctx, _arg_strength)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2905,11 +2532,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetReduceBrightColorsOffsetFactor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReduceBrightColorsOffsetFactor(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -247,9 +247,6 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -359,9 +356,6 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -492,9 +486,6 @@ func (p *ContentServiceProxy) NotifyChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -602,9 +593,6 @@ func (p *ContentServiceProxy) RequestSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -690,9 +678,6 @@ func (p *ContentServiceProxy) Sync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -781,9 +766,6 @@ func (p *ContentServiceProxy) SyncAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -879,9 +861,6 @@ func (p *ContentServiceProxy) CancelSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -981,9 +960,6 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1065,9 +1041,6 @@ func (p *ContentServiceProxy) CancelRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1153,24 +1126,11 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1260,24 +1220,11 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1367,9 +1314,6 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1463,9 +1407,6 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1478,20 +1419,21 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	account accounts.Account,
 	providerName string,
 	cname ComponentName,
-) (_result []PeriodicSync, _err error) {
+) (_published_result []PeriodicSync, _err error) {
+	var _result []PeriodicSync
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1510,31 +1452,31 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(providerName)
 		_data.WriteInt32(1)
 		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(providerName)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1552,34 +1494,24 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []PeriodicSync
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1588,11 +1520,11 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1706,9 +1638,6 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1812,9 +1741,6 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1900,24 +1826,11 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2007,24 +1920,11 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2114,9 +2014,6 @@ func (p *ContentServiceProxy) SetIsSyncable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2210,9 +2107,6 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2288,9 +2182,6 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2370,9 +2261,6 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2444,24 +2332,11 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2537,24 +2412,11 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2564,20 +2426,21 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetCurrentSyncs(
 	ctx context.Context,
-) (_result []SyncInfo, _err error) {
+) (_published_result []SyncInfo, _err error) {
+	var _result []SyncInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2599,7 +2462,7 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _di, _err)
 				}
 			}
 		}
@@ -2617,34 +2480,24 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SyncInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2653,11 +2506,11 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2673,20 +2526,21 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	ctx context.Context,
-) (_result []SyncInfo, _err error) {
+) (_published_result []SyncInfo, _err error) {
+	var _result []SyncInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2710,7 +2564,7 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2730,34 +2584,24 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SyncInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2766,11 +2610,11 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2786,20 +2630,21 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	ctx context.Context,
-) (_result []SyncAdapterType, _err error) {
+) (_published_result []SyncAdapterType, _err error) {
+	var _result []SyncAdapterType
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2821,7 +2666,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _di, _err)
 				}
 			}
 		}
@@ -2839,34 +2684,24 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SyncAdapterType
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2875,11 +2710,11 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2895,20 +2730,21 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	ctx context.Context,
-) (_result []SyncAdapterType, _err error) {
+) (_published_result []SyncAdapterType, _err error) {
+	var _result []SyncAdapterType
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2932,7 +2768,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2952,34 +2788,24 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SyncAdapterType
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2988,11 +2814,11 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -3009,20 +2835,21 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	ctx context.Context,
 	authority string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3047,7 +2874,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(authority)
@@ -3069,34 +2896,22 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3104,11 +2919,10 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3192,24 +3006,11 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3305,24 +3106,11 @@ func (p *ContentServiceProxy) IsSyncActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3335,20 +3123,21 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) (_result SyncStatusInfo, _err error) {
+) (_published_result SyncStatusInfo, _err error) {
+	var _result SyncStatusInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatus)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3367,31 +3156,31 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
 		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3409,35 +3198,25 @@ func (p *ContentServiceProxy) GetSyncStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SyncStatusInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3453,20 +3232,21 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) (_result SyncStatusInfo, _err error) {
+) (_published_result SyncStatusInfo, _err error) {
+	var _result SyncStatusInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3486,12 +3266,12 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
 		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -3499,19 +3279,19 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(_identity.UserID)
@@ -3531,35 +3311,25 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SyncStatusInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3658,24 +3428,11 @@ func (p *ContentServiceProxy) IsSyncPending(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3775,24 +3532,11 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3884,9 +3628,6 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3974,9 +3715,6 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4084,9 +3822,6 @@ func (p *ContentServiceProxy) PutCache(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4098,19 +3833,20 @@ func (p *ContentServiceProxy) GetCache(
 	ctx context.Context,
 	packageName string,
 	key net.Uri,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetCache)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -4132,7 +3868,7 @@ func (p *ContentServiceProxy) GetCache(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -4140,14 +3876,14 @@ func (p *ContentServiceProxy) GetCache(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(_identity.UserID)
@@ -4167,10 +3903,10 @@ func (p *ContentServiceProxy) GetCache(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCache)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCache)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4182,28 +3918,18 @@ func (p *ContentServiceProxy) GetCache(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4278,9 +4004,6 @@ func (p *ContentServiceProxy) ResetTodayStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4364,9 +4087,6 @@ func (p *ContentServiceProxy) OnDbCorruption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5309,13 +5029,10 @@ func (s *ContentServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContentServiceSetMasterSyncAutomatically:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flag, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMasterSyncAutomatically(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5325,8 +5042,6 @@ func (s *ContentServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContentServiceSetMasterSyncAutomaticallyAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flag, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -5334,7 +5049,6 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMasterSyncAutomaticallyAsUser(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5344,11 +5058,8 @@ func (s *ContentServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContentServiceGetMasterSyncAutomatically:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMasterSyncAutomatically(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5359,14 +5070,11 @@ func (s *ContentServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIContentServiceGetMasterSyncAutomaticallyAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMasterSyncAutomaticallyAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5377,11 +5085,8 @@ func (s *ContentServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIContentServiceGetCurrentSyncs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SyncInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentSyncs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5402,14 +5107,11 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContentServiceGetCurrentSyncsAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []SyncInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentSyncsAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5430,11 +5132,8 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContentServiceGetSyncAdapterTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SyncAdapterType
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSyncAdapterTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5455,14 +5154,11 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContentServiceGetSyncAdapterTypesAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []SyncAdapterType
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSyncAdapterTypesAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5483,8 +5179,6 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContentServiceGetSyncAdapterPackagesForAuthorityAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_authority, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5493,7 +5187,6 @@ func (s *ContentServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSyncAdapterPackagesForAuthorityAsUser(ctx, _arg_authority)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5511,8 +5204,6 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContentServiceGetSyncAdapterPackageAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5525,7 +5216,6 @@ func (s *ContentServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSyncAdapterPackageAsUser(ctx, _arg_accountType, _arg_authority)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5934,10 +5624,7 @@ func (s *ContentServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceResetTodayStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetTodayStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5947,8 +5634,6 @@ func (s *ContentServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContentServiceOnDbCorruption:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5961,7 +5646,6 @@ func (s *ContentServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDbCorruption(ctx, _arg_tag, _arg_message, _arg_stacktrace)
 		_reply := parcel.New()
 		if _err != nil {

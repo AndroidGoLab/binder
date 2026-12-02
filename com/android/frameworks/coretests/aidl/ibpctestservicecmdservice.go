@@ -119,9 +119,6 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -197,24 +194,11 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -294,9 +278,6 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -372,9 +353,6 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -462,9 +440,6 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -523,10 +498,7 @@ func (s *BpcTestServiceCmdServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBpcTestServiceCmdServiceForceGc:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ForceGc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -536,14 +508,11 @@ func (s *BpcTestServiceCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestServiceCmdServiceGetBinderProxyCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBinderProxyCount(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -554,8 +523,6 @@ func (s *BpcTestServiceCmdServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBpcTestServiceCmdServiceSetBinderProxyWatermarks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_high, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -564,7 +531,6 @@ func (s *BpcTestServiceCmdServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBinderProxyWatermarks(ctx, _arg_high, _arg_low)
 		_reply := parcel.New()
 		if _err != nil {
@@ -574,13 +540,10 @@ func (s *BpcTestServiceCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestServiceCmdServiceEnableBinderProxyLimit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableBinderProxyLimit(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {

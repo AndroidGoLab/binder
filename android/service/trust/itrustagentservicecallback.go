@@ -840,32 +840,21 @@ func (s *TrustAgentServiceCallbackStub) OnTransaction(
 		_err = s.Impl.GrantTrust(ctx, _arg_message, _arg_durationMs, _arg_flags, _arg_resultCallback)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackRevokeTrust:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RevokeTrust(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackLockUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.LockUser(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackSetManagingTrust:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_managingTrust, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetManagingTrust(ctx, _arg_managingTrust)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackOnConfigureCompleted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -878,12 +867,9 @@ func (s *TrustAgentServiceCallbackStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnConfigureCompleted(ctx, _arg_result, _arg_token)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackAddEscrowToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -896,12 +882,9 @@ func (s *TrustAgentServiceCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AddEscrowToken(ctx, _arg_token)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackIsEscrowTokenActive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -909,12 +892,9 @@ func (s *TrustAgentServiceCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.IsEscrowTokenActive(ctx, _arg_handle)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackRemoveEscrowToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -922,12 +902,9 @@ func (s *TrustAgentServiceCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveEscrowToken(ctx, _arg_handle)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackUnlockUserWithToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -943,17 +920,13 @@ func (s *TrustAgentServiceCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnlockUserWithToken(ctx, _arg_handle, _arg_token)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackShowKeyguardErrorMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowKeyguardErrorMessage(ctx, _arg_message)
 		return nil, _err
 	default:

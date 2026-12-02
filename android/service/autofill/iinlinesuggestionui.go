@@ -236,10 +236,7 @@ func (s *InlineSuggestionUiStub) OnTransaction(
 		_err = s.Impl.GetSurfacePackage(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIInlineSuggestionUiReleaseSurfaceControlViewHost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSurfaceControlViewHost(ctx)
 		return nil, _err
 	default:

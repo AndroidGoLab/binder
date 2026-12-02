@@ -48,20 +48,21 @@ var _ IFingerprint = (*FingerprintProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FingerprintProxy) GetSensorProps(
 	ctx context.Context,
-) (_result []SensorProps, _err error) {
+) (_published_result []SensorProps, _err error) {
+	var _result []SensorProps
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFingerprint, MethodIFingerprintGetSensorProps, binder.MethodMetadata{Code: TransactionIFingerprintGetSensorProps, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -83,7 +84,7 @@ func (p *FingerprintProxy) GetSensorProps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, _di, _err)
 				}
 			}
 		}
@@ -101,34 +102,24 @@ func (p *FingerprintProxy) GetSensorProps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SensorProps
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -137,11 +128,11 @@ func (p *FingerprintProxy) GetSensorProps(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -159,19 +150,20 @@ func (p *FingerprintProxy) CreateSession(
 	ctx context.Context,
 	sensorId int32,
 	cb ISessionCallback,
-) (_result ISession, _err error) {
+) (_published_result ISession, _err error) {
+	var _result ISession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFingerprint, MethodIFingerprintCreateSession, binder.MethodMetadata{Code: TransactionIFingerprintCreateSession, Signature: []string{"I", "I", "Landroid/hardware/biometrics/fingerprint/ISessionCallback;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/hardware/biometrics/fingerprint/ISessionCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -193,14 +185,14 @@ func (p *FingerprintProxy) CreateSession(
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(sensorId)
@@ -208,7 +200,7 @@ func (p *FingerprintProxy) CreateSession(
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -226,10 +218,10 @@ func (p *FingerprintProxy) CreateSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -241,24 +233,14 @@ func (p *FingerprintProxy) CreateSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSessionProxy(_binder)
@@ -316,11 +298,8 @@ func (s *FingerprintStub) OnTransaction(
 
 	switch code {
 	case TransactionIFingerprintGetSensorProps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SensorProps
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorProps(ctx)
 		_reply := parcel.New()
 		if _err != nil {

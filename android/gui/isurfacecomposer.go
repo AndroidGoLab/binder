@@ -314,9 +314,6 @@ func (p *SurfaceComposerProxy) BootFinished(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -329,19 +326,20 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 	vsyncSource ISurfaceComposerVsyncSource,
 	eventRegistration ISurfaceComposerEventRegistration,
 	layerHandle binder.IBinder,
-) (_result IDisplayEventConnection, _err error) {
+) (_published_result IDisplayEventConnection, _err error) {
+	var _result IDisplayEventConnection
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCreateDisplayEventConnection)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _err)
 		}
 	}
 	_data := parcel.New()
@@ -362,14 +360,14 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 		_data.WriteInt32(int32(vsyncSource))
 		_data.WriteInt32(int32(eventRegistration))
 		if _err := binder.WriteBinderToParcel(ctx, _data, layerHandle, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(vsyncSource))
@@ -377,7 +375,7 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 				_data.WriteInt32(int32(eventRegistration))
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, layerHandle, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -395,10 +393,10 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -410,24 +408,14 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IDisplayEventConnection
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewDisplayEventConnectionProxy(_binder)
@@ -442,19 +430,20 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) CreateConnection(
 	ctx context.Context,
-) (_result ISurfaceComposerClient, _err error) {
+) (_published_result ISurfaceComposerClient, _err error) {
+	var _result ISurfaceComposerClient
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCreateConnection)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _err)
 		}
 	}
 	_data := parcel.New()
@@ -477,7 +466,7 @@ func (p *SurfaceComposerProxy) CreateConnection(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _di, _err)
 				}
 			}
 		}
@@ -495,10 +484,10 @@ func (p *SurfaceComposerProxy) CreateConnection(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -510,24 +499,14 @@ func (p *SurfaceComposerProxy) CreateConnection(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISurfaceComposerClient
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSurfaceComposerClientProxy(_binder)
@@ -624,25 +603,12 @@ func (p *SurfaceComposerProxy) CreateDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -730,9 +696,6 @@ func (p *SurfaceComposerProxy) DestroyDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -742,20 +705,21 @@ func (p *SurfaceComposerProxy) DestroyDisplay(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 	ctx context.Context,
-) (_result []int64, _err error) {
+) (_published_result []int64, _err error) {
+	var _result []int64
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetPhysicalDisplayIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -777,7 +741,7 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _di, _err)
 				}
 			}
 		}
@@ -795,34 +759,22 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int64
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -830,11 +782,10 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt64()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -918,25 +869,12 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -946,20 +884,21 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayToken(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 	ctx context.Context,
-) (_result []FrameEvent, _err error) {
+) (_published_result []FrameEvent, _err error) {
+	var _result []FrameEvent
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetSupportedFrameTimestamps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -981,7 +920,7 @@ func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _di, _err)
 				}
 			}
 		}
@@ -999,34 +938,24 @@ func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []FrameEvent
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1034,7 +963,7 @@ func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = FrameEvent(_raw)
 		}
@@ -1131,9 +1060,6 @@ func (p *SurfaceComposerProxy) SetPowerMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1144,19 +1070,20 @@ func (p *SurfaceComposerProxy) SetPowerMode(
 func (p *SurfaceComposerProxy) GetDisplayStats(
 	ctx context.Context,
 	display binder.IBinder,
-) (_result DisplayStatInfo, _err error) {
+) (_published_result DisplayStatInfo, _err error) {
+	var _result DisplayStatInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1175,18 +1102,18 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1204,10 +1131,10 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1219,28 +1146,18 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayStatInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1254,19 +1171,20 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 func (p *SurfaceComposerProxy) GetDisplayState(
 	ctx context.Context,
 	display binder.IBinder,
-) (_result DisplayState, _err error) {
+) (_published_result DisplayState, _err error) {
+	var _result DisplayState
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1285,18 +1203,18 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1314,10 +1232,10 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1329,28 +1247,18 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1364,20 +1272,21 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 	ctx context.Context,
 	displayId int64,
-) (_result StaticDisplayInfo, _err error) {
+) (_published_result StaticDisplayInfo, _err error) {
+	var _result StaticDisplayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetStaticDisplayInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1400,7 +1309,7 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(displayId)
@@ -1420,35 +1329,25 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result StaticDisplayInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1462,20 +1361,21 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 	ctx context.Context,
 	displayId int64,
-) (_result DynamicDisplayInfo, _err error) {
+) (_published_result DynamicDisplayInfo, _err error) {
+	var _result DynamicDisplayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDynamicDisplayInfoFromId)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1498,7 +1398,7 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(displayId)
@@ -1518,35 +1418,25 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DynamicDisplayInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1560,19 +1450,20 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 	ctx context.Context,
 	display binder.IBinder,
-) (_result DynamicDisplayInfo, _err error) {
+) (_published_result DynamicDisplayInfo, _err error) {
+	var _result DynamicDisplayInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDynamicDisplayInfoFromToken)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1591,18 +1482,18 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1620,10 +1511,10 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1635,28 +1526,18 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DynamicDisplayInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1670,19 +1551,20 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 	ctx context.Context,
 	display binder.IBinder,
-) (_result DisplayPrimaries, _err error) {
+) (_published_result DisplayPrimaries, _err error) {
+	var _result DisplayPrimaries
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayNativePrimaries)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1701,18 +1583,18 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1730,10 +1612,10 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1745,28 +1627,18 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayPrimaries
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1861,9 +1733,6 @@ func (p *SurfaceComposerProxy) SetActiveColorMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1955,9 +1824,6 @@ func (p *SurfaceComposerProxy) SetBootDisplayMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2045,9 +1911,6 @@ func (p *SurfaceComposerProxy) ClearBootDisplayMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2119,24 +1982,11 @@ func (p *SurfaceComposerProxy) GetBootDisplayModeSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2146,20 +1996,21 @@ func (p *SurfaceComposerProxy) GetBootDisplayModeSupport(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 	ctx context.Context,
-) (_result []HdrConversionCapability, _err error) {
+) (_published_result []HdrConversionCapability, _err error) {
+	var _result []HdrConversionCapability
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetHdrConversionCapabilities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2181,7 +2032,7 @@ func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _di, _err)
 				}
 			}
 		}
@@ -2199,34 +2050,24 @@ func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []HdrConversionCapability
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2235,11 +2076,11 @@ func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2327,24 +2168,11 @@ func (p *SurfaceComposerProxy) SetHdrConversionStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2416,24 +2244,11 @@ func (p *SurfaceComposerProxy) GetHdrOutputConversionSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2525,9 +2340,6 @@ func (p *SurfaceComposerProxy) SetAutoLowLatencyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2619,9 +2431,6 @@ func (p *SurfaceComposerProxy) SetGameContentType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2760,19 +2569,20 @@ func (p *SurfaceComposerProxy) CaptureDisplayById(
 func (p *SurfaceComposerProxy) CaptureLayersSync(
 	ctx context.Context,
 	args LayerCaptureArgs,
-) (_result ScreenCaptureResults, _err error) {
+) (_published_result ScreenCaptureResults, _err error) {
+	var _result ScreenCaptureResults
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureLayersSync)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gui/LayerCaptureArgs;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2792,19 +2602,19 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2822,10 +2632,10 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2837,28 +2647,18 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ScreenCaptureResults
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3011,9 +2811,6 @@ func (p *SurfaceComposerProxy) ClearAnimationFrameStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3023,20 +2820,21 @@ func (p *SurfaceComposerProxy) ClearAnimationFrameStats(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 	ctx context.Context,
-) (_result FrameStats, _err error) {
+) (_published_result FrameStats, _err error) {
+	var _result FrameStats
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetAnimationFrameStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3058,7 +2856,7 @@ func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _di, _err)
 				}
 			}
 		}
@@ -3076,35 +2874,25 @@ func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result FrameStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3209,9 +2997,6 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3222,20 +3007,21 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 func (p *SurfaceComposerProxy) OnPullAtom(
 	ctx context.Context,
 	atomId int32,
-) (_result PullAtomData, _err error) {
+) (_published_result PullAtomData, _err error) {
+	var _result PullAtomData
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerOnPullAtom)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3258,7 +3044,7 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(atomId)
@@ -3278,35 +3064,25 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result PullAtomData
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3319,20 +3095,21 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 	ctx context.Context,
-) (_result []LayerDebugInfo, _err error) {
+) (_published_result []LayerDebugInfo, _err error) {
+	var _result []LayerDebugInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetLayerDebugInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3354,7 +3131,7 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _di, _err)
 				}
 			}
 		}
@@ -3372,34 +3149,24 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []LayerDebugInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3408,11 +3175,11 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -3428,20 +3195,21 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) GetCompositionPreference(
 	ctx context.Context,
-) (_result CompositionPreference, _err error) {
+) (_published_result CompositionPreference, _err error) {
+	var _result CompositionPreference
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetCompositionPreference)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3463,7 +3231,7 @@ func (p *SurfaceComposerProxy) GetCompositionPreference(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _di, _err)
 				}
 			}
 		}
@@ -3481,35 +3249,25 @@ func (p *SurfaceComposerProxy) GetCompositionPreference(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CompositionPreference
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3523,19 +3281,20 @@ func (p *SurfaceComposerProxy) GetCompositionPreference(
 func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 	ctx context.Context,
 	display binder.IBinder,
-) (_result ContentSamplingAttributes, _err error) {
+) (_published_result ContentSamplingAttributes, _err error) {
+	var _result ContentSamplingAttributes
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayedContentSamplingAttributes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3554,18 +3313,18 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3583,10 +3342,10 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3598,28 +3357,18 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ContentSamplingAttributes
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3722,9 +3471,6 @@ func (p *SurfaceComposerProxy) SetDisplayContentSamplingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3737,19 +3483,20 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 	display binder.IBinder,
 	maxFrames int64,
 	timestamp int64,
-) (_result DisplayedFrameStats, _err error) {
+) (_published_result DisplayedFrameStats, _err error) {
+	var _result DisplayedFrameStats
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayedContentSample)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3768,7 +3515,7 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt64(maxFrames)
 		_data.WriteInt64(timestamp)
@@ -3777,11 +3524,11 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt64(maxFrames)
@@ -3803,10 +3550,10 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3818,28 +3565,18 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayedFrameStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3914,24 +3651,11 @@ func (p *SurfaceComposerProxy) GetProtectedContentSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4019,24 +3743,11 @@ func (p *SurfaceComposerProxy) IsWideColorDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4142,9 +3853,6 @@ func (p *SurfaceComposerProxy) AddRegionSamplingListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4232,9 +3940,6 @@ func (p *SurfaceComposerProxy) RemoveRegionSamplingListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4326,9 +4031,6 @@ func (p *SurfaceComposerProxy) AddFpsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4416,9 +4118,6 @@ func (p *SurfaceComposerProxy) RemoveFpsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4506,9 +4205,6 @@ func (p *SurfaceComposerProxy) AddTunnelModeEnabledListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4596,9 +4292,6 @@ func (p *SurfaceComposerProxy) RemoveTunnelModeEnabledListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4696,9 +4389,6 @@ func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4709,19 +4399,20 @@ func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 	ctx context.Context,
 	displayToken binder.IBinder,
-) (_result DisplayModeSpecs, _err error) {
+) (_published_result DisplayModeSpecs, _err error) {
+	var _result DisplayModeSpecs
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDesiredDisplayModeSpecs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4740,18 +4431,18 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -4769,10 +4460,10 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4784,28 +4475,18 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayModeSpecs
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4896,24 +4577,11 @@ func (p *SurfaceComposerProxy) GetDisplayBrightnessSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5011,9 +4679,6 @@ func (p *SurfaceComposerProxy) SetDisplayBrightness(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5109,9 +4774,6 @@ func (p *SurfaceComposerProxy) AddHdrLayerInfoListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5207,9 +4869,6 @@ func (p *SurfaceComposerProxy) RemoveHdrLayerInfoListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5376,19 +5035,20 @@ func (p *SurfaceComposerProxy) SetGlobalShadowSettings(
 func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	displayToken binder.IBinder,
-) (_result DisplayDecorationSupport, _err error) {
+) (_published_result DisplayDecorationSupport, _err error) {
+	var _result DisplayDecorationSupport
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayDecorationSupport)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5407,18 +5067,18 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -5436,10 +5096,10 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -5451,28 +5111,18 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayDecorationSupport
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5555,9 +5205,6 @@ func (p *SurfaceComposerProxy) SetGameModeFrameRateOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5637,9 +5284,6 @@ func (p *SurfaceComposerProxy) SetGameDefaultFrameRateOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5871,9 +5515,6 @@ func (p *SurfaceComposerProxy) EnableRefreshRateOverlay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5949,9 +5590,6 @@ func (p *SurfaceComposerProxy) SetDebugFlash(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6023,9 +5661,6 @@ func (p *SurfaceComposerProxy) ScheduleComposite(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6097,9 +5732,6 @@ func (p *SurfaceComposerProxy) ScheduleCommit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6175,9 +5807,6 @@ func (p *SurfaceComposerProxy) ForceClientComposition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6249,24 +5878,11 @@ func (p *SurfaceComposerProxy) GetGpuContextPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6338,24 +5954,11 @@ func (p *SurfaceComposerProxy) GetMaxAcquiredBufferCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6366,19 +5969,20 @@ func (p *SurfaceComposerProxy) GetMaxAcquiredBufferCount(
 func (p *SurfaceComposerProxy) AddWindowInfosListener(
 	ctx context.Context,
 	windowInfosListener IWindowInfosListener,
-) (_result WindowInfosListenerInfo, _err error) {
+) (_published_result WindowInfosListenerInfo, _err error) {
+	var _result WindowInfosListenerInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerAddWindowInfosListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gui/IWindowInfosListener;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6397,18 +6001,18 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(windowInfosListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(windowInfosListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -6426,10 +6030,10 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6441,28 +6045,18 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WindowInfosListenerInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6553,9 +6147,6 @@ func (p *SurfaceComposerProxy) RemoveWindowInfosListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6565,20 +6156,21 @@ func (p *SurfaceComposerProxy) RemoveWindowInfosListener(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) GetOverlaySupport(
 	ctx context.Context,
-) (_result OverlayProperties, _err error) {
+) (_published_result OverlayProperties, _err error) {
+	var _result OverlayProperties
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetOverlaySupport)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6600,7 +6192,7 @@ func (p *SurfaceComposerProxy) GetOverlaySupport(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _di, _err)
 				}
 			}
 		}
@@ -6618,35 +6210,25 @@ func (p *SurfaceComposerProxy) GetOverlaySupport(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OverlayProperties
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6660,20 +6242,21 @@ func (p *SurfaceComposerProxy) GetOverlaySupport(
 func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 	ctx context.Context,
 	pid int32,
-) (_result StalledTransactionInfo, _err error) {
+) (_published_result StalledTransactionInfo, _err error) {
+	var _result StalledTransactionInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetStalledTransactionInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6696,7 +6279,7 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(pid)
@@ -6716,35 +6299,25 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result StalledTransactionInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6757,20 +6330,21 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerProxy) GetSchedulingPolicy(
 	ctx context.Context,
-) (_result SchedulingPolicy, _err error) {
+) (_published_result SchedulingPolicy, _err error) {
+	var _result SchedulingPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetSchedulingPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6792,7 +6366,7 @@ func (p *SurfaceComposerProxy) GetSchedulingPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _di, _err)
 				}
 			}
 		}
@@ -6810,35 +6384,25 @@ func (p *SurfaceComposerProxy) GetSchedulingPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SchedulingPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -7030,10 +6594,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 
 	switch code {
 	case TransactionISurfaceComposerBootFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.BootFinished(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7089,11 +6650,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerCreateConnection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ISurfaceComposerClient
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateConnection(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7118,8 +6676,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerCreateDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7133,7 +6689,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result binder.IBinder
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateDisplay(ctx, _arg_displayName, _arg_secure, _arg_requestedRefreshRate)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7158,8 +6713,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerDestroyDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7169,7 +6722,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 			_arg_display = _displayBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyDisplay(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7191,11 +6743,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetPhysicalDisplayIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalDisplayIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7211,14 +6760,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetPhysicalDisplayToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result binder.IBinder
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalDisplayToken(ctx, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7243,11 +6789,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetSupportedFrameTimestamps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []FrameEvent
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedFrameTimestamps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7263,8 +6806,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerSetPowerMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7277,7 +6818,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPowerMode(ctx, _arg_display, _arg_mode)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7299,8 +6839,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7311,7 +6849,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayStatInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayStats(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7337,8 +6874,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7349,7 +6884,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayState
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayState(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7375,14 +6909,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetStaticDisplayInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result StaticDisplayInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStaticDisplayInfo(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7396,14 +6927,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetDynamicDisplayInfoFromId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DynamicDisplayInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDynamicDisplayInfoFromId(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7417,8 +6945,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetDynamicDisplayInfoFromToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7429,7 +6955,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DynamicDisplayInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDynamicDisplayInfoFromToken(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7455,8 +6980,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayNativePrimaries:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7467,7 +6990,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayPrimaries
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayNativePrimaries(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7493,8 +7015,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetActiveColorMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7507,7 +7027,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetActiveColorMode(ctx, _arg_display, _arg_colorMode)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7529,8 +7048,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetBootDisplayMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7543,7 +7060,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBootDisplayMode(ctx, _arg_display, _arg_displayModeId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7565,8 +7081,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerClearBootDisplayMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7576,7 +7090,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 			_arg_display = _displayBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearBootDisplayMode(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7598,11 +7111,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetBootDisplayModeSupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBootDisplayModeSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7613,11 +7123,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetHdrConversionCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []HdrConversionCapability
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrConversionCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7663,11 +7170,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetHdrOutputConversionSupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrOutputConversionSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7678,8 +7182,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerSetAutoLowLatencyMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7692,7 +7194,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAutoLowLatencyMode(ctx, _arg_display, _arg_on)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7714,8 +7215,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetGameContentType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7728,7 +7227,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetGameContentType(ctx, _arg_display, _arg_on)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7882,10 +7380,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_err = s.Impl.CaptureLayers(ctx, _arg_args, _arg_listener)
 		return nil, _err
 	case TransactionISurfaceComposerClearAnimationFrameStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7895,11 +7390,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerGetAnimationFrameStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result FrameStats
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7913,8 +7405,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerOverrideHdrTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7943,7 +7433,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OverrideHdrTypes(ctx, _arg_display, _arg_hdrTypes)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7965,14 +7454,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerOnPullAtom:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_atomId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result PullAtomData
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OnPullAtom(ctx, _arg_atomId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7986,11 +7472,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetLayerDebugInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []LayerDebugInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLayerDebugInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8009,11 +7492,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetCompositionPreference:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CompositionPreference
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCompositionPreference(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8027,8 +7507,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayedContentSamplingAttributes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8039,7 +7517,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result ContentSamplingAttributes
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayedContentSamplingAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8065,8 +7542,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetDisplayContentSamplingEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8087,7 +7562,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayContentSamplingEnabled(ctx, _arg_display, _arg_enable, _arg_componentMask, _arg_maxFrames)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8109,8 +7583,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayedContentSample:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8128,7 +7600,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result DisplayedFrameStats
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayedContentSample(ctx, _arg_display, _arg_maxFrames, _arg_timestamp)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8154,11 +7625,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetProtectedContentSupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProtectedContentSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8169,8 +7637,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerIsWideColorDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8181,7 +7647,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWideColorDisplay(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8482,8 +7947,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDesiredDisplayModeSpecs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8494,7 +7957,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayModeSpecs
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDesiredDisplayModeSpecs(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8520,8 +7982,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayBrightnessSupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8532,7 +7992,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayBrightnessSupport(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8686,13 +8145,10 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerNotifyPowerBoost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_boostId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyPowerBoost(ctx, _arg_boostId)
 		return nil, _err
 	case TransactionISurfaceComposerSetGlobalShadowSettings:
@@ -8738,8 +8194,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_err = s.Impl.SetGlobalShadowSettings(ctx, _arg_ambientColor, _arg_spotColor, _arg_lightPosY, _arg_lightPosZ, _arg_lightRadius)
 		return nil, _err
 	case TransactionISurfaceComposerGetDisplayDecorationSupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8750,7 +8204,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayDecorationSupport
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayDecorationSupport(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8776,8 +8229,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetGameModeFrameRateOverride:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8786,7 +8237,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetGameModeFrameRateOverride(ctx, _arg_uid, _arg_frameRate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8796,8 +8246,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerSetGameDefaultFrameRateOverride:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8806,7 +8254,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetGameDefaultFrameRateOverride(ctx, _arg_uid, _arg_frameRate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8816,8 +8263,6 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerUpdateSmallAreaDetection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_appIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -8857,12 +8302,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateSmallAreaDetection(ctx, _arg_appIds, _arg_thresholds)
 		return nil, _err
 	case TransactionISurfaceComposerSetSmallAreaDetectionThreshold:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8871,17 +8313,13 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetSmallAreaDetectionThreshold(ctx, _arg_appId, _arg_threshold)
 		return nil, _err
 	case TransactionISurfaceComposerEnableRefreshRateOverlay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableRefreshRateOverlay(ctx, _arg_active)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8891,13 +8329,10 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerSetDebugFlash:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_delay, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDebugFlash(ctx, _arg_delay)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8907,10 +8342,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerScheduleComposite:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ScheduleComposite(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8920,10 +8352,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerScheduleCommit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ScheduleCommit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8933,13 +8362,10 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerForceClientComposition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ForceClientComposition(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8949,11 +8375,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerGetGpuContextPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGpuContextPriority(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8964,11 +8387,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetMaxAcquiredBufferCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxAcquiredBufferCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9054,11 +8474,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetOverlaySupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OverlayProperties
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlaySupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9072,14 +8489,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetStalledTransactionInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result StalledTransactionInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStalledTransactionInfo(ctx, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9093,11 +8507,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetSchedulingPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result SchedulingPolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSchedulingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {

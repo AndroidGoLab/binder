@@ -211,17 +211,11 @@ func (s *CompatCameraControlCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionICompatCameraControlCallbackApplyCameraCompatTreatment:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ApplyCameraCompatTreatment(ctx)
 		return nil, _err
 	case TransactionICompatCameraControlCallbackRevertCameraCompatTreatment:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RevertCameraCompatTreatment(ctx)
 		return nil, _err
 	default:

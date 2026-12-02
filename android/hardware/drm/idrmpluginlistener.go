@@ -460,8 +460,6 @@ func (s *DrmPluginListenerStub) OnTransaction(
 		_err = s.Impl.OnEvent(ctx, _arg_eventType, _arg_sessionId, _arg_data)
 		return nil, _err
 	case TransactionIDrmPluginListenerOnExpirationUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -474,7 +472,6 @@ func (s *DrmPluginListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnExpirationUpdate(ctx, _arg_sessionId, _arg_expiryTimeInMS)
 		return nil, _err
 	case TransactionIDrmPluginListenerOnKeysChange:
@@ -522,8 +519,6 @@ func (s *DrmPluginListenerStub) OnTransaction(
 		_err = s.Impl.OnKeysChange(ctx, _arg_sessionId, _arg_keyStatusList, _arg_hasNewUsableKey)
 		return nil, _err
 	case TransactionIDrmPluginListenerOnSessionLostState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -533,7 +528,6 @@ func (s *DrmPluginListenerStub) OnTransaction(
 			_arg_sessionId = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSessionLostState(ctx, _arg_sessionId)
 		return nil, _err
 	default:

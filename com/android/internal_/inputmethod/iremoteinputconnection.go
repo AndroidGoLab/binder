@@ -4314,8 +4314,6 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		_err = s.Impl.ReplaceText(ctx, _arg_header, _arg_start, _arg_end, _arg_text, _arg_newCursorPosition, _arg_textAttribute)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCancelCancellationSignal:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4325,12 +4323,9 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CancelCancellationSignal(ctx, _arg_token)
 		return nil, _err
 	case TransactionIRemoteInputConnectionForgetCancellationSignal:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4340,7 +4335,6 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ForgetCancellationSignal(ctx, _arg_token)
 		return nil, _err
 	default:

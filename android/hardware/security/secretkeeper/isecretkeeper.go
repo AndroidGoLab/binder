@@ -61,19 +61,20 @@ var _ ISecretkeeper = (*SecretkeeperProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecretkeeperProxy) GetAuthGraphKe(
 	ctx context.Context,
-) (_result authgraph.IAuthGraphKeyExchange, _err error) {
+) (_published_result authgraph.IAuthGraphKeyExchange, _err error) {
+	var _result authgraph.IAuthGraphKeyExchange
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, binder.MethodMetadata{Code: TransactionISecretkeeperGetAuthGraphKe, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
 		}
 	}
 	_data := parcel.New()
@@ -96,7 +97,7 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _di, _err)
 				}
 			}
 		}
@@ -114,10 +115,10 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -129,24 +130,14 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result authgraph.IAuthGraphKeyExchange
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = authgraph.NewAuthGraphKeyExchangeProxy(_binder)
@@ -162,20 +153,21 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	ctx context.Context,
 	request []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, binder.MethodMetadata{Code: TransactionISecretkeeperProcessSecretManagementRequest, Signature: []string{"[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
 		}
 	}
 	_data := parcel.New()
@@ -202,7 +194,7 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _di, _err)
 				}
 			case 0:
 				if request == nil {
@@ -226,33 +218,20 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -344,9 +323,6 @@ func (p *SecretkeeperProxy) DeleteIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -418,9 +394,6 @@ func (p *SecretkeeperProxy) DeleteAll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -477,11 +450,8 @@ func (s *SecretkeeperStub) OnTransaction(
 
 	switch code {
 	case TransactionISecretkeeperGetAuthGraphKe:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result authgraph.IAuthGraphKeyExchange
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthGraphKe(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -506,8 +476,6 @@ func (s *SecretkeeperStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecretkeeperProcessSecretManagementRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -518,7 +486,6 @@ func (s *SecretkeeperStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ProcessSecretManagementRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
@@ -572,10 +539,7 @@ func (s *SecretkeeperStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecretkeeperDeleteAll:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteAll(ctx)
 		_reply := parcel.New()
 		if _err != nil {

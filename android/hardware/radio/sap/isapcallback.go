@@ -965,23 +965,17 @@ func (s *SapCallbackStub) OnTransaction(
 		_err = s.Impl.DisconnectIndication(ctx, _arg_serial, _arg_disconnectType)
 		return nil, _err
 	case TransactionISapCallbackDisconnectResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisconnectResponse(ctx, _arg_serial)
 		return nil, _err
 	case TransactionISapCallbackErrorResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ErrorResponse(ctx, _arg_serial)
 		return nil, _err
 	case TransactionISapCallbackPowerResponse:

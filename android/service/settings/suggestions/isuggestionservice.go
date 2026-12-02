@@ -51,19 +51,20 @@ var _ ISuggestionService = (*SuggestionServiceProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuggestionServiceProxy) GetSuggestions(
 	ctx context.Context,
-) (_result []Suggestion, _err error) {
+) (_published_result []Suggestion, _err error) {
+	var _result []Suggestion
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -86,7 +87,7 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _di, _err)
 				}
 			}
 		}
@@ -104,10 +105,10 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -119,27 +120,17 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Suggestion
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -148,11 +139,11 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -248,9 +239,6 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -340,9 +328,6 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -397,11 +382,8 @@ func (s *SuggestionServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionISuggestionServiceGetSuggestions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Suggestion
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSuggestions(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

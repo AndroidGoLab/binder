@@ -189,24 +189,11 @@ func (p *TextToSpeechServiceProxy) Speak(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -316,24 +303,11 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -449,24 +423,11 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -566,24 +527,11 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -655,24 +603,11 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -760,24 +695,11 @@ func (p *TextToSpeechServiceProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -787,20 +709,21 @@ func (p *TextToSpeechServiceProxy) Stop(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TextToSpeechServiceProxy) GetLanguage(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetLanguage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -822,7 +745,7 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _di, _err)
 				}
 			}
 		}
@@ -840,34 +763,22 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -875,11 +786,10 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -889,20 +799,21 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetClientDefaultLanguage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -924,7 +835,7 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _di, _err)
 				}
 			}
 		}
@@ -942,34 +853,22 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -977,11 +876,10 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1065,24 +963,11 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1095,20 +980,21 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	lang string,
 	country string,
 	variant string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetFeaturesForLanguage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1133,7 +1019,7 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(lang)
@@ -1157,34 +1043,22 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1192,11 +1066,10 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1296,24 +1169,11 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1409,9 +1269,6 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1421,20 +1278,21 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TextToSpeechServiceProxy) GetVoices(
 	ctx context.Context,
-) (_result []Voice, _err error) {
+) (_published_result []Voice, _err error) {
+	var _result []Voice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetVoices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1456,7 +1314,7 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _di, _err)
 				}
 			}
 		}
@@ -1474,34 +1332,24 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Voice
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1510,11 +1358,11 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1612,24 +1460,11 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1713,24 +1548,11 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1991,8 +1813,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServicePlaySilence:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callingInstance binder.IBinder
 		{
 			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2014,7 +1834,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.PlaySilence(ctx, _arg_callingInstance, _arg_duration, _arg_queueMode, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2037,11 +1856,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceIsSpeaking:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSpeaking(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2052,8 +1868,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITextToSpeechServiceStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callingInstance binder.IBinder
 		{
 			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2064,7 +1878,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Stop(ctx, _arg_callingInstance)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2087,11 +1900,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetLanguage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLanguage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2109,11 +1919,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetClientDefaultLanguage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetClientDefaultLanguage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2131,8 +1938,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceIsLanguageAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lang, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2146,7 +1951,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLanguageAvailable(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2157,8 +1961,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetFeaturesForLanguage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lang, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2172,7 +1974,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFeaturesForLanguage(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2190,8 +1991,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceLoadLanguage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller binder.IBinder
 		{
 			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2213,7 +2012,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.LoadLanguage(ctx, _arg_caller, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2279,11 +2077,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetVoices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Voice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVoices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2304,8 +2099,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceLoadVoice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller binder.IBinder
 		{
 			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2319,7 +2112,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.LoadVoice(ctx, _arg_caller, _arg_voiceName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2342,8 +2134,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetDefaultVoiceNameFor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lang, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2357,7 +2147,6 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultVoiceNameFor(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {

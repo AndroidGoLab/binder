@@ -158,8 +158,6 @@ func (s *StartingWindowListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIStartingWindowListenerOnTaskLaunching:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -172,7 +170,6 @@ func (s *StartingWindowListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTaskLaunching(ctx, _arg_taskId, _arg_supportedType, _arg_splashScreenBackgroundColor)
 		return nil, _err
 	default:

@@ -455,31 +455,19 @@ func (s *NetworkStatsProviderCallbackStub) OnTransaction(
 		_err = s.Impl.NotifyStatsUpdated(ctx, _arg_token, _arg_ifaceStats, _arg_uidStats)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyAlertReached:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyAlertReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyWarningReached:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyWarningReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyLimitReached:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyLimitReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackUnregister:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Unregister(ctx)
 		return nil, _err
 	default:

@@ -66,16 +66,7 @@ func (s *Address) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	if _, _err = p.ReadString16(); _err != nil { // skip GetLanguage()
 		return _err
 	}
@@ -139,6 +130,8 @@ func (s *Address) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Latitude: cannot skip unknown-size typed object
 		}
 	}
@@ -152,6 +145,8 @@ func (s *Address) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Longitude: cannot skip unknown-size typed object
 		}
 	}
@@ -170,5 +165,7 @@ func (s *Address) UnmarshalParcel(
 		}
 		s.Extras = _b
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

@@ -255,8 +255,6 @@ func (s *CarrierPrivilegesCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionICarrierPrivilegesCallbackOnCarrierPrivilegesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_privilegedPackageNames []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -296,12 +294,9 @@ func (s *CarrierPrivilegesCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCarrierPrivilegesChanged(ctx, _arg_privilegedPackageNames, _arg_privilegedUids)
 		return nil, _err
 	case TransactionICarrierPrivilegesCallbackOnCarrierServiceChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_carrierServicePackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -310,7 +305,6 @@ func (s *CarrierPrivilegesCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCarrierServiceChanged(ctx, _arg_carrierServicePackageName, _arg_carrierServiceUid)
 		return nil, _err
 	default:

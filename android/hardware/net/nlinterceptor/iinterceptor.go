@@ -57,20 +57,21 @@ func (p *InterceptorProxy) CreateSocket(
 	nlFamily int32,
 	clientNlPid int32,
 	clientName string,
-) (_result InterceptedSocket, _err error) {
+) (_published_result InterceptedSocket, _err error) {
+	var _result InterceptedSocket
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCreateSocket, binder.MethodMetadata{Code: TransactionIInterceptorCreateSocket, Signature: []string{"I", "I", "Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _err)
 		}
 	}
 	_data := parcel.New()
@@ -95,7 +96,7 @@ func (p *InterceptorProxy) CreateSocket(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(nlFamily)
@@ -119,35 +120,25 @@ func (p *InterceptorProxy) CreateSocket(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result InterceptedSocket
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -232,9 +223,6 @@ func (p *InterceptorProxy) CloseSocket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -320,9 +308,6 @@ func (p *InterceptorProxy) SubscribeGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -408,9 +393,6 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -467,8 +449,6 @@ func (s *InterceptorStub) OnTransaction(
 
 	switch code {
 	case TransactionIInterceptorCreateSocket:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nlFamily, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -482,7 +462,6 @@ func (s *InterceptorStub) OnTransaction(
 			return nil, _err
 		}
 		var _result InterceptedSocket
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateSocket(ctx, _arg_nlFamily, _arg_clientNlPid, _arg_clientName)
 		_reply := parcel.New()
 		if _err != nil {

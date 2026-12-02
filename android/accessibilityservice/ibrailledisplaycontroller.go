@@ -386,18 +386,13 @@ func (s *BrailleDisplayControllerStub) OnTransaction(
 		_err = s.Impl.OnConnected(ctx, _arg_connection, _arg_hidDescriptor)
 		return nil, _err
 	case TransactionIBrailleDisplayControllerOnConnectionFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnConnectionFailed(ctx, _arg_error_)
 		return nil, _err
 	case TransactionIBrailleDisplayControllerOnInput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_input []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -407,14 +402,10 @@ func (s *BrailleDisplayControllerStub) OnTransaction(
 			_arg_input = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnInput(ctx, _arg_input)
 		return nil, _err
 	case TransactionIBrailleDisplayControllerOnDisconnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	default:

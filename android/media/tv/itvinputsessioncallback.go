@@ -2334,8 +2334,6 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnAudioPresentationsChanged(ctx, _arg_tvAudioPresentations)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnAudioPresentationSelected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presentationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2344,7 +2342,6 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAudioPresentationSelected(ctx, _arg_presentationId, _arg_programId)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTracksChanged:
@@ -2381,8 +2378,6 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnTracksChanged(ctx, _arg_tracks)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTrackSelected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2391,56 +2386,38 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTrackSelected(ctx, _arg_type_, _arg_trackId)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnVideoAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnVideoAvailable(ctx)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnVideoUnavailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVideoUnavailable(ctx, _arg_reason)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnVideoFreezeUpdated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isFrozen, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVideoFreezeUpdated(ctx, _arg_isFrozen)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnContentAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnContentAllowed(ctx)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnContentBlocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rating, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnContentBlocked(ctx, _arg_rating)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnLayoutSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_left, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2457,37 +2434,27 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutSurface(ctx, _arg_left, _arg_top, _arg_right, _arg_bottom)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTimeShiftStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTimeShiftStatusChanged(ctx, _arg_status)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTimeShiftStartPositionChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTimeShiftStartPositionChanged(ctx, _arg_timeMs)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTimeShiftCurrentPositionChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTimeShiftCurrentPositionChanged(ctx, _arg_timeMs)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnAitInfoUpdated:
@@ -2510,38 +2477,27 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnAitInfoUpdated(ctx, _arg_aitInfo)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnSignalStrength:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strength, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSignalStrength(ctx, _arg_strength)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnCueingMessageAvailability:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_available, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCueingMessageAvailability(ctx, _arg_available)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTimeShiftMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTimeShiftMode(ctx, _arg_mode)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnAvailableSpeeds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_speeds []float32
 		{
 			_count, _err := _data.ReadInt32()
@@ -2562,7 +2518,6 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnAvailableSpeeds(ctx, _arg_speeds)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTuned:
@@ -2604,13 +2559,10 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnRecordingStopped(ctx, _arg_recordedProgramUri)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnBroadcastInfoResponse:

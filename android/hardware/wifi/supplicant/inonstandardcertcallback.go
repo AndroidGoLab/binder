@@ -49,20 +49,21 @@ var _ INonStandardCertCallback = (*NonStandardCertCallbackProxy)(nil)
 func (p *NonStandardCertCallbackProxy) GetBlob(
 	ctx context.Context,
 	alias string,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackGetBlob, binder.MethodMetadata{Code: TransactionINonStandardCertCallbackGetBlob, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, _err)
 		}
 	}
 	_data := parcel.New()
@@ -85,7 +86,7 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(alias)
@@ -105,33 +106,20 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -142,20 +130,21 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 func (p *NonStandardCertCallbackProxy) ListAliases(
 	ctx context.Context,
 	prefix string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackListAliases, binder.MethodMetadata{Code: TransactionINonStandardCertCallbackListAliases, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, _err)
 		}
 	}
 	_data := parcel.New()
@@ -178,7 +167,7 @@ func (p *NonStandardCertCallbackProxy) ListAliases(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(prefix)
@@ -198,34 +187,22 @@ func (p *NonStandardCertCallbackProxy) ListAliases(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -233,11 +210,10 @@ func (p *NonStandardCertCallbackProxy) ListAliases(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -290,14 +266,11 @@ func (s *NonStandardCertCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionINonStandardCertCallbackGetBlob:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBlob(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -312,14 +285,11 @@ func (s *NonStandardCertCallbackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINonStandardCertCallbackListAliases:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_prefix, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListAliases(ctx, _arg_prefix)
 		_reply := parcel.New()
 		if _err != nil {

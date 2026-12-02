@@ -415,8 +415,6 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 		_err = s.Impl.GetInlineSuggestionsRendererInfo(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIInlineSuggestionRenderServiceDestroySuggestionViews:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -424,7 +422,6 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroySuggestionViews(ctx, _arg_sessionId)
 		return nil, _err
 	default:

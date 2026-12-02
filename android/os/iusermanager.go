@@ -417,24 +417,11 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -510,24 +497,11 @@ func (p *UserManagerProxy) GetProfileParentId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -540,20 +514,21 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 	name string,
 	userType string,
 	flags int32,
-) (_result types.UserInfo, _err error) {
+) (_published_result types.UserInfo, _err error) {
+	var _result types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithThrow)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
 		}
 	}
 	_data := parcel.New()
@@ -578,7 +553,7 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -602,35 +577,25 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -644,20 +609,21 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 func (p *UserManagerProxy) PreCreateUserWithThrow(
 	ctx context.Context,
 	userType string,
-) (_result types.UserInfo, _err error) {
+) (_published_result types.UserInfo, _err error) {
+	var _result types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerPreCreateUserWithThrow)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
 		}
 	}
 	_data := parcel.New()
@@ -680,7 +646,7 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(userType)
@@ -700,35 +666,25 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -745,20 +701,21 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	userType string,
 	flags int32,
 	disallowedPackages []string,
-) (_result types.UserInfo, _err error) {
+) (_published_result types.UserInfo, _err error) {
+	var _result types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserWithThrow)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -793,7 +750,7 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -828,35 +785,25 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -871,20 +818,21 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	ctx context.Context,
 	name string,
 	parentUserHandle int32,
-) (_result types.UserInfo, _err error) {
+) (_published_result types.UserInfo, _err error) {
+	var _result types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateRestrictedProfileWithThrow)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
 		}
 	}
 	_data := parcel.New()
@@ -908,7 +856,7 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -930,35 +878,25 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -972,20 +910,21 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	ctx context.Context,
 	userType string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetPreInstallableSystemPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1008,7 +947,7 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(userType)
@@ -1028,34 +967,22 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1063,11 +990,10 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1143,9 +1069,6 @@ func (p *UserManagerProxy) SetUserEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1221,9 +1144,6 @@ func (p *UserManagerProxy) SetUserAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1299,9 +1219,6 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1377,9 +1294,6 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1455,24 +1369,11 @@ func (p *UserManagerProxy) RemoveUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1548,24 +1449,11 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1645,9 +1533,6 @@ func (p *UserManagerProxy) SetUserName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1664,24 +1549,26 @@ func (p *UserManagerProxy) SetUserIcon(
 
 // GetUserIcon invokes getUserIcon on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *UserManagerProxy) GetUserIcon(
 	ctx context.Context,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserIcon)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1705,7 +1592,7 @@ func (p *UserManagerProxy) GetUserIcon(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1725,30 +1612,21 @@ func (p *UserManagerProxy) GetUserIcon(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -1760,20 +1638,21 @@ func (p *UserManagerProxy) GetUserIcon(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetPrimaryUser(
 	ctx context.Context,
-) (_result types.UserInfo, _err error) {
+) (_published_result types.UserInfo, _err error) {
+	var _result types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetPrimaryUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1795,7 +1674,7 @@ func (p *UserManagerProxy) GetPrimaryUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _di, _err)
 				}
 			}
 		}
@@ -1813,35 +1692,25 @@ func (p *UserManagerProxy) GetPrimaryUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1916,24 +1785,11 @@ func (p *UserManagerProxy) GetMainUserId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2005,24 +1861,11 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2094,24 +1937,11 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2124,20 +1954,21 @@ func (p *UserManagerProxy) GetUsers(
 	excludePartial bool,
 	excludeDying bool,
 	excludePreCreated bool,
-) (_result []types.UserInfo, _err error) {
+) (_published_result []types.UserInfo, _err error) {
+	var _result []types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUsers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2162,7 +1993,7 @@ func (p *UserManagerProxy) GetUsers(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(excludePartial)
@@ -2186,34 +2017,24 @@ func (p *UserManagerProxy) GetUsers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUsers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUsers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.UserInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2222,11 +2043,11 @@ func (p *UserManagerProxy) GetUsers(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2243,20 +2064,21 @@ func (p *UserManagerProxy) GetUsers(
 func (p *UserManagerProxy) GetProfiles(
 	ctx context.Context,
 	enabledOnly bool,
-) (_result []types.UserInfo, _err error) {
+) (_published_result []types.UserInfo, _err error) {
+	var _result []types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfiles)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2281,7 +2103,7 @@ func (p *UserManagerProxy) GetProfiles(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2303,34 +2125,24 @@ func (p *UserManagerProxy) GetProfiles(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.UserInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2339,11 +2151,11 @@ func (p *UserManagerProxy) GetProfiles(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2360,20 +2172,21 @@ func (p *UserManagerProxy) GetProfiles(
 func (p *UserManagerProxy) GetProfileIds(
 	ctx context.Context,
 	enabledOnly bool,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2398,7 +2211,7 @@ func (p *UserManagerProxy) GetProfileIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2420,34 +2233,22 @@ func (p *UserManagerProxy) GetProfileIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2455,11 +2256,10 @@ func (p *UserManagerProxy) GetProfileIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2535,24 +2335,11 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2628,24 +2415,11 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2721,24 +2495,11 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2818,24 +2579,11 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2919,24 +2667,11 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3016,24 +2751,11 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3043,20 +2765,21 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetProfileParent(
 	ctx context.Context,
-) (_result types.UserInfo, _err error) {
+) (_published_result types.UserInfo, _err error) {
+	var _result types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3080,7 +2803,7 @@ func (p *UserManagerProxy) GetProfileParent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -3100,35 +2823,25 @@ func (p *UserManagerProxy) GetProfileParent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3211,24 +2924,11 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3300,24 +3000,11 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3397,24 +3084,11 @@ func (p *UserManagerProxy) IsUserOfType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3424,20 +3098,21 @@ func (p *UserManagerProxy) IsUserOfType(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserInfo(
 	ctx context.Context,
-) (_result types.UserInfo, _err error) {
+) (_published_result types.UserInfo, _err error) {
+	var _result types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3461,7 +3136,7 @@ func (p *UserManagerProxy) GetUserInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -3481,35 +3156,25 @@ func (p *UserManagerProxy) GetUserInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3522,20 +3187,21 @@ func (p *UserManagerProxy) GetUserInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserPropertiesCopy(
 	ctx context.Context,
-) (_result types.UserProperties, _err error) {
+) (_published_result types.UserProperties, _err error) {
+	var _result types.UserProperties
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserPropertiesCopy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3559,7 +3225,7 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -3579,35 +3245,25 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserProperties
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3686,24 +3342,11 @@ func (p *UserManagerProxy) GetUserAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3783,9 +3426,6 @@ func (p *UserManagerProxy) SetUserAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3861,24 +3501,11 @@ func (p *UserManagerProxy) GetUserCreationTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3954,24 +3581,11 @@ func (p *UserManagerProxy) GetUserSwitchability(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4051,24 +3665,11 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4144,24 +3745,11 @@ func (p *UserManagerProxy) IsRestricted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4237,24 +3825,11 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4330,24 +3905,11 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4423,24 +3985,11 @@ func (p *UserManagerProxy) GetUserHandle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4520,24 +4069,11 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4548,20 +4084,21 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 func (p *UserManagerProxy) GetUserRestrictionSources(
 	ctx context.Context,
 	restrictionKey string,
-) (_result []UserManagerEnforcingUser, _err error) {
+) (_published_result []UserManagerEnforcingUser, _err error) {
+	var _result []UserManagerEnforcingUser
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSources)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -4586,7 +4123,7 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(restrictionKey)
@@ -4608,34 +4145,24 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []UserManagerEnforcingUser
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4644,11 +4171,11 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -4664,19 +4191,20 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserRestrictions(
 	ctx context.Context,
-) (_result Bundle, _err error) {
+) (_published_result Bundle, _err error) {
+	var _result Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -4701,7 +4229,7 @@ func (p *UserManagerProxy) GetUserRestrictions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -4721,10 +4249,10 @@ func (p *UserManagerProxy) GetUserRestrictions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4736,28 +4264,18 @@ func (p *UserManagerProxy) GetUserRestrictions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4840,24 +4358,11 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4937,24 +4442,11 @@ func (p *UserManagerProxy) HasUserRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5030,24 +4522,11 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5134,24 +4613,11 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5239,9 +4705,6 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5325,9 +4788,6 @@ func (p *UserManagerProxy) SetUserRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5425,9 +4885,6 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5438,19 +4895,20 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 func (p *UserManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
-) (_result Bundle, _err error) {
+) (_published_result Bundle, _err error) {
+	var _result Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5474,7 +4932,7 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -5494,10 +4952,10 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -5509,28 +4967,18 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5544,19 +4992,20 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	ctx context.Context,
 	packageName string,
-) (_result Bundle, _err error) {
+) (_published_result Bundle, _err error) {
+	var _result Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictionsForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -5582,7 +5031,7 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -5604,10 +5053,10 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -5619,28 +5068,18 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5733,9 +5172,6 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5745,19 +5181,20 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	ctx context.Context,
-) (_result Bundle, _err error) {
+) (_published_result Bundle, _err error) {
+	var _result Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetDefaultGuestRestrictions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5780,7 +5217,7 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _di, _err)
 				}
 			}
 		}
@@ -5798,10 +5235,10 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -5813,28 +5250,18 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5917,24 +5344,11 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6010,24 +5424,11 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6037,20 +5438,21 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetGuestUsers(
 	ctx context.Context,
-) (_result []types.UserInfo, _err error) {
+) (_published_result []types.UserInfo, _err error) {
+	var _result []types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetGuestUsers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6072,7 +5474,7 @@ func (p *UserManagerProxy) GetGuestUsers(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _di, _err)
 				}
 			}
 		}
@@ -6090,34 +5492,24 @@ func (p *UserManagerProxy) GetGuestUsers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.UserInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6126,11 +5518,11 @@ func (p *UserManagerProxy) GetGuestUsers(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -6212,24 +5604,11 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6343,9 +5722,6 @@ func (p *UserManagerProxy) SetSeedAccountData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6421,24 +5797,11 @@ func (p *UserManagerProxy) GetSeedAccountName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6514,24 +5877,11 @@ func (p *UserManagerProxy) GetSeedAccountType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6541,20 +5891,21 @@ func (p *UserManagerProxy) GetSeedAccountType(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetSeedAccountOptions(
 	ctx context.Context,
-) (_result PersistableBundle, _err error) {
+) (_published_result PersistableBundle, _err error) {
+	var _result PersistableBundle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountOptions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -6578,7 +5929,7 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -6598,35 +5949,25 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result PersistableBundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6705,9 +6046,6 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6787,24 +6125,11 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6884,24 +6209,11 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6977,24 +6289,11 @@ func (p *UserManagerProxy) GetProfileType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7070,24 +6369,11 @@ func (p *UserManagerProxy) IsDemoUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7163,24 +6449,11 @@ func (p *UserManagerProxy) IsAdminUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7256,24 +6529,11 @@ func (p *UserManagerProxy) IsPreCreated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7287,20 +6547,21 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	userType string,
 	flags int32,
 	disallowedPackages []string,
-) (_result types.UserInfo, _err error) {
+) (_published_result types.UserInfo, _err error) {
+	var _result types.UserInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -7335,7 +6596,7 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -7370,35 +6631,25 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.UserInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -7477,24 +6728,11 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7570,24 +6808,11 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7663,24 +6888,11 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7756,24 +6968,11 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7849,24 +7048,11 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7942,24 +7128,11 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8035,24 +7208,11 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8128,24 +7288,11 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8221,24 +7368,11 @@ func (p *UserManagerProxy) HasBadge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8314,24 +7448,11 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8407,24 +7528,11 @@ func (p *UserManagerProxy) IsUserUnlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8500,24 +7608,11 @@ func (p *UserManagerProxy) IsUserRunning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8593,24 +7688,11 @@ func (p *UserManagerProxy) IsUserForeground(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8686,24 +7768,11 @@ func (p *UserManagerProxy) IsUserVisible(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8713,20 +7782,21 @@ func (p *UserManagerProxy) IsUserVisible(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetVisibleUsers(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetVisibleUsers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -8748,7 +7818,7 @@ func (p *UserManagerProxy) GetVisibleUsers(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _di, _err)
 				}
 			}
 		}
@@ -8766,34 +7836,22 @@ func (p *UserManagerProxy) GetVisibleUsers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -8801,11 +7859,10 @@ func (p *UserManagerProxy) GetVisibleUsers(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8877,24 +7934,11 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8966,24 +8010,11 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9059,24 +8090,11 @@ func (p *UserManagerProxy) IsUserNameSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9152,24 +8170,11 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9274,24 +8279,11 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9363,24 +8355,11 @@ func (p *UserManagerProxy) GetUserName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9452,24 +8431,11 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9541,24 +8507,11 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9638,24 +8591,11 @@ func (p *UserManagerProxy) SetUserEphemeral(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9731,9 +8671,6 @@ func (p *UserManagerProxy) SetBootUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9805,24 +8742,11 @@ func (p *UserManagerProxy) GetBootUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9833,20 +8757,21 @@ func (p *UserManagerProxy) GetBootUser(
 func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 	ctx context.Context,
 	enabledOnly bool,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIdsExcludingHidden)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -9871,7 +8796,7 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -9893,34 +8818,22 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -9928,11 +8841,10 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10185,14 +9097,11 @@ func (s *UserManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIUserManagerGetCredentialOwnerProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredentialOwnerProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10203,14 +9112,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetProfileParentId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileParentId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10221,8 +9127,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerCreateUserWithThrow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -10236,7 +9140,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.UserInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateUserWithThrow(ctx, _arg_name, _arg_userType, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10250,14 +9153,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerPreCreateUserWithThrow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_userType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result types.UserInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.PreCreateUserWithThrow(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10271,8 +9171,6 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerCreateProfileForUserWithThrow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -10308,7 +9206,6 @@ func (s *UserManagerStub) OnTransaction(
 			}
 		}
 		var _result types.UserInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateProfileForUserWithThrow(ctx, _arg_name, _arg_userType, _arg_flags, _arg_disallowedPackages)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10322,8 +9219,6 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerCreateRestrictedProfileWithThrow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -10333,7 +9228,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.UserInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateRestrictedProfileWithThrow(ctx, _arg_name, _arg_parentUserHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10347,14 +9241,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetPreInstallableSystemPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_userType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreInstallableSystemPackages(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10372,13 +9263,10 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerSetUserEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10388,13 +9276,10 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerSetUserAdmin:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserAdmin(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10404,13 +9289,10 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerRevokeUserAdmin:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RevokeUserAdmin(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10420,13 +9302,10 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerEvictCredentialEncryptionKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.EvictCredentialEncryptionKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10436,14 +9315,11 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerRemoveUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10454,14 +9330,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerRemoveUserEvenWhenDisallowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveUserEvenWhenDisallowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10472,8 +9345,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerSetUserName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -10481,7 +9352,6 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserName(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10498,14 +9368,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return nil, fmt.Errorf("android.graphics.Bitmap _arg_icon: %w", parcel.ErrIncompleteCodec)
 	case TransactionIUserManagerGetUserIcon:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserIcon(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10516,11 +9383,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetPrimaryUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result types.UserInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrimaryUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10534,11 +9398,8 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetMainUserId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMainUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10549,11 +9410,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetCommunalProfileId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCommunalProfileId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10564,11 +9422,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetPreviousFullUserToEnterForeground:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreviousFullUserToEnterForeground(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10579,8 +9434,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUsers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_excludePartial, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -10594,7 +9447,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []types.UserInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUsers(ctx, _arg_excludePartial, _arg_excludeDying, _arg_excludePreCreated)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10615,8 +9467,6 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -10625,7 +9475,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []types.UserInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfiles(ctx, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10646,8 +9495,6 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetProfileIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -10656,7 +9503,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileIds(ctx, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10674,14 +9520,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerIsUserTypeEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_userType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserTypeEnabled(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10692,14 +9535,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerCanAddMoreUsersOfType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_userType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanAddMoreUsersOfType(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10710,14 +9550,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetRemainingCreatableUserCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_userType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemainingCreatableUserCount(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10728,8 +9565,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetRemainingCreatableProfileCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_userType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -10738,7 +9573,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemainingCreatableProfileCount(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10749,8 +9583,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerCanAddMoreProfilesToUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_userType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -10763,7 +9595,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanAddMoreProfilesToUser(ctx, _arg_userType, _arg_allowedToRemoveOne)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10774,8 +9605,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerCanAddMoreManagedProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -10784,7 +9613,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanAddMoreManagedProfiles(ctx, _arg_allowedToRemoveOne)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10795,14 +9623,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetProfileParent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result types.UserInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileParent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10816,8 +9641,6 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerIsSameProfileGroup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -10826,7 +9649,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSameProfileGroup(ctx, _arg_otherUserHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10837,11 +9659,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsHeadlessSystemUserMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHeadlessSystemUserMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10852,8 +9671,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsUserOfType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -10862,7 +9679,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserOfType(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10873,14 +9689,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result types.UserInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10894,14 +9707,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetUserPropertiesCopy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result types.UserProperties
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserPropertiesCopy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10915,14 +9725,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetUserAccount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserAccount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10933,8 +9740,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIUserManagerSetUserAccount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -10942,7 +9747,6 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserAccount(ctx, _arg_accountName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10952,14 +9756,11 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerGetUserCreationTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserCreationTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10970,14 +9771,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserSwitchability:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserSwitchability(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10988,8 +9786,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsUserSwitcherEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_showEvenIfNotActionable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -10999,7 +9795,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserSwitcherEnabled(ctx, _arg_showEvenIfNotActionable, _arg_mUserId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11010,14 +9805,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsRestricted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsRestricted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11028,14 +9820,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerCanHaveRestrictedProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanHaveRestrictedProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11046,14 +9835,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserSerialNumber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserSerialNumber(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11064,14 +9850,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserHandle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_userSerialNumber, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserHandle(ctx, _arg_userSerialNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11082,8 +9865,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserRestrictionSource:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restrictionKey, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11092,7 +9873,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserRestrictionSource(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11103,8 +9883,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserRestrictionSources:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restrictionKey, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11113,7 +9891,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []UserManagerEnforcingUser
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserRestrictionSources(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11134,14 +9911,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetUserRestrictions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result Bundle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserRestrictions(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11167,8 +9941,6 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerHasBaseUserRestriction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restrictionKey, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11177,7 +9949,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasBaseUserRestriction(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11188,8 +9959,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerHasUserRestriction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restrictionKey, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11198,7 +9967,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasUserRestriction(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11209,14 +9977,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerHasUserRestrictionOnAnyUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restrictionKey, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasUserRestrictionOnAnyUser(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11227,8 +9992,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsSettingRestrictedForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_setting, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11244,7 +10007,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSettingRestrictedForUser(ctx, _arg_setting, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11290,8 +10052,6 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerSetUserRestriction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11303,7 +10063,6 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserRestriction(ctx, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11356,14 +10115,11 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerGetApplicationRestrictions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplicationRestrictions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11389,8 +10145,6 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerGetApplicationRestrictionsForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11399,7 +10153,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplicationRestrictionsForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11462,11 +10215,8 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerGetDefaultGuestRestrictions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Bundle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultGuestRestrictions(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11492,8 +10242,6 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerRemoveUserWhenPossible:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -11502,7 +10250,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveUserWhenPossible(ctx, _arg_overrideDevicePolicy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11513,14 +10260,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerMarkGuestForDeletion:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.MarkGuestForDeletion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11531,11 +10275,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetGuestUsers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []types.UserInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGuestUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11556,14 +10297,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerIsQuietModeEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsQuietModeEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11626,14 +10364,11 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerGetSeedAccountName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSeedAccountName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11644,14 +10379,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetSeedAccountType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSeedAccountType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11662,14 +10394,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetSeedAccountOptions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result PersistableBundle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSeedAccountOptions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11683,13 +10412,10 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerClearSeedAccountData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearSeedAccountData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11699,8 +10425,6 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerSomeUserHasSeedAccount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accountName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11710,7 +10434,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SomeUserHasSeedAccount(ctx, _arg_accountName, _arg_accountType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11721,8 +10444,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerSomeUserHasAccount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accountName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11732,7 +10453,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SomeUserHasAccount(ctx, _arg_accountName, _arg_accountType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11743,14 +10463,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetProfileType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11761,14 +10478,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsDemoUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDemoUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11779,14 +10493,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsAdminUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAdminUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11797,14 +10508,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsPreCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPreCreated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11815,8 +10523,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11852,7 +10558,6 @@ func (s *UserManagerStub) OnTransaction(
 			}
 		}
 		var _result types.UserInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateProfileForUserEvenWhenDisallowedWithThrow(ctx, _arg_name, _arg_userType, _arg_flags, _arg_disallowedPackages)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11866,14 +10571,11 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerIsUserUnlockingOrUnlocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserUnlockingOrUnlocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11884,14 +10586,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserIconBadgeResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserIconBadgeResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11902,14 +10601,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserBadgeResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserBadgeResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11920,14 +10616,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserBadgeNoBackgroundResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserBadgeNoBackgroundResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11938,14 +10631,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserBadgeLabelResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserBadgeLabelResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11956,14 +10646,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserBadgeColorResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserBadgeColorResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11974,14 +10661,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserBadgeDarkColorResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserBadgeDarkColorResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11992,14 +10676,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserStatusBarIconResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserStatusBarIconResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12010,14 +10691,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerHasBadge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasBadge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12028,14 +10706,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetProfileLabelResId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileLabelResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12046,14 +10721,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsUserUnlocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserUnlocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12064,14 +10736,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsUserRunning:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12082,14 +10751,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsUserForeground:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserForeground(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12100,14 +10766,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsUserVisible:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserVisible(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12118,11 +10781,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetVisibleUsers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVisibleUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12140,11 +10800,8 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetMainDisplayIdAssignedToUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMainDisplayIdAssignedToUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12155,11 +10812,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsForegroundUserAdmin:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsForegroundUserAdmin(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12170,14 +10824,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsUserNameSet:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserNameSet(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12188,14 +10839,11 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerHasRestrictedProfiles:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasRestrictedProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12258,11 +10906,8 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerGetUserName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12273,11 +10918,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserStartRealtime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserStartRealtime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12288,11 +10930,8 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserUnlockRealtime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserUnlockRealtime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12303,8 +10942,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUserManagerSetUserEphemeral:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -12313,7 +10950,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetUserEphemeral(ctx, _arg_enableEphemeral)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12324,13 +10960,10 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerSetBootUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetBootUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12340,11 +10973,8 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerGetBootUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBootUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12355,8 +10985,6 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetProfileIdsExcludingHidden:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -12365,7 +10993,6 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileIdsExcludingHidden(ctx, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {

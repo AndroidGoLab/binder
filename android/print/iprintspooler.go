@@ -1417,10 +1417,7 @@ func (s *PrintSpoolerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPrintSpoolerRemoveObsoletePrintJobs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveObsoletePrintJobs(ctx)
 		return nil, _err
 	case TransactionIPrintSpoolerGetPrintJobInfos:

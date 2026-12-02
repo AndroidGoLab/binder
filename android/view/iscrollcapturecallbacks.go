@@ -291,10 +291,7 @@ func (s *ScrollCaptureCallbacksStub) OnTransaction(
 
 	switch code {
 	case TransactionIScrollCaptureCallbacksOnCaptureStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureStarted(ctx)
 		return nil, _err
 	case TransactionIScrollCaptureCallbacksOnImageRequestCompleted:
@@ -320,10 +317,7 @@ func (s *ScrollCaptureCallbacksStub) OnTransaction(
 		_err = s.Impl.OnImageRequestCompleted(ctx, _arg_flags, _arg_capturedArea)
 		return nil, _err
 	case TransactionIScrollCaptureCallbacksOnCaptureEnded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureEnded(ctx)
 		return nil, _err
 	default:

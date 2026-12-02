@@ -579,9 +579,6 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -665,9 +662,6 @@ func (p *NotificationManagerProxy) ClearData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -783,9 +777,6 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -897,9 +888,6 @@ func (p *NotificationManagerProxy) EnqueueToast(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -991,9 +979,6 @@ func (p *NotificationManagerProxy) CancelToast(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1085,9 +1070,6 @@ func (p *NotificationManagerProxy) FinishToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1197,9 +1179,6 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1291,9 +1270,6 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1373,24 +1349,11 @@ func (p *NotificationManagerProxy) IsInCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1474,9 +1437,6 @@ func (p *NotificationManagerProxy) SetShowBadge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1556,24 +1516,11 @@ func (p *NotificationManagerProxy) CanShowBadge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1653,24 +1600,11 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1750,24 +1684,11 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1847,24 +1768,11 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1948,9 +1856,6 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2030,24 +1935,11 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2131,9 +2023,6 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2217,9 +2106,6 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2299,24 +2185,11 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2392,24 +2265,11 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2485,24 +2345,11 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2582,24 +2429,11 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2610,20 +2444,21 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 	ctx context.Context,
 	pkg string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAllowedAssistantAdjustments)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2646,7 +2481,7 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -2666,34 +2501,22 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2701,11 +2524,10 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2781,24 +2603,11 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2874,9 +2683,6 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2960,9 +2766,6 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3038,24 +2841,11 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3137,24 +2927,11 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3234,24 +3011,11 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3337,9 +3101,6 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3425,9 +3186,6 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3517,9 +3275,6 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3530,20 +3285,21 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 func (p *NotificationManagerProxy) GetConversations(
 	ctx context.Context,
 	onlyImportant bool,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetConversations)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3566,7 +3322,7 @@ func (p *NotificationManagerProxy) GetConversations(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(onlyImportant)
@@ -3586,35 +3342,25 @@ func (p *NotificationManagerProxy) GetConversations(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3629,20 +3375,21 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 	ctx context.Context,
 	pkg string,
 	uid int32,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetConversationsForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3666,7 +3413,7 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -3688,35 +3435,25 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3732,20 +3469,21 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 	pkg string,
 	uid int32,
 	includeDeleted bool,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3770,7 +3508,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -3794,35 +3532,25 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3838,20 +3566,21 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 	groupId string,
 	pkg string,
 	uid int32,
-) (_result NotificationChannelGroup, _err error) {
+) (_published_result NotificationChannelGroup, _err error) {
+	var _result NotificationChannelGroup
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3876,7 +3605,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(groupId)
@@ -3900,35 +3629,25 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationChannelGroup
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3945,20 +3664,21 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 	uid int32,
 	groupId string,
 	includeDeleted bool,
-) (_result NotificationChannelGroup, _err error) {
+) (_published_result NotificationChannelGroup, _err error) {
+	var _result NotificationChannelGroup
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3984,7 +3704,7 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -4010,35 +3730,25 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationChannelGroup
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4053,20 +3763,21 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 	ctx context.Context,
 	pkg string,
 	uid int32,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4090,7 +3801,7 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -4112,35 +3823,25 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4233,9 +3934,6 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4333,9 +4031,6 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4419,9 +4114,6 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4493,9 +4185,6 @@ func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4508,19 +4197,20 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 	callingPkg string,
 	pkg string,
 	channelId string,
-) (_result NotificationChannel, _err error) {
+) (_published_result NotificationChannel, _err error) {
+	var _result NotificationChannel
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannel)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -4548,7 +4238,7 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -4574,10 +4264,10 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4589,28 +4279,18 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationChannel
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4628,19 +4308,20 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	channelId string,
 	returnParentIfNoConversationChannel bool,
 	conversationId string,
-) (_result NotificationChannel, _err error) {
+) (_published_result NotificationChannel, _err error) {
+	var _result NotificationChannel
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetConversationNotificationChannel)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -4670,7 +4351,7 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -4700,10 +4381,10 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4715,28 +4396,18 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationChannel
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4841,9 +4512,6 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4858,19 +4526,20 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 	channelId string,
 	conversationId string,
 	includeDeleted bool,
-) (_result NotificationChannel, _err error) {
+) (_published_result NotificationChannel, _err error) {
+	var _result NotificationChannel
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4898,7 +4567,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -4926,10 +4595,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4941,28 +4610,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationChannel
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5045,9 +4704,6 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5059,20 +4715,21 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 	ctx context.Context,
 	callingPkg string,
 	targetPkg string,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannels)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -5098,7 +4755,7 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -5122,35 +4779,25 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5166,20 +4813,21 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 	pkg string,
 	uid int32,
 	includeDeleted bool,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5204,7 +4852,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -5228,35 +4876,25 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5343,24 +4981,11 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5440,24 +5065,11 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5537,24 +5149,11 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5634,9 +5233,6 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5648,20 +5244,21 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 	ctx context.Context,
 	pkg string,
 	channelGroupId string,
-) (_result NotificationChannelGroup, _err error) {
+) (_published_result NotificationChannelGroup, _err error) {
+	var _result NotificationChannelGroup
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroup)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5685,7 +5282,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -5707,35 +5304,25 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationChannelGroup
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5749,20 +5336,21 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 	ctx context.Context,
 	pkg string,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroups)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5785,7 +5373,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -5805,35 +5393,25 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5916,24 +5494,11 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6005,24 +5570,11 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6034,20 +5586,21 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 	ctx context.Context,
 	pkg string,
 	uid int32,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsBypassingDnd)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6071,7 +5624,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -6093,35 +5646,25 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6200,24 +5743,11 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6301,9 +5831,6 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6383,24 +5910,11 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6472,9 +5986,6 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6485,19 +5996,20 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 func (p *NotificationManagerProxy) GetActiveNotifications(
 	ctx context.Context,
 	callingPkg string,
-) (_result []serviceNotification.StatusBarNotification, _err error) {
+) (_published_result []serviceNotification.StatusBarNotification, _err error) {
+	var _result []serviceNotification.StatusBarNotification
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotifications)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6521,7 +6033,7 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -6541,10 +6053,10 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6556,27 +6068,17 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []serviceNotification.StatusBarNotification
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6585,11 +6087,11 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -6607,19 +6109,20 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	ctx context.Context,
 	callingPkg string,
 	callingAttributionTag string,
-) (_result []serviceNotification.StatusBarNotification, _err error) {
+) (_published_result []serviceNotification.StatusBarNotification, _err error) {
+	var _result []serviceNotification.StatusBarNotification
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsWithAttribution)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6644,7 +6147,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -6666,10 +6169,10 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6681,27 +6184,17 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []serviceNotification.StatusBarNotification
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6710,11 +6203,11 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -6733,19 +6226,20 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	callingPkg string,
 	count int32,
 	includeSnoozed bool,
-) (_result []serviceNotification.StatusBarNotification, _err error) {
+) (_published_result []serviceNotification.StatusBarNotification, _err error) {
+	var _result []serviceNotification.StatusBarNotification
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotifications)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6771,7 +6265,7 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -6795,10 +6289,10 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6810,27 +6304,17 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []serviceNotification.StatusBarNotification
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6839,11 +6323,11 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -6863,19 +6347,20 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	callingAttributionTag string,
 	count int32,
 	includeSnoozed bool,
-) (_result []serviceNotification.StatusBarNotification, _err error) {
+) (_published_result []serviceNotification.StatusBarNotification, _err error) {
+	var _result []serviceNotification.StatusBarNotification
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotificationsWithAttribution)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6902,7 +6387,7 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -6928,10 +6413,10 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6943,27 +6428,17 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []serviceNotification.StatusBarNotification
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6972,11 +6447,11 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -6994,20 +6469,21 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 	ctx context.Context,
 	callingPkg string,
 	callingAttributionTag string,
-) (_result NotificationHistory, _err error) {
+) (_published_result NotificationHistory, _err error) {
+	var _result NotificationHistory
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationHistory)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _err)
 		}
 	}
 	_data := parcel.New()
@@ -7031,7 +6507,7 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -7053,35 +6529,25 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationHistory
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -7186,9 +6652,6 @@ func (p *NotificationManagerProxy) RegisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7280,9 +6743,6 @@ func (p *NotificationManagerProxy) UnregisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7382,9 +6842,6 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7490,9 +6947,6 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7588,9 +7042,6 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7686,9 +7137,6 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7770,9 +7218,6 @@ func (p *NotificationManagerProxy) RequestBindListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7860,9 +7305,6 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7944,9 +7386,6 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8028,9 +7467,6 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8118,9 +7554,6 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8226,9 +7659,6 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8241,19 +7671,20 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	token serviceNotification.INotificationListener,
 	keys []string,
 	trim int32,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsFromListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "[Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -8272,7 +7703,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if keys == nil {
 			_data.WriteInt32(-1)
@@ -8288,11 +7719,11 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if keys == nil {
@@ -8321,10 +7752,10 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -8336,28 +7767,18 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -8372,19 +7793,20 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
 	trim int32,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetSnoozedNotificationsFromListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -8403,7 +7825,7 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(trim)
 	} else {
@@ -8411,11 +7833,11 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(trim)
@@ -8435,10 +7857,10 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -8450,28 +7872,18 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -8562,9 +7974,6 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8656,9 +8065,6 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8746,24 +8152,11 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8835,24 +8228,11 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8944,9 +8324,6 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9034,24 +8411,11 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9143,9 +8507,6 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9229,9 +8590,6 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9343,9 +8701,6 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9457,9 +8812,6 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9472,19 +8824,20 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 	token serviceNotification.INotificationListener,
 	pkg string,
 	user os.UserHandle,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -9503,30 +8856,30 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(pkg)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -9544,10 +8897,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -9559,28 +8912,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -9596,19 +8939,20 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 	token serviceNotification.INotificationListener,
 	pkg string,
 	user os.UserHandle,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
 		}
 	}
 	_data := parcel.New()
@@ -9627,30 +8971,30 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(pkg)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -9668,10 +9012,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -9683,28 +9027,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -9805,9 +9139,6 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9905,9 +9236,6 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10019,9 +9347,6 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10113,9 +9438,6 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10207,9 +9529,6 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10219,20 +9538,21 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetEffectsSuppressor(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetEffectsSuppressor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -10254,7 +9574,7 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _di, _err)
 				}
 			}
 		}
@@ -10272,35 +9592,25 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -10393,24 +9703,11 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10486,9 +9783,6 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10564,24 +9858,11 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10663,24 +9944,11 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10766,24 +10034,11 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10865,24 +10120,11 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10972,9 +10214,6 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -11060,9 +10299,6 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -11156,9 +10392,6 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -11248,9 +10481,6 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -11260,20 +10490,21 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetEnabledNotificationListenerPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -11295,7 +10526,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _di, _err)
 				}
 			}
 		}
@@ -11313,34 +10544,22 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -11348,11 +10567,10 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11362,20 +10580,21 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	ctx context.Context,
-) (_result []content.ComponentName, _err error) {
+) (_published_result []content.ComponentName, _err error) {
+	var _result []content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetEnabledNotificationListeners)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -11399,7 +10618,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -11419,34 +10638,24 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []content.ComponentName
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -11455,11 +10664,11 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -11475,20 +10684,21 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAllowedNotificationAssistantForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -11512,7 +10722,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -11532,35 +10742,25 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -11573,20 +10773,21 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAllowedNotificationAssistant)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _err)
 		}
 	}
 	_data := parcel.New()
@@ -11608,7 +10809,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _di, _err)
 				}
 			}
 		}
@@ -11626,35 +10827,25 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -11667,20 +10858,21 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetDefaultNotificationAssistant)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _err)
 		}
 	}
 	_data := parcel.New()
@@ -11702,7 +10894,7 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _di, _err)
 				}
 			}
 		}
@@ -11720,35 +10912,25 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -11831,9 +11013,6 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -11913,24 +11092,11 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12002,24 +11168,11 @@ func (p *NotificationManagerProxy) GetZenMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12029,20 +11182,21 @@ func (p *NotificationManagerProxy) GetZenMode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetZenModeConfig(
 	ctx context.Context,
-) (_result serviceNotification.ZenModeConfig, _err error) {
+) (_published_result serviceNotification.ZenModeConfig, _err error) {
+	var _result serviceNotification.ZenModeConfig
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetZenModeConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -12064,7 +11218,7 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _di, _err)
 				}
 			}
 		}
@@ -12082,35 +11236,25 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result serviceNotification.ZenModeConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -12123,20 +11267,21 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 	ctx context.Context,
-) (_result NotificationManagerPolicy, _err error) {
+) (_published_result NotificationManagerPolicy, _err error) {
+	var _result NotificationManagerPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetConsolidatedNotificationPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -12158,7 +11303,7 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _di, _err)
 				}
 			}
 		}
@@ -12176,35 +11321,25 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationManagerPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -12461,24 +11596,11 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12489,20 +11611,21 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 func (p *NotificationManagerProxy) GetNotificationPolicy(
 	ctx context.Context,
 	pkg string,
-) (_result NotificationManagerPolicy, _err error) {
+) (_published_result NotificationManagerPolicy, _err error) {
+	var _result NotificationManagerPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -12525,7 +11648,7 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -12545,35 +11668,25 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NotificationManagerPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -12666,9 +11779,6 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -12744,24 +11854,11 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12841,9 +11938,6 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -12927,9 +12021,6 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -12939,20 +12030,21 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 	ctx context.Context,
-) (_result serviceNotification.ZenPolicy, _err error) {
+) (_published_result serviceNotification.ZenPolicy, _err error) {
+	var _result serviceNotification.ZenPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetDefaultZenPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -12974,7 +12066,7 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _di, _err)
 				}
 			}
 		}
@@ -12992,35 +12084,25 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result serviceNotification.ZenPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -13034,20 +12116,21 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 func (p *NotificationManagerProxy) GetAutomaticZenRule(
 	ctx context.Context,
 	id string,
-) (_result AutomaticZenRule, _err error) {
+) (_published_result AutomaticZenRule, _err error) {
+	var _result AutomaticZenRule
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRule)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _err)
 		}
 	}
 	_data := parcel.New()
@@ -13070,7 +12153,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(id)
@@ -13090,35 +12173,25 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AutomaticZenRule
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -13131,20 +12204,21 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAutomaticZenRules(
 	ctx context.Context,
-) (_result map[string]AutomaticZenRule, _err error) {
+) (_published_result map[string]AutomaticZenRule, _err error) {
+	var _result map[string]AutomaticZenRule
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRules)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _err)
 		}
 	}
 	_data := parcel.New()
@@ -13166,7 +12240,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _di, _err)
 				}
 			}
 		}
@@ -13184,32 +12258,22 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[string]AutomaticZenRule
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]AutomaticZenRule, _mapCount)
@@ -13218,24 +12282,24 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				var _mv AutomaticZenRule
 				{
 					_present, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					if _present != 0 {
 						if _err = _mv.UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -13259,20 +12323,21 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetZenRules(
 	ctx context.Context,
-) (_result []serviceNotification.ZenModeConfigZenRule, _err error) {
+) (_published_result []serviceNotification.ZenModeConfigZenRule, _err error) {
+	var _result []serviceNotification.ZenModeConfigZenRule
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetZenRules)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _err)
 		}
 	}
 	_data := parcel.New()
@@ -13294,7 +12359,7 @@ func (p *NotificationManagerProxy) GetZenRules(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _di, _err)
 				}
 			}
 		}
@@ -13312,34 +12377,24 @@ func (p *NotificationManagerProxy) GetZenRules(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []serviceNotification.ZenModeConfigZenRule
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -13348,11 +12403,11 @@ func (p *NotificationManagerProxy) GetZenRules(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -13448,24 +12503,11 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13555,24 +12597,11 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13652,24 +12681,11 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13749,24 +12765,11 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13848,24 +12851,11 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13941,24 +12931,11 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14044,9 +13021,6 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -14057,20 +13031,21 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 func (p *NotificationManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetBackupPayload)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _err)
 		}
 	}
 	_data := parcel.New()
@@ -14093,7 +13068,7 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(user)
@@ -14113,33 +13088,20 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14219,9 +13181,6 @@ func (p *NotificationManagerProxy) ApplyRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -14232,20 +13191,21 @@ func (p *NotificationManagerProxy) ApplyRestore(
 func (p *NotificationManagerProxy) GetAppActiveNotifications(
 	ctx context.Context,
 	callingPkg string,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAppActiveNotifications)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -14270,7 +13230,7 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -14292,35 +13252,25 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -14403,9 +13353,6 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -14481,24 +13428,11 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14582,24 +13516,11 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14689,24 +13610,11 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14782,9 +13690,6 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -14856,24 +13761,11 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14886,20 +13778,22 @@ func (p *NotificationManagerProxy) PullStats(
 	startNs int64,
 	report int32,
 	doAgg bool,
-) (_result int64, _outStats []int32, _err error) {
+) (_published_result int64, _published_outStats []int32, _err error) {
+	var _result int64
+	var _outStats []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerPullStats)
 	if _err != nil {
-		return _result, _outStats, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _err)
+		return _published_result, _published_outStats, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "Z", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outStats, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _err)
+		return _published_result, _published_outStats, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outStats, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _err)
+			return _published_result, _published_outStats, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -14924,7 +13818,7 @@ func (p *NotificationManagerProxy) PullStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _di, _err)
+					return _published_result, _published_outStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(startNs)
@@ -14949,48 +13843,36 @@ func (p *NotificationManagerProxy) PullStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _outStats, _err
+		return _published_result, _published_outStats, _err
 	}
 	if !_replyOwned {
-		return _result, _outStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats)
+		return _published_result, _published_outStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outStats, _err
+		return _published_result, _published_outStats, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-		var _zero_outStats []int32
-		_outStats = _zero_outStats
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _outStats, _err
+		return _published_result, _published_outStats, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outStats, _err
+			return _published_result, _published_outStats, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outStats, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outStats, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 				if _err != nil {
-					return _result, _outStats, _err
+					return _published_result, _published_outStats, _err
 				}
 			}
 		} else {
@@ -15002,17 +13884,17 @@ func (p *NotificationManagerProxy) PullStats(
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outStats, _err
+					return _published_result, _published_outStats, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outStats, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outStats, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 						if _err != nil {
-							return _result, _outStats, _err
+							return _published_result, _published_outStats, _err
 						}
 					}
 				} else {
@@ -15032,20 +13914,21 @@ func (p *NotificationManagerProxy) PullStats(
 func (p *NotificationManagerProxy) GetListenerFilter(
 	ctx context.Context,
 	cn content.ComponentName,
-) (_result serviceNotification.NotificationListenerFilter, _err error) {
+) (_published_result serviceNotification.NotificationListenerFilter, _err error) {
+	var _result serviceNotification.NotificationListenerFilter
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationManager, MethodINotificationManagerGetListenerFilter)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -15065,7 +13948,7 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := cn.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -15073,12 +13956,12 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := cn.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
@@ -15098,35 +13981,25 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result serviceNotification.NotificationListenerFilter
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -15225,9 +14098,6 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -15337,9 +14207,6 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -15415,9 +14282,6 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -15519,9 +14383,6 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -15623,9 +14484,6 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -15982,8 +14840,6 @@ func (s *NotificationManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionINotificationManagerCancelAllNotifications:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15991,7 +14847,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelAllNotifications(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16001,8 +14856,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerClearData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16015,7 +14868,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearData(ctx, _arg_pkg, _arg_uid, _arg_fromApp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16145,8 +14997,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelToast:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16159,7 +15009,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelToast(ctx, _arg_pkg, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16181,8 +15030,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerFinishToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16195,7 +15042,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FinishToken(ctx, _arg_pkg, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16272,8 +15118,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelNotificationWithTag:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16293,7 +15137,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelNotificationWithTag(ctx, _arg_pkg, _arg_opPkg, _arg_tag, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16303,8 +15146,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerIsInCall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16314,7 +15155,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInCall(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16325,8 +15165,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetShowBadge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16339,7 +15177,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetShowBadge(ctx, _arg_pkg, _arg_uid, _arg_showBadge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16349,8 +15186,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerCanShowBadge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16360,7 +15195,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanShowBadge(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16371,8 +15205,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerHasSentValidMsg:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16382,7 +15214,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasSentValidMsg(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16393,8 +15224,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerIsInInvalidMsgState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16404,7 +15233,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInInvalidMsgState(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16415,8 +15243,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerHasUserDemotedInvalidMsgApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16426,7 +15252,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasUserDemotedInvalidMsgApp(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16437,8 +15262,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetInvalidMsgAppDemoted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16451,7 +15274,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetInvalidMsgAppDemoted(ctx, _arg_pkg, _arg_uid, _arg_isDemoted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16461,8 +15283,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerHasSentValidBubble:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16472,7 +15292,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasSentValidBubble(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16483,8 +15302,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationsEnabledForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16497,7 +15314,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationsEnabledForPackage(ctx, _arg_pkg, _arg_uid, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16507,8 +15323,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16521,7 +15335,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationsEnabledWithImportanceLockForPackage(ctx, _arg_pkg, _arg_uid, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16531,8 +15344,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerAreNotificationsEnabledForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16542,7 +15353,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AreNotificationsEnabledForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16553,14 +15363,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerAreNotificationsEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AreNotificationsEnabled(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16571,14 +15378,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetPackageImportance:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackageImportance(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16589,8 +15393,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerIsImportanceLocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16600,7 +15402,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsImportanceLocked(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16611,14 +15412,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetAllowedAssistantAdjustments:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowedAssistantAdjustments(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16636,14 +15434,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerShouldHideSilentStatusIcons:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldHideSilentStatusIcons(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16654,13 +15449,10 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetHideSilentStatusIcons:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hide, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetHideSilentStatusIcons(ctx, _arg_hide)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16670,8 +15462,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetBubblesAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16684,7 +15474,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBubblesAllowed(ctx, _arg_pkg, _arg_uid, _arg_bubblePreference)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16694,14 +15483,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerAreBubblesAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AreBubblesAllowed(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16739,8 +15525,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetBubblePreferenceForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16750,7 +15534,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBubblePreferenceForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16849,14 +15632,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetConversations:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_onlyImportant, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConversations(ctx, _arg_onlyImportant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16870,8 +15650,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetConversationsForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16881,7 +15659,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConversationsForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16895,8 +15672,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroupsForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16910,7 +15685,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroupsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16924,8 +15698,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroupForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16939,7 +15711,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannelGroup
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroupForPackage(ctx, _arg_groupId, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16953,8 +15724,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetPopulatedNotificationChannelGroupForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16972,7 +15741,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannelGroup
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPopulatedNotificationChannelGroupForPackage(ctx, _arg_pkg, _arg_uid, _arg_groupId, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16986,8 +15754,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16997,7 +15763,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecentBlockedNotificationChannelGroupsForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17087,8 +15852,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnlockNotificationChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17101,7 +15864,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnlockNotificationChannel(ctx, _arg_pkg, _arg_uid, _arg_channelId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17111,10 +15873,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerUnlockAllNotificationChannels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnlockAllNotificationChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17124,8 +15883,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17142,7 +15899,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannel
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannel(ctx, _arg_callingPkg, _arg_pkg, _arg_channelId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17168,8 +15924,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetConversationNotificationChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17194,7 +15948,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannel
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConversationNotificationChannel(ctx, _arg_callingPkg, _arg_pkg, _arg_channelId, _arg_returnParentIfNoConversationChannel, _arg_conversationId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17268,8 +16021,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17291,7 +16042,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannel
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelForPackage(ctx, _arg_pkg, _arg_uid, _arg_channelId, _arg_conversationId, _arg_includeDeleted)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17317,8 +16067,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerDeleteNotificationChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17327,7 +16075,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteNotificationChannel(ctx, _arg_pkg, _arg_channelId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17337,8 +16084,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17351,7 +16096,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannels(ctx, _arg_callingPkg, _arg_targetPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17365,8 +16109,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelsForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17380,7 +16122,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17394,8 +16135,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNumNotificationChannelsForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17409,7 +16148,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNumNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17420,8 +16158,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetDeletedChannelCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17431,7 +16167,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeletedChannelCount(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17442,8 +16177,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetBlockedChannelCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17453,7 +16186,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBlockedChannelCount(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17464,8 +16196,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerDeleteNotificationChannelGroup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17474,7 +16204,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteNotificationChannelGroup(ctx, _arg_pkg, _arg_channelGroupId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17484,8 +16213,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17495,7 +16222,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannelGroup
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroup(ctx, _arg_pkg, _arg_channelGroupId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17509,14 +16235,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroups:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroups(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17530,8 +16253,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerOnlyHasDefaultChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17541,7 +16262,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OnlyHasDefaultChannel(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17552,11 +16272,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerAreChannelsBypassingDnd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AreChannelsBypassingDnd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17567,8 +16284,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelsBypassingDnd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17578,7 +16293,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelsBypassingDnd(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17592,14 +16306,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerIsPackagePaused:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPackagePaused(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17610,8 +16321,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerDeleteNotificationHistoryItem:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17624,7 +16333,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DeleteNotificationHistoryItem(ctx, _arg_pkg, _arg_uid, _arg_postedTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17634,8 +16342,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerIsPermissionFixed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17644,7 +16350,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPermissionFixed(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17655,10 +16360,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSilenceNotificationSound:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SilenceNotificationSound(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17668,14 +16370,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetActiveNotifications:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []serviceNotification.StatusBarNotification
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNotifications(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17708,8 +16407,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetActiveNotificationsWithAttribution:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17719,7 +16416,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []serviceNotification.StatusBarNotification
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17752,8 +16448,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHistoricalNotifications:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17767,7 +16461,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []serviceNotification.StatusBarNotification
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHistoricalNotifications(ctx, _arg_callingPkg, _arg_count, _arg_includeSnoozed)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17800,8 +16493,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHistoricalNotificationsWithAttribution:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17819,7 +16510,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []serviceNotification.StatusBarNotification
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHistoricalNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag, _arg_count, _arg_includeSnoozed)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17852,8 +16542,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationHistory:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17863,7 +16551,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationHistory
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationHistory(ctx, _arg_callingPkg, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18563,11 +17250,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHintsFromListenerNoToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHintsFromListenerNoToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18691,8 +17375,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetInterruptionFilter:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18705,7 +17387,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetInterruptionFilter(ctx, _arg_pkg, _arg_interruptionFilter, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19180,11 +17861,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetEffectsSuppressor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEffectsSuppressor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19237,13 +17915,10 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCleanUpCallersAfter:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeThreshold, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CleanUpCallersAfter(ctx, _arg_timeThreshold)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19253,14 +17928,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerIsSystemConditionProviderEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSystemConditionProviderEnabled(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19481,11 +18153,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetEnabledNotificationListenerPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledNotificationListenerPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19503,14 +18172,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetEnabledNotificationListeners:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledNotificationListeners(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19531,14 +18197,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAllowedNotificationAssistantForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowedNotificationAssistantForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19552,11 +18215,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAllowedNotificationAssistant:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowedNotificationAssistant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19570,11 +18230,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetDefaultNotificationAssistant:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultNotificationAssistant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19588,8 +18245,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerSetNASMigrationDoneAndResetDefault:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -19597,7 +18252,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNASMigrationDoneAndResetDefault(ctx, _arg_loadFromConfig)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19607,8 +18261,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerHasEnabledNotificationListener:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -19617,7 +18269,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasEnabledNotificationListener(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19628,11 +18279,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetZenMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetZenMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19643,11 +18291,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetZenModeConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result serviceNotification.ZenModeConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetZenModeConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19661,11 +18306,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetConsolidatedNotificationPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result NotificationManagerPolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConsolidatedNotificationPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19755,14 +18397,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_err = s.Impl.NotifyConditions(ctx, _arg_pkg, _arg_provider, _arg_conditions)
 		return nil, _err
 	case TransactionINotificationManagerIsNotificationPolicyAccessGranted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNotificationPolicyAccessGranted(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19773,14 +18412,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result NotificationManagerPolicy
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationPolicy(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19826,14 +18462,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerIsNotificationPolicyAccessGrantedForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNotificationPolicyAccessGrantedForPackage(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19844,8 +18477,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationPolicyAccessGranted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -19854,7 +18485,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationPolicyAccessGranted(ctx, _arg_pkg, _arg_granted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19864,8 +18494,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationPolicyAccessGrantedForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -19877,7 +18505,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationPolicyAccessGrantedForUser(ctx, _arg_pkg, _arg_granted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19887,11 +18514,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetDefaultZenPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result serviceNotification.ZenPolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultZenPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19905,14 +18529,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAutomaticZenRule:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result AutomaticZenRule
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutomaticZenRule(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19926,11 +18547,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAutomaticZenRules:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result map[string]AutomaticZenRule
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutomaticZenRules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -19952,11 +18570,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetZenRules:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []serviceNotification.ZenModeConfigZenRule
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetZenRules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20045,8 +18660,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerRemoveAutomaticZenRule:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -20056,7 +18669,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveAutomaticZenRule(ctx, _arg_id, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20067,8 +18679,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerRemoveAutomaticZenRules:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -20078,7 +18688,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveAutomaticZenRules(ctx, _arg_packageName, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20116,14 +18725,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetAutomaticZenRuleState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutomaticZenRuleState(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20162,14 +18768,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetBackupPayload:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_user, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackupPayload(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20180,8 +18783,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionINotificationManagerApplyRestore:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_payload []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -20194,7 +18795,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ApplyRestore(ctx, _arg_payload, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20204,8 +18804,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetAppActiveNotifications:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -20214,7 +18812,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppActiveNotifications(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20228,8 +18825,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationDelegate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -20238,7 +18833,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationDelegate(ctx, _arg_callingPkg, _arg_delegate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20248,14 +18842,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationDelegate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationDelegate(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20266,8 +18857,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionINotificationManagerCanNotifyAsPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -20280,7 +18869,6 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanNotifyAsPackage(ctx, _arg_callingPkg, _arg_targetPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20330,13 +18918,10 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetPrivateNotificationsAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_allow, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPrivateNotificationsAllowed(ctx, _arg_allow)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20346,11 +18931,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetPrivateNotificationsAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrivateNotificationsAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20361,8 +18943,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerPullStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_startNs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -20377,7 +18957,6 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result int64
 		var _arg_stats []int32
-		_decodeScope.Commit()
 		_result, _arg_stats, _err = s.Impl.PullStats(ctx, _arg_startNs, _arg_report, _arg_doAgg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -20526,13 +19105,10 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetToastRateLimitingEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetToastRateLimitingEnabled(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {

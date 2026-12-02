@@ -393,8 +393,6 @@ func (s *ProcessObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIProcessObserverOnProcessStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -415,12 +413,9 @@ func (s *ProcessObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProcessStarted(ctx, _arg_pid, _arg_processUid, _arg_packageUid, _arg_packageName, _arg_processName)
 		return nil, _err
 	case TransactionIProcessObserverOnForegroundActivitiesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -433,12 +428,9 @@ func (s *ProcessObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnForegroundActivitiesChanged(ctx, _arg_pid, _arg_uid, _arg_foregroundActivities)
 		return nil, _err
 	case TransactionIProcessObserverOnForegroundServicesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -451,12 +443,9 @@ func (s *ProcessObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnForegroundServicesChanged(ctx, _arg_pid, _arg_uid, _arg_serviceTypes)
 		return nil, _err
 	case TransactionIProcessObserverOnProcessDied:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -465,7 +454,6 @@ func (s *ProcessObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProcessDied(ctx, _arg_pid, _arg_uid)
 		return nil, _err
 	default:

@@ -67,20 +67,21 @@ var _ IOccupantAwareness = (*OccupantAwarenessProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) StartDetection(
 	ctx context.Context,
-) (_result OccupantAwarenessStatus, _err error) {
+) (_published_result OccupantAwarenessStatus, _err error) {
+	var _result OccupantAwarenessStatus
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, binder.MethodMetadata{Code: TransactionIOccupantAwarenessStartDetection, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _err)
 		}
 	}
 	_data := parcel.New()
@@ -102,7 +103,7 @@ func (p *OccupantAwarenessProxy) StartDetection(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _di, _err)
 				}
 			}
 		}
@@ -120,31 +121,21 @@ func (p *OccupantAwarenessProxy) StartDetection(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OccupantAwarenessStatus
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = OccupantAwarenessStatus(_raw)
 	_decodeScope.Commit()
@@ -157,20 +148,21 @@ func (p *OccupantAwarenessProxy) StartDetection(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) StopDetection(
 	ctx context.Context,
-) (_result OccupantAwarenessStatus, _err error) {
+) (_published_result OccupantAwarenessStatus, _err error) {
+	var _result OccupantAwarenessStatus
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, binder.MethodMetadata{Code: TransactionIOccupantAwarenessStopDetection, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _err)
 		}
 	}
 	_data := parcel.New()
@@ -192,7 +184,7 @@ func (p *OccupantAwarenessProxy) StopDetection(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _di, _err)
 				}
 			}
 		}
@@ -210,31 +202,21 @@ func (p *OccupantAwarenessProxy) StopDetection(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OccupantAwarenessStatus
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = OccupantAwarenessStatus(_raw)
 	_decodeScope.Commit()
@@ -313,24 +295,11 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -342,20 +311,21 @@ func (p *OccupantAwarenessProxy) GetState(
 	ctx context.Context,
 	occupantRole Role,
 	detectionCapability int32,
-) (_result OccupantAwarenessStatus, _err error) {
+) (_published_result OccupantAwarenessStatus, _err error) {
+	var _result OccupantAwarenessStatus
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, binder.MethodMetadata{Code: TransactionIOccupantAwarenessGetState, Signature: []string{"I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -379,7 +349,7 @@ func (p *OccupantAwarenessProxy) GetState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(occupantRole))
@@ -401,31 +371,21 @@ func (p *OccupantAwarenessProxy) GetState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OccupantAwarenessStatus
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = OccupantAwarenessStatus(_raw)
 	_decodeScope.Commit()
@@ -516,9 +476,6 @@ func (p *OccupantAwarenessProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -528,20 +485,21 @@ func (p *OccupantAwarenessProxy) SetCallback(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) GetLatestDetection(
 	ctx context.Context,
-) (_outDetections OccupantDetections, _err error) {
+) (_published_outDetections OccupantDetections, _err error) {
+	var _outDetections OccupantDetections
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, binder.MethodMetadata{Code: TransactionIOccupantAwarenessGetLatestDetection, Signature: []string{"Landroid/hardware/automotive/occupant_awareness/OccupantDetections;"}})
 	if _err != nil {
-		return _outDetections, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _err)
+		return _published_outDetections, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/occupant_awareness/OccupantDetections;"}, _method.Signature, false)
 	if _err != nil {
-		return _outDetections, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _err)
+		return _published_outDetections, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _outDetections, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _err)
+			return _published_outDetections, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _err)
 		}
 	}
 	_data := parcel.New()
@@ -563,7 +521,7 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outDetections, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _di, _err)
+					return _published_outDetections, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _di, _err)
 				}
 			case 0:
 			}
@@ -582,36 +540,26 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 		}()
 	}
 	if _err != nil {
-		return _outDetections, _err
+		return _published_outDetections, _err
 	}
 	if !_replyOwned {
-		return _outDetections, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection)
+		return _published_outDetections, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outDetections, _err
+		return _published_outDetections, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outDetections OccupantDetections
-		_outDetections = _zero_outDetections
-	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _outDetections, _err
+				return _published_outDetections, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outDetections.UnmarshalParcel(_reply); _err != nil {
-					return _outDetections, _err
+					return _published_outDetections, _err
 				}
 			}
 		}
@@ -622,11 +570,11 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _outDetections, _err
+						return _published_outDetections, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outDetections.UnmarshalParcel(_reply); _err != nil {
-							return _outDetections, _err
+							return _published_outDetections, _err
 						}
 					}
 				}
@@ -694,11 +642,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 
 	switch code {
 	case TransactionIOccupantAwarenessStartDetection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OccupantAwarenessStatus
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StartDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -709,11 +654,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIOccupantAwarenessStopDetection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OccupantAwarenessStatus
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StopDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -801,11 +743,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIOccupantAwarenessGetLatestDetection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_detections OccupantDetections
 		var _err error
-		_decodeScope.Commit()
 		_arg_detections, _err = s.Impl.GetLatestDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {

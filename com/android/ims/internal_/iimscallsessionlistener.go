@@ -4146,23 +4146,17 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionRttModifyRequestReceived(ctx, _arg_session, _arg_callProfile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRttModifyResponseReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionRttModifyResponseReceived(ctx, _arg_status)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRttMessageReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rttMessage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionRttMessageReceived(ctx, _arg_rttMessage)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRttAudioIndicatorChanged:
@@ -4185,10 +4179,7 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionRttAudioIndicatorChanged(ctx, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionTransferred:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionTransferred(ctx)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionTransferFailed:
@@ -4230,8 +4221,6 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallQualityChanged(ctx, _arg_callQuality)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionSendAnbrQuery:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mediaType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4244,7 +4233,6 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionSendAnbrQuery(ctx, _arg_mediaType, _arg_direction, _arg_bitsPerSecond)
 		return nil, _err
 	default:

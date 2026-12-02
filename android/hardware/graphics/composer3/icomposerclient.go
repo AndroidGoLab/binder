@@ -269,24 +269,11 @@ func (p *ComposerClientProxy) CreateLayer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -300,20 +287,21 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 	height int32,
 	formatHint common.PixelFormat,
 	outputBufferSlotCount int32,
-) (_result VirtualDisplay, _err error) {
+) (_published_result VirtualDisplay, _err error) {
+	var _result VirtualDisplay
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientCreateVirtualDisplay, binder.MethodMetadata{Code: TransactionIComposerClientCreateVirtualDisplay, Signature: []string{"I", "I", "I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, _err)
 		}
 	}
 	_data := parcel.New()
@@ -339,7 +327,7 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(width)
@@ -365,35 +353,25 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientCreateVirtualDisplay)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VirtualDisplay
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -476,9 +454,6 @@ func (p *ComposerClientProxy) DestroyLayer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -554,9 +529,6 @@ func (p *ComposerClientProxy) DestroyVirtualDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -567,20 +539,21 @@ func (p *ComposerClientProxy) DestroyVirtualDisplay(
 func (p *ComposerClientProxy) ExecuteCommands(
 	ctx context.Context,
 	commands []DisplayCommand,
-) (_result []CommandResultPayload, _err error) {
+) (_published_result []CommandResultPayload, _err error) {
+	var _result []CommandResultPayload
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientExecuteCommands, binder.MethodMetadata{Code: TransactionIComposerClientExecuteCommands, Signature: []string{"[Landroid/hardware/graphics/composer3/DisplayCommand;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/graphics/composer3/DisplayCommand;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, _err)
 		}
 	}
 	_data := parcel.New()
@@ -602,7 +575,7 @@ func (p *ComposerClientProxy) ExecuteCommands(
 			for _, _item := range commands {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -611,7 +584,7 @@ func (p *ComposerClientProxy) ExecuteCommands(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands, _di, _err)
 				}
 			case 0:
 				{
@@ -619,7 +592,7 @@ func (p *ComposerClientProxy) ExecuteCommands(
 					for _, _item := range commands {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -639,34 +612,24 @@ func (p *ComposerClientProxy) ExecuteCommands(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientExecuteCommands)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CommandResultPayload
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -675,11 +638,11 @@ func (p *ComposerClientProxy) ExecuteCommands(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -761,24 +724,11 @@ func (p *ComposerClientProxy) GetActiveConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -789,20 +739,21 @@ func (p *ComposerClientProxy) GetActiveConfig(
 func (p *ComposerClientProxy) GetColorModes(
 	ctx context.Context,
 	display int64,
-) (_result []ColorMode, _err error) {
+) (_published_result []ColorMode, _err error) {
+	var _result []ColorMode
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetColorModes, binder.MethodMetadata{Code: TransactionIComposerClientGetColorModes, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -825,7 +776,7 @@ func (p *ComposerClientProxy) GetColorModes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -845,34 +796,24 @@ func (p *ComposerClientProxy) GetColorModes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetColorModes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ColorMode
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -880,7 +821,7 @@ func (p *ComposerClientProxy) GetColorModes(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = ColorMode(_raw)
 		}
@@ -896,20 +837,21 @@ func (p *ComposerClientProxy) GetColorModes(
 func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 	ctx context.Context,
 	dataspace common.Dataspace,
-) (_result []float32, _err error) {
+) (_published_result []float32, _err error) {
+	var _result []float32
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDataspaceSaturationMatrix, binder.MethodMetadata{Code: TransactionIComposerClientGetDataspaceSaturationMatrix, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, _err)
 		}
 	}
 	_data := parcel.New()
@@ -932,7 +874,7 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(dataspace))
@@ -952,34 +894,22 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDataspaceSaturationMatrix)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []float32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -987,11 +917,10 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1075,24 +1004,11 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1103,20 +1019,21 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 func (p *ComposerClientProxy) GetDisplayCapabilities(
 	ctx context.Context,
 	display int64,
-) (_result []DisplayCapability, _err error) {
+) (_published_result []DisplayCapability, _err error) {
+	var _result []DisplayCapability
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayCapabilities, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayCapabilities, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1139,7 +1056,7 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -1159,34 +1076,24 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []DisplayCapability
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1194,7 +1101,7 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = DisplayCapability(_raw)
 		}
@@ -1210,20 +1117,21 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 func (p *ComposerClientProxy) GetDisplayConfigs(
 	ctx context.Context,
 	display int64,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConfigs, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayConfigs, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1246,7 +1154,7 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -1266,34 +1174,22 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1301,11 +1197,10 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1316,20 +1211,21 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 func (p *ComposerClientProxy) GetDisplayConnectionType(
 	ctx context.Context,
 	display int64,
-) (_result DisplayConnectionType, _err error) {
+) (_published_result DisplayConnectionType, _err error) {
+	var _result DisplayConnectionType
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConnectionType, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayConnectionType, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1352,7 +1248,7 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -1372,31 +1268,21 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConnectionType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayConnectionType
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = DisplayConnectionType(_raw)
 	_decodeScope.Commit()
@@ -1410,20 +1296,21 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 func (p *ComposerClientProxy) GetDisplayIdentificationData(
 	ctx context.Context,
 	display int64,
-) (_result DisplayIdentification, _err error) {
+) (_published_result DisplayIdentification, _err error) {
+	var _result DisplayIdentification
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayIdentificationData, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayIdentificationData, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1446,7 +1333,7 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -1466,35 +1353,25 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayIdentificationData)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayIdentification
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1573,24 +1450,11 @@ func (p *ComposerClientProxy) GetDisplayName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1666,24 +1530,11 @@ func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1696,20 +1547,21 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 	display int64,
 	maxFrames int64,
 	timestamp int64,
-) (_result DisplayContentSample, _err error) {
+) (_published_result DisplayContentSample, _err error) {
+	var _result DisplayContentSample
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayedContentSample, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayedContentSample, Signature: []string{"J", "J", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1734,7 +1586,7 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -1758,35 +1610,25 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSample)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayContentSample
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1800,20 +1642,21 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 	ctx context.Context,
 	display int64,
-) (_result DisplayContentSamplingAttributes, _err error) {
+) (_published_result DisplayContentSamplingAttributes, _err error) {
+	var _result DisplayContentSamplingAttributes
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayedContentSamplingAttributes, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayedContentSamplingAttributes, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1836,7 +1679,7 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -1856,35 +1699,25 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayedContentSamplingAttributes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayContentSamplingAttributes
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1898,20 +1731,21 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 	ctx context.Context,
 	display int64,
-) (_result common.Transform, _err error) {
+) (_published_result common.Transform, _err error) {
+	var _result common.Transform
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayPhysicalOrientation, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayPhysicalOrientation, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1934,7 +1768,7 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -1954,31 +1788,21 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayPhysicalOrientation)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.Transform
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = common.Transform(_raw)
 	_decodeScope.Commit()
@@ -1992,20 +1816,21 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 func (p *ComposerClientProxy) GetHdrCapabilities(
 	ctx context.Context,
 	display int64,
-) (_result HdrCapabilities, _err error) {
+) (_published_result HdrCapabilities, _err error) {
+	var _result HdrCapabilities
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetHdrCapabilities, binder.MethodMetadata{Code: TransactionIComposerClientGetHdrCapabilities, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2028,7 +1853,7 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -2048,35 +1873,25 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result HdrCapabilities
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2151,24 +1966,11 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2179,20 +1981,21 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 	ctx context.Context,
 	display int64,
-) (_result []PerFrameMetadataKey, _err error) {
+) (_published_result []PerFrameMetadataKey, _err error) {
+	var _result []PerFrameMetadataKey
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetPerFrameMetadataKeys, binder.MethodMetadata{Code: TransactionIComposerClientGetPerFrameMetadataKeys, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2215,7 +2018,7 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -2235,34 +2038,24 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetPerFrameMetadataKeys)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []PerFrameMetadataKey
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2270,7 +2063,7 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = PerFrameMetadataKey(_raw)
 		}
@@ -2286,20 +2079,21 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 	ctx context.Context,
 	display int64,
-) (_result ReadbackBufferAttributes, _err error) {
+) (_published_result ReadbackBufferAttributes, _err error) {
+	var _result ReadbackBufferAttributes
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferAttributes, binder.MethodMetadata{Code: TransactionIComposerClientGetReadbackBufferAttributes, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2322,7 +2116,7 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -2342,35 +2136,25 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferAttributes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ReadbackBufferAttributes
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2380,25 +2164,27 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 
 // GetReadbackBufferFence invokes getReadbackBufferFence on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *ComposerClientProxy) GetReadbackBufferFence(
 	ctx context.Context,
 	display int64,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferFence, binder.MethodMetadata{Code: TransactionIComposerClientGetReadbackBufferFence, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2421,7 +2207,7 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -2441,30 +2227,21 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -2478,20 +2255,21 @@ func (p *ComposerClientProxy) GetRenderIntents(
 	ctx context.Context,
 	display int64,
 	mode ColorMode,
-) (_result []RenderIntent, _err error) {
+) (_published_result []RenderIntent, _err error) {
+	var _result []RenderIntent
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetRenderIntents, binder.MethodMetadata{Code: TransactionIComposerClientGetRenderIntents, Signature: []string{"J", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2515,7 +2293,7 @@ func (p *ComposerClientProxy) GetRenderIntents(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -2537,34 +2315,24 @@ func (p *ComposerClientProxy) GetRenderIntents(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetRenderIntents)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []RenderIntent
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2572,7 +2340,7 @@ func (p *ComposerClientProxy) GetRenderIntents(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = RenderIntent(_raw)
 		}
@@ -2588,20 +2356,21 @@ func (p *ComposerClientProxy) GetRenderIntents(
 func (p *ComposerClientProxy) GetSupportedContentTypes(
 	ctx context.Context,
 	display int64,
-) (_result []ContentType, _err error) {
+) (_published_result []ContentType, _err error) {
+	var _result []ContentType
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetSupportedContentTypes, binder.MethodMetadata{Code: TransactionIComposerClientGetSupportedContentTypes, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2624,7 +2393,7 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -2644,34 +2413,24 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetSupportedContentTypes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ContentType
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2679,7 +2438,7 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = ContentType(_raw)
 		}
@@ -2695,20 +2454,21 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	display int64,
-) (_result common.DisplayDecorationSupport, _err error) {
+) (_published_result common.DisplayDecorationSupport, _err error) {
+	var _result common.DisplayDecorationSupport
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayDecorationSupport, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayDecorationSupport, Signature: []string{"J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2731,7 +2491,7 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -2751,35 +2511,25 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayDecorationSupport)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.DisplayDecorationSupport
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2870,9 +2620,6 @@ func (p *ComposerClientProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2952,9 +2699,6 @@ func (p *ComposerClientProxy) SetActiveConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2967,20 +2711,21 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 	display int64,
 	config int32,
 	vsyncPeriodChangeConstraints VsyncPeriodChangeConstraints,
-) (_result VsyncPeriodChangeTimeline, _err error) {
+) (_published_result VsyncPeriodChangeTimeline, _err error) {
+	var _result VsyncPeriodChangeTimeline
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetActiveConfigWithConstraints, binder.MethodMetadata{Code: TransactionIComposerClientSetActiveConfigWithConstraints, Signature: []string{"J", "I", "Landroid/hardware/graphics/composer3/VsyncPeriodChangeConstraints;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "Landroid/hardware/graphics/composer3/VsyncPeriodChangeConstraints;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3001,14 +2746,14 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 		_data.WriteInt32(config)
 		_data.WriteInt32(1)
 		if _err := vsyncPeriodChangeConstraints.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -3017,7 +2762,7 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := vsyncPeriodChangeConstraints.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3035,35 +2780,25 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientSetActiveConfigWithConstraints)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result VsyncPeriodChangeTimeline
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3146,9 +2881,6 @@ func (p *ComposerClientProxy) SetBootDisplayConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3224,9 +2956,6 @@ func (p *ComposerClientProxy) ClearBootDisplayConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3302,24 +3031,11 @@ func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3399,9 +3115,6 @@ func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3481,9 +3194,6 @@ func (p *ComposerClientProxy) SetClientTargetSlotCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3567,9 +3277,6 @@ func (p *ComposerClientProxy) SetColorMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3649,9 +3356,6 @@ func (p *ComposerClientProxy) SetContentType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3739,9 +3443,6 @@ func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3821,9 +3522,6 @@ func (p *ComposerClientProxy) SetPowerMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3921,9 +3619,6 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4003,9 +3698,6 @@ func (p *ComposerClientProxy) SetVsyncEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4085,9 +3777,6 @@ func (p *ComposerClientProxy) SetIdleTimerEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4097,20 +3786,21 @@ func (p *ComposerClientProxy) SetIdleTimerEnabled(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComposerClientProxy) GetOverlaySupport(
 	ctx context.Context,
-) (_result OverlayProperties, _err error) {
+) (_published_result OverlayProperties, _err error) {
+	var _result OverlayProperties
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetOverlaySupport, binder.MethodMetadata{Code: TransactionIComposerClientGetOverlaySupport, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4132,7 +3822,7 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport, _di, _err)
 				}
 			}
 		}
@@ -4150,35 +3840,25 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetOverlaySupport)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OverlayProperties
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4191,20 +3871,21 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	ctx context.Context,
-) (_result []common.HdrConversionCapability, _err error) {
+) (_published_result []common.HdrConversionCapability, _err error) {
+	var _result []common.HdrConversionCapability
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetHdrConversionCapabilities, binder.MethodMetadata{Code: TransactionIComposerClientGetHdrConversionCapabilities, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4226,7 +3907,7 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities, _di, _err)
 				}
 			}
 		}
@@ -4244,34 +3925,24 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetHdrConversionCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []common.HdrConversionCapability
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4280,11 +3951,11 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -4301,20 +3972,21 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	ctx context.Context,
 	conversionStrategy common.HdrConversionStrategy,
-) (_result common.Hdr, _err error) {
+) (_published_result common.Hdr, _err error) {
+	var _result common.Hdr
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetHdrConversionStrategy, binder.MethodMetadata{Code: TransactionIComposerClientSetHdrConversionStrategy, Signature: []string{"Landroid/hardware/graphics/common/HdrConversionStrategy;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/graphics/common/HdrConversionStrategy;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4333,19 +4005,19 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := conversionStrategy.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := conversionStrategy.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -4363,31 +4035,21 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientSetHdrConversionStrategy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.Hdr
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = common.Hdr(_raw)
 	_decodeScope.Commit()
@@ -4470,9 +4132,6 @@ func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4484,20 +4143,21 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 	ctx context.Context,
 	display int64,
 	maxFrameIntervalNs int32,
-) (_result []DisplayConfiguration, _err error) {
+) (_published_result []DisplayConfiguration, _err error) {
+	var _result []DisplayConfiguration
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConfigurations, binder.MethodMetadata{Code: TransactionIComposerClientGetDisplayConfigurations, Signature: []string{"J", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4521,7 +4181,7 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(display)
@@ -4543,34 +4203,24 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerClient+"."+MethodIComposerClientGetDisplayConfigurations)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []DisplayConfiguration
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4579,11 +4229,11 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -4810,8 +4460,6 @@ func (s *ComposerClientStub) OnTransaction(
 
 	switch code {
 	case TransactionIComposerClientCreateLayer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4821,7 +4469,6 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateLayer(ctx, _arg_display, _arg_bufferSlotCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4866,8 +4513,6 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientDestroyLayer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4876,7 +4521,6 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyLayer(ctx, _arg_display, _arg_layer)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4886,13 +4530,10 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientDestroyVirtualDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyVirtualDisplay(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4951,14 +4592,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetActiveConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveConfig(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4969,14 +4607,11 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetColorModes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []ColorMode
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetColorModes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5043,14 +4678,11 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []DisplayCapability
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayCapabilities(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5066,14 +4698,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayConfigs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayConfigs(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5089,14 +4718,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayConnectionType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayConnectionType
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayConnectionType(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5107,14 +4733,11 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayIdentificationData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayIdentification
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayIdentificationData(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5128,14 +4751,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayName(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5146,14 +4766,11 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayVsyncPeriod:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayVsyncPeriod(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5164,8 +4781,6 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayedContentSample:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5179,7 +4794,6 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result DisplayContentSample
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayedContentSample(ctx, _arg_display, _arg_maxFrames, _arg_timestamp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5193,14 +4807,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayedContentSamplingAttributes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayContentSamplingAttributes
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayedContentSamplingAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5214,14 +4825,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayPhysicalOrientation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.Transform
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayPhysicalOrientation(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5232,14 +4840,11 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIComposerClientGetHdrCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result HdrCapabilities
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrCapabilities(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5253,11 +4858,8 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetMaxVirtualDisplayCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxVirtualDisplayCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5268,14 +4870,11 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetPerFrameMetadataKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []PerFrameMetadataKey
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPerFrameMetadataKeys(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5291,14 +4890,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetReadbackBufferAttributes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ReadbackBufferAttributes
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReadbackBufferAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5312,14 +4908,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetReadbackBufferFence:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReadbackBufferFence(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5358,14 +4951,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetSupportedContentTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []ContentType
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedContentTypes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5381,14 +4971,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayDecorationSupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.DisplayDecorationSupport
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayDecorationSupport(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5437,8 +5024,6 @@ func (s *ComposerClientStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComposerClientSetActiveConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5447,7 +5032,6 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetActiveConfig(ctx, _arg_display, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5494,8 +5078,6 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientSetBootDisplayConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5504,7 +5086,6 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBootDisplayConfig(ctx, _arg_display, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5514,13 +5095,10 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientClearBootDisplayConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearBootDisplayConfig(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5530,14 +5108,11 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientGetPreferredBootDisplayConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreferredBootDisplayConfig(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5548,8 +5123,6 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientSetAutoLowLatencyMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5558,7 +5131,6 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAutoLowLatencyMode(ctx, _arg_display, _arg_on)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5568,8 +5140,6 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetClientTargetSlotCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5578,7 +5148,6 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetClientTargetSlotCount(ctx, _arg_display, _arg_clientTargetSlotCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5718,8 +5287,6 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetVsyncEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5728,7 +5295,6 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetVsyncEnabled(ctx, _arg_display, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5738,8 +5304,6 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetIdleTimerEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5748,7 +5312,6 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetIdleTimerEnabled(ctx, _arg_display, _arg_timeoutMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5758,11 +5321,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientGetOverlaySupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result OverlayProperties
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlaySupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5776,11 +5336,8 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetHdrConversionCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.HdrConversionCapability
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrConversionCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5826,8 +5383,6 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIComposerClientSetRefreshRateChangedCallbackDebugEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5836,7 +5391,6 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRefreshRateChangedCallbackDebugEnabled(ctx, _arg_display, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5846,8 +5400,6 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayConfigurations:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5857,7 +5409,6 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []DisplayConfiguration
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayConfigurations(ctx, _arg_display, _arg_maxFrameIntervalNs)
 		_reply := parcel.New()
 		if _err != nil {

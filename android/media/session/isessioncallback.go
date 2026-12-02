@@ -2253,8 +2253,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnMediaButtonFromController(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_mediaButtonIntent)
 		return nil, _err
 	case TransactionISessionCallbackOnPrepare:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2267,7 +2265,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPrepare(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		return nil, _err
 	case TransactionISessionCallbackOnPrepareFromMediaId:
@@ -2381,8 +2378,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnPrepareFromUri(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_uri, _arg_extras)
 		return nil, _err
 	case TransactionISessionCallbackOnPlay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2395,7 +2390,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPlay(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		return nil, _err
 	case TransactionISessionCallbackOnPlayFromMediaId:
@@ -2509,8 +2503,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnPlayFromUri(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_uri, _arg_extras)
 		return nil, _err
 	case TransactionISessionCallbackOnSkipToTrack:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2527,12 +2519,9 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSkipToTrack(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_id)
 		return nil, _err
 	case TransactionISessionCallbackOnPause:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2545,12 +2534,9 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPause(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		return nil, _err
 	case TransactionISessionCallbackOnStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2563,12 +2549,9 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStop(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		return nil, _err
 	case TransactionISessionCallbackOnNext:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2581,12 +2564,9 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNext(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		return nil, _err
 	case TransactionISessionCallbackOnPrevious:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2599,12 +2579,9 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPrevious(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		return nil, _err
 	case TransactionISessionCallbackOnFastForward:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2617,12 +2594,9 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFastForward(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		return nil, _err
 	case TransactionISessionCallbackOnRewind:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2635,12 +2609,9 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRewind(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		return nil, _err
 	case TransactionISessionCallbackOnSeekTo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2657,7 +2628,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSeekTo(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_pos)
 		return nil, _err
 	case TransactionISessionCallbackOnRate:
@@ -2691,8 +2661,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnRate(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_rating)
 		return nil, _err
 	case TransactionISessionCallbackOnSetPlaybackSpeed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2709,7 +2677,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetPlaybackSpeed(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_speed)
 		return nil, _err
 	case TransactionISessionCallbackOnCustomAction:
@@ -2747,8 +2714,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnCustomAction(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_action, _arg_args)
 		return nil, _err
 	case TransactionISessionCallbackOnAdjustVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2765,12 +2730,9 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAdjustVolume(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_direction)
 		return nil, _err
 	case TransactionISessionCallbackOnSetVolumeTo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2787,7 +2749,6 @@ func (s *SessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetVolumeTo(ctx, _arg_packageName, _arg_pid, _arg_uid, _arg_value)
 		return nil, _err
 	default:

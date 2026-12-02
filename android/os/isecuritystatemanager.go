@@ -45,19 +45,20 @@ var _ ISecurityStateManager = (*SecurityStateManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecurityStateManagerProxy) GetGlobalSecurityState(
 	ctx context.Context,
-) (_result Bundle, _err error) {
+) (_published_result Bundle, _err error) {
+	var _result Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISecurityStateManager, MethodISecurityStateManagerGetGlobalSecurityState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -80,7 +81,7 @@ func (p *SecurityStateManagerProxy) GetGlobalSecurityState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState, _di, _err)
 				}
 			}
 		}
@@ -98,10 +99,10 @@ func (p *SecurityStateManagerProxy) GetGlobalSecurityState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecurityStateManager+"."+MethodISecurityStateManagerGetGlobalSecurityState)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -113,28 +114,18 @@ func (p *SecurityStateManagerProxy) GetGlobalSecurityState(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -188,11 +179,8 @@ func (s *SecurityStateManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionISecurityStateManagerGetGlobalSecurityState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Bundle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGlobalSecurityState(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

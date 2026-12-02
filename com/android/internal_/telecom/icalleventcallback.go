@@ -1288,8 +1288,6 @@ func (s *CallEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnCallStreamingStarted(ctx, _arg_callId, _arg_callback)
 		return nil, _err
 	case TransactionICallEventCallbackOnCallStreamingFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1298,7 +1296,6 @@ func (s *CallEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallStreamingFailed(ctx, _arg_callId, _arg_reason)
 		return nil, _err
 	case TransactionICallEventCallbackOnCallEndpointChanged:
@@ -1360,8 +1357,6 @@ func (s *CallEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnAvailableCallEndpointsChanged(ctx, _arg_callId, _arg_endpoint)
 		return nil, _err
 	case TransactionICallEventCallbackOnMuteStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1370,12 +1365,9 @@ func (s *CallEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnMuteStateChanged(ctx, _arg_callId, _arg_isMuted)
 		return nil, _err
 	case TransactionICallEventCallbackOnVideoStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1384,7 +1376,6 @@ func (s *CallEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVideoStateChanged(ctx, _arg_callId, _arg_videoState)
 		return nil, _err
 	case TransactionICallEventCallbackOnEvent:
@@ -1414,13 +1405,10 @@ func (s *CallEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnEvent(ctx, _arg_callId, _arg_event, _arg_extras)
 		return nil, _err
 	case TransactionICallEventCallbackRemoveCallFromTransactionalServiceWrapper:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveCallFromTransactionalServiceWrapper(ctx, _arg_callId)
 		return nil, _err
 	default:

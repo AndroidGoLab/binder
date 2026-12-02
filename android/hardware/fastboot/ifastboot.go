@@ -130,24 +130,11 @@ func (p *FastbootProxy) DoOemCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -219,9 +206,6 @@ func (p *FastbootProxy) DoOemSpecificErase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -293,24 +277,11 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -382,24 +353,11 @@ func (p *FastbootProxy) GetOffModeChargeState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -410,20 +368,21 @@ func (p *FastbootProxy) GetOffModeChargeState(
 func (p *FastbootProxy) GetPartitionType(
 	ctx context.Context,
 	partitionName string,
-) (_result FileSystemType, _err error) {
+) (_published_result FileSystemType, _err error) {
+	var _result FileSystemType
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetPartitionType, binder.MethodMetadata{Code: TransactionIFastbootGetPartitionType, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -446,7 +405,7 @@ func (p *FastbootProxy) GetPartitionType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(partitionName)
@@ -466,31 +425,21 @@ func (p *FastbootProxy) GetPartitionType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result FileSystemType
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = FileSystemType(_raw)
 	_decodeScope.Commit()
@@ -565,24 +514,11 @@ func (p *FastbootProxy) GetVariant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -643,14 +579,11 @@ func (s *FastbootStub) OnTransaction(
 
 	switch code {
 	case TransactionIFastbootDoOemCommand:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_oemCmd, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DoOemCommand(ctx, _arg_oemCmd)
 		_reply := parcel.New()
 		if _err != nil {
@@ -661,10 +594,7 @@ func (s *FastbootStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIFastbootDoOemSpecificErase:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DoOemSpecificErase(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -674,11 +604,8 @@ func (s *FastbootStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFastbootGetBatteryVoltageFlashingThreshold:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBatteryVoltageFlashingThreshold(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -689,11 +616,8 @@ func (s *FastbootStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIFastbootGetOffModeChargeState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOffModeChargeState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -704,14 +628,11 @@ func (s *FastbootStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFastbootGetPartitionType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_partitionName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result FileSystemType
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPartitionType(ctx, _arg_partitionName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -722,11 +643,8 @@ func (s *FastbootStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIFastbootGetVariant:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVariant(ctx)
 		_reply := parcel.New()
 		if _err != nil {

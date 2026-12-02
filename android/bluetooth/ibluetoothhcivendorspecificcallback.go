@@ -300,8 +300,6 @@ func (s *BluetoothHciVendorSpecificCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothHciVendorSpecificCallbackOnCommandStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ocf, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -310,12 +308,9 @@ func (s *BluetoothHciVendorSpecificCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCommandStatus(ctx, _arg_ocf, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothHciVendorSpecificCallbackOnCommandComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ocf, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -328,12 +323,9 @@ func (s *BluetoothHciVendorSpecificCallbackStub) OnTransaction(
 			}
 			_arg_returnParameters = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCommandComplete(ctx, _arg_ocf, _arg_returnParameters)
 		return nil, _err
 	case TransactionIBluetoothHciVendorSpecificCallbackOnEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -346,7 +338,6 @@ func (s *BluetoothHciVendorSpecificCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnEvent(ctx, _arg_code, _arg_data)
 		return nil, _err
 	default:

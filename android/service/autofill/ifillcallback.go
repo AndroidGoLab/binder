@@ -339,8 +339,6 @@ func (s *FillCallbackStub) OnTransaction(
 		_err = s.Impl.OnSuccess(ctx, _arg_response)
 		return nil, _err
 	case TransactionIFillCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -349,7 +347,6 @@ func (s *FillCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_requestId, _arg_message)
 		return nil, _err
 	default:

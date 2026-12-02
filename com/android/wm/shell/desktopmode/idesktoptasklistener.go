@@ -227,8 +227,6 @@ func (s *DesktopTaskListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDesktopTaskListenerOnTasksVisibilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -237,12 +235,9 @@ func (s *DesktopTaskListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTasksVisibilityChanged(ctx, _arg_displayId, _arg_visibleTasksCount)
 		return nil, _err
 	case TransactionIDesktopTaskListenerOnStashedChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -251,7 +246,6 @@ func (s *DesktopTaskListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStashedChanged(ctx, _arg_displayId, _arg_stashed)
 		return nil, _err
 	default:

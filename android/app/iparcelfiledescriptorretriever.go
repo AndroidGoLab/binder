@@ -42,24 +42,26 @@ var _ IParcelFileDescriptorRetriever = (*ParcelFileDescriptorRetrieverProxy)(nil
 
 // GetPfd invokes getPfd on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *ParcelFileDescriptorRetrieverProxy) GetPfd(
 	ctx context.Context,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIParcelFileDescriptorRetriever, MethodIParcelFileDescriptorRetrieverGetPfd)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, _err)
 		}
 	}
 	_data := parcel.New()
@@ -81,7 +83,7 @@ func (p *ParcelFileDescriptorRetrieverProxy) GetPfd(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd, _di, _err)
 				}
 			}
 		}
@@ -99,30 +101,21 @@ func (p *ParcelFileDescriptorRetrieverProxy) GetPfd(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIParcelFileDescriptorRetriever+"."+MethodIParcelFileDescriptorRetrieverGetPfd)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -175,11 +168,8 @@ func (s *ParcelFileDescriptorRetrieverStub) OnTransaction(
 
 	switch code {
 	case TransactionIParcelFileDescriptorRetrieverGetPfd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPfd(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -154,8 +154,6 @@ func (s *GetEuiccInfo1CallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIGetEuiccInfo1CallbackOnComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resultCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -168,7 +166,6 @@ func (s *GetEuiccInfo1CallbackStub) OnTransaction(
 			}
 			_arg_info = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx, _arg_resultCode, _arg_info)
 		return nil, _err
 	default:

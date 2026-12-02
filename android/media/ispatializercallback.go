@@ -219,23 +219,17 @@ func (s *SpatializerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISpatializerCallbackDispatchSpatializerEnabledChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DispatchSpatializerEnabledChanged(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionISpatializerCallbackDispatchSpatializerAvailableChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_available, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DispatchSpatializerAvailableChanged(ctx, _arg_available)
 		return nil, _err
 	default:

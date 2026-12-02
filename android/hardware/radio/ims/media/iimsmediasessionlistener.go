@@ -806,8 +806,6 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 		_err = s.Impl.TriggerAnbrQuery(ctx, _arg_config)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerOnDtmfReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_dtmfDigit, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -817,7 +815,6 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDtmfReceived(ctx, _arg_dtmfDigit, _arg_durationMs)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerOnCallQualityChanged:

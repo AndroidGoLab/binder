@@ -178,9 +178,6 @@ func (p *EvsCameraProxy) DoneWithFrame(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -268,9 +265,6 @@ func (p *EvsCameraProxy) ForcePrimaryClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -280,20 +274,21 @@ func (p *EvsCameraProxy) ForcePrimaryClient(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) GetCameraInfo(
 	ctx context.Context,
-) (_result CameraDesc, _err error) {
+) (_published_result CameraDesc, _err error) {
+	var _result CameraDesc
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetCameraInfo, binder.MethodMetadata{Code: TransactionIEvsCameraGetCameraInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -315,7 +310,7 @@ func (p *EvsCameraProxy) GetCameraInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo, _di, _err)
 				}
 			}
 		}
@@ -333,35 +328,25 @@ func (p *EvsCameraProxy) GetCameraInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetCameraInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CameraDesc
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -375,20 +360,21 @@ func (p *EvsCameraProxy) GetCameraInfo(
 func (p *EvsCameraProxy) GetExtendedInfo(
 	ctx context.Context,
 	opaqueIdentifier int32,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetExtendedInfo, binder.MethodMetadata{Code: TransactionIEvsCameraGetExtendedInfo, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -411,7 +397,7 @@ func (p *EvsCameraProxy) GetExtendedInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(opaqueIdentifier)
@@ -431,33 +417,20 @@ func (p *EvsCameraProxy) GetExtendedInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetExtendedInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -468,20 +441,21 @@ func (p *EvsCameraProxy) GetExtendedInfo(
 func (p *EvsCameraProxy) GetIntParameter(
 	ctx context.Context,
 	id CameraParam,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetIntParameter, binder.MethodMetadata{Code: TransactionIEvsCameraGetIntParameter, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter, _err)
 		}
 	}
 	_data := parcel.New()
@@ -504,7 +478,7 @@ func (p *EvsCameraProxy) GetIntParameter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(id))
@@ -524,34 +498,22 @@ func (p *EvsCameraProxy) GetIntParameter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -559,11 +521,10 @@ func (p *EvsCameraProxy) GetIntParameter(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -574,20 +535,21 @@ func (p *EvsCameraProxy) GetIntParameter(
 func (p *EvsCameraProxy) GetIntParameterRange(
 	ctx context.Context,
 	id CameraParam,
-) (_result ParameterRange, _err error) {
+) (_published_result ParameterRange, _err error) {
+	var _result ParameterRange
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetIntParameterRange, binder.MethodMetadata{Code: TransactionIEvsCameraGetIntParameterRange, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange, _err)
 		}
 	}
 	_data := parcel.New()
@@ -610,7 +572,7 @@ func (p *EvsCameraProxy) GetIntParameterRange(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(id))
@@ -630,35 +592,25 @@ func (p *EvsCameraProxy) GetIntParameterRange(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetIntParameterRange)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParameterRange
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -671,20 +623,21 @@ func (p *EvsCameraProxy) GetIntParameterRange(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) GetParameterList(
 	ctx context.Context,
-) (_result []CameraParam, _err error) {
+) (_published_result []CameraParam, _err error) {
+	var _result []CameraParam
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetParameterList, binder.MethodMetadata{Code: TransactionIEvsCameraGetParameterList, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -706,7 +659,7 @@ func (p *EvsCameraProxy) GetParameterList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList, _di, _err)
 				}
 			}
 		}
@@ -724,34 +677,24 @@ func (p *EvsCameraProxy) GetParameterList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetParameterList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CameraParam
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -759,7 +702,7 @@ func (p *EvsCameraProxy) GetParameterList(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = CameraParam(_raw)
 		}
@@ -775,20 +718,21 @@ func (p *EvsCameraProxy) GetParameterList(
 func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 	ctx context.Context,
 	deviceId string,
-) (_result CameraDesc, _err error) {
+) (_published_result CameraDesc, _err error) {
+	var _result CameraDesc
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetPhysicalCameraInfo, binder.MethodMetadata{Code: TransactionIEvsCameraGetPhysicalCameraInfo, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -811,7 +755,7 @@ func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(deviceId)
@@ -831,35 +775,25 @@ func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraGetPhysicalCameraInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CameraDesc
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -954,24 +888,11 @@ func (p *EvsCameraProxy) ImportExternalBuffers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1043,9 +964,6 @@ func (p *EvsCameraProxy) PauseVideoStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1117,9 +1035,6 @@ func (p *EvsCameraProxy) ResumeVideoStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1207,9 +1122,6 @@ func (p *EvsCameraProxy) SetExtendedInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1221,20 +1133,21 @@ func (p *EvsCameraProxy) SetIntParameter(
 	ctx context.Context,
 	id CameraParam,
 	value int32,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetIntParameter, binder.MethodMetadata{Code: TransactionIEvsCameraSetIntParameter, Signature: []string{"I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1258,7 +1171,7 @@ func (p *EvsCameraProxy) SetIntParameter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(id))
@@ -1280,34 +1193,22 @@ func (p *EvsCameraProxy) SetIntParameter(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsCamera+"."+MethodIEvsCameraSetIntParameter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1315,11 +1216,10 @@ func (p *EvsCameraProxy) SetIntParameter(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1391,9 +1291,6 @@ func (p *EvsCameraProxy) SetPrimaryClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1469,9 +1366,6 @@ func (p *EvsCameraProxy) SetMaxFramesInFlight(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1559,9 +1453,6 @@ func (p *EvsCameraProxy) StartVideoStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1633,9 +1524,6 @@ func (p *EvsCameraProxy) StopVideoStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1707,9 +1595,6 @@ func (p *EvsCameraProxy) UnsetPrimaryClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1868,11 +1753,8 @@ func (s *EvsCameraStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsCameraGetCameraInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CameraDesc
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1886,14 +1768,11 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetExtendedInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_opaqueIdentifier, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtendedInfo(ctx, _arg_opaqueIdentifier)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1954,11 +1833,8 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetParameterList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CameraParam
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetParameterList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1974,14 +1850,11 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetPhysicalCameraInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result CameraDesc
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalCameraInfo(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2036,10 +1909,7 @@ func (s *EvsCameraStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIEvsCameraPauseVideoStream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PauseVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2049,10 +1919,7 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraResumeVideoStream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResumeVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2062,8 +1929,6 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraSetExtendedInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_opaqueIdentifier, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2076,7 +1941,6 @@ func (s *EvsCameraStub) OnTransaction(
 			}
 			_arg_opaqueValue = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetExtendedInfo(ctx, _arg_opaqueIdentifier, _arg_opaqueValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2114,10 +1978,7 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraSetPrimaryClient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetPrimaryClient(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2127,13 +1988,10 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraSetMaxFramesInFlight:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bufferCount, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMaxFramesInFlight(ctx, _arg_bufferCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2178,10 +2036,7 @@ func (s *EvsCameraStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsCameraStopVideoStream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2191,10 +2046,7 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraUnsetPrimaryClient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnsetPrimaryClient(ctx)
 		_reply := parcel.New()
 		if _err != nil {

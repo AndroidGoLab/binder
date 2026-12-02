@@ -293,9 +293,6 @@ func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -391,9 +388,6 @@ func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -485,9 +479,6 @@ func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -617,9 +608,6 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -699,9 +687,6 @@ func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -789,9 +774,6 @@ func (p *TelephonyRegistryProxy) NotifyCallState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -881,9 +863,6 @@ func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -973,9 +952,6 @@ func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1059,9 +1035,6 @@ func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1137,9 +1110,6 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1219,9 +1189,6 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1301,9 +1268,6 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1387,9 +1351,6 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1479,9 +1440,6 @@ func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1567,9 +1525,6 @@ func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1665,9 +1620,6 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1819,9 +1771,6 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1909,9 +1858,6 @@ func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2011,9 +1957,6 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2093,9 +2036,6 @@ func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2183,9 +2123,6 @@ func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2269,9 +2206,6 @@ func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2343,9 +2277,6 @@ func (p *TelephonyRegistryProxy) NotifySubscriptionInfoChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2417,9 +2348,6 @@ func (p *TelephonyRegistryProxy) NotifyOpportunisticSubscriptionInfoChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2495,9 +2423,6 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2577,9 +2502,6 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2663,9 +2585,6 @@ func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2755,9 +2674,6 @@ func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2839,9 +2755,6 @@ func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2917,9 +2830,6 @@ func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3003,9 +2913,6 @@ func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3085,9 +2992,6 @@ func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3177,9 +3081,6 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3269,9 +3170,6 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3365,9 +3263,6 @@ func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3457,9 +3352,6 @@ func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3545,9 +3437,6 @@ func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3653,9 +3542,6 @@ func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3745,9 +3631,6 @@ func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3851,9 +3734,6 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3941,9 +3821,6 @@ func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4031,9 +3908,6 @@ func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4137,9 +4011,6 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4229,9 +4100,6 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4331,9 +4199,6 @@ func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4425,9 +4290,6 @@ func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4539,9 +4401,6 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4625,9 +4484,6 @@ func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4723,9 +4579,6 @@ func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4817,9 +4670,6 @@ func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4907,9 +4757,6 @@ func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4993,9 +4840,6 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5083,9 +4927,6 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5165,9 +5006,6 @@ func (p *TelephonyRegistryProxy) NotifyCarrierRoamingNtnModeChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5523,8 +5361,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCallStateForAllSubs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5533,7 +5369,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCallStateForAllSubs(ctx, _arg_state, _arg_incomingNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5543,8 +5378,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCallState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5561,7 +5394,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCallState(ctx, _arg_phoneId, _arg_subId, _arg_state, _arg_incomingNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5635,8 +5467,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyMessageWaitingChangedForPhoneId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5649,7 +5479,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyMessageWaitingChangedForPhoneId(ctx, _arg_phoneId, _arg_subId, _arg_mwi)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5659,13 +5488,10 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCallForwardingChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cfi, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCallForwardingChanged(ctx, _arg_cfi)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5675,8 +5501,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCallForwardingChangedForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5685,7 +5509,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCallForwardingChangedForSubscriber(ctx, _arg_subId, _arg_cfi)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5695,8 +5518,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyDataActivityForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5705,7 +5526,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDataActivityForSubscriber(ctx, _arg_subId, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5715,8 +5535,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyDataActivityForSubscriberWithSlot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5729,7 +5547,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDataActivityForSubscriberWithSlot(ctx, _arg_phoneId, _arg_subId, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5838,8 +5655,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyPreciseCallState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5924,7 +5739,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyPreciseCallState(ctx, _arg_phoneId, _arg_subId, _arg_callStates, _arg_imsCallIds, _arg_imsCallServiceTypes, _arg_imsCallTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5934,8 +5748,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyDisconnectCause:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5952,7 +5764,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDisconnectCause(ctx, _arg_phoneId, _arg_subId, _arg_disconnectCause, _arg_preciseDisconnectCause)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6004,8 +5815,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifySrvccStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6014,7 +5823,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySrvccStateChanged(ctx, _arg_subId, _arg_lteState)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6024,8 +5832,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifySimActivationStateChangedForPhoneId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6042,7 +5848,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySimActivationStateChangedForPhoneId(ctx, _arg_phoneId, _arg_subId, _arg_activationState, _arg_activationType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6052,8 +5857,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyOemHookRawEventForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6070,7 +5873,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 			}
 			_arg_rawData = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyOemHookRawEventForSubscriber(ctx, _arg_phoneId, _arg_subId, _arg_rawData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6080,10 +5882,7 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifySubscriptionInfoChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySubscriptionInfoChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6093,10 +5892,7 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyOpportunisticSubscriptionInfoChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyOpportunisticSubscriptionInfoChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6106,13 +5902,10 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCarrierNetworkChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCarrierNetworkChange(ctx, _arg_active)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6122,8 +5915,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCarrierNetworkChangeWithSubId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6132,7 +5923,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCarrierNetworkChangeWithSubId(ctx, _arg_subId, _arg_active)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6142,8 +5932,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyUserMobileDataStateChangedForPhoneId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6156,7 +5944,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyUserMobileDataStateChangedForPhoneId(ctx, _arg_phoneId, _arg_subId, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6223,13 +6010,10 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyActiveDataSubIdChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activeDataSubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyActiveDataSubIdChanged(ctx, _arg_activeDataSubId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6239,8 +6023,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyRadioPowerStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6253,7 +6035,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyRadioPowerStateChanged(ctx, _arg_phoneId, _arg_subId, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6263,8 +6044,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyEmergencyNumberList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6273,7 +6052,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyEmergencyNumberList(ctx, _arg_phoneId, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6569,8 +6347,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyDataEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6587,7 +6363,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDataEnabled(ctx, _arg_phoneId, _arg_subId, _arg_enabled, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6597,8 +6372,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyAllowedNetworkTypesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6615,7 +6388,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyAllowedNetworkTypesChanged(ctx, _arg_phoneId, _arg_subId, _arg_reason, _arg_allowedNetworkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6671,8 +6443,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifySimultaneousCellularCallingSubscriptionsChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -6693,7 +6463,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySimultaneousCellularCallingSubscriptionsChanged(ctx, _arg_subIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6787,8 +6556,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCarrierPrivilegesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6831,7 +6598,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCarrierPrivilegesChanged(ctx, _arg_phoneId, _arg_privilegedPackageNames, _arg_privilegedUids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6841,8 +6607,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCarrierServiceChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6855,7 +6619,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCarrierServiceChanged(ctx, _arg_phoneId, _arg_packageName, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6945,8 +6708,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCarrierConfigChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6963,7 +6724,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCarrierConfigChanged(ctx, _arg_phoneId, _arg_subId, _arg_carrierId, _arg_specificCarrierId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6973,8 +6733,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCallbackModeStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6987,7 +6745,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCallbackModeStarted(ctx, _arg_phoneId, _arg_subId, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6997,8 +6754,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCallbackModeStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7015,7 +6770,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCallbackModeStopped(ctx, _arg_phoneId, _arg_subId, _arg_type_, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7025,8 +6779,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyCarrierRoamingNtnModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7035,7 +6787,6 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyCarrierRoamingNtnModeChanged(ctx, _arg_subId, _arg_active)
 		_reply := parcel.New()
 		if _err != nil {

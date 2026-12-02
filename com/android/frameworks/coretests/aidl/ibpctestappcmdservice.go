@@ -129,9 +129,6 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -207,9 +204,6 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -285,9 +279,6 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -363,9 +354,6 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -437,9 +425,6 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -511,24 +496,11 @@ func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -600,9 +572,6 @@ func (p *BpcTestAppCmdServiceProxy) UnbindFromTestService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -665,13 +634,10 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBpcTestAppCmdServiceCreateSystemBinders:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_count, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateSystemBinders(ctx, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -681,13 +647,10 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceReleaseSystemBinders:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_count, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSystemBinders(ctx, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -697,13 +660,10 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceCreateTestBinders:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_count, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateTestBinders(ctx, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -713,13 +673,10 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceReleaseTestBinders:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_count, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseTestBinders(ctx, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -729,10 +686,7 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceReleaseAllBinders:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAllBinders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -742,11 +696,8 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceBindToTestService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.BindToTestService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -757,10 +708,7 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceUnbindFromTestService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.UnbindFromTestService(ctx)
 		_reply := parcel.New()
 		if _err != nil {

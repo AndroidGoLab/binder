@@ -146,10 +146,7 @@ func (s *RemoteAnimationFinishedCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteAnimationFinishedCallbackOnAnimationFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnAnimationFinished(ctx)
 		return nil, _err
 	default:

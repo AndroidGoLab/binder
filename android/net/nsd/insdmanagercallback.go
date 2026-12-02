@@ -1413,8 +1413,6 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		_err = s.Impl.OnDiscoverServicesStarted(ctx, _arg_listenerKey, _arg_discoveryRequest)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnDiscoverServicesFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1423,7 +1421,6 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDiscoverServicesFailed(ctx, _arg_listenerKey, _arg_error_)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnServiceFound:
@@ -1467,8 +1464,6 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		_err = s.Impl.OnServiceLost(ctx, _arg_listenerKey, _arg_info)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnStopDiscoveryFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1477,22 +1472,16 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopDiscoveryFailed(ctx, _arg_listenerKey, _arg_error_)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnStopDiscoverySucceeded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopDiscoverySucceeded(ctx, _arg_listenerKey)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnRegisterServiceFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1501,7 +1490,6 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRegisterServiceFailed(ctx, _arg_listenerKey, _arg_error_)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnRegisterServiceSucceeded:
@@ -1525,8 +1513,6 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		_err = s.Impl.OnRegisterServiceSucceeded(ctx, _arg_listenerKey, _arg_info)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnUnregisterServiceFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1535,22 +1521,16 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnregisterServiceFailed(ctx, _arg_listenerKey, _arg_error_)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnUnregisterServiceSucceeded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnregisterServiceSucceeded(ctx, _arg_listenerKey)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnResolveServiceFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1559,7 +1539,6 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnResolveServiceFailed(ctx, _arg_listenerKey, _arg_error_)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnResolveServiceSucceeded:
@@ -1583,8 +1562,6 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		_err = s.Impl.OnResolveServiceSucceeded(ctx, _arg_listenerKey, _arg_info)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnStopResolutionFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1593,22 +1570,16 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopResolutionFailed(ctx, _arg_listenerKey, _arg_error_)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnStopResolutionSucceeded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopResolutionSucceeded(ctx, _arg_listenerKey)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1617,7 +1588,6 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnServiceInfoCallbackRegistrationFailed(ctx, _arg_listenerKey, _arg_error_)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnServiceUpdated:
@@ -1641,23 +1611,17 @@ func (s *NsdManagerCallbackStub) OnTransaction(
 		_err = s.Impl.OnServiceUpdated(ctx, _arg_listenerKey, _arg_info)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnServiceUpdatedLost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnServiceUpdatedLost(ctx, _arg_listenerKey)
 		return nil, _err
 	case TransactionINsdManagerCallbackOnServiceInfoCallbackUnregistered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnServiceInfoCallbackUnregistered(ctx, _arg_listenerKey)
 		return nil, _err
 	default:

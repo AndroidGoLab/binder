@@ -288,10 +288,7 @@ func (s *InjectGlobalEventStub) OnTransaction(
 
 	switch code {
 	case TransactionIInjectGlobalEventTriggerRestart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TriggerRestart(ctx)
 		return nil, _err
 	case TransactionIInjectGlobalEventSetResourceContention:
@@ -315,10 +312,7 @@ func (s *InjectGlobalEventStub) OnTransaction(
 		_err = s.Impl.SetResourceContention(ctx, _arg_isContended, _arg_callback)
 		return nil, _err
 	case TransactionIInjectGlobalEventTriggerOnResourcesAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TriggerOnResourcesAvailable(ctx)
 		return nil, _err
 	default:

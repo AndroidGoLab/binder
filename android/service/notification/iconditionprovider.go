@@ -297,10 +297,7 @@ func (s *ConditionProviderStub) OnTransaction(
 
 	switch code {
 	case TransactionIConditionProviderOnConnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx)
 		return nil, _err
 	case TransactionIConditionProviderOnSubscribe:

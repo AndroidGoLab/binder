@@ -57,20 +57,21 @@ var _ IPresentationSession = (*PresentationSessionProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetEphemeralKeyPair, binder.MethodMetadata{Code: TransactionIPresentationSessionGetEphemeralKeyPair, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
 		}
 	}
 	_data := parcel.New()
@@ -92,7 +93,7 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _di, _err)
 				}
 			}
 		}
@@ -110,33 +111,20 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -208,24 +196,11 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -309,9 +284,6 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -395,9 +367,6 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -408,19 +377,20 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 func (p *PresentationSessionProxy) GetCredential(
 	ctx context.Context,
 	credentialData []byte,
-) (_result IIdentityCredential, _err error) {
+) (_published_result IIdentityCredential, _err error) {
+	var _result IIdentityCredential
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetCredential, binder.MethodMetadata{Code: TransactionIPresentationSessionGetCredential, Signature: []string{"[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
 		}
 	}
 	_data := parcel.New()
@@ -448,7 +418,7 @@ func (p *PresentationSessionProxy) GetCredential(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _di, _err)
 				}
 			case 0:
 				if credentialData == nil {
@@ -472,10 +442,10 @@ func (p *PresentationSessionProxy) GetCredential(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -487,24 +457,14 @@ func (p *PresentationSessionProxy) GetCredential(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IIdentityCredential
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewIdentityCredentialProxy(_binder)
@@ -568,11 +528,8 @@ func (s *PresentationSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIPresentationSessionGetEphemeralKeyPair:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEphemeralKeyPair(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -587,11 +544,8 @@ func (s *PresentationSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresentationSessionGetAuthChallenge:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -602,8 +556,6 @@ func (s *PresentationSessionStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIPresentationSessionSetReaderEphemeralPublicKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_publicKey []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -613,7 +565,6 @@ func (s *PresentationSessionStub) OnTransaction(
 			_arg_publicKey = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetReaderEphemeralPublicKey(ctx, _arg_publicKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -623,8 +574,6 @@ func (s *PresentationSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresentationSessionSetSessionTranscript:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionTranscript []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -634,7 +583,6 @@ func (s *PresentationSessionStub) OnTransaction(
 			_arg_sessionTranscript = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetSessionTranscript(ctx, _arg_sessionTranscript)
 		_reply := parcel.New()
 		if _err != nil {
@@ -644,8 +592,6 @@ func (s *PresentationSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresentationSessionGetCredential:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_credentialData []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -656,7 +602,6 @@ func (s *PresentationSessionStub) OnTransaction(
 		}
 		var _result IIdentityCredential
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredential(ctx, _arg_credentialData)
 		_reply := parcel.New()
 		_replyOwned := true

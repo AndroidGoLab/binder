@@ -323,20 +323,21 @@ var _ IConnectivityManager = (*ConnectivityManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetActiveNetwork(
 	ctx context.Context,
-) (_result Network, _err error) {
+) (_published_result Network, _err error) {
+	var _result Network
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -358,7 +359,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetwork(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork, _di, _err)
 				}
 			}
 		}
@@ -376,35 +377,25 @@ func (p *ConnectivityManagerProxy) GetActiveNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetwork)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Network
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -419,20 +410,21 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 	ctx context.Context,
 	uid int32,
 	ignoreBlocked bool,
-) (_result Network, _err error) {
+) (_published_result Network, _err error) {
+	var _result Network
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkForUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -456,7 +448,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -478,35 +470,25 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkForUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Network
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -519,20 +501,21 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetActiveNetworkInfo(
 	ctx context.Context,
-) (_result *NetworkInfo, _err error) {
+) (_published_result *NetworkInfo, _err error) {
+	var _result *NetworkInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -554,7 +537,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo, _di, _err)
 				}
 			}
 		}
@@ -572,35 +555,25 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkInfo
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -615,20 +588,21 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 	ctx context.Context,
 	uid int32,
 	ignoreBlocked bool,
-) (_result *NetworkInfo, _err error) {
+) (_published_result *NetworkInfo, _err error) {
+	var _result *NetworkInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkInfoForUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -652,7 +626,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -674,35 +648,25 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveNetworkInfoForUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkInfo
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -716,20 +680,21 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 func (p *ConnectivityManagerProxy) GetNetworkInfo(
 	ctx context.Context,
 	networkType int32,
-) (_result *NetworkInfo, _err error) {
+) (_published_result *NetworkInfo, _err error) {
+	var _result *NetworkInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -752,7 +717,7 @@ func (p *ConnectivityManagerProxy) GetNetworkInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(networkType)
@@ -772,35 +737,25 @@ func (p *ConnectivityManagerProxy) GetNetworkInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkInfo
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -816,20 +771,21 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 	network Network,
 	uid int32,
 	ignoreBlocked bool,
-) (_result *NetworkInfo, _err error) {
+) (_published_result *NetworkInfo, _err error) {
+	var _result *NetworkInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkInfoForUid)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Network;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid, _err)
 		}
 	}
 	_data := parcel.New()
@@ -848,7 +804,7 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := network.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(uid)
 		_data.WriteBool(ignoreBlocked)
@@ -857,12 +813,12 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := network.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(uid)
@@ -884,35 +840,25 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkInfoForUid)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkInfo
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -925,20 +871,21 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 	ctx context.Context,
-) (_result []NetworkInfo, _err error) {
+) (_published_result []NetworkInfo, _err error) {
+	var _result []NetworkInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -960,7 +907,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo, _di, _err)
 				}
 			}
 		}
@@ -978,35 +925,25 @@ func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NetworkInfo
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []NetworkInfo{}
@@ -1023,20 +960,21 @@ func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 func (p *ConnectivityManagerProxy) GetNetworkForType(
 	ctx context.Context,
 	networkType int32,
-) (_result Network, _err error) {
+) (_published_result Network, _err error) {
+	var _result Network
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkForType)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1059,7 +997,7 @@ func (p *ConnectivityManagerProxy) GetNetworkForType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(networkType)
@@ -1079,35 +1017,25 @@ func (p *ConnectivityManagerProxy) GetNetworkForType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkForType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Network
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1120,20 +1048,21 @@ func (p *ConnectivityManagerProxy) GetNetworkForType(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetAllNetworks(
 	ctx context.Context,
-) (_result []Network, _err error) {
+) (_published_result []Network, _err error) {
+	var _result []Network
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1155,7 +1084,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks, _di, _err)
 				}
 			}
 		}
@@ -1173,34 +1102,24 @@ func (p *ConnectivityManagerProxy) GetAllNetworks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Network
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1209,11 +1128,11 @@ func (p *ConnectivityManagerProxy) GetAllNetworks(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1231,20 +1150,21 @@ func (p *ConnectivityManagerProxy) GetDefaultNetworkCapabilitiesForUser(
 	ctx context.Context,
 	callingPackageName string,
 	callingAttributionTag string,
-) (_result []NetworkCapabilities, _err error) {
+) (_published_result []NetworkCapabilities, _err error) {
+	var _result []NetworkCapabilities
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1270,7 +1190,7 @@ func (p *ConnectivityManagerProxy) GetDefaultNetworkCapabilitiesForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -1294,35 +1214,25 @@ func (p *ConnectivityManagerProxy) GetDefaultNetworkCapabilitiesForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NetworkCapabilities
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []NetworkCapabilities{}
@@ -1404,24 +1314,11 @@ func (p *ConnectivityManagerProxy) IsNetworkSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1431,20 +1328,21 @@ func (p *ConnectivityManagerProxy) IsNetworkSupported(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 	ctx context.Context,
-) (_result *LinkProperties, _err error) {
+) (_published_result *LinkProperties, _err error) {
+	var _result *LinkProperties
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveLinkProperties)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1466,7 +1364,7 @@ func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties, _di, _err)
 				}
 			}
 		}
@@ -1484,35 +1382,25 @@ func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetActiveLinkProperties)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *LinkProperties
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -1526,20 +1414,21 @@ func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 	ctx context.Context,
 	networkType int32,
-) (_result *LinkProperties, _err error) {
+) (_published_result *LinkProperties, _err error) {
+	var _result *LinkProperties
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetLinkPropertiesForType)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1562,7 +1451,7 @@ func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(networkType)
@@ -1582,35 +1471,25 @@ func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkPropertiesForType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *LinkProperties
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -1624,20 +1503,21 @@ func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 func (p *ConnectivityManagerProxy) GetLinkProperties(
 	ctx context.Context,
 	network Network,
-) (_result *LinkProperties, _err error) {
+) (_published_result *LinkProperties, _err error) {
+	var _result *LinkProperties
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetLinkProperties)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Network;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1656,19 +1536,19 @@ func (p *ConnectivityManagerProxy) GetLinkProperties(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := network.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := network.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1686,35 +1566,25 @@ func (p *ConnectivityManagerProxy) GetLinkProperties(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetLinkProperties)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *LinkProperties
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -1731,23 +1601,24 @@ func (p *ConnectivityManagerProxy) GetRedactedLinkPropertiesForPackage(
 	uid int32,
 	packageName string,
 	callingAttributionTag string,
-) (_result *LinkProperties, _err error) {
+) (_published_result *LinkProperties, _err error) {
+	var _result *LinkProperties
 	if lp != nil {
-		return _result, fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/LinkProperties;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1773,7 +1644,7 @@ func (p *ConnectivityManagerProxy) GetRedactedLinkPropertiesForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -1799,35 +1670,25 @@ func (p *ConnectivityManagerProxy) GetRedactedLinkPropertiesForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *LinkProperties
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -1843,20 +1704,21 @@ func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 	network Network,
 	callingPackageName string,
 	callingAttributionTag string,
-) (_result *NetworkCapabilities, _err error) {
+) (_published_result *NetworkCapabilities, _err error) {
+	var _result *NetworkCapabilities
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkCapabilities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Network;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1875,7 +1737,7 @@ func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := network.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callingPackageName)
 		_data.WriteString16(callingAttributionTag)
@@ -1884,12 +1746,12 @@ func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := network.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callingPackageName)
@@ -1911,35 +1773,25 @@ func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkCapabilities
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -1956,23 +1808,24 @@ func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 	uid int32,
 	callingPackageName string,
 	callingAttributionTag string,
-) (_result *NetworkCapabilities, _err error) {
+) (_published_result *NetworkCapabilities, _err error) {
+	var _result *NetworkCapabilities
 	if nc != nil {
-		return _result, fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
 	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkCapabilities;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1998,7 +1851,7 @@ func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
@@ -2024,35 +1877,25 @@ func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkCapabilities
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -2065,20 +1908,21 @@ func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetAllNetworkState(
 	ctx context.Context,
-) (_result []NetworkState, _err error) {
+) (_published_result []NetworkState, _err error) {
+	var _result []NetworkState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2100,7 +1944,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState, _di, _err)
 				}
 			}
 		}
@@ -2118,35 +1962,25 @@ func (p *ConnectivityManagerProxy) GetAllNetworkState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NetworkState
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkState _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkState _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []NetworkState{}
@@ -2162,20 +1996,21 @@ func (p *ConnectivityManagerProxy) GetAllNetworkState(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetAllNetworkStateSnapshots(
 	ctx context.Context,
-) (_result []NetworkStateSnapshot, _err error) {
+) (_published_result []NetworkStateSnapshot, _err error) {
+	var _result []NetworkStateSnapshot
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkStateSnapshots)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2197,7 +2032,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkStateSnapshots(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots, _di, _err)
 				}
 			}
 		}
@@ -2215,35 +2050,25 @@ func (p *ConnectivityManagerProxy) GetAllNetworkStateSnapshots(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetAllNetworkStateSnapshots)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NetworkStateSnapshot
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkStateSnapshot _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkStateSnapshot _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []NetworkStateSnapshot{}
@@ -2321,24 +2146,11 @@ func (p *ConnectivityManagerProxy) IsActiveNetworkMetered(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2426,24 +2238,11 @@ func (p *ConnectivityManagerProxy) RequestRouteToHostAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2519,24 +2318,11 @@ func (p *ConnectivityManagerProxy) GetLastTetherError(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2546,20 +2332,21 @@ func (p *ConnectivityManagerProxy) GetLastTetherError(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableIfaces)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2581,7 +2368,7 @@ func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces, _di, _err)
 				}
 			}
 		}
@@ -2599,34 +2386,22 @@ func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableIfaces)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2634,11 +2409,10 @@ func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2648,20 +2422,21 @@ func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetheredIfaces)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2683,7 +2458,7 @@ func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces, _di, _err)
 				}
 			}
 		}
@@ -2701,34 +2476,22 @@ func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheredIfaces)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2736,11 +2499,10 @@ func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2750,20 +2512,21 @@ func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetheringErroredIfaces)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2785,7 +2548,7 @@ func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces, _di, _err)
 				}
 			}
 		}
@@ -2803,34 +2566,22 @@ func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetheringErroredIfaces)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2838,11 +2589,10 @@ func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2852,20 +2602,21 @@ func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableUsbRegexs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2887,7 +2638,7 @@ func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs, _di, _err)
 				}
 			}
 		}
@@ -2905,34 +2656,22 @@ func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableUsbRegexs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2940,11 +2679,10 @@ func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2954,20 +2692,21 @@ func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableWifiRegexs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2989,7 +2728,7 @@ func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs, _di, _err)
 				}
 			}
 		}
@@ -3007,34 +2746,22 @@ func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetTetherableWifiRegexs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3042,11 +2769,10 @@ func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3126,9 +2852,6 @@ func (p *ConnectivityManagerProxy) ReportInetCondition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3214,9 +2937,6 @@ func (p *ConnectivityManagerProxy) ReportNetworkConnectivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3226,19 +2946,20 @@ func (p *ConnectivityManagerProxy) ReportNetworkConnectivity(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetGlobalProxy(
 	ctx context.Context,
-) (_result *ProxyInfo, _err error) {
+) (_published_result *ProxyInfo, _err error) {
+	var _result *ProxyInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetGlobalProxy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3261,7 +2982,7 @@ func (p *ConnectivityManagerProxy) GetGlobalProxy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy, _di, _err)
 				}
 			}
 		}
@@ -3279,10 +3000,10 @@ func (p *ConnectivityManagerProxy) GetGlobalProxy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetGlobalProxy)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3294,28 +3015,18 @@ func (p *ConnectivityManagerProxy) GetGlobalProxy(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *ProxyInfo
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -3405,9 +3116,6 @@ func (p *ConnectivityManagerProxy) SetGlobalProxy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3418,19 +3126,20 @@ func (p *ConnectivityManagerProxy) SetGlobalProxy(
 func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 	ctx context.Context,
 	nework Network,
-) (_result *ProxyInfo, _err error) {
+) (_published_result *ProxyInfo, _err error) {
+	var _result *ProxyInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetProxyForNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Network;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3450,19 +3159,19 @@ func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := nework.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := nework.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -3480,10 +3189,10 @@ func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetProxyForNetwork)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3495,28 +3204,18 @@ func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *ProxyInfo
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -3619,9 +3318,6 @@ func (p *ConnectivityManagerProxy) SetRequireVpnForUids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3697,9 +3393,6 @@ func (p *ConnectivityManagerProxy) SetLegacyLockdownVpnEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3783,9 +3476,6 @@ func (p *ConnectivityManagerProxy) SetProvisioningNotificationVisible(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3861,9 +3551,6 @@ func (p *ConnectivityManagerProxy) SetAirplaneMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3945,24 +3632,11 @@ func (p *ConnectivityManagerProxy) RequestBandwidthUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4056,24 +3730,11 @@ func (p *ConnectivityManagerProxy) RegisterNetworkProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4163,9 +3824,6 @@ func (p *ConnectivityManagerProxy) UnregisterNetworkProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4244,9 +3902,6 @@ func (p *ConnectivityManagerProxy) DeclareNetworkRequestUnfulfillable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4264,34 +3919,35 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 	localNetworkConfig *LocalNetworkConfig,
 	config *NetworkAgentConfig,
 	factorySerialNumber int32,
-) (_result Network, _err error) {
+) (_published_result Network, _err error) {
+	var _result Network
 	if ni != nil {
-		return _result, fmt.Errorf("android.net.NetworkInfo ni: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkInfo ni: %w", parcel.ErrIncompleteCodec)
 	}
 	if lp != nil {
-		return _result, fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
 	}
 	if nc != nil {
-		return _result, fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
 	}
 	if localNetworkConfig != nil {
-		return _result, fmt.Errorf("android.net.LocalNetworkConfig localNetworkConfig: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.LocalNetworkConfig localNetworkConfig: %w", parcel.ErrIncompleteCodec)
 	}
 	if config != nil {
-		return _result, fmt.Errorf("android.net.NetworkAgentConfig config: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkAgentConfig config: %w", parcel.ErrIncompleteCodec)
 	}
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkAgent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/INetworkAgent;", "Landroid/net/NetworkInfo;", "Landroid/net/LinkProperties;", "Landroid/net/NetworkCapabilities;", "Landroid/net/NetworkScore;", "Landroid/net/LocalNetworkConfig;", "Landroid/net/NetworkAgentConfig;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4310,14 +3966,14 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(na), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(0)
 		_data.WriteInt32(0)
 		_data.WriteInt32(0)
 		_data.WriteInt32(1)
 		if _err := score.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(0)
 		_data.WriteInt32(0)
@@ -4327,11 +3983,11 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(na), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(0)
@@ -4342,7 +3998,7 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 			case 4:
 				_data.WriteInt32(1)
 				if _err := score.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 5:
 				_data.WriteInt32(0)
@@ -4366,10 +4022,10 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRegisterNetworkAgent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4381,28 +4037,18 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Network
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4425,22 +4071,23 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 	callbackFlags int32,
 	callingPackageName string,
 	callingAttributionTag string,
-) (_result *NetworkRequest, _err error) {
+) (_published_result *NetworkRequest, _err error) {
+	var _result *NetworkRequest
 	if networkCapabilities != nil {
-		return _result, fmt.Errorf("android.net.NetworkCapabilities networkCapabilities: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkCapabilities networkCapabilities: %w", parcel.ErrIncompleteCodec)
 	}
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRequestNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/NetworkCapabilities;", "I", "Landroid/os/Messenger;", "I", "Landroid/os/IBinder;", "I", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4463,11 +4110,11 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 		_data.WriteInt32(reqType)
 		_data.WriteInt32(1)
 		if _err := messenger.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(timeoutSec)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(legacy)
 		_data.WriteInt32(callbackFlags)
@@ -4478,7 +4125,7 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -4489,13 +4136,13 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 			case 3:
 				_data.WriteInt32(1)
 				if _err := messenger.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 4:
 				_data.WriteInt32(timeoutSec)
 			case 5:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 6:
 				_data.WriteInt32(legacy)
@@ -4521,10 +4168,10 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerRequestNetwork)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4536,28 +4183,18 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkRequest
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -4574,22 +4211,23 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 	operation appTypes.PendingIntent,
 	callingPackageName string,
 	callingAttributionTag string,
-) (_result *NetworkRequest, _err error) {
+) (_published_result *NetworkRequest, _err error) {
+	var _result *NetworkRequest
 	if networkCapabilities != nil {
-		return _result, fmt.Errorf("android.net.NetworkCapabilities networkCapabilities: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkCapabilities networkCapabilities: %w", parcel.ErrIncompleteCodec)
 	}
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerPendingRequestForNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkCapabilities;", "Landroid/app/PendingIntent;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4610,7 +4248,7 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 		_data.WriteInt32(0)
 		_data.WriteInt32(1)
 		if _err := operation.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callingPackageName)
 		_data.WriteString16(callingAttributionTag)
@@ -4619,14 +4257,14 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := operation.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(callingPackageName)
@@ -4648,10 +4286,10 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerPendingRequestForNetwork)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4663,28 +4301,18 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkRequest
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -4777,9 +4405,6 @@ func (p *ConnectivityManagerProxy) ReleasePendingNetworkRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4795,22 +4420,23 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 	callbackFlags int32,
 	callingPackageName string,
 	callingAttributionTag string,
-) (_result *NetworkRequest, _err error) {
+) (_published_result *NetworkRequest, _err error) {
+	var _result *NetworkRequest
 	if networkCapabilities != nil {
-		return _result, fmt.Errorf("android.net.NetworkCapabilities networkCapabilities: %w", parcel.ErrIncompleteCodec)
+		return _published_result, fmt.Errorf("android.net.NetworkCapabilities networkCapabilities: %w", parcel.ErrIncompleteCodec)
 	}
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerListenForNetwork)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkCapabilities;", "Landroid/os/Messenger;", "Landroid/os/IBinder;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4831,10 +4457,10 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 		_data.WriteInt32(0)
 		_data.WriteInt32(1)
 		if _err := messenger.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(callbackFlags)
 		_data.WriteString16(callingPackageName)
@@ -4844,18 +4470,18 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(0)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := messenger.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(callbackFlags)
@@ -4879,10 +4505,10 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerListenForNetwork)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4894,28 +4520,18 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkRequest
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -5023,9 +4639,6 @@ func (p *ConnectivityManagerProxy) PendingListenForNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5104,9 +4717,6 @@ func (p *ConnectivityManagerProxy) ReleaseNetworkRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5196,9 +4806,6 @@ func (p *ConnectivityManagerProxy) SetAcceptUnvalidated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5288,9 +4895,6 @@ func (p *ConnectivityManagerProxy) SetAcceptPartialConnectivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5372,9 +4976,6 @@ func (p *ConnectivityManagerProxy) SetAvoidUnvalidated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5456,9 +5057,6 @@ func (p *ConnectivityManagerProxy) StartCaptivePortalApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5558,9 +5156,6 @@ func (p *ConnectivityManagerProxy) StartCaptivePortalAppInternal(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5632,24 +5227,11 @@ func (p *ConnectivityManagerProxy) ShouldAvoidBadWifi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5731,24 +5313,11 @@ func (p *ConnectivityManagerProxy) GetMultipathPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5758,20 +5327,21 @@ func (p *ConnectivityManagerProxy) GetMultipathPreference(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetDefaultRequest(
 	ctx context.Context,
-) (_result *NetworkRequest, _err error) {
+) (_published_result *NetworkRequest, _err error) {
+	var _result *NetworkRequest
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetDefaultRequest)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5793,7 +5363,7 @@ func (p *ConnectivityManagerProxy) GetDefaultRequest(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest, _di, _err)
 				}
 			}
 		}
@@ -5811,35 +5381,25 @@ func (p *ConnectivityManagerProxy) GetDefaultRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetDefaultRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *NetworkRequest
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -5918,24 +5478,11 @@ func (p *ConnectivityManagerProxy) GetRestoreDefaultNetworkDelay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6007,9 +5554,6 @@ func (p *ConnectivityManagerProxy) FactoryReset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6123,9 +5667,6 @@ func (p *ConnectivityManagerProxy) StartNattKeepalive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6257,9 +5798,6 @@ func (p *ConnectivityManagerProxy) StartNattKeepaliveWithFd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6365,9 +5903,6 @@ func (p *ConnectivityManagerProxy) StartTcpKeepalive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6455,9 +5990,6 @@ func (p *ConnectivityManagerProxy) StopKeepalive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6467,20 +5999,21 @@ func (p *ConnectivityManagerProxy) StopKeepalive(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetSupportedKeepalives)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6502,7 +6035,7 @@ func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives, _di, _err)
 				}
 			}
 		}
@@ -6520,34 +6053,22 @@ func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetSupportedKeepalives)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6555,11 +6076,10 @@ func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6631,24 +6151,11 @@ func (p *ConnectivityManagerProxy) GetCaptivePortalServerUrl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6658,20 +6165,21 @@ func (p *ConnectivityManagerProxy) GetCaptivePortalServerUrl(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectivityManagerProxy) GetNetworkWatchlistConfigHash(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkWatchlistConfigHash)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6693,7 +6201,7 @@ func (p *ConnectivityManagerProxy) GetNetworkWatchlistConfigHash(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _di, _err)
 				}
 			}
 		}
@@ -6711,33 +6219,20 @@ func (p *ConnectivityManagerProxy) GetNetworkWatchlistConfigHash(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnectivityManager+"."+MethodIConnectivityManagerGetNetworkWatchlistConfigHash)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6816,24 +6311,11 @@ func (p *ConnectivityManagerProxy) GetConnectionOwnerUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6932,9 +6414,6 @@ func (p *ConnectivityManagerProxy) RegisterConnectivityDiagnosticsCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7022,9 +6501,6 @@ func (p *ConnectivityManagerProxy) UnregisterConnectivityDiagnosticsCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7104,25 +6580,12 @@ func (p *ConnectivityManagerProxy) StartOrGetTestNetworkService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7222,9 +6685,6 @@ func (p *ConnectivityManagerProxy) SimulateDataStall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7296,9 +6756,6 @@ func (p *ConnectivityManagerProxy) SystemReady(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7386,9 +6843,6 @@ func (p *ConnectivityManagerProxy) RegisterNetworkActivityListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7476,9 +6930,6 @@ func (p *ConnectivityManagerProxy) UnregisterNetworkActivityListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7550,24 +7001,11 @@ func (p *ConnectivityManagerProxy) IsDefaultNetworkActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7665,9 +7103,6 @@ func (p *ConnectivityManagerProxy) RegisterQosSocketCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7755,9 +7190,6 @@ func (p *ConnectivityManagerProxy) UnregisterQosCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7852,9 +7284,6 @@ func (p *ConnectivityManagerProxy) SetOemNetworkPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7967,9 +7396,6 @@ func (p *ConnectivityManagerProxy) SetProfileNetworkPreferences(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8041,24 +7467,11 @@ func (p *ConnectivityManagerProxy) GetRestrictBackgroundStatusByCaller(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8167,9 +7580,6 @@ func (p *ConnectivityManagerProxy) OfferNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8257,9 +7667,6 @@ func (p *ConnectivityManagerProxy) UnofferNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8335,9 +7742,6 @@ func (p *ConnectivityManagerProxy) SetTestAllowBadWifiUntil(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8413,9 +7817,6 @@ func (p *ConnectivityManagerProxy) SetDataSaverEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8495,9 +7896,6 @@ func (p *ConnectivityManagerProxy) UpdateMeteredNetworkAllowList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8577,9 +7975,6 @@ func (p *ConnectivityManagerProxy) UpdateMeteredNetworkDenyList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8663,9 +8058,6 @@ func (p *ConnectivityManagerProxy) SetUidFirewallRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8745,24 +8137,11 @@ func (p *ConnectivityManagerProxy) GetUidFirewallRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8842,9 +8221,6 @@ func (p *ConnectivityManagerProxy) SetFirewallChainEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8920,24 +8296,11 @@ func (p *ConnectivityManagerProxy) GetFirewallChainEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9031,9 +8394,6 @@ func (p *ConnectivityManagerProxy) ReplaceFirewallChain(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9113,25 +8473,12 @@ func (p *ConnectivityManagerProxy) GetCompanionDeviceManagerProxyService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9231,9 +8578,6 @@ func (p *ConnectivityManagerProxy) SetVpnNetworkPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9309,9 +8653,6 @@ func (p *ConnectivityManagerProxy) SetTestLowTcpPollingTimerForKeepalive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9391,25 +8732,12 @@ func (p *ConnectivityManagerProxy) GetRoutingCoordinatorService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9644,11 +8972,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIConnectivityManagerGetActiveNetwork:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Network
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNetwork(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9662,8 +8987,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveNetworkForUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9673,7 +8996,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result Network
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNetworkForUid(ctx, _arg_uid, _arg_ignoreBlocked)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9687,11 +9009,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveNetworkInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result *NetworkInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNetworkInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9705,8 +9024,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveNetworkInfoForUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9716,7 +9033,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *NetworkInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNetworkInfoForUid(ctx, _arg_uid, _arg_ignoreBlocked)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9730,14 +9046,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *NetworkInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkInfo(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9788,11 +9101,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NetworkInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllNetworkInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9810,14 +9120,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkForType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result Network
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkForType(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9831,11 +9138,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Network
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9856,8 +9160,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetDefaultNetworkCapabilitiesForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -9870,7 +9172,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []NetworkCapabilities
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultNetworkCapabilitiesForUser(ctx, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9888,14 +9189,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerIsNetworkSupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNetworkSupported(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9906,11 +9204,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveLinkProperties:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result *LinkProperties
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveLinkProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9924,14 +9219,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetLinkPropertiesForType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *LinkProperties
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLinkPropertiesForType(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10090,11 +9382,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NetworkState
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllNetworkState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10112,11 +9401,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkStateSnapshots:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NetworkStateSnapshot
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllNetworkStateSnapshots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10134,11 +9420,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerIsActiveNetworkMetered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsActiveNetworkMetered(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10149,8 +9432,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerRequestRouteToHostAddress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10172,7 +9453,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestRouteToHostAddress(ctx, _arg_networkType, _arg_hostAddress, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10183,14 +9463,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetLastTetherError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastTetherError(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10201,11 +9478,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableIfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetherableIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10223,11 +9497,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetheredIfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetheredIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10245,11 +9516,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetheringErroredIfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetheringErroredIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10267,11 +9535,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableUsbRegexs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetherableUsbRegexs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10289,11 +9554,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableWifiRegexs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetherableWifiRegexs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10311,8 +9573,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerReportInetCondition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10321,7 +9581,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportInetCondition(ctx, _arg_networkType, _arg_percentage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10359,11 +9618,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetGlobalProxy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result *ProxyInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGlobalProxy(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10508,13 +9764,10 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetLegacyLockdownVpnEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLegacyLockdownVpnEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10524,8 +9777,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetProvisioningNotificationVisible:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -10538,7 +9789,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetProvisioningNotificationVisible(ctx, _arg_visible, _arg_networkType, _arg_action)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10548,13 +9798,10 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetAirplaneMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAirplaneMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11292,11 +10539,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerShouldAvoidBadWifi:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldAvoidBadWifi(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11334,11 +10578,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetDefaultRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result *NetworkRequest
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultRequest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11352,14 +10593,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRestoreDefaultNetworkDelay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRestoreDefaultNetworkDelay(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11370,10 +10608,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerFactoryReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FactoryReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11616,11 +10851,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerGetSupportedKeepalives:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedKeepalives(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11638,11 +10870,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetCaptivePortalServerUrl:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaptivePortalServerUrl(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11653,11 +10882,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkWatchlistConfigHash:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkWatchlistConfigHash(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11776,11 +11002,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerStartOrGetTestNetworkService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result binder.IBinder
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StartOrGetTestNetworkService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11849,10 +11072,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSystemReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SystemReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11932,11 +11152,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerIsDefaultNetworkActive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDefaultNetworkActive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12134,11 +11351,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRestrictBackgroundStatusByCaller:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRestrictBackgroundStatusByCaller(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12244,13 +11458,10 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerSetTestAllowBadWifiUntil:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTestAllowBadWifiUntil(ctx, _arg_timeMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12260,13 +11471,10 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetDataSaverEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDataSaverEnabled(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12276,8 +11484,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerUpdateMeteredNetworkAllowList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12286,7 +11492,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateMeteredNetworkAllowList(ctx, _arg_uid, _arg_add)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12296,8 +11501,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerUpdateMeteredNetworkDenyList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12306,7 +11509,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateMeteredNetworkDenyList(ctx, _arg_uid, _arg_add)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12316,8 +11518,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetUidFirewallRule:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12330,7 +11530,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUidFirewallRule(ctx, _arg_chain, _arg_uid, _arg_rule)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12340,8 +11539,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetUidFirewallRule:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12351,7 +11548,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUidFirewallRule(ctx, _arg_chain, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12362,8 +11558,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetFirewallChainEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12372,7 +11566,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetFirewallChainEnabled(ctx, _arg_chain, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12382,14 +11575,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetFirewallChainEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFirewallChainEnabled(ctx, _arg_chain)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12400,8 +11590,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerReplaceFirewallChain:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12425,7 +11613,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReplaceFirewallChain(ctx, _arg_chain, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12435,11 +11622,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetCompanionDeviceManagerProxyService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result binder.IBinder
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCompanionDeviceManagerProxyService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -12506,13 +11690,10 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetTestLowTcpPollingTimerForKeepalive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTestLowTcpPollingTimerForKeepalive(ctx, _arg_timeMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12522,11 +11703,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRoutingCoordinatorService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result binder.IBinder
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRoutingCoordinatorService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

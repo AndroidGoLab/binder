@@ -662,15 +662,10 @@ func (s *ContextHubClientCallbackStub) OnTransaction(
 		_err = s.Impl.OnMessageFromNanoApp(ctx, _arg_message)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnHubReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnHubReset(ctx)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnNanoAppAborted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -679,52 +674,37 @@ func (s *ContextHubClientCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNanoAppAborted(ctx, _arg_nanoAppId, _arg_abortCode)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnNanoAppLoaded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNanoAppLoaded(ctx, _arg_nanoAppId)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnNanoAppUnloaded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNanoAppUnloaded(ctx, _arg_nanoAppId)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnNanoAppEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNanoAppEnabled(ctx, _arg_nanoAppId)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnNanoAppDisabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNanoAppDisabled(ctx, _arg_nanoAppId)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnClientAuthorizationChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -733,7 +713,6 @@ func (s *ContextHubClientCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnClientAuthorizationChanged(ctx, _arg_nanoAppId, _arg_authorization)
 		return nil, _err
 	default:

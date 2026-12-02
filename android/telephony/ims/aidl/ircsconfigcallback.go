@@ -422,8 +422,6 @@ func (s *RcsConfigCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIRcsConfigCallbackOnConfigurationChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -433,12 +431,9 @@ func (s *RcsConfigCallbackStub) OnTransaction(
 			_arg_config = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnConfigurationChanged(ctx, _arg_config)
 		return nil, _err
 	case TransactionIRcsConfigCallbackOnAutoConfigurationErrorReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -447,26 +442,17 @@ func (s *RcsConfigCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAutoConfigurationErrorReceived(ctx, _arg_errorCode, _arg_errorString)
 		return nil, _err
 	case TransactionIRcsConfigCallbackOnConfigurationReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnConfigurationReset(ctx)
 		return nil, _err
 	case TransactionIRcsConfigCallbackOnRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnRemoved(ctx)
 		return nil, _err
 	case TransactionIRcsConfigCallbackOnPreProvisioningReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -476,7 +462,6 @@ func (s *RcsConfigCallbackStub) OnTransaction(
 			_arg_config = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnPreProvisioningReceived(ctx, _arg_config)
 		return nil, _err
 	default:

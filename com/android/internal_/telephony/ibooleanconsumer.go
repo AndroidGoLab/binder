@@ -150,13 +150,10 @@ func (s *BooleanConsumerStub) OnTransaction(
 
 	switch code {
 	case TransactionIBooleanConsumerAccept:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Accept(ctx, _arg_result)
 		return nil, _err
 	default:

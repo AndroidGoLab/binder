@@ -299,18 +299,13 @@ func (s *PinnedTaskListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPinnedTaskListenerOnMovementBoundsChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fromImeAdjustment, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnMovementBoundsChanged(ctx, _arg_fromImeAdjustment)
 		return nil, _err
 	case TransactionIPinnedTaskListenerOnImeVisibilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imeVisible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -319,7 +314,6 @@ func (s *PinnedTaskListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnImeVisibilityChanged(ctx, _arg_imeVisible, _arg_imeHeight)
 		return nil, _err
 	case TransactionIPinnedTaskListenerOnActivityHidden:

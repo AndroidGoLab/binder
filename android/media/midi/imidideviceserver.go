@@ -60,25 +60,27 @@ var _ IMidiDeviceServer = (*MidiDeviceServerProxy)(nil)
 
 // OpenInputPort invokes openInputPort on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *MidiDeviceServerProxy) OpenInputPort(
 	ctx context.Context,
 	token binder.IBinder,
 	portNumber int32,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _err)
 		}
 	}
 	_data := parcel.New()
@@ -97,7 +99,7 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(portNumber)
 	} else {
@@ -105,11 +107,11 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(portNumber)
@@ -129,10 +131,10 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -144,23 +146,14 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -169,25 +162,27 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 
 // OpenOutputPort invokes openOutputPort on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *MidiDeviceServerProxy) OpenOutputPort(
 	ctx context.Context,
 	token binder.IBinder,
 	portNumber int32,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _err)
 		}
 	}
 	_data := parcel.New()
@@ -206,7 +201,7 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(portNumber)
 	} else {
@@ -214,11 +209,11 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(portNumber)
@@ -238,10 +233,10 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -253,23 +248,14 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -359,9 +345,6 @@ func (p *MidiDeviceServerProxy) ClosePort(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -517,24 +500,11 @@ func (p *MidiDeviceServerProxy) ConnectPorts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -544,20 +514,21 @@ func (p *MidiDeviceServerProxy) ConnectPorts(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiDeviceServerProxy) GetDeviceInfo(
 	ctx context.Context,
-) (_result MidiDeviceInfo, _err error) {
+) (_published_result MidiDeviceInfo, _err error) {
+	var _result MidiDeviceInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerGetDeviceInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -579,7 +550,7 @@ func (p *MidiDeviceServerProxy) GetDeviceInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _di, _err)
 				}
 			}
 		}
@@ -597,35 +568,25 @@ func (p *MidiDeviceServerProxy) GetDeviceInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result MidiDeviceInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -761,8 +722,6 @@ func (s *MidiDeviceServerStub) OnTransaction(
 
 	switch code {
 	case TransactionIMidiDeviceServerOpenInputPort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -776,7 +735,6 @@ func (s *MidiDeviceServerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenInputPort(ctx, _arg_token, _arg_portNumber)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -799,8 +757,6 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMidiDeviceServerOpenOutputPort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -814,7 +770,6 @@ func (s *MidiDeviceServerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenOutputPort(ctx, _arg_token, _arg_portNumber)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -837,8 +792,6 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMidiDeviceServerClosePort:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -848,7 +801,6 @@ func (s *MidiDeviceServerStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClosePort(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -870,10 +822,7 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMidiDeviceServerCloseDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CloseDevice(ctx)
 		return nil, _err
 	case TransactionIMidiDeviceServerConnectPorts:
@@ -919,11 +868,8 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMidiDeviceServerGetDeviceInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result MidiDeviceInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {

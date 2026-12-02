@@ -214,9 +214,6 @@ func (p *ImsMmTelFeatureProxy) SetListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -288,24 +285,11 @@ func (p *ImsMmTelFeatureProxy) GetFeatureState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -317,20 +301,21 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 	ctx context.Context,
 	callSessionType int32,
 	callType int32,
-) (_result ims.ImsCallProfile, _err error) {
+) (_published_result ims.ImsCallProfile, _err error) {
+	var _result ims.ImsCallProfile
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallProfile)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -354,7 +339,7 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(callSessionType)
@@ -376,35 +361,25 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ims.ImsCallProfile
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -511,9 +486,6 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -524,19 +496,20 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 func (p *ImsMmTelFeatureProxy) CreateCallSession(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
-) (_result internal.IImsCallSession, _err error) {
+) (_published_result internal.IImsCallSession, _err error) {
+	var _result internal.IImsCallSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsCallProfile;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -556,19 +529,19 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -586,10 +559,10 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -601,24 +574,14 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result internal.IImsCallSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = internal.NewImsCallSessionProxy(_binder)
@@ -713,24 +676,11 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -740,19 +690,20 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) GetUtInterface(
 	ctx context.Context,
-) (_result internal.IImsUt, _err error) {
+) (_published_result internal.IImsUt, _err error) {
+	var _result internal.IImsUt
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetUtInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -775,7 +726,7 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _di, _err)
 				}
 			}
 		}
@@ -793,10 +744,10 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -808,24 +759,14 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result internal.IImsUt
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = internal.NewImsUtProxy(_binder)
@@ -840,19 +781,20 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 	ctx context.Context,
-) (_result internal.IImsEcbm, _err error) {
+) (_published_result internal.IImsEcbm, _err error) {
+	var _result internal.IImsEcbm
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetEcbmInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -875,7 +817,7 @@ func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _di, _err)
 				}
 			}
 		}
@@ -893,10 +835,10 @@ func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -908,24 +850,14 @@ func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result internal.IImsEcbm
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = internal.NewImsEcbmProxy(_binder)
@@ -1016,9 +948,6 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1028,19 +957,20 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 	ctx context.Context,
-) (_result internal.IImsMultiEndpoint, _err error) {
+) (_published_result internal.IImsMultiEndpoint, _err error) {
+	var _result internal.IImsMultiEndpoint
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetMultiEndpointInterface)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1063,7 +993,7 @@ func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _di, _err)
 				}
 			}
 		}
@@ -1081,10 +1011,10 @@ func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1096,24 +1026,14 @@ func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result internal.IImsMultiEndpoint
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = internal.NewImsMultiEndpointProxy(_binder)
@@ -1190,24 +1110,11 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1283,9 +1190,6 @@ func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1908,20 +1812,21 @@ func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 	ctx context.Context,
 	mediaSessionType int32,
-) (_result ims.MediaQualityStatus, _err error) {
+) (_published_result ims.MediaQualityStatus, _err error) {
+	var _result ims.MediaQualityStatus
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryMediaQualityStatus)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1944,7 +1849,7 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(mediaSessionType)
@@ -1964,35 +1869,25 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ims.MediaQualityStatus
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2083,9 +1978,6 @@ func (p *ImsMmTelFeatureProxy) SetSmsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2525,24 +2417,11 @@ func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2746,11 +2625,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelFeatureGetFeatureState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFeatureState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2761,8 +2637,6 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsMmTelFeatureCreateCallProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callSessionType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2772,7 +2646,6 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ims.ImsCallProfile
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateCallProfile(ctx, _arg_callSessionType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2878,8 +2751,6 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelFeatureShouldProcessCall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uris []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -2901,7 +2772,6 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldProcessCall(ctx, _arg_uris)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2912,11 +2782,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsMmTelFeatureGetUtInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result internal.IImsUt
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUtInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2941,11 +2808,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelFeatureGetEcbmInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result internal.IImsEcbm
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEcbmInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2998,11 +2862,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMmTelFeatureGetMultiEndpointInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result internal.IImsMultiEndpoint
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMultiEndpointInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3027,11 +2888,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelFeatureQueryCapabilityStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryCapabilityStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3042,13 +2900,10 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsMmTelFeatureSetTerminalBasedCallWaitingStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTerminalBasedCallWaitingStatus(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3162,24 +3017,15 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_err = s.Impl.NotifySrvccStarted(ctx, _arg_cb)
 		return nil, _err
 	case TransactionIImsMmTelFeatureNotifySrvccCompleted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySrvccCompleted(ctx)
 		return nil, _err
 	case TransactionIImsMmTelFeatureNotifySrvccFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySrvccFailed(ctx)
 		return nil, _err
 	case TransactionIImsMmTelFeatureNotifySrvccCanceled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifySrvccCanceled(ctx)
 		return nil, _err
 	case TransactionIImsMmTelFeatureSetMediaQualityThreshold:
@@ -3205,14 +3051,11 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_err = s.Impl.SetMediaQualityThreshold(ctx, _arg_mediaSessionType, _arg_threshold)
 		return nil, _err
 	case TransactionIImsMmTelFeatureQueryMediaQualityStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mediaSessionType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ims.MediaQualityStatus
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryMediaQualityStatus(ctx, _arg_mediaSessionType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3261,8 +3104,6 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelFeatureSendSms:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3291,22 +3132,16 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 			}
 			_arg_pdu = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendSms(ctx, _arg_token, _arg_messageRef, _arg_format, _arg_smsc, _arg_retry, _arg_pdu)
 		return nil, _err
 	case TransactionIImsMmTelFeatureOnMemoryAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnMemoryAvailable(ctx, _arg_token)
 		return nil, _err
 	case TransactionIImsMmTelFeatureAcknowledgeSms:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3319,12 +3154,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeSms(ctx, _arg_token, _arg_messageRef, _arg_result)
 		return nil, _err
 	case TransactionIImsMmTelFeatureAcknowledgeSmsWithPdu:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3345,12 +3177,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 			}
 			_arg_pdu = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeSmsWithPdu(ctx, _arg_token, _arg_messageRef, _arg_result, _arg_pdu)
 		return nil, _err
 	case TransactionIImsMmTelFeatureAcknowledgeSmsReport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3363,15 +3192,11 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeSmsReport(ctx, _arg_token, _arg_messageRef, _arg_result)
 		return nil, _err
 	case TransactionIImsMmTelFeatureGetSmsFormat:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSmsFormat(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3382,10 +3207,7 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIImsMmTelFeatureOnSmsReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSmsReady(ctx)
 		return nil, _err
 	default:

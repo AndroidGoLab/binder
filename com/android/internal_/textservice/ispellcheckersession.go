@@ -478,17 +478,11 @@ func (s *SpellCheckerSessionStub) OnTransaction(
 		_err = s.Impl.OnGetSentenceSuggestionsMultiple(ctx, _arg_textInfos, _arg_suggestionsLimit)
 		return nil, _err
 	case TransactionISpellCheckerSessionOnCancel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCancel(ctx)
 		return nil, _err
 	case TransactionISpellCheckerSessionOnClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnClose(ctx)
 		return nil, _err
 	default:

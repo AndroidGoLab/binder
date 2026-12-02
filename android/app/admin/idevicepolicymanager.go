@@ -1324,9 +1324,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1416,24 +1413,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1523,9 +1507,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1615,24 +1596,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1722,9 +1690,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1814,24 +1779,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1921,9 +1873,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2013,24 +1962,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2120,9 +2056,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2212,24 +2145,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2319,9 +2239,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2411,24 +2328,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2518,9 +2422,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2610,24 +2511,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2717,9 +2605,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2809,24 +2694,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2837,20 +2709,21 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 	ctx context.Context,
 	deviceWideOnly bool,
-) (_result PasswordMetrics, _err error) {
+) (_published_result PasswordMetrics, _err error) {
+	var _result PasswordMetrics
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumMetrics)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2875,7 +2748,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2897,35 +2770,25 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result PasswordMetrics
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3018,9 +2881,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3110,24 +2970,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3221,9 +3068,6 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3313,24 +3157,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3420,24 +3251,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3521,24 +3339,11 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3610,24 +3415,11 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficientForDeviceRequiremen
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3707,24 +3499,11 @@ func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3800,24 +3579,11 @@ func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3901,9 +3667,6 @@ func (p *DevicePolicyManagerProxy) SetRequiredPasswordComplexity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3983,24 +3746,11 @@ func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4080,24 +3830,11 @@ func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4179,24 +3916,11 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4280,24 +4004,11 @@ func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4377,24 +4088,11 @@ func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4488,9 +4186,6 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4580,24 +4275,11 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4677,24 +4359,11 @@ func (p *DevicePolicyManagerProxy) ResetPassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4788,9 +4457,6 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4880,24 +4546,11 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4991,9 +4644,6 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5083,24 +4733,11 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5184,9 +4821,6 @@ func (p *DevicePolicyManagerProxy) LockNow(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5278,9 +4912,6 @@ func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5376,9 +5007,6 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5389,20 +5017,21 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
-) (_result FactoryResetProtectionPolicy, _err error) {
+) (_published_result FactoryResetProtectionPolicy, _err error) {
+	var _result FactoryResetProtectionPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5421,19 +5050,19 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -5451,35 +5080,25 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result FactoryResetProtectionPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5554,24 +5173,11 @@ func (p *DevicePolicyManagerProxy) IsFactoryResetProtectionPolicySupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5653,9 +5259,6 @@ func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5668,20 +5271,21 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 	admin content.ComponentName,
 	proxySpec string,
 	exclusionList string,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalProxy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5700,7 +5304,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(proxySpec)
 		_data.WriteString16(exclusionList)
@@ -5709,12 +5313,12 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(proxySpec)
@@ -5736,35 +5340,25 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5777,20 +5371,21 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalProxyAdmin)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -5814,7 +5409,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -5834,35 +5429,25 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5962,9 +5547,6 @@ func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6050,24 +5632,11 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6153,24 +5722,11 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6250,24 +5806,11 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6349,24 +5892,11 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6460,9 +5990,6 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6556,24 +6083,11 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6667,9 +6181,6 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6759,24 +6270,11 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6852,9 +6350,6 @@ func (p *DevicePolicyManagerProxy) SetNearbyNotificationStreamingPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6930,24 +6425,11 @@ func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7023,9 +6505,6 @@ func (p *DevicePolicyManagerProxy) SetNearbyAppStreamingPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7101,24 +6580,11 @@ func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7212,9 +6678,6 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7304,24 +6767,11 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7411,9 +6861,6 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7499,24 +6946,11 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7526,20 +6960,21 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 	ctx context.Context,
-) (_result []content.ComponentName, _err error) {
+) (_published_result []content.ComponentName, _err error) {
+	var _result []content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetActiveAdmins)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -7563,7 +6998,7 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -7583,34 +7018,24 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []content.ComponentName
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -7619,11 +7044,11 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -7709,24 +7134,11 @@ func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7830,9 +7242,6 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7918,9 +7327,6 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8006,9 +7412,6 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8098,24 +7501,11 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8201,9 +7591,6 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8283,9 +7670,6 @@ func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8361,9 +7745,6 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8439,9 +7820,6 @@ func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8517,9 +7895,6 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8595,9 +7970,6 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8673,9 +8045,6 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -8765,24 +8134,11 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8793,20 +8149,21 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 	ctx context.Context,
 	callingUserOnly bool,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerComponent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
 		}
 	}
 	_data := parcel.New()
@@ -8829,7 +8186,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(callingUserOnly)
@@ -8849,35 +8206,25 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -8890,20 +8237,21 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -8927,7 +8275,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -8947,35 +8295,25 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -9050,24 +8388,11 @@ func (p *DevicePolicyManagerProxy) HasDeviceOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9139,24 +8464,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9232,9 +8544,6 @@ func (p *DevicePolicyManagerProxy) ClearDeviceOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9306,24 +8615,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerUserId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9409,24 +8705,11 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9436,20 +8719,21 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerAsUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -9473,7 +8757,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -9493,35 +8777,25 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -9535,20 +8809,21 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionComponent(
 	ctx context.Context,
 	userHandle os.UserHandle,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
 		}
 	}
 	_data := parcel.New()
@@ -9567,19 +8842,19 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -9597,35 +8872,25 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -9710,24 +8975,11 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9803,24 +9055,11 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9902,9 +9141,6 @@ func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -9990,9 +9226,6 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10074,9 +9307,6 @@ func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10148,24 +9378,11 @@ func (p *DevicePolicyManagerProxy) HasUserSetupCompleted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10237,24 +9454,11 @@ func (p *DevicePolicyManagerProxy) IsOrganizationOwnedDeviceWithManagedProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10338,24 +9542,11 @@ func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10449,9 +9640,6 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -10531,24 +9719,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10562,20 +9737,21 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 	callerPackage string,
 	packageNames []string,
 	suspended bool,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPackagesSuspended)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _err)
 		}
 	}
 	_data := parcel.New()
@@ -10594,7 +9770,7 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackage)
 		if packageNames == nil {
@@ -10611,12 +9787,12 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
@@ -10647,34 +9823,22 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -10682,11 +9846,10 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10776,24 +9939,11 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10803,20 +9953,21 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerListPolicyExemptApps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _err)
 		}
 	}
 	_data := parcel.New()
@@ -10838,7 +9989,7 @@ func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _di, _err)
 				}
 			}
 		}
@@ -10856,34 +10007,22 @@ func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -10891,11 +10030,10 @@ func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10985,24 +10123,11 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11106,9 +10231,6 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -11194,9 +10316,6 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -11280,24 +10399,11 @@ func (p *DevicePolicyManagerProxy) ApproveCaCert(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11377,24 +10483,11 @@ func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11504,24 +10597,11 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11611,24 +10691,11 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11708,24 +10775,11 @@ func (p *DevicePolicyManagerProxy) HasKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11740,20 +10794,22 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	algorithm string,
 	keySpec keystore.ParcelableKeyGenParameterSpec,
 	idAttestationFlags int32,
-) (_result bool, _outAttestationChain keymaster.KeymasterCertificateChain, _err error) {
+) (_published_result bool, _published_outAttestationChain keymaster.KeymasterCertificateChain, _err error) {
+	var _result bool
+	var _outAttestationChain keymaster.KeymasterCertificateChain
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGenerateKeyPair)
 	if _err != nil {
-		return _result, _outAttestationChain, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _err)
+		return _published_result, _published_outAttestationChain, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/security/keystore/ParcelableKeyGenParameterSpec;", "I", "Landroid/security/keymaster/KeymasterCertificateChain;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outAttestationChain, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _err)
+		return _published_result, _published_outAttestationChain, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outAttestationChain, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _err)
+			return _published_result, _published_outAttestationChain, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _err)
 		}
 	}
 	_data := parcel.New()
@@ -11772,13 +10828,13 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outAttestationChain, _err
+			return _published_result, _published_outAttestationChain, _err
 		}
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(algorithm)
 		_data.WriteInt32(1)
 		if _err := keySpec.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outAttestationChain, _err
+			return _published_result, _published_outAttestationChain, _err
 		}
 		_data.WriteInt32(idAttestationFlags)
 	} else {
@@ -11786,12 +10842,12 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outAttestationChain, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _di, _err)
+					return _published_result, _published_outAttestationChain, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outAttestationChain, _err
+					return _published_result, _published_outAttestationChain, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
@@ -11800,7 +10856,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 			case 3:
 				_data.WriteInt32(1)
 				if _err := keySpec.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outAttestationChain, _err
+					return _published_result, _published_outAttestationChain, _err
 				}
 			case 4:
 				_data.WriteInt32(idAttestationFlags)
@@ -11821,43 +10877,31 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 		}()
 	}
 	if _err != nil {
-		return _result, _outAttestationChain, _err
+		return _published_result, _published_outAttestationChain, _err
 	}
 	if !_replyOwned {
-		return _result, _outAttestationChain, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair)
+		return _published_result, _published_outAttestationChain, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outAttestationChain, _err
+		return _published_result, _published_outAttestationChain, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outAttestationChain keymaster.KeymasterCertificateChain
-		_outAttestationChain = _zero_outAttestationChain
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outAttestationChain, _err
+		return _published_result, _published_outAttestationChain, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outAttestationChain, _err
+				return _published_result, _published_outAttestationChain, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outAttestationChain.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outAttestationChain, _err
+					return _published_result, _published_outAttestationChain, _err
 				}
 			}
 		}
@@ -11868,11 +10912,11 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outAttestationChain, _err
+						return _published_result, _published_outAttestationChain, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outAttestationChain.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outAttestationChain, _err
+							return _published_result, _published_outAttestationChain, _err
 						}
 					}
 				}
@@ -11981,24 +11025,11 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12104,9 +11135,6 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -12210,9 +11238,6 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -12224,20 +11249,21 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 	ctx context.Context,
 	who content.ComponentName,
 	delegatePackage string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDelegatedScopes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -12256,7 +11282,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(delegatePackage)
 	} else {
@@ -12264,12 +11290,12 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(delegatePackage)
@@ -12289,34 +11315,22 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -12324,11 +11338,10 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12340,20 +11353,21 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 	ctx context.Context,
 	who content.ComponentName,
 	scope string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDelegatePackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -12372,7 +11386,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(scope)
 	} else {
@@ -12380,12 +11394,12 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(scope)
@@ -12405,34 +11419,22 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -12440,11 +11442,10 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12530,9 +11531,6 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -12614,24 +11612,11 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12739,24 +11724,11 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12838,24 +11810,11 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12931,24 +11890,11 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13030,24 +11976,11 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13123,24 +12056,11 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13151,20 +12071,21 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 	ctx context.Context,
 	who content.ComponentName,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -13183,19 +12104,19 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -13213,34 +12134,22 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -13248,11 +12157,10 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13358,9 +12266,6 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -13450,9 +12355,6 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -13546,9 +12448,6 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -13624,9 +12523,6 @@ func (p *DevicePolicyManagerProxy) SetDefaultDialerApplication(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -13734,9 +12630,6 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -13749,19 +12642,20 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 	who content.ComponentName,
 	callerPackage string,
 	packageName string,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationRestrictions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -13781,7 +12675,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(packageName)
@@ -13790,12 +12684,12 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
@@ -13817,10 +12711,10 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -13832,28 +12726,18 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -13942,24 +12826,11 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14041,24 +12912,11 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14134,24 +12992,11 @@ func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackag
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -14243,9 +13088,6 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -14255,20 +13097,21 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 	ctx context.Context,
-) (_result content.ComponentName, _err error) {
+) (_published_result content.ComponentName, _err error) {
+	var _result content.ComponentName
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRestrictionsProvider)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -14292,7 +13135,7 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -14312,35 +13155,25 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.ComponentName
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -14441,9 +13274,6 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -14523,9 +13353,6 @@ func (p *DevicePolicyManagerProxy) SetUserRestrictionGlobally(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -14538,19 +13365,20 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 	who content.ComponentName,
 	callerPackage string,
 	parent bool,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserRestrictions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -14570,7 +13398,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackage)
 		_data.WriteBool(parent)
@@ -14579,12 +13407,12 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
@@ -14606,10 +13434,10 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -14621,28 +13449,18 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -14656,19 +13474,20 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 	ctx context.Context,
 	callerPackage string,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserRestrictionsGlobally)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
 		}
 	}
 	_data := parcel.New()
@@ -14692,7 +13511,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callerPackage)
@@ -14712,10 +13531,10 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -14727,28 +13546,18 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -14851,9 +13660,6 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -14939,9 +13745,6 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -15041,24 +13844,11 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15069,20 +13859,21 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 	ctx context.Context,
 	admin content.ComponentName,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedAccessibilityServices)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
 		}
 	}
 	_data := parcel.New()
@@ -15101,19 +13892,19 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -15131,34 +13922,22 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -15166,11 +13945,10 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15180,20 +13958,21 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -15217,7 +13996,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -15237,34 +14016,22 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -15272,11 +14039,10 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15366,24 +14132,11 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15491,24 +14244,11 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15521,20 +14261,21 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 	admin content.ComponentName,
 	callerPackageName string,
 	parent bool,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedInputMethods)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
 		}
 	}
 	_data := parcel.New()
@@ -15553,7 +14294,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(parent)
@@ -15562,12 +14303,12 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
@@ -15589,34 +14330,22 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -15624,11 +14353,10 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15638,20 +14366,21 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -15675,7 +14404,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -15695,34 +14424,22 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -15730,11 +14447,10 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15828,24 +14544,11 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15945,24 +14648,11 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -15973,20 +14663,21 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners(
 	ctx context.Context,
 	admin content.ComponentName,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
 		}
 	}
 	_data := parcel.New()
@@ -16005,19 +14696,19 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -16035,34 +14726,22 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -16070,11 +14749,10 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -16154,24 +14832,11 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -16182,19 +14847,20 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 	ctx context.Context,
 	restriction string,
-) (_result content.Intent, _err error) {
+) (_published_result content.Intent, _err error) {
+	var _result content.Intent
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAdminSupportIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
 		}
 	}
 	_data := parcel.New()
@@ -16218,7 +14884,7 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(restriction)
@@ -16238,10 +14904,10 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -16253,28 +14919,18 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result content.Intent
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -16288,19 +14944,20 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 	ctx context.Context,
 	restriction string,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -16326,7 +14983,7 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -16348,10 +15005,10 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -16363,28 +15020,18 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -16398,20 +15045,21 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 	ctx context.Context,
 	restriction string,
-) (_result []EnforcingAdmin, _err error) {
+) (_published_result []EnforcingAdmin, _err error) {
+	var _result []EnforcingAdmin
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -16436,7 +15084,7 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -16458,34 +15106,24 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []EnforcingAdmin
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -16494,11 +15132,11 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -16602,24 +15240,11 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -16713,24 +15338,11 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -16745,20 +15357,21 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 	profileOwner content.ComponentName,
 	adminExtras os.PersistableBundle,
 	flags int32,
-) (_result os.UserHandle, _err error) {
+) (_published_result os.UserHandle, _err error) {
+	var _result os.UserHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAndManageUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/PersistableBundle;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _err)
 		}
 	}
 	_data := parcel.New()
@@ -16777,16 +15390,16 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(name)
 		_data.WriteInt32(1)
 		if _err := profileOwner.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := adminExtras.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(flags)
 	} else {
@@ -16794,24 +15407,24 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(name)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := profileOwner.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
 				if _err := adminExtras.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 4:
 				_data.WriteInt32(flags)
@@ -16831,35 +15444,25 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.UserHandle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -16954,24 +15557,11 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -17063,24 +15653,11 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -17172,24 +15749,11 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -17281,24 +15845,11 @@ func (p *DevicePolicyManagerProxy) StopUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -17380,24 +15931,11 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -17469,24 +16007,11 @@ func (p *DevicePolicyManagerProxy) LogoutUserInternal(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -17558,24 +16083,11 @@ func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -17586,20 +16098,21 @@ func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 	ctx context.Context,
 	who content.ComponentName,
-) (_result []os.UserHandle, _err error) {
+) (_published_result []os.UserHandle, _err error) {
+	var _result []os.UserHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSecondaryUsers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -17618,19 +16131,19 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -17648,34 +16161,24 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.UserHandle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -17684,11 +16187,11 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -17770,9 +16273,6 @@ func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -17848,24 +16348,11 @@ func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -17955,9 +16442,6 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -18061,24 +16545,11 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -18168,24 +16639,11 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -18283,9 +16741,6 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -18296,20 +16751,21 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 	ctx context.Context,
 	callerPackageName string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
 		}
 	}
 	_data := parcel.New()
@@ -18332,7 +16788,7 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callerPackageName)
@@ -18352,34 +16808,22 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -18387,11 +16831,10 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -18403,20 +16846,21 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 	ctx context.Context,
 	callerPackageName string,
 	parent bool,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -18442,7 +16886,7 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -18466,34 +16910,22 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -18501,11 +16933,10 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -18591,9 +17022,6 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -18675,24 +17103,11 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -18788,9 +17203,6 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -18800,20 +17212,21 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 	ctx context.Context,
-) (_result []PreferentialNetworkServiceConfig, _err error) {
+) (_published_result []PreferentialNetworkServiceConfig, _err error) {
+	var _result []PreferentialNetworkServiceConfig
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -18835,7 +17248,7 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _di, _err)
 				}
 			}
 		}
@@ -18853,34 +17266,24 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []PreferentialNetworkServiceConfig
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -18889,11 +17292,11 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -19003,9 +17406,6 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -19017,20 +17417,21 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 	ctx context.Context,
 	who content.ComponentName,
 	callerPackageName string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLockTaskPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -19049,7 +17450,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
@@ -19057,12 +17458,12 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
@@ -19082,34 +17483,22 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -19117,11 +17506,10 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -19197,24 +17585,11 @@ func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -19304,9 +17679,6 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -19392,24 +17764,11 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -19499,9 +17858,6 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -19591,9 +17947,6 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -19683,9 +18036,6 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -19775,9 +18125,6 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -19859,24 +18206,11 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -19962,9 +18296,6 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -20054,24 +18385,11 @@ func (p *DevicePolicyManagerProxy) SetTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -20161,24 +18479,11 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -20264,9 +18569,6 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -20348,24 +18650,11 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -20449,9 +18738,6 @@ func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -20545,9 +18831,6 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -20623,24 +18906,11 @@ func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -20726,9 +18996,6 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -20810,24 +19077,11 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -20903,24 +19157,11 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -21006,9 +19247,6 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -21090,24 +19328,11 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -21183,24 +19408,11 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -21306,9 +19518,6 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -21390,9 +19599,6 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -21402,20 +19608,21 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 	ctx context.Context,
-) (_result PackagePolicy, _err error) {
+) (_published_result PackagePolicy, _err error) {
+	var _result PackagePolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -21437,7 +19644,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _di, _err)
 				}
 			}
 		}
@@ -21455,35 +19662,25 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result PackagePolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -21566,24 +19763,11 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -21665,9 +19849,6 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -21677,20 +19858,21 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 	ctx context.Context,
-) (_result PackagePolicy, _err error) {
+) (_published_result PackagePolicy, _err error) {
+	var _result PackagePolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCredentialManagerPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -21714,7 +19896,7 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -21734,35 +19916,25 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result PackagePolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -21847,9 +20019,6 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -21859,20 +20028,21 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 	ctx context.Context,
-) (_result PackagePolicy, _err error) {
+) (_published_result PackagePolicy, _err error) {
+	var _result PackagePolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -21894,7 +20064,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _di, _err)
 				}
 			}
 		}
@@ -21912,35 +20082,25 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result PackagePolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -22023,24 +20183,11 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -22126,9 +20273,6 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -22210,24 +20354,11 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -22303,24 +20434,11 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -22430,9 +20548,6 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -22445,20 +20560,21 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 	admin content.ComponentName,
 	agent content.ComponentName,
 	parent bool,
-) (_result []os.PersistableBundle, _err error) {
+) (_published_result []os.PersistableBundle, _err error) {
+	var _result []os.PersistableBundle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetTrustAgentConfiguration)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Landroid/content/ComponentName;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -22478,11 +20594,11 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := agent.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
@@ -22491,17 +20607,17 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := agent.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(_identity.UserID)
@@ -22523,34 +20639,24 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.PersistableBundle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -22559,11 +20665,11 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -22659,24 +20765,11 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -22766,24 +20859,11 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -22795,20 +20875,21 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 	ctx context.Context,
 	admin content.ComponentName,
 	callerPackageName string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileWidgetProviders)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
 		}
 	}
 	_data := parcel.New()
@@ -22827,7 +20908,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
@@ -22835,12 +20916,12 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
@@ -22860,34 +20941,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -22895,11 +20964,10 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -22985,9 +21053,6 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -23059,24 +21124,11 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeRequired(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -23166,9 +21218,6 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -23254,24 +21303,11 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -23361,9 +21397,6 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -23449,24 +21482,11 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -23552,9 +21572,6 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -23636,24 +21653,11 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -23739,24 +21743,11 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -23863,9 +21854,6 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -23875,20 +21863,21 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 	ctx context.Context,
-) (_result SystemUpdatePolicy, _err error) {
+) (_published_result SystemUpdatePolicy, _err error) {
+	var _result SystemUpdatePolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSystemUpdatePolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -23910,7 +21899,7 @@ func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _di, _err)
 				}
 			}
 		}
@@ -23928,35 +21917,25 @@ func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SystemUpdatePolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -24031,9 +22010,6 @@ func (p *DevicePolicyManagerProxy) ClearSystemUpdatePolicyFreezePeriodRecord(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -24119,24 +22095,11 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -24226,24 +22189,11 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -24319,24 +22269,11 @@ func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -24408,24 +22345,11 @@ func (p *DevicePolicyManagerProxy) GetDoNotAskCredentialsOnBoot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -24507,9 +22431,6 @@ func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -24521,20 +22442,21 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 	ctx context.Context,
 	admin content.ComponentName,
 	callerPackage string,
-) (_result SystemUpdateInfo, _err error) {
+) (_published_result SystemUpdateInfo, _err error) {
+	var _result SystemUpdateInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPendingSystemUpdate)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -24553,7 +22475,7 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackage)
 	} else {
@@ -24561,12 +22483,12 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
@@ -24586,35 +22508,25 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SystemUpdateInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -24707,9 +22619,6 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -24791,24 +22700,11 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -24924,9 +22820,6 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -25020,24 +22913,11 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -25117,24 +22997,11 @@ func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -25214,24 +23081,11 @@ func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -25335,9 +23189,6 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -25349,20 +23200,21 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
 	callerPackage string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeepUninstalledPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -25381,7 +23233,7 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackage)
 	} else {
@@ -25389,12 +23241,12 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
@@ -25414,34 +23266,22 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -25449,11 +23289,10 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -25535,24 +23374,11 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -25638,24 +23464,11 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -25737,9 +23550,6 @@ func (p *DevicePolicyManagerProxy) Reboot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -25837,9 +23647,6 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -25933,24 +23740,11 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -26044,9 +23838,6 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -26136,24 +23927,11 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -26247,24 +24025,11 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -26358,24 +24123,11 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -26461,9 +24213,6 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -26543,9 +24292,6 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -26621,9 +24367,6 @@ func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -26705,24 +24448,11 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -26798,24 +24528,11 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -26913,9 +24630,6 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -27009,24 +24723,11 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -27106,24 +24807,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -27207,24 +24895,11 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -27300,24 +24975,11 @@ func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -27397,9 +25059,6 @@ func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -27499,9 +25158,6 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -27512,20 +25168,21 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 	ctx context.Context,
 	admin content.ComponentName,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAffiliationIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -27544,19 +25201,19 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -27574,34 +25231,22 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -27609,11 +25254,10 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -27685,24 +25329,11 @@ func (p *DevicePolicyManagerProxy) IsCallingUserAffiliated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -27778,24 +25409,11 @@ func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -27885,9 +25503,6 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -27973,24 +25588,11 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -28002,20 +25604,21 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 	ctx context.Context,
 	admin content.ComponentName,
 	packageName string,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrieveSecurityLogs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -28034,7 +25637,7 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
@@ -28042,12 +25645,12 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
@@ -28067,35 +25670,25 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -28110,20 +25703,21 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 	ctx context.Context,
 	admin content.ComponentName,
 	packageName string,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -28142,7 +25736,7 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
@@ -28150,12 +25744,12 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
@@ -28175,35 +25769,25 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -28278,24 +25862,11 @@ func (p *DevicePolicyManagerProxy) ForceNetworkLogs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -28367,24 +25938,11 @@ func (p *DevicePolicyManagerProxy) ForceSecurityLogs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -28464,9 +26022,6 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -28542,24 +26097,11 @@ func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -28651,9 +26193,6 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -28729,24 +26268,11 @@ func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -28822,9 +26348,6 @@ func (p *DevicePolicyManagerProxy) UninstallPackageWithActiveAdmins(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -28896,24 +26419,11 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioned(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -28985,24 +26495,11 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioningConfigApplied(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -29074,9 +26571,6 @@ func (p *DevicePolicyManagerProxy) SetDeviceProvisioningConfigApplied(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -29152,9 +26646,6 @@ func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -29240,9 +26731,6 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -29324,24 +26812,11 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -29431,9 +26906,6 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -29519,24 +26991,11 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -29549,20 +27008,21 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 	admin content.ComponentName,
 	packageName string,
 	batchToken int64,
-) (_result []NetworkEvent, _err error) {
+) (_published_result []NetworkEvent, _err error) {
+	var _result []NetworkEvent
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrieveNetworkLogs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -29581,7 +27041,7 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt64(batchToken)
@@ -29590,12 +27050,12 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
@@ -29617,34 +27077,24 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []NetworkEvent
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -29653,11 +27103,11 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -29795,24 +27245,11 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -29823,20 +27260,21 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 	ctx context.Context,
 	admin content.ComponentName,
-) (_result []os.UserHandle, _err error) {
+) (_published_result []os.UserHandle, _err error) {
+	var _result []os.UserHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -29855,19 +27293,19 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -29885,34 +27323,24 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.UserHandle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -29921,11 +27349,11 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -30013,24 +27441,11 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30102,24 +27517,11 @@ func (p *DevicePolicyManagerProxy) GetLastSecurityLogRetrievalTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30191,24 +27593,11 @@ func (p *DevicePolicyManagerProxy) GetLastBugReportRequestTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30280,24 +27669,11 @@ func (p *DevicePolicyManagerProxy) GetLastNetworkLogRetrievalTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30387,24 +27763,11 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30490,24 +27853,11 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30593,24 +27943,11 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30708,24 +28045,11 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30797,24 +28121,11 @@ func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -30825,20 +28136,21 @@ func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 	ctx context.Context,
 	user os.UserHandle,
-) (_result pm.StringParceledListSlice, _err error) {
+) (_published_result pm.StringParceledListSlice, _err error) {
+	var _result pm.StringParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOwnerInstalledCaCerts)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
 		}
 	}
 	_data := parcel.New()
@@ -30857,19 +28169,19 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -30887,35 +28199,25 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.StringParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -31020,9 +28322,6 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -31108,9 +28407,6 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -31182,24 +28478,11 @@ func (p *DevicePolicyManagerProxy) IsLogoutEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -31211,20 +28494,21 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 	ctx context.Context,
 	admin content.ComponentName,
 	provisioningAction string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDisallowedSystemApps)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -31244,7 +28528,7 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(provisioningAction)
@@ -31253,12 +28537,12 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
@@ -31280,34 +28564,22 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -31315,11 +28587,10 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -31421,9 +28692,6 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -31433,20 +28701,21 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 	ctx context.Context,
-) (_result os.PersistableBundle, _err error) {
+) (_published_result os.PersistableBundle, _err error) {
+	var _result os.PersistableBundle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetTransferOwnershipBundle)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
 		}
 	}
 	_data := parcel.New()
@@ -31468,7 +28737,7 @@ func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _di, _err)
 				}
 			}
 		}
@@ -31486,35 +28755,25 @@ func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.PersistableBundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -31611,9 +28870,6 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -31707,9 +28963,6 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -31799,24 +29052,11 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -31906,24 +29146,11 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -31935,20 +29162,21 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
 	packageNames []string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMeteredDataDisabledPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -31967,7 +29195,7 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if packageNames == nil {
 			_data.WriteInt32(-1)
@@ -31982,12 +29210,12 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if packageNames == nil {
@@ -32014,34 +29242,22 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -32049,11 +29265,10 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -32064,20 +29279,21 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMeteredDataDisabledPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -32096,19 +29312,19 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -32126,34 +29342,22 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -32161,11 +29365,10 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -32257,24 +29460,11 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -32370,24 +29560,11 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -32473,24 +29650,11 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -32501,20 +29665,21 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 func (p *DevicePolicyManagerProxy) GetOverrideApns(
 	ctx context.Context,
 	admin content.ComponentName,
-) (_result []data.ApnSetting, _err error) {
+) (_published_result []data.ApnSetting, _err error) {
+	var _result []data.ApnSetting
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOverrideApns)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _err)
 		}
 	}
 	_data := parcel.New()
@@ -32533,19 +29698,19 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -32563,34 +29728,24 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []data.ApnSetting
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -32599,11 +29754,11 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -32695,9 +29850,6 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -32779,24 +29931,11 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -32886,24 +30025,11 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -32993,24 +30119,11 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -33092,24 +30205,11 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -33191,24 +30291,11 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -33298,9 +30385,6 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -33406,9 +30490,6 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -33508,9 +30589,6 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -33521,20 +30599,21 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 	ctx context.Context,
 	admin content.ComponentName,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCalendarPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -33553,19 +30632,19 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -33583,34 +30662,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -33618,11 +30685,10 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -33702,24 +30768,11 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -33729,20 +30782,21 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -33766,7 +30820,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -33786,34 +30840,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -33821,11 +30863,10 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -33925,9 +30966,6 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -33938,20 +30976,21 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 	ctx context.Context,
 	admin content.ComponentName,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfilePackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -33970,19 +31009,19 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -34000,34 +31039,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -34035,11 +31062,10 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -34049,20 +31075,21 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAllCrossProfilePackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -34086,7 +31113,7 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -34106,34 +31133,22 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -34141,11 +31156,10 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -34155,20 +31169,21 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDefaultCrossProfilePackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -34190,7 +31205,7 @@ func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _di, _err)
 				}
 			}
 		}
@@ -34208,34 +31223,22 @@ func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -34243,11 +31246,10 @@ func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -34319,24 +31321,11 @@ func (p *DevicePolicyManagerProxy) IsManagedKiosk(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -34408,24 +31397,11 @@ func (p *DevicePolicyManagerProxy) IsUnattendedManagedKiosk(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -34521,24 +31497,11 @@ func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -34636,24 +31599,11 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -34665,20 +31615,21 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 	ctx context.Context,
 	callerPackage string,
 	alias string,
-) (_result ParcelableGranteeMap, _err error) {
+) (_published_result ParcelableGranteeMap, _err error) {
+	var _result ParcelableGranteeMap
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeyPairGrants)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _err)
 		}
 	}
 	_data := parcel.New()
@@ -34702,7 +31653,7 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callerPackage)
@@ -34724,35 +31675,25 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParcelableGranteeMap
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -34839,24 +31780,11 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -34936,24 +31864,11 @@ func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -35057,9 +31972,6 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -35071,20 +31983,21 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
 	callerPackageName string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserControlDisabledPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -35103,7 +32016,7 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
@@ -35111,12 +32024,12 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
@@ -35136,34 +32049,22 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -35171,11 +32072,10 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -35265,9 +32165,6 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -35349,24 +32246,11 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -35448,24 +32332,11 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -35551,9 +32422,6 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -35635,24 +32503,11 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -35738,9 +32593,6 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -35812,9 +32664,6 @@ func (p *DevicePolicyManagerProxy) AcknowledgeDeviceCompliant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -35886,24 +32735,11 @@ func (p *DevicePolicyManagerProxy) IsComplianceAcknowledgementRequired(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -35979,24 +32815,11 @@ func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -36076,9 +32899,6 @@ func (p *DevicePolicyManagerProxy) SetNextOperationSafety(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -36154,24 +32974,11 @@ func (p *DevicePolicyManagerProxy) IsSafeOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -36247,24 +33054,11 @@ func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -36348,9 +33142,6 @@ func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -36362,20 +33153,21 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 	ctx context.Context,
 	provisioningParams ManagedProfileProvisioningParams,
 	callerPackage string,
-) (_result os.UserHandle, _err error) {
+) (_published_result os.UserHandle, _err error) {
+	var _result os.UserHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAndProvisionManagedProfile)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/admin/ManagedProfileProvisioningParams;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -36394,7 +33186,7 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(callerPackage)
 	} else {
@@ -36402,12 +33194,12 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
@@ -36427,35 +33219,25 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.UserHandle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -36544,9 +33326,6 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -36638,9 +33417,6 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -36726,9 +33502,6 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -36810,24 +33583,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -36903,9 +33663,6 @@ func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -36977,24 +33734,11 @@ func (p *DevicePolicyManagerProxy) CanAdminGrantSensorsPermissions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -37074,9 +33818,6 @@ func (p *DevicePolicyManagerProxy) SetUsbDataSignalingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -37152,24 +33893,11 @@ func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -37241,24 +33969,11 @@ func (p *DevicePolicyManagerProxy) CanUsbDataSignalingBeDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -37338,9 +34053,6 @@ func (p *DevicePolicyManagerProxy) SetMinimumRequiredWifiSecurityLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -37412,24 +34124,11 @@ func (p *DevicePolicyManagerProxy) GetMinimumRequiredWifiSecurityLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -37515,9 +34214,6 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -37528,20 +34224,21 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 	ctx context.Context,
 	callerPackageName string,
-) (_result WifiSsidPolicy, _err error) {
+) (_published_result WifiSsidPolicy, _err error) {
+	var _result WifiSsidPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetWifiSsidPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -37564,7 +34261,7 @@ func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callerPackageName)
@@ -37584,35 +34281,25 @@ func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WifiSsidPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -37691,24 +34378,11 @@ func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -37718,20 +34392,21 @@ func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 	ctx context.Context,
-) (_result []os.UserHandle, _err error) {
+) (_published_result []os.UserHandle, _err error) {
+	var _result []os.UserHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerListForegroundAffiliatedUsers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -37753,7 +34428,7 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _di, _err)
 				}
 			}
 		}
@@ -37771,34 +34446,24 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.UserHandle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -37807,11 +34472,11 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -37913,9 +34578,6 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -38005,9 +34667,6 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -38020,20 +34679,21 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 	drawableId string,
 	drawableStyle string,
 	drawableSource string,
-) (_result ParcelableResource, _err error) {
+) (_published_result ParcelableResource, _err error) {
+	var _result ParcelableResource
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDrawable)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _err)
 		}
 	}
 	_data := parcel.New()
@@ -38058,7 +34718,7 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(drawableId)
@@ -38082,35 +34742,25 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParcelableResource
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -38185,24 +34835,11 @@ func (p *DevicePolicyManagerProxy) IsDpcDownloaded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -38278,9 +34915,6 @@ func (p *DevicePolicyManagerProxy) SetDpcDownloaded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -38376,9 +35010,6 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -38468,9 +35099,6 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -38481,20 +35109,21 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 func (p *DevicePolicyManagerProxy) GetString(
 	ctx context.Context,
 	stringId string,
-) (_result ParcelableResource, _err error) {
+) (_published_result ParcelableResource, _err error) {
+	var _result ParcelableResource
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetString)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _err)
 		}
 	}
 	_data := parcel.New()
@@ -38517,7 +35146,7 @@ func (p *DevicePolicyManagerProxy) GetString(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(stringId)
@@ -38537,35 +35166,25 @@ func (p *DevicePolicyManagerProxy) GetString(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParcelableResource
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -38640,9 +35259,6 @@ func (p *DevicePolicyManagerProxy) ResetShouldAllowBypassingDevicePolicyManageme
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -38714,24 +35330,11 @@ func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRol
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -38742,20 +35345,21 @@ func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRol
 func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 	ctx context.Context,
 	userHandle os.UserHandle,
-) (_result []os.UserHandle, _err error) {
+) (_published_result []os.UserHandle, _err error) {
+	var _result []os.UserHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPolicyManagedProfiles)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
 		}
 	}
 	_data := parcel.New()
@@ -38774,19 +35378,19 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -38804,34 +35408,24 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []os.UserHandle
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -38840,11 +35434,11 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -38948,9 +35542,6 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -38961,20 +35552,21 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 	ctx context.Context,
 	packageName string,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationExemptions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -38997,7 +35589,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -39017,34 +35609,22 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -39052,11 +35632,10 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -39136,9 +35715,6 @@ func (p *DevicePolicyManagerProxy) SetMtePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -39214,24 +35790,11 @@ func (p *DevicePolicyManagerProxy) GetMtePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -39313,9 +35876,6 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -39325,20 +35885,21 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 	ctx context.Context,
-) (_result ManagedSubscriptionsPolicy, _err error) {
+) (_published_result ManagedSubscriptionsPolicy, _err error) {
+	var _result ManagedSubscriptionsPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -39360,7 +35921,7 @@ func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _di, _err)
 				}
 			}
 		}
@@ -39378,35 +35939,25 @@ func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ManagedSubscriptionsPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -39419,20 +35970,21 @@ func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 	ctx context.Context,
-) (_result DevicePolicyState, _err error) {
+) (_published_result DevicePolicyState, _err error) {
+	var _result DevicePolicyState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDevicePolicyState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -39454,7 +36006,7 @@ func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _di, _err)
 				}
 			}
 		}
@@ -39472,35 +36024,25 @@ func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DevicePolicyState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -39579,24 +36121,11 @@ func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -39672,24 +36201,11 @@ func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -39765,24 +36281,11 @@ func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -39854,9 +36357,6 @@ func (p *DevicePolicyManagerProxy) CalculateHasIncompatibleAccounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -39946,9 +36446,6 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -40034,24 +36531,11 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -40062,20 +36546,21 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 	ctx context.Context,
 	callerPackageName string,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSubscriptionIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -40098,7 +36583,7 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callerPackageName)
@@ -40118,34 +36603,22 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -40153,11 +36626,10 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -40237,9 +36709,6 @@ func (p *DevicePolicyManagerProxy) SetMaxPolicyStorageLimit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -40315,24 +36784,11 @@ func (p *DevicePolicyManagerProxy) GetMaxPolicyStorageLimit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -41695,8 +38151,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetPasswordMinimumMetrics:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -41705,7 +38159,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result PasswordMetrics
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPasswordMinimumMetrics(ctx, _arg_deviceWideOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -41886,8 +38339,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsActivePasswordSufficient:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -41900,7 +38351,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsActivePasswordSufficient(ctx, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -41911,11 +38361,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsActivePasswordSufficientForDeviceRequirement(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -41926,8 +38373,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -41936,7 +38381,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPasswordSufficientAfterProfileUnification(ctx, _arg_profileUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -41947,14 +38391,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetPasswordComplexity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_parent, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPasswordComplexity(ctx, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -41965,8 +38406,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetRequiredPasswordComplexity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -41979,7 +38418,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRequiredPasswordComplexity(ctx, _arg_callerPackageName, _arg_passwordComplexity, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -41989,8 +38427,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetRequiredPasswordComplexity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -42000,7 +38436,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRequiredPasswordComplexity(ctx, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42011,8 +38446,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetAggregatedPasswordComplexityForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -42021,7 +38454,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAggregatedPasswordComplexityForUser(ctx, _arg_deviceWideOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42059,8 +38491,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetCurrentFailedPasswordAttempts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -42073,7 +38503,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentFailedPasswordAttempts(ctx, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42084,8 +38513,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -42094,7 +38521,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileWithMinimumFailedPasswordsForWipe(ctx, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42174,8 +38600,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerResetPassword:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_password, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -42185,7 +38609,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ResetPassword(ctx, _arg_password, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42334,8 +38757,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerLockNow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -42348,7 +38769,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.LockNow(ctx, _arg_flags, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42358,8 +38778,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerWipeDataWithReason:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -42380,7 +38798,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.WipeDataWithReason(ctx, _arg_callerPackageName, _arg_flags, _arg_wipeReasonForUser, _arg_parent, _arg_factoryReset)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42460,11 +38877,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsFactoryResetProtectionPolicySupported:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsFactoryResetProtectionPolicySupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42537,14 +38951,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetGlobalProxyAdmin:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGlobalProxyAdmin(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42665,8 +39076,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetStorageEncryptionStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -42675,7 +39084,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStorageEncryptionStatus(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42855,13 +39263,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetNearbyNotificationStreamingPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policy, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNearbyNotificationStreamingPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42871,14 +39276,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetNearbyNotificationStreamingPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNearbyNotificationStreamingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42889,13 +39291,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetNearbyAppStreamingPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policy, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNearbyAppStreamingPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -42905,14 +39304,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetNearbyAppStreamingPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNearbyAppStreamingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43053,14 +39449,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetActiveAdmins:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveAdmins(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43081,8 +39474,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerPackageHasActiveAdmins:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -43091,7 +39482,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.PackageHasActiveAdmins(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43271,8 +39661,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerReportFailedPasswordAttempt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -43280,7 +39668,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReportFailedPasswordAttempt(ctx, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43290,13 +39677,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerReportSuccessfulPasswordAttempt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReportSuccessfulPasswordAttempt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43306,13 +39690,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerReportFailedBiometricAttempt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReportFailedBiometricAttempt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43322,13 +39703,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerReportSuccessfulBiometricAttempt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReportSuccessfulBiometricAttempt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43338,13 +39716,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerReportKeyguardDismissed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReportKeyguardDismissed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43354,13 +39729,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerReportKeyguardSecured:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReportKeyguardSecured(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43403,14 +39775,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerComponent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingUserOnly, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceOwnerComponent(ctx, _arg_callingUserOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43424,14 +39793,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerComponentOnUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceOwnerComponentOnUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43445,11 +39811,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerHasDeviceOwner:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasDeviceOwner(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43460,11 +39823,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceOwnerName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43475,13 +39835,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerClearDeviceOwner:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearDeviceOwner(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43491,11 +39848,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerUserId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceOwnerUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43536,14 +39890,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetProfileOwnerAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileOwnerAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43614,14 +39965,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetProfileOwnerName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProfileOwnerName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43710,11 +40058,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerHasUserSetupCompleted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasUserSetupCompleted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43725,11 +40070,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsOrganizationOwnedDeviceWithManagedProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43740,8 +40082,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCheckDeviceIdentifierAccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -43755,7 +40095,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckDeviceIdentifierAccess(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -43806,11 +40145,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerLockScreenInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceOwnerLockScreenInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -43927,11 +40263,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerListPolicyExemptApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListPolicyExemptApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -44062,8 +40395,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerApproveCaCert:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -44076,7 +40407,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ApproveCaCert(ctx, _arg_alias, _arg_approval)
 		_reply := parcel.New()
 		if _err != nil {
@@ -44087,8 +40417,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsCaCertApproved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -44097,7 +40425,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCaCertApproved(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -44208,8 +40535,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerHasKeyPair:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -44219,7 +40544,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasKeyPair(ctx, _arg_callerPackage, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -44647,14 +40971,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetAlwaysOnVpnPackageForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAlwaysOnVpnPackageForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -44692,14 +41013,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAlwaysOnVpnLockdownEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -44864,13 +41182,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetDefaultDialerApplication:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDefaultDialerApplication(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -45042,14 +41357,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCallerApplicationRestrictionsManagingPackage(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -45097,14 +41409,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetRestrictionsProvider:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRestrictionsProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -45158,8 +41467,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetUserRestrictionGlobally:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -45168,7 +41475,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserRestrictionGlobally(ctx, _arg_callerPackage, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
@@ -45227,14 +41533,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetUserRestrictionsGlobally:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result os.Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserRestrictionsGlobally(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -45412,14 +41715,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetPermittedAccessibilityServicesForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPermittedAccessibilityServicesForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -45564,14 +41864,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetPermittedInputMethodsAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPermittedInputMethodsAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -45706,8 +42003,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsNotificationListenerServicePermitted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -45716,7 +42011,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNotificationListenerServicePermitted(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -45727,14 +42021,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCreateAdminSupportIntent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restriction, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result content.Intent
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateAdminSupportIntent(ctx, _arg_restriction)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -45760,8 +42051,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetEnforcingAdminAndUserDetails:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -45770,7 +42059,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result os.Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnforcingAdminAndUserDetails(ctx, _arg_restriction)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -45796,8 +42084,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetEnforcingAdminsForRestriction:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -45806,7 +42092,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []EnforcingAdmin
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnforcingAdminsForRestriction(ctx, _arg_restriction)
 		_reply := parcel.New()
 		if _err != nil {
@@ -46151,11 +42436,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerLogoutUserInternal:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.LogoutUserInternal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -46166,11 +42448,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLogoutUserId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLogoutUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -46218,13 +42497,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerAcknowledgeNewUserDisclaimer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeNewUserDisclaimer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -46234,14 +42510,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsNewUserDisclaimerAcknowledged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNewUserDisclaimerAcknowledged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -46412,14 +42685,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetAccountTypesWithManagementDisabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAccountTypesWithManagementDisabled(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -46437,8 +42707,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -46451,7 +42719,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAccountTypesWithManagementDisabledAsUser(ctx, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -46563,11 +42830,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetPreferentialNetworkServiceConfigs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []PreferentialNetworkServiceConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreferentialNetworkServiceConfigs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -46672,14 +42936,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsLockTaskPermitted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLockTaskPermitted(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47058,8 +43319,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerNotifyLockTaskModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isEnabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -47071,7 +43330,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyLockTaskModeChanged(ctx, _arg_isEnabled, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47117,14 +43375,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsUninstallBlocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUninstallBlocked(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47190,14 +43445,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCrossProfileCallerIdDisabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47263,14 +43515,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCrossProfileContactsSearchDisabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47358,11 +43607,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result PackagePolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetManagedProfileCallerIdAccessPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47376,8 +43622,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerHasManagedProfileCallerIdAccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -47386,7 +43630,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasManagedProfileCallerIdAccess(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47422,14 +43665,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetCredentialManagerPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result PackagePolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredentialManagerPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47468,11 +43708,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetManagedProfileContactsAccessPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result PackagePolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetManagedProfileContactsAccessPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47486,8 +43723,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerHasManagedProfileContactsAccess:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -47496,7 +43731,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasManagedProfileContactsAccess(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47562,14 +43796,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBluetoothContactSharingDisabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -47824,11 +44055,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetAutoTimeRequired:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutoTimeRequired(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -48104,11 +44332,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetSystemUpdatePolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result SystemUpdatePolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemUpdatePolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -48122,10 +44347,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearSystemUpdatePolicyFreezePeriodRecord(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -48199,14 +44421,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsStatusBarDisabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsStatusBarDisabled(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -48217,11 +44436,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDoNotAskCredentialsOnBoot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDoNotAskCredentialsOnBoot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -48451,8 +44667,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsProvisioningAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_action, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -48462,7 +44676,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsProvisioningAllowed(ctx, _arg_action, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -48473,8 +44686,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCheckProvisioningPrecondition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_action, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -48484,7 +44695,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckProvisioningPrecondition(ctx, _arg_action, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -48938,8 +45148,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetOrganizationColorForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_color, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -48947,7 +45155,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetOrganizationColorForUser(ctx, _arg_color)
 		_reply := parcel.New()
 		if _err != nil {
@@ -48957,13 +45164,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerClearOrganizationIdForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearOrganizationIdForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49000,14 +45204,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetOrganizationColorForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOrganizationColorForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49104,11 +45305,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerOrganizationName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceOwnerOrganizationName(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -49131,14 +45329,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetOrganizationNameForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOrganizationNameForUser(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -49161,14 +45356,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetUserProvisioningState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserProvisioningState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49179,8 +45371,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetUserProvisioningState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -49188,7 +45378,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserProvisioningState(ctx, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49276,11 +45465,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsCallingUserAffiliated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCallingUserAffiliated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49291,14 +45477,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsAffiliatedUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAffiliatedUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49437,11 +45620,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerForceNetworkLogs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ForceNetworkLogs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49452,11 +45632,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerForceSecurityLogs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ForceSecurityLogs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49467,8 +45644,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetAuditLogEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -49477,7 +45652,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAuditLogEnabled(ctx, _arg_callerPackage, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49487,14 +45661,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsAuditLogEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAuditLogEnabled(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49543,14 +45714,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsUninstallInQueue:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUninstallInQueue(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49561,13 +45729,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerUninstallPackageWithActiveAdmins:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UninstallPackageWithActiveAdmins(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49577,11 +45742,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsDeviceProvisioned:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDeviceProvisioned(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49592,11 +45754,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsDeviceProvisioningConfigApplied:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDeviceProvisioningConfigApplied(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49607,10 +45766,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetDeviceProvisioningConfigApplied:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetDeviceProvisioningConfigApplied(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49620,13 +45776,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerForceUpdateUserSetupComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ForceUpdateUserSetupComplete(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49947,11 +46100,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLastSecurityLogRetrievalTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastSecurityLogRetrievalTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49962,11 +46112,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLastBugReportRequestTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastBugReportRequestTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -49977,11 +46124,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLastNetworkLogRetrievalTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastNetworkLogRetrievalTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -50136,11 +46280,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsCurrentInputMethodSetByOwner:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCurrentInputMethodSetByOwner(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -50259,11 +46400,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsLogoutEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLogoutEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -50363,11 +46501,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetTransferOwnershipBundle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.PersistableBundle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTransferOwnershipBundle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51113,8 +47248,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -51123,7 +47256,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPackageAllowedToAccessCalendarForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51134,14 +47266,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCrossProfileCalendarPackagesForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51237,14 +47366,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetAllCrossProfilePackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllCrossProfilePackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51262,11 +47388,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDefaultCrossProfilePackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultCrossProfilePackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51284,11 +47407,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsManagedKiosk:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsManagedKiosk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51299,11 +47419,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsUnattendedManagedKiosk:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUnattendedManagedKiosk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51314,8 +47431,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerStartViewCalendarEventInManagedProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -51341,7 +47456,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StartViewCalendarEventInManagedProfile(ctx, _arg_packageName, _arg_eventId, _arg_start, _arg_end, _arg_allDay, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51394,8 +47508,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetKeyPairGrants:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -51405,7 +47517,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ParcelableGranteeMap
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyPairGrants(ctx, _arg_callerPackage, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51419,8 +47530,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetKeyGrantToWifiAuth:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -51434,7 +47543,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetKeyGrantToWifiAuth(ctx, _arg_callerPackage, _arg_alias, _arg_hasGrant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51445,8 +47553,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsKeyPairGrantedToWifiAuth:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -51456,7 +47562,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsKeyPairGrantedToWifiAuth(ctx, _arg_callerPackage, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51720,10 +47825,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerAcknowledgeDeviceCompliant:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeDeviceCompliant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51733,11 +47835,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsComplianceAcknowledgementRequired:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsComplianceAcknowledgementRequired(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51748,14 +47847,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanProfileOwnerResetPasswordWhenLocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51766,8 +47862,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetNextOperationSafety:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_operation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -51776,7 +47870,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetNextOperationSafety(ctx, _arg_operation, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51786,14 +47879,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsSafeOperation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSafeOperation(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51804,14 +47894,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetEnrollmentSpecificId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnrollmentSpecificId(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51822,8 +47909,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetOrganizationIdForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -51835,7 +47920,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetOrganizationIdForUser(ctx, _arg_callerPackage, _arg_enterpriseId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -51998,13 +48082,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerResetDefaultCrossProfileIntentFilters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetDefaultCrossProfileIntentFilters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52014,11 +48095,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCanAdminGrantSensorsPermissions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanAdminGrantSensorsPermissions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52029,8 +48107,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetUsbDataSignalingEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -52039,7 +48115,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUsbDataSignalingEnabled(ctx, _arg_callerPackage, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52049,14 +48124,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsUsbDataSignalingEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUsbDataSignalingEnabled(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52067,11 +48139,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCanUsbDataSignalingBeDisabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanUsbDataSignalingBeDisabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52082,8 +48151,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -52092,7 +48159,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMinimumRequiredWifiSecurityLevel(ctx, _arg_callerPackageName, _arg_level)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52102,11 +48168,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMinimumRequiredWifiSecurityLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52145,14 +48208,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetWifiSsidPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result WifiSsidPolicy
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWifiSsidPolicy(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52166,14 +48226,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsTheftDetectionTriggered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTheftDetectionTriggered(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52184,11 +48241,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerListForegroundAffiliatedUsers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []os.UserHandle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListForegroundAffiliatedUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52248,8 +48302,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerResetDrawables:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_drawableIds []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -52270,7 +48322,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetDrawables(ctx, _arg_drawableIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52280,8 +48331,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDrawable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_drawableId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -52295,7 +48344,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ParcelableResource
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDrawable(ctx, _arg_drawableId, _arg_drawableStyle, _arg_drawableSource)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52309,11 +48357,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsDpcDownloaded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDpcDownloaded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52324,13 +48369,10 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetDpcDownloaded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_downloaded, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDpcDownloaded(ctx, _arg_downloaded)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52379,8 +48421,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerResetStrings:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_stringIds []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -52401,7 +48441,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetStrings(ctx, _arg_stringIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52411,14 +48450,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetString:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_stringId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ParcelableResource
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetString(ctx, _arg_stringId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52432,10 +48468,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52445,11 +48478,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldAllowBypassingDevicePolicyManagementRoleQualification(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52497,8 +48527,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetApplicationExemptions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -52526,7 +48554,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetApplicationExemptions(ctx, _arg_callerPackage, _arg_packageName, _arg_exemptions)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52536,14 +48563,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetApplicationExemptions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplicationExemptions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52561,8 +48585,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetMtePolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -52571,7 +48593,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMtePolicy(ctx, _arg_flag, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52581,14 +48602,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetMtePolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMtePolicy(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52624,11 +48642,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetManagedSubscriptionsPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ManagedSubscriptionsPolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetManagedSubscriptionsPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52642,11 +48657,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDevicePolicyState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result DevicePolicyState
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicePolicyState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52660,14 +48672,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerTriggerDevicePolicyEngineMigration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_forceMigration, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.TriggerDevicePolicyEngineMigration(ctx, _arg_forceMigration)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52678,14 +48687,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsDeviceFinanced:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDeviceFinanced(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52696,14 +48702,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFinancedDeviceKioskRoleHolder(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52714,10 +48717,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCalculateHasIncompatibleAccounts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CalculateHasIncompatibleAccounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52789,14 +48789,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetSubscriptionIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSubscriptionIds(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52814,8 +48811,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetMaxPolicyStorageLimit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -52824,7 +48819,6 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMaxPolicyStorageLimit(ctx, _arg_packageName, _arg_storageLimit)
 		_reply := parcel.New()
 		if _err != nil {
@@ -52834,14 +48828,11 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetMaxPolicyStorageLimit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxPolicyStorageLimit(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

@@ -62,20 +62,21 @@ func (p *ConfigurableProxy) Config(
 	ctx context.Context,
 	inParams Params,
 	mayBlock bool,
-) (_result IConfigurableConfigResult, _err error) {
+) (_published_result IConfigurableConfigResult, _err error) {
+	var _result IConfigurableConfigResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableConfig, binder.MethodMetadata{Code: TransactionIConfigurableConfig, Signature: []string{"Landroid/hardware/media/c2/Params;", "Z"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/Params;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -94,7 +95,7 @@ func (p *ConfigurableProxy) Config(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := inParams.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(mayBlock)
 	} else {
@@ -102,12 +103,12 @@ func (p *ConfigurableProxy) Config(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := inParams.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteBool(mayBlock)
@@ -127,35 +128,25 @@ func (p *ConfigurableProxy) Config(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IConfigurableConfigResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -230,24 +221,11 @@ func (p *ConfigurableProxy) GetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -319,24 +297,11 @@ func (p *ConfigurableProxy) GetName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -348,20 +313,21 @@ func (p *ConfigurableProxy) Query(
 	ctx context.Context,
 	indices []int32,
 	mayBlock bool,
-) (_result IConfigurableQueryResult, _err error) {
+) (_published_result IConfigurableQueryResult, _err error) {
+	var _result IConfigurableQueryResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuery, binder.MethodMetadata{Code: TransactionIConfigurableQuery, Signature: []string{"[I", "Z"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _err)
 		}
 	}
 	_data := parcel.New()
@@ -390,7 +356,7 @@ func (p *ConfigurableProxy) Query(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _di, _err)
 				}
 			case 0:
 				{
@@ -417,35 +383,25 @@ func (p *ConfigurableProxy) Query(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuery)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuery)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IConfigurableQueryResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -460,20 +416,21 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 	ctx context.Context,
 	start int32,
 	count int32,
-) (_result []ParamDescriptor, _err error) {
+) (_published_result []ParamDescriptor, _err error) {
+	var _result []ParamDescriptor
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, binder.MethodMetadata{Code: TransactionIConfigurableQuerySupportedParams, Signature: []string{"I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _err)
 		}
 	}
 	_data := parcel.New()
@@ -497,7 +454,7 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(start)
@@ -519,34 +476,24 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []ParamDescriptor
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -555,11 +502,11 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -577,20 +524,21 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 	ctx context.Context,
 	inFields []FieldSupportedValuesQuery,
 	mayBlock bool,
-) (_result IConfigurableQuerySupportedValuesResult, _err error) {
+) (_published_result IConfigurableQuerySupportedValuesResult, _err error) {
+	var _result IConfigurableQuerySupportedValuesResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, binder.MethodMetadata{Code: TransactionIConfigurableQuerySupportedValues, Signature: []string{"[Landroid/hardware/media/c2/FieldSupportedValuesQuery;", "Z"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/media/c2/FieldSupportedValuesQuery;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _err)
 		}
 	}
 	_data := parcel.New()
@@ -612,7 +560,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 			for _, _item := range inFields {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -622,7 +570,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _di, _err)
 				}
 			case 0:
 				{
@@ -630,7 +578,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 					for _, _item := range inFields {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -652,35 +600,25 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IConfigurableQuerySupportedValuesResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -777,11 +715,8 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConfigurableGetId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -792,11 +727,8 @@ func (s *ConfigurableStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConfigurableGetName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -807,8 +739,6 @@ func (s *ConfigurableStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIConfigurableQuery:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_indices []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -833,7 +763,6 @@ func (s *ConfigurableStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IConfigurableQueryResult
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Query(ctx, _arg_indices, _arg_mayBlock)
 		_reply := parcel.New()
 		if _err != nil {
@@ -847,8 +776,6 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConfigurableQuerySupportedParams:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_start, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -858,7 +785,6 @@ func (s *ConfigurableStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []ParamDescriptor
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QuerySupportedParams(ctx, _arg_start, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {

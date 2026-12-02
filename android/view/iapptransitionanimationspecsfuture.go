@@ -45,20 +45,21 @@ var _ IAppTransitionAnimationSpecsFuture = (*AppTransitionAnimationSpecsFuturePr
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppTransitionAnimationSpecsFutureProxy) Get(
 	ctx context.Context,
-) (_result []AppTransitionAnimationSpec, _err error) {
+) (_published_result []AppTransitionAnimationSpec, _err error) {
+	var _result []AppTransitionAnimationSpec
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppTransitionAnimationSpecsFuture, MethodIAppTransitionAnimationSpecsFutureGet)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet, _err)
 		}
 	}
 	_data := parcel.New()
@@ -80,7 +81,7 @@ func (p *AppTransitionAnimationSpecsFutureProxy) Get(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet, _di, _err)
 				}
 			}
 		}
@@ -98,34 +99,24 @@ func (p *AppTransitionAnimationSpecsFutureProxy) Get(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppTransitionAnimationSpecsFuture+"."+MethodIAppTransitionAnimationSpecsFutureGet)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AppTransitionAnimationSpec
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -134,11 +125,11 @@ func (p *AppTransitionAnimationSpecsFutureProxy) Get(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -195,11 +186,8 @@ func (s *AppTransitionAnimationSpecsFutureStub) OnTransaction(
 
 	switch code {
 	case TransactionIAppTransitionAnimationSpecsFutureGet:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []AppTransitionAnimationSpec
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Get(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -139,9 +139,6 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -343,24 +340,11 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -371,20 +355,21 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 func (p *RemoteViewsFactoryProxy) GetViewAt(
 	ctx context.Context,
 	position int32,
-) (_result androidWidget.RemoteViews, _err error) {
+) (_published_result androidWidget.RemoteViews, _err error) {
+	var _result androidWidget.RemoteViews
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
 		}
 	}
 	_data := parcel.New()
@@ -407,7 +392,7 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(position)
@@ -427,35 +412,25 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result androidWidget.RemoteViews
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -468,20 +443,21 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	ctx context.Context,
-) (_result androidWidget.RemoteViews, _err error) {
+) (_published_result androidWidget.RemoteViews, _err error) {
+	var _result androidWidget.RemoteViews
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
 		}
 	}
 	_data := parcel.New()
@@ -503,7 +479,7 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _di, _err)
 				}
 			}
 		}
@@ -521,35 +497,25 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result androidWidget.RemoteViews
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -624,24 +590,11 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -717,24 +670,11 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -806,24 +746,11 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -895,24 +822,11 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -922,20 +836,21 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	ctx context.Context,
-) (_result androidWidget.RemoteViewsRemoteCollectionItems, _err error) {
+) (_published_result androidWidget.RemoteViewsRemoteCollectionItems, _err error) {
+	var _result androidWidget.RemoteViewsRemoteCollectionItems
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
 		}
 	}
 	_data := parcel.New()
@@ -957,7 +872,7 @@ func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _di, _err)
 				}
 			}
 		}
@@ -975,35 +890,25 @@ func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result androidWidget.RemoteViewsRemoteCollectionItems
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1077,10 +982,7 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteViewsFactoryOnDataSetChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDataSetChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1090,10 +992,7 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryOnDataSetChangedAsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDataSetChangedAsync(ctx)
 		return nil, _err
 	case TransactionIRemoteViewsFactoryOnDestroy:
@@ -1116,11 +1015,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_err = s.Impl.OnDestroy(ctx, _arg_intent)
 		return nil, _err
 	case TransactionIRemoteViewsFactoryGetCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1131,14 +1027,11 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryGetViewAt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_position, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result androidWidget.RemoteViews
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetViewAt(ctx, _arg_position)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1152,11 +1045,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryGetLoadingView:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result androidWidget.RemoteViews
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLoadingView(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1170,11 +1060,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryGetViewTypeCount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetViewTypeCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1185,14 +1072,11 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryGetItemId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_position, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetItemId(ctx, _arg_position)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1203,11 +1087,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryHasStableIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasStableIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1218,11 +1099,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryIsCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCreated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1233,11 +1111,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryGetRemoteCollectionItems:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result androidWidget.RemoteViewsRemoteCollectionItems
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemoteCollectionItems(ctx)
 		_reply := parcel.New()
 		if _err != nil {

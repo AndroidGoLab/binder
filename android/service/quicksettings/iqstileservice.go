@@ -479,36 +479,22 @@ func (s *QSTileServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIQSTileServiceOnTileAdded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnTileAdded(ctx)
 		return nil, _err
 	case TransactionIQSTileServiceOnTileRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnTileRemoved(ctx)
 		return nil, _err
 	case TransactionIQSTileServiceOnStartListening:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStartListening(ctx)
 		return nil, _err
 	case TransactionIQSTileServiceOnStopListening:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopListening(ctx)
 		return nil, _err
 	case TransactionIQSTileServiceOnClick:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_wtoken binder.IBinder
 		{
 			_wtokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -518,14 +504,10 @@ func (s *QSTileServiceStub) OnTransaction(
 			_arg_wtoken = _wtokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnClick(ctx, _arg_wtoken)
 		return nil, _err
 	case TransactionIQSTileServiceOnUnlockComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnlockComplete(ctx)
 		return nil, _err
 	default:

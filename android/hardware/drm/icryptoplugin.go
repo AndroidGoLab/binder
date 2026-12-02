@@ -132,24 +132,11 @@ func (p *CryptoPluginProxy) Decrypt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -159,20 +146,21 @@ func (p *CryptoPluginProxy) Decrypt(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CryptoPluginProxy) GetLogMessages(
 	ctx context.Context,
-) (_result []LogMessage, _err error) {
+) (_published_result []LogMessage, _err error) {
+	var _result []LogMessage
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, binder.MethodMetadata{Code: TransactionICryptoPluginGetLogMessages, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -194,7 +182,7 @@ func (p *CryptoPluginProxy) GetLogMessages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _di, _err)
 				}
 			}
 		}
@@ -212,34 +200,24 @@ func (p *CryptoPluginProxy) GetLogMessages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []LogMessage
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -248,11 +226,11 @@ func (p *CryptoPluginProxy) GetLogMessages(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -338,9 +316,6 @@ func (p *CryptoPluginProxy) NotifyResolution(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -416,24 +391,11 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -517,9 +479,6 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -601,9 +560,6 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -691,11 +647,8 @@ func (s *CryptoPluginStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionICryptoPluginGetLogMessages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []LogMessage
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLogMessages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -714,8 +667,6 @@ func (s *CryptoPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICryptoPluginNotifyResolution:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -724,7 +675,6 @@ func (s *CryptoPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyResolution(ctx, _arg_width, _arg_height)
 		_reply := parcel.New()
 		if _err != nil {
@@ -734,14 +684,11 @@ func (s *CryptoPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICryptoPluginRequiresSecureDecoderComponent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mime, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequiresSecureDecoderComponent(ctx, _arg_mime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -752,8 +699,6 @@ func (s *CryptoPluginStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICryptoPluginSetMediaDrmSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -763,7 +708,6 @@ func (s *CryptoPluginStub) OnTransaction(
 			_arg_sessionId = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetMediaDrmSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {

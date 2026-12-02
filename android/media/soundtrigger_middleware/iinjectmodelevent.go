@@ -146,10 +146,7 @@ func (s *InjectModelEventStub) OnTransaction(
 
 	switch code {
 	case TransactionIInjectModelEventTriggerUnloadModel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TriggerUnloadModel(ctx)
 		return nil, _err
 	default:

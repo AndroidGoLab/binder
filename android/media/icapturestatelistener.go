@@ -150,13 +150,10 @@ func (s *CaptureStateListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionICaptureStateListenerSetCaptureState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetCaptureState(ctx, _arg_active)
 		return nil, _err
 	default:

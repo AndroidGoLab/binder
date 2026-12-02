@@ -1137,13 +1137,10 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 		_err = s.Impl.StartSession(ctx, _arg_activityToken, _arg_shareableActivityToken, _arg_componentName, _arg_sessionId, _arg_flags, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerFinishSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FinishSession(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIContentCaptureManagerGetServiceComponentName:
@@ -1266,18 +1263,13 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 		_err = s.Impl.GetContentCaptureConditions(ctx, _arg_packageName, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerResetTemporaryService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetTemporaryService(ctx)
 		return nil, _err
 	case TransactionIContentCaptureManagerSetTemporaryService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1289,12 +1281,9 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTemporaryService(ctx, _arg_serviceName, _arg_duration)
 		return nil, _err
 	case TransactionIContentCaptureManagerSetDefaultServiceEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1302,7 +1291,6 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDefaultServiceEnabled(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionIContentCaptureManagerRegisterContentCaptureOptionsCallback:

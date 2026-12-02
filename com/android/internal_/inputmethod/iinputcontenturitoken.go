@@ -110,9 +110,6 @@ func (p *InputContentUriTokenProxy) Take(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -184,9 +181,6 @@ func (p *InputContentUriTokenProxy) Release(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -239,10 +233,7 @@ func (s *InputContentUriTokenStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputContentUriTokenTake:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Take(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -252,10 +243,7 @@ func (s *InputContentUriTokenStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputContentUriTokenRelease:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -154,8 +154,6 @@ func (s *HdmiConnectionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIHdmiConnectionCallbackOnHotplugEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -164,7 +162,6 @@ func (s *HdmiConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnHotplugEvent(ctx, _arg_connected, _arg_portId)
 		return nil, _err
 	default:

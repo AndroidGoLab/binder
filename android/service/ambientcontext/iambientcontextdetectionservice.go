@@ -394,13 +394,10 @@ func (s *AmbientContextDetectionServiceStub) OnTransaction(
 		_err = s.Impl.StartDetection(ctx, _arg_request, _arg_packageName, _arg_detectionResultCallback, _arg_statusCallback)
 		return nil, _err
 	case TransactionIAmbientContextDetectionServiceStopDetection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopDetection(ctx, _arg_packageName)
 		return nil, _err
 	case TransactionIAmbientContextDetectionServiceQueryServiceStatus:

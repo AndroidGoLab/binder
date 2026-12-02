@@ -161,24 +161,11 @@ func (p *TunerFilterProxy) GetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -250,24 +237,11 @@ func (p *TunerFilterProxy) GetId64Bit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -277,20 +251,21 @@ func (p *TunerFilterProxy) GetId64Bit(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) GetQueueDesc(
 	ctx context.Context,
-) (_result fmq.MQDescriptor, _err error) {
+) (_published_result fmq.MQDescriptor, _err error) {
+	var _result fmq.MQDescriptor
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerFilter, MethodITunerFilterGetQueueDesc)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc, _err)
 		}
 	}
 	_data := parcel.New()
@@ -312,7 +287,7 @@ func (p *TunerFilterProxy) GetQueueDesc(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc, _di, _err)
 				}
 			}
 		}
@@ -330,35 +305,25 @@ func (p *TunerFilterProxy) GetQueueDesc(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerFilter+"."+MethodITunerFilterGetQueueDesc)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result fmq.MQDescriptor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -443,9 +408,6 @@ func (p *TunerFilterProxy) Configure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -521,9 +483,6 @@ func (p *TunerFilterProxy) ConfigureMonitorEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -599,9 +558,6 @@ func (p *TunerFilterProxy) ConfigureIpFilterContextId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -683,9 +639,6 @@ func (p *TunerFilterProxy) ConfigureAvStreamType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -695,20 +648,22 @@ func (p *TunerFilterProxy) ConfigureAvStreamType(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) GetAvSharedHandle(
 	ctx context.Context,
-) (_result int64, _outAvMemory common.NativeHandle, _err error) {
+) (_published_result int64, _published_outAvMemory common.NativeHandle, _err error) {
+	var _result int64
+	var _outAvMemory common.NativeHandle
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerFilter, MethodITunerFilterGetAvSharedHandle)
 	if _err != nil {
-		return _result, _outAvMemory, fmt.Errorf("resolving %s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _err)
+		return _published_result, _published_outAvMemory, fmt.Errorf("resolving %s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/common/NativeHandle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outAvMemory, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _err)
+		return _published_result, _published_outAvMemory, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outAvMemory, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _err)
+			return _published_result, _published_outAvMemory, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _err)
 		}
 	}
 	_data := parcel.New()
@@ -730,7 +685,7 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outAvMemory, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _di, _err)
+					return _published_result, _published_outAvMemory, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _di, _err)
 				}
 			case 0:
 			}
@@ -749,43 +704,31 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 		}()
 	}
 	if _err != nil {
-		return _result, _outAvMemory, _err
+		return _published_result, _published_outAvMemory, _err
 	}
 	if !_replyOwned {
-		return _result, _outAvMemory, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle)
+		return _published_result, _published_outAvMemory, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outAvMemory, _err
+		return _published_result, _published_outAvMemory, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-		var _zero_outAvMemory common.NativeHandle
-		_outAvMemory = _zero_outAvMemory
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _outAvMemory, _err
+		return _published_result, _published_outAvMemory, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outAvMemory, _err
+				return _published_result, _published_outAvMemory, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outAvMemory.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outAvMemory, _err
+					return _published_result, _published_outAvMemory, _err
 				}
 			}
 		}
@@ -796,11 +739,11 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outAvMemory, _err
+						return _published_result, _published_outAvMemory, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outAvMemory.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outAvMemory, _err
+							return _published_result, _published_outAvMemory, _err
 						}
 					}
 				}
@@ -893,9 +836,6 @@ func (p *TunerFilterProxy) ReleaseAvHandle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -983,9 +923,6 @@ func (p *TunerFilterProxy) SetDataSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1057,9 +994,6 @@ func (p *TunerFilterProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1131,9 +1065,6 @@ func (p *TunerFilterProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1205,9 +1136,6 @@ func (p *TunerFilterProxy) Flush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1279,9 +1207,6 @@ func (p *TunerFilterProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1353,24 +1278,11 @@ func (p *TunerFilterProxy) AcquireSharedFilterToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1446,9 +1358,6 @@ func (p *TunerFilterProxy) FreeSharedFilterToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1458,20 +1367,21 @@ func (p *TunerFilterProxy) FreeSharedFilterToken(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) GetFilterType(
 	ctx context.Context,
-) (_result tvTuner.DemuxFilterType, _err error) {
+) (_published_result tvTuner.DemuxFilterType, _err error) {
+	var _result tvTuner.DemuxFilterType
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerFilter, MethodITunerFilterGetFilterType)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1493,7 +1403,7 @@ func (p *TunerFilterProxy) GetFilterType(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType, _di, _err)
 				}
 			}
 		}
@@ -1511,35 +1421,25 @@ func (p *TunerFilterProxy) GetFilterType(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerFilter+"."+MethodITunerFilterGetFilterType)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result tvTuner.DemuxFilterType
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1624,9 +1524,6 @@ func (p *TunerFilterProxy) SetDelayHint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1711,11 +1608,8 @@ func (s *TunerFilterStub) OnTransaction(
 
 	switch code {
 	case TransactionITunerFilterGetId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1726,11 +1620,8 @@ func (s *TunerFilterStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerFilterGetId64Bit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetId64Bit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1741,11 +1632,8 @@ func (s *TunerFilterStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionITunerFilterGetQueueDesc:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result fmq.MQDescriptor
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetQueueDesc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1784,13 +1672,10 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterConfigureMonitorEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_monitorEventTypes, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ConfigureMonitorEvent(ctx, _arg_monitorEventTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1800,13 +1685,10 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterConfigureIpFilterContextId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ConfigureIpFilterContextId(ctx, _arg_cid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1841,12 +1723,9 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterGetAvSharedHandle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _arg_avMemory common.NativeHandle
 		var _err error
-		_decodeScope.Commit()
 		_result, _arg_avMemory, _err = s.Impl.GetAvSharedHandle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1924,10 +1803,7 @@ func (s *TunerFilterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerFilterStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1937,10 +1813,7 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1950,10 +1823,7 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterFlush:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1963,10 +1833,7 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1976,11 +1843,8 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterAcquireSharedFilterToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AcquireSharedFilterToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1991,13 +1855,10 @@ func (s *TunerFilterStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionITunerFilterFreeSharedFilterToken:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_filterToken, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FreeSharedFilterToken(ctx, _arg_filterToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2007,11 +1868,8 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterGetFilterType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result tvTuner.DemuxFilterType
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFilterType(ctx)
 		_reply := parcel.New()
 		if _err != nil {

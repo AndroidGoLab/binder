@@ -47,20 +47,21 @@ func (p *OverrideValidatorProxy) GetOverrideAllowedState(
 	ctx context.Context,
 	changeId int64,
 	packageName string,
-) (_result OverrideAllowedState, _err error) {
+) (_published_result OverrideAllowedState, _err error) {
+	var _result OverrideAllowedState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverrideValidator, MethodIOverrideValidatorGetOverrideAllowedState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -84,7 +85,7 @@ func (p *OverrideValidatorProxy) GetOverrideAllowedState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(changeId)
@@ -106,35 +107,25 @@ func (p *OverrideValidatorProxy) GetOverrideAllowedState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OverrideAllowedState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -188,8 +179,6 @@ func (s *OverrideValidatorStub) OnTransaction(
 
 	switch code {
 	case TransactionIOverrideValidatorGetOverrideAllowedState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_changeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -199,7 +188,6 @@ func (s *OverrideValidatorStub) OnTransaction(
 			return nil, _err
 		}
 		var _result OverrideAllowedState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverrideAllowedState(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

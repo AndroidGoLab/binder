@@ -393,20 +393,14 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionICapabilityExchangeEventListenerOnRequestPublishCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_publishTriggerType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestPublishCapabilities(ctx, _arg_publishTriggerType)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnUnpublish:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnpublish(ctx)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnPublishUpdated:

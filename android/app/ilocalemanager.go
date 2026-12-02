@@ -142,9 +142,6 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -155,20 +152,21 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 func (p *LocaleManagerProxy) GetApplicationLocales(
 	ctx context.Context,
 	packageName string,
-) (_result os.LocaleList, _err error) {
+) (_published_result os.LocaleList, _err error) {
+	var _result os.LocaleList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocaleManager, MethodILocaleManagerGetApplicationLocales)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -193,7 +191,7 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -215,35 +213,25 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.LocaleList
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -256,20 +244,21 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocaleManagerProxy) GetSystemLocales(
 	ctx context.Context,
-) (_result os.LocaleList, _err error) {
+) (_published_result os.LocaleList, _err error) {
+	var _result os.LocaleList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocaleManager, MethodILocaleManagerGetSystemLocales)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _err)
 		}
 	}
 	_data := parcel.New()
@@ -291,7 +280,7 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _di, _err)
 				}
 			}
 		}
@@ -309,35 +298,25 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.LocaleList
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -430,9 +409,6 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -443,20 +419,21 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 	ctx context.Context,
 	packageName string,
-) (_result LocaleConfig, _err error) {
+) (_published_result LocaleConfig, _err error) {
+	var _result LocaleConfig
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocaleManager, MethodILocaleManagerGetOverrideLocaleConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -481,7 +458,7 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -503,35 +480,25 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LocaleConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -628,8 +595,6 @@ func (s *LocaleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocaleManagerGetApplicationLocales:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -638,7 +603,6 @@ func (s *LocaleManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result os.LocaleList
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplicationLocales(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -652,11 +616,8 @@ func (s *LocaleManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocaleManagerGetSystemLocales:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.LocaleList
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemLocales(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -701,8 +662,6 @@ func (s *LocaleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocaleManagerGetOverrideLocaleConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -711,7 +670,6 @@ func (s *LocaleManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result LocaleConfig
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverrideLocaleConfig(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

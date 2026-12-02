@@ -70,20 +70,21 @@ var _ IDomainVerificationManager = (*DomainVerificationManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -105,7 +106,7 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _di, _err)
 				}
 			}
 		}
@@ -123,34 +124,22 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -158,11 +147,10 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -173,20 +161,21 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	ctx context.Context,
 	packageName string,
-) (_result DomainVerificationInfo, _err error) {
+) (_published_result DomainVerificationInfo, _err error) {
+	var _result DomainVerificationInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -209,7 +198,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -229,35 +218,25 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DomainVerificationInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -271,20 +250,21 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	ctx context.Context,
 	packageName string,
-) (_result DomainVerificationUserState, _err error) {
+) (_published_result DomainVerificationUserState, _err error) {
+	var _result DomainVerificationUserState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -309,7 +289,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -331,35 +311,25 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DomainVerificationUserState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -373,20 +343,21 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	ctx context.Context,
 	domain string,
-) (_result []DomainOwner, _err error) {
+) (_published_result []DomainOwner, _err error) {
+	var _result []DomainOwner
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -411,7 +382,7 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(domain)
@@ -433,34 +404,24 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []DomainOwner
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -469,11 +430,11 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -569,24 +530,11 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -670,9 +618,6 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -766,24 +711,11 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -877,9 +809,6 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -891,19 +820,20 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	ctx context.Context,
 	packageName string,
 	domains []string,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
 		}
 	}
 	_data := parcel.New()
@@ -935,7 +865,7 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -964,10 +894,10 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -979,28 +909,18 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1070,11 +990,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDomainVerificationManagerQueryValidVerificationPackageNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryValidVerificationPackageNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1092,14 +1009,11 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetDomainVerificationInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DomainVerificationInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDomainVerificationInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1113,8 +1027,6 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetDomainVerificationUserState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1123,7 +1035,6 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result DomainVerificationUserState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDomainVerificationUserState(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1137,8 +1048,6 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetOwnersForDomain:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_domain, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1147,7 +1056,6 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []DomainOwner
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOwnersForDomain(ctx, _arg_domain)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1202,8 +1110,6 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1215,7 +1121,6 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDomainVerificationLinkHandlingAllowed(ctx, _arg_packageName, _arg_allowed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1302,8 +1207,6 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetUriRelativeFilterGroups:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1328,7 +1231,6 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			}
 		}
 		var _result os.Bundle
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUriRelativeFilterGroups(ctx, _arg_packageName, _arg_domains)
 		_reply := parcel.New()
 		_replyOwned := true

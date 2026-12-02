@@ -61,20 +61,22 @@ var _ ITranscodingClient = (*TranscodingClientProxy)(nil)
 func (p *TranscodingClientProxy) SubmitRequest(
 	ctx context.Context,
 	request TranscodingRequestParcel,
-) (_result bool, _outSession TranscodingSessionParcel, _err error) {
+) (_published_result bool, _published_outSession TranscodingSessionParcel, _err error) {
+	var _result bool
+	var _outSession TranscodingSessionParcel
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest)
 	if _err != nil {
-		return _result, _outSession, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _err)
+		return _published_result, _published_outSession, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/TranscodingRequestParcel;", "Landroid/media/TranscodingSessionParcel;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _err)
+		return _published_result, _published_outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _err)
+			return _published_result, _published_outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _err)
 		}
 	}
 	_data := parcel.New()
@@ -93,19 +95,19 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outSession, _err
+			return _published_result, _published_outSession, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outSession, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _di, _err)
+					return _published_result, _published_outSession, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outSession, _err
+					return _published_result, _published_outSession, _err
 				}
 			case 1:
 			}
@@ -124,43 +126,31 @@ func (p *TranscodingClientProxy) SubmitRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _outSession, _err
+		return _published_result, _published_outSession, _err
 	}
 	if !_replyOwned {
-		return _result, _outSession, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest)
+		return _published_result, _published_outSession, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outSession, _err
+		return _published_result, _published_outSession, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outSession TranscodingSessionParcel
-		_outSession = _zero_outSession
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outSession, _err
+		return _published_result, _published_outSession, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outSession, _err
+				return _published_result, _published_outSession, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outSession.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outSession, _err
+					return _published_result, _published_outSession, _err
 				}
 			}
 		}
@@ -171,11 +161,11 @@ func (p *TranscodingClientProxy) SubmitRequest(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outSession, _err
+						return _published_result, _published_outSession, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outSession.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outSession, _err
+							return _published_result, _published_outSession, _err
 						}
 					}
 				}
@@ -258,24 +248,11 @@ func (p *TranscodingClientProxy) CancelSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -286,20 +263,22 @@ func (p *TranscodingClientProxy) CancelSession(
 func (p *TranscodingClientProxy) GetSessionWithId(
 	ctx context.Context,
 	sessionId int32,
-) (_result bool, _outSession TranscodingSessionParcel, _err error) {
+) (_published_result bool, _published_outSession TranscodingSessionParcel, _err error) {
+	var _result bool
+	var _outSession TranscodingSessionParcel
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId)
 	if _err != nil {
-		return _result, _outSession, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _err)
+		return _published_result, _published_outSession, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/TranscodingSessionParcel;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _err)
+		return _published_result, _published_outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _err)
+			return _published_result, _published_outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _err)
 		}
 	}
 	_data := parcel.New()
@@ -322,7 +301,7 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outSession, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _di, _err)
+					return _published_result, _published_outSession, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(sessionId)
@@ -343,43 +322,31 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 		}()
 	}
 	if _err != nil {
-		return _result, _outSession, _err
+		return _published_result, _published_outSession, _err
 	}
 	if !_replyOwned {
-		return _result, _outSession, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId)
+		return _published_result, _published_outSession, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outSession, _err
+		return _published_result, _published_outSession, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outSession TranscodingSessionParcel
-		_outSession = _zero_outSession
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outSession, _err
+		return _published_result, _published_outSession, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outSession, _err
+				return _published_result, _published_outSession, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outSession.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outSession, _err
+					return _published_result, _published_outSession, _err
 				}
 			}
 		}
@@ -390,11 +357,11 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outSession, _err
+						return _published_result, _published_outSession, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outSession.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outSession, _err
+							return _published_result, _published_outSession, _err
 						}
 					}
 				}
@@ -481,24 +448,11 @@ func (p *TranscodingClientProxy) AddClientUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -509,20 +463,21 @@ func (p *TranscodingClientProxy) AddClientUid(
 func (p *TranscodingClientProxy) GetClientUids(
 	ctx context.Context,
 	sessionId int32,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetClientUids)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _err)
 		}
 	}
 	_data := parcel.New()
@@ -545,7 +500,7 @@ func (p *TranscodingClientProxy) GetClientUids(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(sessionId)
@@ -565,34 +520,22 @@ func (p *TranscodingClientProxy) GetClientUids(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -600,11 +543,10 @@ func (p *TranscodingClientProxy) GetClientUids(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -676,9 +618,6 @@ func (p *TranscodingClientProxy) Unregister(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -771,14 +710,11 @@ func (s *TranscodingClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITranscodingClientCancelSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CancelSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -789,15 +725,12 @@ func (s *TranscodingClientStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITranscodingClientGetSessionWithId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _arg_session TranscodingSessionParcel
-		_decodeScope.Commit()
 		_result, _arg_session, _err = s.Impl.GetSessionWithId(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -812,8 +745,6 @@ func (s *TranscodingClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITranscodingClientAddClientUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -823,7 +754,6 @@ func (s *TranscodingClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddClientUid(ctx, _arg_sessionId, _arg_clientUid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -834,14 +764,11 @@ func (s *TranscodingClientStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITranscodingClientGetClientUids:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetClientUids(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -857,10 +784,7 @@ func (s *TranscodingClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITranscodingClientUnregister:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Unregister(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -150,13 +150,10 @@ func (s *RotationWatcherStub) OnTransaction(
 
 	switch code {
 	case TransactionIRotationWatcherOnRotationChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rotation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRotationChanged(ctx, _arg_rotation)
 		return nil, _err
 	default:

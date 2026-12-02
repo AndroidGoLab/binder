@@ -219,8 +219,6 @@ func (s *TransientNotificationStub) OnTransaction(
 
 	switch code {
 	case TransactionITransientNotificationShow:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -230,14 +228,10 @@ func (s *TransientNotificationStub) OnTransaction(
 			_arg_windowToken = _windowTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Show(ctx, _arg_windowToken)
 		return nil, _err
 	case TransactionITransientNotificationHide:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Hide(ctx)
 		return nil, _err
 	default:

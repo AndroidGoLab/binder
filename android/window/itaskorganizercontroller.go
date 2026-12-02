@@ -75,19 +75,20 @@ var _ ITaskOrganizerController = (*TaskOrganizerControllerProxy)(nil)
 func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRegisterTaskOrganizer)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/ITaskOrganizer;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
 		}
 	}
 	_data := parcel.New()
@@ -106,18 +107,18 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -135,10 +136,10 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -150,28 +151,18 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -262,9 +253,6 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -364,9 +352,6 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -456,24 +441,11 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -485,19 +457,20 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	ctx context.Context,
 	parent WindowContainerToken,
 	activityTypes []int32,
-) (_result []appTypes.ActivityManagerRunningTaskInfo, _err error) {
+) (_published_result []appTypes.ActivityManagerRunningTaskInfo, _err error) {
+	var _result []appTypes.ActivityManagerRunningTaskInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetChildTasks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -517,7 +490,7 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := parent.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if activityTypes == nil {
 			_data.WriteInt32(-1)
@@ -532,12 +505,12 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := parent.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if activityTypes == nil {
@@ -564,10 +537,10 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -579,27 +552,17 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []appTypes.ActivityManagerRunningTaskInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -608,11 +571,11 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -630,20 +593,21 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	ctx context.Context,
 	displayId int32,
 	activityTypes []int32,
-) (_result []appTypes.ActivityManagerRunningTaskInfo, _err error) {
+) (_published_result []appTypes.ActivityManagerRunningTaskInfo, _err error) {
+	var _result []appTypes.ActivityManagerRunningTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetRootTasks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -674,7 +638,7 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -703,34 +667,24 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []appTypes.ActivityManagerRunningTaskInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -739,11 +693,11 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -760,19 +714,20 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	ctx context.Context,
 	display int32,
-) (_result WindowContainerToken, _err error) {
+) (_published_result WindowContainerToken, _err error) {
+	var _result WindowContainerToken
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetImeTarget)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
 		}
 	}
 	_data := parcel.New()
@@ -796,7 +751,7 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(display)
@@ -816,10 +771,10 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -831,28 +786,18 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WindowContainerToken
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -949,9 +894,6 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1041,9 +983,6 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1137,9 +1076,6 @@ func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1283,8 +1219,6 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerCreateRootTask:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1305,7 +1239,6 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateRootTask(ctx, _arg_displayId, _arg_windowingMode, _arg_launchCookie, _arg_removeWithTaskOrganizer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1434,8 +1367,6 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerGetRootTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1460,7 +1391,6 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _result []appTypes.ActivityManagerRunningTaskInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRootTasks(ctx, _arg_displayId, _arg_activityTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1481,14 +1411,11 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITaskOrganizerControllerGetImeTarget:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result WindowContainerToken
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImeTarget(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true

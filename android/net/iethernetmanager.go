@@ -84,20 +84,21 @@ var _ IEthernetManager = (*EthernetManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetAvailableInterfaces)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _err)
 		}
 	}
 	_data := parcel.New()
@@ -119,7 +120,7 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _di, _err)
 				}
 			}
 		}
@@ -137,34 +138,22 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -172,11 +161,10 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -187,20 +175,21 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 func (p *EthernetManagerProxy) GetConfiguration(
 	ctx context.Context,
 	iface string,
-) (_result *IpConfiguration, _err error) {
+) (_published_result *IpConfiguration, _err error) {
+	var _result *IpConfiguration
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetConfiguration)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -223,7 +212,7 @@ func (p *EthernetManagerProxy) GetConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(iface)
@@ -243,35 +232,25 @@ func (p *EthernetManagerProxy) GetConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *IpConfiguration
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("android.net.IpConfiguration _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("android.net.IpConfiguration _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -357,9 +336,6 @@ func (p *EthernetManagerProxy) SetConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -435,24 +411,11 @@ func (p *EthernetManagerProxy) IsAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -540,9 +503,6 @@ func (p *EthernetManagerProxy) AddListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -630,9 +590,6 @@ func (p *EthernetManagerProxy) RemoveListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -708,9 +665,6 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -798,9 +752,6 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -888,9 +839,6 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -989,9 +937,6 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1083,9 +1028,6 @@ func (p *EthernetManagerProxy) EnableInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1177,9 +1119,6 @@ func (p *EthernetManagerProxy) DisableInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1255,9 +1194,6 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1267,20 +1203,21 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) GetInterfaceList(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetInterfaceList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1302,7 +1239,7 @@ func (p *EthernetManagerProxy) GetInterfaceList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _di, _err)
 				}
 			}
 		}
@@ -1320,34 +1257,22 @@ func (p *EthernetManagerProxy) GetInterfaceList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1355,11 +1280,10 @@ func (p *EthernetManagerProxy) GetInterfaceList(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1436,11 +1360,8 @@ func (s *EthernetManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIEthernetManagerGetAvailableInterfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1458,14 +1379,11 @@ func (s *EthernetManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEthernetManagerGetConfiguration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *IpConfiguration
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfiguration(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1505,14 +1423,11 @@ func (s *EthernetManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEthernetManagerIsAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAvailable(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1593,13 +1508,10 @@ func (s *EthernetManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEthernetManagerSetIncludeTestInterfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_include, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetIncludeTestInterfaces(ctx, _arg_include)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1803,13 +1715,10 @@ func (s *EthernetManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEthernetManagerSetEthernetEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetEthernetEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1819,11 +1728,8 @@ func (s *EthernetManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEthernetManagerGetInterfaceList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInterfaceList(ctx)
 		_reply := parcel.New()
 		if _err != nil {

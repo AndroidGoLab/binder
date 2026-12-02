@@ -315,10 +315,7 @@ func (s *InputFilterStub) OnTransaction(
 		_err = s.Impl.Install(ctx, _arg_host)
 		return nil, _err
 	case TransactionIInputFilterUninstall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Uninstall(ctx)
 		return nil, _err
 	case TransactionIInputFilterFilterInputEvent:

@@ -57,20 +57,21 @@ var _ IEvsDisplay = (*EvsDisplayProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsDisplayProxy) GetDisplayInfo(
 	ctx context.Context,
-) (_result DisplayDesc, _err error) {
+) (_published_result DisplayDesc, _err error) {
+	var _result DisplayDesc
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, binder.MethodMetadata{Code: TransactionIEvsDisplayGetDisplayInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -92,7 +93,7 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _di, _err)
 				}
 			}
 		}
@@ -110,35 +111,25 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayDesc
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -151,20 +142,21 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsDisplayProxy) GetDisplayState(
 	ctx context.Context,
-) (_result DisplayState, _err error) {
+) (_published_result DisplayState, _err error) {
+	var _result DisplayState
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, binder.MethodMetadata{Code: TransactionIEvsDisplayGetDisplayState, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -186,7 +178,7 @@ func (p *EvsDisplayProxy) GetDisplayState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _di, _err)
 				}
 			}
 		}
@@ -204,31 +196,21 @@ func (p *EvsDisplayProxy) GetDisplayState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayState
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = DisplayState(_raw)
 	_decodeScope.Commit()
@@ -241,20 +223,21 @@ func (p *EvsDisplayProxy) GetDisplayState(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsDisplayProxy) GetTargetBuffer(
 	ctx context.Context,
-) (_result BufferDesc, _err error) {
+) (_published_result BufferDesc, _err error) {
+	var _result BufferDesc
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, binder.MethodMetadata{Code: TransactionIEvsDisplayGetTargetBuffer, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _err)
 		}
 	}
 	_data := parcel.New()
@@ -276,7 +259,7 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _di, _err)
 				}
 			}
 		}
@@ -294,35 +277,25 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BufferDesc
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -407,9 +380,6 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -485,9 +455,6 @@ func (p *EvsDisplayProxy) SetDisplayState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -546,11 +513,8 @@ func (s *EvsDisplayStub) OnTransaction(
 
 	switch code {
 	case TransactionIEvsDisplayGetDisplayInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result DisplayDesc
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -564,11 +528,8 @@ func (s *EvsDisplayStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsDisplayGetDisplayState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result DisplayState
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -579,11 +540,8 @@ func (s *EvsDisplayStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIEvsDisplayGetTargetBuffer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result BufferDesc
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTargetBuffer(ctx)
 		_reply := parcel.New()
 		if _err != nil {

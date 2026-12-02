@@ -200,20 +200,21 @@ func (p *RecentTasksProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
 	flags int32,
-) (_result []util.GroupedRecentTaskInfo, _err error) {
+) (_published_result []util.GroupedRecentTaskInfo, _err error) {
+	var _result []util.GroupedRecentTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentTasks, MethodIRecentTasksGetRecentTasks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -239,7 +240,7 @@ func (p *RecentTasksProxy) GetRecentTasks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(maxNum)
@@ -263,35 +264,25 @@ func (p *RecentTasksProxy) GetRecentTasks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []util.GroupedRecentTaskInfo
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != -1 && _marker != 0 {
-			return _result, fmt.Errorf("com.android.wm.shell.util.GroupedRecentTaskInfo _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("com.android.wm.shell.util.GroupedRecentTaskInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 		if _marker == 0 {
 			_result = []util.GroupedRecentTaskInfo{}
@@ -308,20 +299,21 @@ func (p *RecentTasksProxy) GetRecentTasks(
 func (p *RecentTasksProxy) GetRunningTasks(
 	ctx context.Context,
 	maxNum int32,
-) (_result []app.ActivityManagerRunningTaskInfo, _err error) {
+) (_published_result []app.ActivityManagerRunningTaskInfo, _err error) {
+	var _result []app.ActivityManagerRunningTaskInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentTasks, MethodIRecentTasksGetRunningTasks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -344,7 +336,7 @@ func (p *RecentTasksProxy) GetRunningTasks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(maxNum)
@@ -364,34 +356,24 @@ func (p *RecentTasksProxy) GetRunningTasks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []app.ActivityManagerRunningTaskInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -400,11 +382,11 @@ func (p *RecentTasksProxy) GetRunningTasks(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -609,8 +591,6 @@ func (s *RecentTasksStub) OnTransaction(
 		_err = s.Impl.UnregisterRecentTasksListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecentTasksGetRecentTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxNum, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -623,7 +603,6 @@ func (s *RecentTasksStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []util.GroupedRecentTaskInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -641,14 +620,11 @@ func (s *RecentTasksStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRecentTasksGetRunningTasks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxNum, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []app.ActivityManagerRunningTaskInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRunningTasks(ctx, _arg_maxNum)
 		_reply := parcel.New()
 		if _err != nil {

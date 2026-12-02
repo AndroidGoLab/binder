@@ -137,9 +137,6 @@ func (p *ComposerCallbackProxy) OnHotplug(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -627,9 +624,6 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -694,8 +688,6 @@ func (s *ComposerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIComposerCallbackOnHotplug:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -704,7 +696,6 @@ func (s *ComposerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnHotplug(ctx, _arg_display, _arg_connected)
 		_reply := parcel.New()
 		if _err != nil {
@@ -714,28 +705,20 @@ func (s *ComposerCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerCallbackOnRefresh:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRefresh(ctx, _arg_display)
 		return nil, _err
 	case TransactionIComposerCallbackOnSeamlessPossible:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSeamlessPossible(ctx, _arg_display)
 		return nil, _err
 	case TransactionIComposerCallbackOnVsync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -748,7 +731,6 @@ func (s *ComposerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVsync(ctx, _arg_display, _arg_timestamp, _arg_vsyncPeriodNanos)
 		return nil, _err
 	case TransactionIComposerCallbackOnVsyncPeriodTimingChanged:
@@ -774,13 +756,10 @@ func (s *ComposerCallbackStub) OnTransaction(
 		_err = s.Impl.OnVsyncPeriodTimingChanged(ctx, _arg_display, _arg_updatedTimeline)
 		return nil, _err
 	case TransactionIComposerCallbackOnVsyncIdle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVsyncIdle(ctx, _arg_display)
 		return nil, _err
 	case TransactionIComposerCallbackOnRefreshRateChangedDebug:

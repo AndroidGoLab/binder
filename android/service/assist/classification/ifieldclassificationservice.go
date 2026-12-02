@@ -302,8 +302,6 @@ func (s *FieldClassificationServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIFieldClassificationServiceOnConnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_debug, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -312,14 +310,10 @@ func (s *FieldClassificationServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx, _arg_debug, _arg_verbose)
 		return nil, _err
 	case TransactionIFieldClassificationServiceOnDisconnected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionIFieldClassificationServiceOnFieldClassificationRequest:

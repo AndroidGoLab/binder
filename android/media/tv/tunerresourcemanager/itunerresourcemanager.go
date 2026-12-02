@@ -144,19 +144,20 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	profile ResourceClientProfile,
 	listener IResourcesReclaimListener,
 	clientIdLen int,
-) (_outClientId []int32, _err error) {
+) (_published_outClientId []int32, _err error) {
+	var _outClientId []int32
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile)
 	if _err != nil {
-		return _outClientId, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _err)
+		return _published_outClientId, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tunerresourcemanager/ResourceClientProfile;", "Landroid/media/tv/tunerresourcemanager/IResourcesReclaimListener;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _outClientId, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _err)
+		return _published_outClientId, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _outClientId, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _err)
+			return _published_outClientId, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -176,10 +177,10 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
-			return _outClientId, _err
+			return _published_outClientId, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-			return _outClientId, _err
+			return _published_outClientId, _err
 		}
 		_data.WriteInt32(int32(clientIdLen))
 	} else {
@@ -187,16 +188,16 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outClientId, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _di, _err)
+					return _published_outClientId, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
-					return _outClientId, _err
+					return _published_outClientId, _err
 				}
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-					return _outClientId, _err
+					return _published_outClientId, _err
 				}
 			case 2:
 				_data.WriteInt32(int32(clientIdLen))
@@ -216,10 +217,10 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 		}()
 	}
 	if _err != nil {
-		return _outClientId, _err
+		return _published_outClientId, _err
 	}
 	if !_replyOwned {
-		return _outClientId, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile)
+		return _published_outClientId, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -231,34 +232,22 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outClientId, _err
+		return _published_outClientId, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outClientId []int32
-		_outClientId = _zero_outClientId
-	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _outClientId, _err
+			return _published_outClientId, _err
 		}
 		if _outCount0 > 1000000 {
-			return _outClientId, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_outClientId, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outClientId = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outClientId[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _outClientId, _err
+					return _published_outClientId, _err
 				}
 			}
 		} else {
@@ -270,17 +259,17 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 			case 2:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _outClientId, _err
+					return _published_outClientId, _err
 				}
 				if _outCount1 > 1000000 {
-					return _outClientId, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_outClientId, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outClientId = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outClientId[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _outClientId, _err
+							return _published_outClientId, _err
 						}
 					}
 				} else {
@@ -289,7 +278,6 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _outClientId, nil
 }
@@ -365,9 +353,6 @@ func (p *TunerResourceManagerProxy) UnregisterClientProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -451,24 +436,11 @@ func (p *TunerResourceManagerProxy) UpdateClientPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -544,24 +516,11 @@ func (p *TunerResourceManagerProxy) HasUnusedFrontend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -641,24 +600,11 @@ func (p *TunerResourceManagerProxy) IsLowestPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -754,9 +700,6 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -836,9 +779,6 @@ func (p *TunerResourceManagerProxy) UpdateCasInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -934,9 +874,6 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1026,9 +963,6 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1040,20 +974,22 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	ctx context.Context,
 	request TunerFrontendRequest,
 	frontendHandleLen int,
-) (_result bool, _outFrontendHandle []int32, _err error) {
+) (_published_result bool, _published_outFrontendHandle []int32, _err error) {
+	var _result bool
+	var _outFrontendHandle []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestFrontend)
 	if _err != nil {
-		return _result, _outFrontendHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _err)
+		return _published_result, _published_outFrontendHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tunerresourcemanager/TunerFrontendRequest;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outFrontendHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _err)
+		return _published_result, _published_outFrontendHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outFrontendHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _err)
+			return _published_result, _published_outFrontendHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1072,7 +1008,7 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outFrontendHandle, _err
+			return _published_result, _published_outFrontendHandle, _err
 		}
 		_data.WriteInt32(int32(frontendHandleLen))
 	} else {
@@ -1080,12 +1016,12 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outFrontendHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _di, _err)
+					return _published_result, _published_outFrontendHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outFrontendHandle, _err
+					return _published_result, _published_outFrontendHandle, _err
 				}
 			case 1:
 				_data.WriteInt32(int32(frontendHandleLen))
@@ -1105,48 +1041,34 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 		}()
 	}
 	if _err != nil {
-		return _result, _outFrontendHandle, _err
+		return _published_result, _published_outFrontendHandle, _err
 	}
 	if !_replyOwned {
-		return _result, _outFrontendHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend)
+		return _published_result, _published_outFrontendHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outFrontendHandle, _err
+		return _published_result, _published_outFrontendHandle, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outFrontendHandle []int32
-		_outFrontendHandle = _zero_outFrontendHandle
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outFrontendHandle, _err
+		return _published_result, _published_outFrontendHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outFrontendHandle, _err
+			return _published_result, _published_outFrontendHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outFrontendHandle, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outFrontendHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outFrontendHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outFrontendHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outFrontendHandle, _err
+					return _published_result, _published_outFrontendHandle, _err
 				}
 			}
 		} else {
@@ -1158,17 +1080,17 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outFrontendHandle, _err
+					return _published_result, _published_outFrontendHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outFrontendHandle, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outFrontendHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outFrontendHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outFrontendHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _outFrontendHandle, _err
+							return _published_result, _published_outFrontendHandle, _err
 						}
 					}
 				} else {
@@ -1177,7 +1099,6 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, _outFrontendHandle, nil
 }
@@ -1257,24 +1178,11 @@ func (p *TunerResourceManagerProxy) SetMaxNumberOfFrontends(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1350,24 +1258,11 @@ func (p *TunerResourceManagerProxy) GetMaxNumberOfFrontends(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1447,9 +1342,6 @@ func (p *TunerResourceManagerProxy) ShareFrontend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1533,24 +1425,11 @@ func (p *TunerResourceManagerProxy) TransferOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1562,20 +1441,22 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	ctx context.Context,
 	request TunerDemuxRequest,
 	demuxHandleLen int,
-) (_result bool, _outDemuxHandle []int32, _err error) {
+) (_published_result bool, _published_outDemuxHandle []int32, _err error) {
+	var _result bool
+	var _outDemuxHandle []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDemux)
 	if _err != nil {
-		return _result, _outDemuxHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _err)
+		return _published_result, _published_outDemuxHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tunerresourcemanager/TunerDemuxRequest;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outDemuxHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _err)
+		return _published_result, _published_outDemuxHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outDemuxHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _err)
+			return _published_result, _published_outDemuxHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1594,7 +1475,7 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outDemuxHandle, _err
+			return _published_result, _published_outDemuxHandle, _err
 		}
 		_data.WriteInt32(int32(demuxHandleLen))
 	} else {
@@ -1602,12 +1483,12 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outDemuxHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _di, _err)
+					return _published_result, _published_outDemuxHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outDemuxHandle, _err
+					return _published_result, _published_outDemuxHandle, _err
 				}
 			case 1:
 				_data.WriteInt32(int32(demuxHandleLen))
@@ -1627,48 +1508,34 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 		}()
 	}
 	if _err != nil {
-		return _result, _outDemuxHandle, _err
+		return _published_result, _published_outDemuxHandle, _err
 	}
 	if !_replyOwned {
-		return _result, _outDemuxHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux)
+		return _published_result, _published_outDemuxHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outDemuxHandle, _err
+		return _published_result, _published_outDemuxHandle, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outDemuxHandle []int32
-		_outDemuxHandle = _zero_outDemuxHandle
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outDemuxHandle, _err
+		return _published_result, _published_outDemuxHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outDemuxHandle, _err
+			return _published_result, _published_outDemuxHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outDemuxHandle, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outDemuxHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outDemuxHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outDemuxHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outDemuxHandle, _err
+					return _published_result, _published_outDemuxHandle, _err
 				}
 			}
 		} else {
@@ -1680,17 +1547,17 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outDemuxHandle, _err
+					return _published_result, _published_outDemuxHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outDemuxHandle, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outDemuxHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outDemuxHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outDemuxHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _outDemuxHandle, _err
+							return _published_result, _published_outDemuxHandle, _err
 						}
 					}
 				} else {
@@ -1699,7 +1566,6 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, _outDemuxHandle, nil
 }
@@ -1711,20 +1577,22 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	ctx context.Context,
 	request TunerDescramblerRequest,
 	descramblerHandleLen int,
-) (_result bool, _outDescramblerHandle []int32, _err error) {
+) (_published_result bool, _published_outDescramblerHandle []int32, _err error) {
+	var _result bool
+	var _outDescramblerHandle []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDescrambler)
 	if _err != nil {
-		return _result, _outDescramblerHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _err)
+		return _published_result, _published_outDescramblerHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tunerresourcemanager/TunerDescramblerRequest;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outDescramblerHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _err)
+		return _published_result, _published_outDescramblerHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outDescramblerHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _err)
+			return _published_result, _published_outDescramblerHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1743,7 +1611,7 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outDescramblerHandle, _err
+			return _published_result, _published_outDescramblerHandle, _err
 		}
 		_data.WriteInt32(int32(descramblerHandleLen))
 	} else {
@@ -1751,12 +1619,12 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outDescramblerHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _di, _err)
+					return _published_result, _published_outDescramblerHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outDescramblerHandle, _err
+					return _published_result, _published_outDescramblerHandle, _err
 				}
 			case 1:
 				_data.WriteInt32(int32(descramblerHandleLen))
@@ -1776,48 +1644,34 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 		}()
 	}
 	if _err != nil {
-		return _result, _outDescramblerHandle, _err
+		return _published_result, _published_outDescramblerHandle, _err
 	}
 	if !_replyOwned {
-		return _result, _outDescramblerHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler)
+		return _published_result, _published_outDescramblerHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outDescramblerHandle, _err
+		return _published_result, _published_outDescramblerHandle, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outDescramblerHandle []int32
-		_outDescramblerHandle = _zero_outDescramblerHandle
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outDescramblerHandle, _err
+		return _published_result, _published_outDescramblerHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outDescramblerHandle, _err
+			return _published_result, _published_outDescramblerHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outDescramblerHandle, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outDescramblerHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outDescramblerHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outDescramblerHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outDescramblerHandle, _err
+					return _published_result, _published_outDescramblerHandle, _err
 				}
 			}
 		} else {
@@ -1829,17 +1683,17 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outDescramblerHandle, _err
+					return _published_result, _published_outDescramblerHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outDescramblerHandle, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outDescramblerHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outDescramblerHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outDescramblerHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _outDescramblerHandle, _err
+							return _published_result, _published_outDescramblerHandle, _err
 						}
 					}
 				} else {
@@ -1848,7 +1702,6 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, _outDescramblerHandle, nil
 }
@@ -1860,20 +1713,22 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	ctx context.Context,
 	request CasSessionRequest,
 	casSessionHandleLen int,
-) (_result bool, _outCasSessionHandle []int32, _err error) {
+) (_published_result bool, _published_outCasSessionHandle []int32, _err error) {
+	var _result bool
+	var _outCasSessionHandle []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCasSession)
 	if _err != nil {
-		return _result, _outCasSessionHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _err)
+		return _published_result, _published_outCasSessionHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tunerresourcemanager/CasSessionRequest;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outCasSessionHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _err)
+		return _published_result, _published_outCasSessionHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outCasSessionHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _err)
+			return _published_result, _published_outCasSessionHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1892,7 +1747,7 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outCasSessionHandle, _err
+			return _published_result, _published_outCasSessionHandle, _err
 		}
 		_data.WriteInt32(int32(casSessionHandleLen))
 	} else {
@@ -1900,12 +1755,12 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outCasSessionHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _di, _err)
+					return _published_result, _published_outCasSessionHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outCasSessionHandle, _err
+					return _published_result, _published_outCasSessionHandle, _err
 				}
 			case 1:
 				_data.WriteInt32(int32(casSessionHandleLen))
@@ -1925,48 +1780,34 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _outCasSessionHandle, _err
+		return _published_result, _published_outCasSessionHandle, _err
 	}
 	if !_replyOwned {
-		return _result, _outCasSessionHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession)
+		return _published_result, _published_outCasSessionHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outCasSessionHandle, _err
+		return _published_result, _published_outCasSessionHandle, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outCasSessionHandle []int32
-		_outCasSessionHandle = _zero_outCasSessionHandle
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outCasSessionHandle, _err
+		return _published_result, _published_outCasSessionHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outCasSessionHandle, _err
+			return _published_result, _published_outCasSessionHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outCasSessionHandle, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outCasSessionHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outCasSessionHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outCasSessionHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outCasSessionHandle, _err
+					return _published_result, _published_outCasSessionHandle, _err
 				}
 			}
 		} else {
@@ -1978,17 +1819,17 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outCasSessionHandle, _err
+					return _published_result, _published_outCasSessionHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outCasSessionHandle, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outCasSessionHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outCasSessionHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outCasSessionHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _outCasSessionHandle, _err
+							return _published_result, _published_outCasSessionHandle, _err
 						}
 					}
 				} else {
@@ -1997,7 +1838,6 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, _outCasSessionHandle, nil
 }
@@ -2009,20 +1849,22 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	ctx context.Context,
 	request TunerCiCamRequest,
 	ciCamHandleLen int,
-) (_result bool, _outCiCamHandle []int32, _err error) {
+) (_published_result bool, _published_outCiCamHandle []int32, _err error) {
+	var _result bool
+	var _outCiCamHandle []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCiCam)
 	if _err != nil {
-		return _result, _outCiCamHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _err)
+		return _published_result, _published_outCiCamHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tunerresourcemanager/TunerCiCamRequest;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outCiCamHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _err)
+		return _published_result, _published_outCiCamHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outCiCamHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _err)
+			return _published_result, _published_outCiCamHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2041,7 +1883,7 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outCiCamHandle, _err
+			return _published_result, _published_outCiCamHandle, _err
 		}
 		_data.WriteInt32(int32(ciCamHandleLen))
 	} else {
@@ -2049,12 +1891,12 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outCiCamHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _di, _err)
+					return _published_result, _published_outCiCamHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outCiCamHandle, _err
+					return _published_result, _published_outCiCamHandle, _err
 				}
 			case 1:
 				_data.WriteInt32(int32(ciCamHandleLen))
@@ -2074,48 +1916,34 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 		}()
 	}
 	if _err != nil {
-		return _result, _outCiCamHandle, _err
+		return _published_result, _published_outCiCamHandle, _err
 	}
 	if !_replyOwned {
-		return _result, _outCiCamHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam)
+		return _published_result, _published_outCiCamHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outCiCamHandle, _err
+		return _published_result, _published_outCiCamHandle, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outCiCamHandle []int32
-		_outCiCamHandle = _zero_outCiCamHandle
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outCiCamHandle, _err
+		return _published_result, _published_outCiCamHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outCiCamHandle, _err
+			return _published_result, _published_outCiCamHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outCiCamHandle, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outCiCamHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outCiCamHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outCiCamHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outCiCamHandle, _err
+					return _published_result, _published_outCiCamHandle, _err
 				}
 			}
 		} else {
@@ -2127,17 +1955,17 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outCiCamHandle, _err
+					return _published_result, _published_outCiCamHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outCiCamHandle, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outCiCamHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outCiCamHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outCiCamHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _outCiCamHandle, _err
+							return _published_result, _published_outCiCamHandle, _err
 						}
 					}
 				} else {
@@ -2146,7 +1974,6 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, _outCiCamHandle, nil
 }
@@ -2158,20 +1985,22 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	ctx context.Context,
 	request TunerLnbRequest,
 	lnbHandleLen int,
-) (_result bool, _outLnbHandle []int32, _err error) {
+) (_published_result bool, _published_outLnbHandle []int32, _err error) {
+	var _result bool
+	var _outLnbHandle []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestLnb)
 	if _err != nil {
-		return _result, _outLnbHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _err)
+		return _published_result, _published_outLnbHandle, fmt.Errorf("resolving %s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tunerresourcemanager/TunerLnbRequest;", "[I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outLnbHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _err)
+		return _published_result, _published_outLnbHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outLnbHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _err)
+			return _published_result, _published_outLnbHandle, fmt.Errorf("%s: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2190,7 +2019,7 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _outLnbHandle, _err
+			return _published_result, _published_outLnbHandle, _err
 		}
 		_data.WriteInt32(int32(lnbHandleLen))
 	} else {
@@ -2198,12 +2027,12 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outLnbHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _di, _err)
+					return _published_result, _published_outLnbHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _outLnbHandle, _err
+					return _published_result, _published_outLnbHandle, _err
 				}
 			case 1:
 				_data.WriteInt32(int32(lnbHandleLen))
@@ -2223,48 +2052,34 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 		}()
 	}
 	if _err != nil {
-		return _result, _outLnbHandle, _err
+		return _published_result, _published_outLnbHandle, _err
 	}
 	if !_replyOwned {
-		return _result, _outLnbHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb)
+		return _published_result, _published_outLnbHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outLnbHandle, _err
+		return _published_result, _published_outLnbHandle, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outLnbHandle []int32
-		_outLnbHandle = _zero_outLnbHandle
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outLnbHandle, _err
+		return _published_result, _published_outLnbHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outLnbHandle, _err
+			return _published_result, _published_outLnbHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outLnbHandle, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outLnbHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outLnbHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outLnbHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outLnbHandle, _err
+					return _published_result, _published_outLnbHandle, _err
 				}
 			}
 		} else {
@@ -2276,17 +2091,17 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outLnbHandle, _err
+					return _published_result, _published_outLnbHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outLnbHandle, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outLnbHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outLnbHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outLnbHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _outLnbHandle, _err
+							return _published_result, _published_outLnbHandle, _err
 						}
 					}
 				} else {
@@ -2295,7 +2110,6 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, _outLnbHandle, nil
 }
@@ -2375,9 +2189,6 @@ func (p *TunerResourceManagerProxy) ReleaseFrontend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2457,9 +2268,6 @@ func (p *TunerResourceManagerProxy) ReleaseDemux(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2539,9 +2347,6 @@ func (p *TunerResourceManagerProxy) ReleaseDescrambler(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2621,9 +2426,6 @@ func (p *TunerResourceManagerProxy) ReleaseCasSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2703,9 +2505,6 @@ func (p *TunerResourceManagerProxy) ReleaseCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2785,9 +2584,6 @@ func (p *TunerResourceManagerProxy) ReleaseLnb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2879,24 +2675,11 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2972,9 +2755,6 @@ func (p *TunerResourceManagerProxy) StoreResourceMap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3050,9 +2830,6 @@ func (p *TunerResourceManagerProxy) ClearResourceMap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3128,9 +2905,6 @@ func (p *TunerResourceManagerProxy) RestoreResourceMap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3210,24 +2984,11 @@ func (p *TunerResourceManagerProxy) AcquireLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3303,24 +3064,11 @@ func (p *TunerResourceManagerProxy) ReleaseLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3400,24 +3148,11 @@ func (p *TunerResourceManagerProxy) GetClientPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3497,24 +3232,11 @@ func (p *TunerResourceManagerProxy) GetConfigPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3696,13 +3418,10 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerResourceManagerUnregisterClientProfile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnregisterClientProfile(ctx, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3712,8 +3431,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerUpdateClientPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3727,7 +3444,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateClientPriority(ctx, _arg_clientId, _arg_priority, _arg_niceValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3738,14 +3454,11 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerHasUnusedFrontend:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasUnusedFrontend(ctx, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3756,8 +3469,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerIsLowestPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3767,7 +3478,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLowestPriority(ctx, _arg_clientId, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3817,8 +3527,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerUpdateCasInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_casSystemId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3827,7 +3535,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdateCasInfo(ctx, _arg_casSystemId, _arg_maxSessionNum)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3876,8 +3583,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerSetLnbInfoList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lnbIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -3898,7 +3603,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetLnbInfoList(ctx, _arg_lnbIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3955,8 +3659,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerResourceManagerSetMaxNumberOfFrontends:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3966,7 +3668,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetMaxNumberOfFrontends(ctx, _arg_frontendType, _arg_maxNum)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3977,14 +3678,11 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerGetMaxNumberOfFrontends:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxNumberOfFrontends(ctx, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3995,8 +3693,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerShareFrontend:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_selfClientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4005,7 +3701,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShareFrontend(ctx, _arg_selfClientId, _arg_targetClientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4015,8 +3710,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerTransferOwner:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4030,7 +3723,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.TransferOwner(ctx, _arg_resourceType, _arg_currentOwnerId, _arg_newOwnerId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4276,8 +3968,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseFrontend:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4286,7 +3976,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseFrontend(ctx, _arg_frontendHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4296,8 +3985,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseDemux:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_demuxHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4306,7 +3993,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseDemux(ctx, _arg_demuxHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4316,8 +4002,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseDescrambler:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_descramblerHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4326,7 +4010,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseDescrambler(ctx, _arg_descramblerHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4336,8 +4019,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseCasSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_casSessionHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4346,7 +4027,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseCasSession(ctx, _arg_casSessionHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4356,8 +4036,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseCiCam:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ciCamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4366,7 +4044,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseCiCam(ctx, _arg_ciCamHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4376,8 +4053,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseLnb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lnbHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4386,7 +4061,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseLnb(ctx, _arg_lnbHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4435,13 +4109,10 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerStoreResourceMap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StoreResourceMap(ctx, _arg_resourceType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4451,13 +4122,10 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerClearResourceMap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearResourceMap(ctx, _arg_resourceType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4467,13 +4135,10 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerRestoreResourceMap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreResourceMap(ctx, _arg_resourceType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4483,8 +4148,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerAcquireLock:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4494,7 +4157,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AcquireLock(ctx, _arg_clientId, _arg_clientThreadId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4505,14 +4167,11 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseLock:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ReleaseLock(ctx, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4523,8 +4182,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerGetClientPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_useCase, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4534,7 +4191,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetClientPriority(ctx, _arg_useCase, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4545,8 +4201,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerGetConfigPriority:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_useCase, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4556,7 +4210,6 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigPriority(ctx, _arg_useCase, _arg_isForeground)
 		_reply := parcel.New()
 		if _err != nil {

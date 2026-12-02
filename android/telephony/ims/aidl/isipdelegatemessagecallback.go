@@ -318,18 +318,13 @@ func (s *SipDelegateMessageCallbackStub) OnTransaction(
 		_err = s.Impl.OnMessageReceived(ctx, _arg_message)
 		return nil, _err
 	case TransactionISipDelegateMessageCallbackOnMessageSent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_viaTransactionId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnMessageSent(ctx, _arg_viaTransactionId)
 		return nil, _err
 	case TransactionISipDelegateMessageCallbackOnMessageSendFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_viaTransactionId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -338,7 +333,6 @@ func (s *SipDelegateMessageCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnMessageSendFailure(ctx, _arg_viaTransactionId, _arg_reason)
 		return nil, _err
 	default:

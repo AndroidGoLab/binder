@@ -150,13 +150,10 @@ func (s *VirtualDeviceSoundEffectListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVirtualDeviceSoundEffectListenerOnPlaySoundEffect:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_effectType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPlaySoundEffect(ctx, _arg_effectType)
 		return nil, _err
 	default:

@@ -54,20 +54,21 @@ var _ IBluetoothChannelSounding = (*BluetoothChannelSoundingProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	ctx context.Context,
-) (_result []VendorSpecificData, _err error) {
+) (_published_result []VendorSpecificData, _err error) {
+	var _result []VendorSpecificData
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetVendorSpecificData, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
 		}
 	}
 	_data := parcel.New()
@@ -89,7 +90,7 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _di, _err)
 				}
 			}
 		}
@@ -107,34 +108,24 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []VendorSpecificData
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -143,11 +134,11 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -163,20 +154,21 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	ctx context.Context,
-) (_result []SessionType, _err error) {
+) (_published_result []SessionType, _err error) {
+	var _result []SessionType
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetSupportedSessionTypes, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -198,7 +190,7 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _di, _err)
 				}
 			}
 		}
@@ -216,34 +208,24 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SessionType
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -251,7 +233,7 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = SessionType(_raw)
 		}
@@ -266,20 +248,21 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	ctx context.Context,
-) (_result CsSecurityLevel, _err error) {
+) (_published_result CsSecurityLevel, _err error) {
+	var _result CsSecurityLevel
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -301,7 +284,7 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _di, _err)
 				}
 			}
 		}
@@ -319,31 +302,21 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CsSecurityLevel
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = CsSecurityLevel(_raw)
 	_decodeScope.Commit()
@@ -358,19 +331,20 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	ctx context.Context,
 	params BluetoothChannelSoundingParameters,
 	callback IBluetoothChannelSoundingSessionCallback,
-) (_result IBluetoothChannelSoundingSession, _err error) {
+) (_published_result IBluetoothChannelSoundingSession, _err error) {
+	var _result IBluetoothChannelSoundingSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingOpenSession, Signature: []string{"Landroid/hardware/bluetooth/ranging/BluetoothChannelSoundingParameters;", "Landroid/hardware/bluetooth/ranging/IBluetoothChannelSoundingSessionCallback;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/ranging/BluetoothChannelSoundingParameters;", "Landroid/hardware/bluetooth/ranging/IBluetoothChannelSoundingSessionCallback;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -390,26 +364,26 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := params.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -427,10 +401,10 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -442,24 +416,14 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IBluetoothChannelSoundingSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewBluetoothChannelSoundingSessionProxy(_binder)
@@ -521,11 +485,8 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothChannelSoundingGetVendorSpecificData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []VendorSpecificData
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVendorSpecificData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -544,11 +505,8 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingGetSupportedSessionTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SessionType
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedSessionTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -564,11 +522,8 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result CsSecurityLevel
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxSupportedCsSecurityLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {

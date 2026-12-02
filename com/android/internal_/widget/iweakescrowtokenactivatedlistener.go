@@ -154,8 +154,6 @@ func (s *WeakEscrowTokenActivatedListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIWeakEscrowTokenActivatedListenerOnWeakEscrowTokenActivated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -163,7 +161,6 @@ func (s *WeakEscrowTokenActivatedListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnWeakEscrowTokenActivated(ctx, _arg_handle)
 		return nil, _err
 	default:

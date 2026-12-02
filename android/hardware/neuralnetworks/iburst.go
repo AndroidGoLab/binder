@@ -56,20 +56,21 @@ func (p *BurstProxy) ExecuteSynchronously(
 	measureTiming bool,
 	deadlineNs int64,
 	loopTimeoutDurationNs int64,
-) (_result ExecutionResult, _err error) {
+) (_published_result ExecutionResult, _err error) {
+	var _result ExecutionResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronously, binder.MethodMetadata{Code: TransactionIBurstExecuteSynchronously, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Z", "J", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Z", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
 		}
 	}
 	_data := parcel.New()
@@ -88,7 +89,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		{
 			_data.WriteInt32(int32(len(memoryIdentifierTokens)))
@@ -104,12 +105,12 @@ func (p *BurstProxy) ExecuteSynchronously(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				{
@@ -140,35 +141,25 @@ func (p *BurstProxy) ExecuteSynchronously(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ExecutionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -247,9 +238,6 @@ func (p *BurstProxy) ReleaseMemoryResource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -263,20 +251,21 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	memoryIdentifierTokens []int64,
 	config ExecutionConfig,
 	deadlineNs int64,
-) (_result ExecutionResult, _err error) {
+) (_published_result ExecutionResult, _err error) {
+	var _result ExecutionResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, binder.MethodMetadata{Code: TransactionIBurstExecuteSynchronouslyWithConfig, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -295,7 +284,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		{
 			_data.WriteInt32(int32(len(memoryIdentifierTokens)))
@@ -305,7 +294,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 		}
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt64(deadlineNs)
 	} else {
@@ -313,12 +302,12 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				{
@@ -330,7 +319,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt64(deadlineNs)
@@ -350,35 +339,25 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ExecutionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -496,13 +475,10 @@ func (s *BurstStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBurstReleaseMemoryResource:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_memoryIdentifierToken, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseMemoryResource(ctx, _arg_memoryIdentifierToken)
 		_reply := parcel.New()
 		if _err != nil {

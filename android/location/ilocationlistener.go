@@ -364,8 +364,6 @@ func (s *LocationListenerStub) OnTransaction(
 		_err = s.Impl.OnLocationChanged(ctx, _arg_locations, _arg_onCompleteCallback)
 		return nil, _err
 	case TransactionILocationListenerOnProviderEnabledChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -374,17 +372,13 @@ func (s *LocationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProviderEnabledChanged(ctx, _arg_provider, _arg_enabled)
 		return nil, _err
 	case TransactionILocationListenerOnFlushComplete:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFlushComplete(ctx, _arg_requestCode)
 		return nil, _err
 	default:

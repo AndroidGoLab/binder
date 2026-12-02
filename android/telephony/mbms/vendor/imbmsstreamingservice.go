@@ -144,24 +144,11 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -255,24 +242,11 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -368,24 +342,11 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -397,19 +358,20 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	ctx context.Context,
 	subId int32,
 	serviceId string,
-) (_result net.Uri, _err error) {
+) (_published_result net.Uri, _err error) {
+	var _result net.Uri
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
 		}
 	}
 	_data := parcel.New()
@@ -434,7 +396,7 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -456,10 +418,10 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -471,28 +433,18 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result net.Uri
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -575,9 +527,6 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -653,9 +602,6 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -756,8 +702,6 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceRequestUpdateStreamingServices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -782,7 +726,6 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestUpdateStreamingServices(ctx, _arg_subId, _arg_serviceClasses)
 		_reply := parcel.New()
 		if _err != nil {
@@ -837,8 +780,6 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceGetPlaybackUri:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -848,7 +789,6 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result net.Uri
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPlaybackUri(ctx, _arg_subId, _arg_serviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -874,8 +814,6 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceStopStreaming:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -884,7 +822,6 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopStreaming(ctx, _arg_subId, _arg_serviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -894,13 +831,10 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceDispose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Dispose(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {

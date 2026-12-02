@@ -381,8 +381,6 @@ func (s *BiometricSensorReceiverStub) OnTransaction(
 
 	switch code {
 	case TransactionIBiometricSensorReceiverOnAuthenticationSucceeded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -395,22 +393,16 @@ func (s *BiometricSensorReceiverStub) OnTransaction(
 			}
 			_arg_token = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationSucceeded(ctx, _arg_sensorId, _arg_token)
 		return nil, _err
 	case TransactionIBiometricSensorReceiverOnAuthenticationFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationFailed(ctx, _arg_sensorId)
 		return nil, _err
 	case TransactionIBiometricSensorReceiverOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -427,12 +419,9 @@ func (s *BiometricSensorReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_sensorId, _arg_cookie, _arg_error_, _arg_vendorCode)
 		return nil, _err
 	case TransactionIBiometricSensorReceiverOnAcquired:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -445,7 +434,6 @@ func (s *BiometricSensorReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAcquired(ctx, _arg_sensorId, _arg_acquiredInfo, _arg_vendorCode)
 		return nil, _err
 	default:

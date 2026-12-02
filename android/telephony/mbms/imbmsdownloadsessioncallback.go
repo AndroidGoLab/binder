@@ -308,8 +308,6 @@ func (s *MbmsDownloadSessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIMbmsDownloadSessionCallbackOnError:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -318,7 +316,6 @@ func (s *MbmsDownloadSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_errorCode, _arg_message)
 		return nil, _err
 	case TransactionIMbmsDownloadSessionCallbackOnFileServicesUpdated:
@@ -355,10 +352,7 @@ func (s *MbmsDownloadSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnFileServicesUpdated(ctx, _arg_services)
 		return nil, _err
 	case TransactionIMbmsDownloadSessionCallbackOnMiddlewareReady:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnMiddlewareReady(ctx)
 		return nil, _err
 	default:

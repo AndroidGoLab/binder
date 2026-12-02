@@ -540,33 +540,24 @@ func (s *DataLoaderStub) OnTransaction(
 		_err = s.Impl.Create(ctx, _arg_id, _arg_params, _arg_control, _arg_listener)
 		return nil, _err
 	case TransactionIDataLoaderStart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx, _arg_id)
 		return nil, _err
 	case TransactionIDataLoaderStop:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx, _arg_id)
 		return nil, _err
 	case TransactionIDataLoaderDestroy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Destroy(ctx, _arg_id)
 		return nil, _err
 	case TransactionIDataLoaderPrepareImage:

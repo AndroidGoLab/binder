@@ -2922,33 +2922,24 @@ func (s *RadioVoiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIRadioVoiceAcceptCall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AcceptCall(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceCancelPendingUssd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelPendingUssd(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceConference:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Conference(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceDial:
@@ -3032,23 +3023,17 @@ func (s *RadioVoiceStub) OnTransaction(
 		_err = s.Impl.EmergencyDial(ctx, _arg_serial, _arg_dialInfo, _arg_categories, _arg_urns, _arg_routing, _arg_hasKnownUserIntentEmergency, _arg_isTesting)
 		return nil, _err
 	case TransactionIRadioVoiceExitEmergencyCallbackMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ExitEmergencyCallbackMode(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceExplicitCallTransfer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ExplicitCallTransfer(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceGetCallForwardStatus:
@@ -3074,8 +3059,6 @@ func (s *RadioVoiceStub) OnTransaction(
 		_err = s.Impl.GetCallForwardStatus(ctx, _arg_serial, _arg_callInfo)
 		return nil, _err
 	case TransactionIRadioVoiceGetCallWaiting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3084,82 +3067,58 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetCallWaiting(ctx, _arg_serial, _arg_serviceClass)
 		return nil, _err
 	case TransactionIRadioVoiceGetClip:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetClip(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceGetClir:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetClir(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceGetCurrentCalls:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetCurrentCalls(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceGetLastCallFailCause:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetLastCallFailCause(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceGetMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetMute(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceGetPreferredVoicePrivacy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetPreferredVoicePrivacy(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceGetTtyMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetTtyMode(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceHandleStkCallSetupRequestFromSim:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3168,12 +3127,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HandleStkCallSetupRequestFromSim(ctx, _arg_serial, _arg_accept)
 		return nil, _err
 	case TransactionIRadioVoiceHangup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3182,59 +3138,41 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Hangup(ctx, _arg_serial, _arg_gsmIndex)
 		return nil, _err
 	case TransactionIRadioVoiceHangupForegroundResumeBackground:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HangupForegroundResumeBackground(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceHangupWaitingOrBackground:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.HangupWaitingOrBackground(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceIsVoNrEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.IsVoNrEnabled(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceRejectCall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RejectCall(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceResponseAcknowledgement:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioVoiceSendBurstDtmf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3251,12 +3189,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendBurstDtmf(ctx, _arg_serial, _arg_dtmf, _arg_on, _arg_off)
 		return nil, _err
 	case TransactionIRadioVoiceSendCdmaFeatureCode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3265,12 +3200,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendCdmaFeatureCode(ctx, _arg_serial, _arg_featureCode)
 		return nil, _err
 	case TransactionIRadioVoiceSendDtmf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3279,12 +3211,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendDtmf(ctx, _arg_serial, _arg_s_)
 		return nil, _err
 	case TransactionIRadioVoiceSendUssd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3293,12 +3222,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendUssd(ctx, _arg_serial, _arg_ussd)
 		return nil, _err
 	case TransactionIRadioVoiceSeparateConnection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3307,7 +3233,6 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SeparateConnection(ctx, _arg_serial, _arg_gsmIndex)
 		return nil, _err
 	case TransactionIRadioVoiceSetCallForward:
@@ -3333,8 +3258,6 @@ func (s *RadioVoiceStub) OnTransaction(
 		_err = s.Impl.SetCallForward(ctx, _arg_serial, _arg_callInfo)
 		return nil, _err
 	case TransactionIRadioVoiceSetCallWaiting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3347,12 +3270,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetCallWaiting(ctx, _arg_serial, _arg_enable, _arg_serviceClass)
 		return nil, _err
 	case TransactionIRadioVoiceSetClir:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3361,12 +3281,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetClir(ctx, _arg_serial, _arg_status)
 		return nil, _err
 	case TransactionIRadioVoiceSetMute:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3375,12 +3292,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMute(ctx, _arg_serial, _arg_enable)
 		return nil, _err
 	case TransactionIRadioVoiceSetPreferredVoicePrivacy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3389,7 +3303,6 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPreferredVoicePrivacy(ctx, _arg_serial, _arg_enable)
 		return nil, _err
 	case TransactionIRadioVoiceSetResponseFunctions:
@@ -3435,8 +3348,6 @@ func (s *RadioVoiceStub) OnTransaction(
 		_err = s.Impl.SetTtyMode(ctx, _arg_serial, _arg_mode)
 		return nil, _err
 	case TransactionIRadioVoiceSetVoNrEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3445,12 +3356,9 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetVoNrEnabled(ctx, _arg_serial, _arg_enable)
 		return nil, _err
 	case TransactionIRadioVoiceStartDtmf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3459,27 +3367,20 @@ func (s *RadioVoiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartDtmf(ctx, _arg_serial, _arg_s_)
 		return nil, _err
 	case TransactionIRadioVoiceStopDtmf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopDtmf(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceSwitchWaitingOrHoldingAndActive:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SwitchWaitingOrHoldingAndActive(ctx, _arg_serial)
 		return nil, _err
 	default:

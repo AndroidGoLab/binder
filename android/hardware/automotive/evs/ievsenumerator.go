@@ -162,9 +162,6 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -252,9 +249,6 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -342,9 +336,6 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -354,20 +345,21 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetCameraList(
 	ctx context.Context,
-) (_result []CameraDesc, _err error) {
+) (_published_result []CameraDesc, _err error) {
+	var _result []CameraDesc
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetCameraList, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetCameraList, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -389,7 +381,7 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _di, _err)
 				}
 			}
 		}
@@ -407,34 +399,24 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []CameraDesc
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -443,11 +425,11 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -463,20 +445,21 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayIdList, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayIdList, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -498,7 +481,7 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _di, _err)
 				}
 			}
 		}
@@ -516,33 +499,20 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -552,20 +522,21 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetDisplayState(
 	ctx context.Context,
-) (_result DisplayState, _err error) {
+) (_published_result DisplayState, _err error) {
+	var _result DisplayState
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayState, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayState, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -587,7 +558,7 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _di, _err)
 				}
 			}
 		}
@@ -605,31 +576,21 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayState
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = DisplayState(_raw)
 	_decodeScope.Commit()
@@ -643,20 +604,21 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 func (p *EvsEnumeratorProxy) GetStreamList(
 	ctx context.Context,
 	description CameraDesc,
-) (_result []Stream, _err error) {
+) (_published_result []Stream, _err error) {
+	var _result []Stream
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetStreamList, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetStreamList, Signature: []string{"Landroid/hardware/automotive/evs/CameraDesc;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/CameraDesc;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -675,19 +637,19 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := description.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := description.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -705,34 +667,24 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Stream
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -741,11 +693,11 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -761,20 +713,21 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	ctx context.Context,
-) (_result []UltrasonicsArrayDesc, _err error) {
+) (_published_result []UltrasonicsArrayDesc, _err error) {
+	var _result []UltrasonicsArrayDesc
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetUltrasonicsArrayList, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetUltrasonicsArrayList, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -796,7 +749,7 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _di, _err)
 				}
 			}
 		}
@@ -814,34 +767,24 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []UltrasonicsArrayDesc
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -850,11 +793,11 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -932,24 +875,11 @@ func (p *EvsEnumeratorProxy) IsHardware(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -961,19 +891,20 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 	ctx context.Context,
 	cameraId string,
 	streamCfg Stream,
-) (_result IEvsCamera, _err error) {
+) (_published_result IEvsCamera, _err error) {
+	var _result IEvsCamera
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera, binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenCamera, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/automotive/evs/Stream;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/automotive/evs/Stream;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _err)
 		}
 	}
 	_data := parcel.New()
@@ -994,21 +925,21 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
 		if _err := streamCfg.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(cameraId)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := streamCfg.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1026,10 +957,10 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1041,24 +972,14 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IEvsCamera
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewEvsCameraProxy(_binder)
@@ -1074,19 +995,20 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 func (p *EvsEnumeratorProxy) OpenDisplay(
 	ctx context.Context,
 	id int32,
-) (_result IEvsDisplay, _err error) {
+) (_published_result IEvsDisplay, _err error) {
+	var _result IEvsDisplay
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay, binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenDisplay, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1110,7 +1032,7 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(id)
@@ -1130,10 +1052,10 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1145,24 +1067,14 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IEvsDisplay
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewEvsDisplayProxy(_binder)
@@ -1178,19 +1090,20 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	ctx context.Context,
 	ultrasonicsArrayId string,
-) (_result IEvsUltrasonicsArray, _err error) {
+) (_published_result IEvsUltrasonicsArray, _err error) {
+	var _result IEvsUltrasonicsArray
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray, binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenUltrasonicsArray, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1214,7 +1127,7 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ultrasonicsArrayId)
@@ -1234,10 +1147,10 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1249,24 +1162,14 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IEvsUltrasonicsArray
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewEvsUltrasonicsArrayProxy(_binder)
@@ -1359,9 +1262,6 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1372,20 +1272,21 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 func (p *EvsEnumeratorProxy) GetDisplayStateById(
 	ctx context.Context,
 	id int32,
-) (_result DisplayState, _err error) {
+) (_published_result DisplayState, _err error) {
+	var _result DisplayState
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayStateById, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayStateById, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1408,7 +1309,7 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(id)
@@ -1428,31 +1329,21 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayState
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = DisplayState(_raw)
 	_decodeScope.Commit()
@@ -1637,11 +1528,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetCameraList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CameraDesc
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1660,11 +1548,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayIdList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayIdList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1679,11 +1564,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result DisplayState
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1729,11 +1611,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetUltrasonicsArrayList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []UltrasonicsArrayDesc
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUltrasonicsArrayList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1752,11 +1631,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorIsHardware:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHardware(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1811,14 +1687,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorOpenDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IEvsDisplay
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDisplay(ctx, _arg_id)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1843,14 +1716,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorOpenUltrasonicsArray:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ultrasonicsArrayId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IEvsUltrasonicsArray
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenUltrasonicsArray(ctx, _arg_ultrasonicsArrayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1910,14 +1780,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayStateById:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayStateById(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {

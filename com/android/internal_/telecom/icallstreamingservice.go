@@ -400,20 +400,14 @@ func (s *CallStreamingServiceStub) OnTransaction(
 		_err = s.Impl.OnCallStreamingStarted(ctx, _arg_call)
 		return nil, _err
 	case TransactionICallStreamingServiceOnCallStreamingStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallStreamingStopped(ctx)
 		return nil, _err
 	case TransactionICallStreamingServiceOnCallStreamingStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallStreamingStateChanged(ctx, _arg_state)
 		return nil, _err
 	default:

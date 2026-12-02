@@ -45,20 +45,23 @@ var _ IFencedExecutionCallback = (*FencedExecutionCallbackProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 	ctx context.Context,
-) (_result ErrorStatus, _outTimingLaunched Timing, _outTimingFenced Timing, _err error) {
+) (_published_result ErrorStatus, _published_outTimingLaunched Timing, _published_outTimingFenced Timing, _err error) {
+	var _result ErrorStatus
+	var _outTimingLaunched Timing
+	var _outTimingFenced Timing
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, binder.MethodMetadata{Code: TransactionIFencedExecutionCallbackGetExecutionInfo, Signature: []string{"Landroid/hardware/neuralnetworks/Timing;", "Landroid/hardware/neuralnetworks/Timing;"}})
 	if _err != nil {
-		return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("resolving %s: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _err)
+		return _published_result, _published_outTimingLaunched, _published_outTimingFenced, fmt.Errorf("resolving %s: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Timing;", "Landroid/hardware/neuralnetworks/Timing;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("%s: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _err)
+		return _published_result, _published_outTimingLaunched, _published_outTimingFenced, fmt.Errorf("%s: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("%s: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _err)
+			return _published_result, _published_outTimingLaunched, _published_outTimingFenced, fmt.Errorf("%s: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -80,7 +83,7 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _di, _err)
+					return _published_result, _published_outTimingLaunched, _published_outTimingFenced, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _di, _err)
 				}
 			case 0:
 			case 1:
@@ -100,57 +103,43 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _outTimingLaunched, _outTimingFenced, _err
+		return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 	}
 	if !_replyOwned {
-		return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
+		return _published_result, _published_outTimingLaunched, _published_outTimingFenced, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outTimingLaunched, _outTimingFenced, _err
+		return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ErrorStatus
-		_result = _zero_result
-		var _zero_outTimingLaunched Timing
-		_outTimingLaunched = _zero_outTimingLaunched
-		var _zero_outTimingFenced Timing
-		_outTimingFenced = _zero_outTimingFenced
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outTimingLaunched, _outTimingFenced, _err
+		return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 	}
 	_result = ErrorStatus(_raw)
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outTimingLaunched, _outTimingFenced, _err
+				return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outTimingLaunched.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outTimingLaunched, _outTimingFenced, _err
+					return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outTimingLaunched, _outTimingFenced, _err
+				return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outTimingFenced.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outTimingLaunched, _outTimingFenced, _err
+					return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 				}
 			}
 		}
@@ -161,11 +150,11 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outTimingLaunched, _outTimingFenced, _err
+						return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outTimingLaunched.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outTimingLaunched, _outTimingFenced, _err
+							return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 						}
 					}
 				}
@@ -173,11 +162,11 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outTimingLaunched, _outTimingFenced, _err
+						return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outTimingFenced.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outTimingLaunched, _outTimingFenced, _err
+							return _published_result, _published_outTimingLaunched, _published_outTimingFenced, _err
 						}
 					}
 				}
@@ -235,13 +224,10 @@ func (s *FencedExecutionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIFencedExecutionCallbackGetExecutionInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ErrorStatus
 		var _arg_timingLaunched Timing
 		var _arg_timingFenced Timing
 		var _err error
-		_decodeScope.Commit()
 		_result, _arg_timingLaunched, _arg_timingFenced, _err = s.Impl.GetExecutionInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {

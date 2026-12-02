@@ -316,17 +316,11 @@ func (s *InlineContentProviderStub) OnTransaction(
 		_err = s.Impl.ProvideContent(ctx, _arg_width, _arg_height, _arg_callback)
 		return nil, _err
 	case TransactionIInlineContentProviderRequestSurfacePackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RequestSurfacePackage(ctx)
 		return nil, _err
 	case TransactionIInlineContentProviderOnSurfacePackageReleased:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSurfacePackageReleased(ctx)
 		return nil, _err
 	default:

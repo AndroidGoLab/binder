@@ -333,17 +333,11 @@ func (s *DreamServiceStub) OnTransaction(
 		_err = s.Impl.Attach(ctx, _arg_windowToken, _arg_canDoze, _arg_isPreviewMode, _arg_started)
 		return nil, _err
 	case TransactionIDreamServiceDetach:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Detach(ctx)
 		return nil, _err
 	case TransactionIDreamServiceWakeUp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.WakeUp(ctx)
 		return nil, _err
 	default:

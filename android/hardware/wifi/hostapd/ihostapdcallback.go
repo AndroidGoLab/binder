@@ -342,8 +342,6 @@ func (s *HostapdCallbackStub) OnTransaction(
 		_err = s.Impl.OnConnectedClientsChanged(ctx, _arg_clientInfo)
 		return nil, _err
 	case TransactionIHostapdCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -352,7 +350,6 @@ func (s *HostapdCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_ifaceName, _arg_instanceName)
 		return nil, _err
 	default:

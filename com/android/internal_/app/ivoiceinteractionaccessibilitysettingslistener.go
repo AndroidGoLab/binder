@@ -150,13 +150,10 @@ func (s *VoiceInteractionAccessibilitySettingsListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceInteractionAccessibilitySettingsListenerOnAccessibilityDetectionChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAccessibilityDetectionChanged(ctx, _arg_enable)
 		return nil, _err
 	default:

@@ -220,20 +220,21 @@ var _ IDisplayManager = (*DisplayManagerProxy)(nil)
 func (p *DisplayManagerProxy) GetDisplayInfo(
 	ctx context.Context,
 	displayId int32,
-) (_result view.DisplayInfo, _err error) {
+) (_published_result view.DisplayInfo, _err error) {
+	var _result view.DisplayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -256,7 +257,7 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -276,35 +277,25 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.DisplayInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -318,20 +309,21 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 func (p *DisplayManagerProxy) GetDisplayIds(
 	ctx context.Context,
 	includeDisabled bool,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -354,7 +346,7 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(includeDisabled)
@@ -374,34 +366,22 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -409,11 +389,10 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -493,24 +472,11 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -598,9 +564,6 @@ func (p *DisplayManagerProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -692,9 +655,6 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -766,9 +726,6 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -840,9 +797,6 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -918,9 +872,6 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -992,9 +943,6 @@ func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1074,9 +1022,6 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1152,9 +1097,6 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1226,9 +1168,6 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1300,9 +1239,6 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1312,20 +1248,21 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	ctx context.Context,
-) (_result WifiDisplayStatus, _err error) {
+) (_published_result WifiDisplayStatus, _err error) {
+	var _result WifiDisplayStatus
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetWifiDisplayStatus)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1347,7 +1284,7 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _di, _err)
 				}
 			}
 		}
@@ -1365,35 +1302,25 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WifiDisplayStatus
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1486,9 +1413,6 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1564,9 +1488,6 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1638,24 +1559,11 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1665,20 +1573,21 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetUserDisabledHdrTypes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1700,7 +1609,7 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _di, _err)
 				}
 			}
 		}
@@ -1718,34 +1627,22 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1753,11 +1650,10 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1851,9 +1747,6 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1933,9 +1826,6 @@ func (p *DisplayManagerProxy) RequestColorMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2045,24 +1935,11 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2162,9 +2039,6 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2262,9 +2136,6 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2352,9 +2223,6 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2446,9 +2314,6 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2458,20 +2323,21 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetStableDisplaySize(
 	ctx context.Context,
-) (_result graphics.Point, _err error) {
+) (_published_result graphics.Point, _err error) {
+	var _result graphics.Point
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetStableDisplaySize)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2493,7 +2359,7 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _di, _err)
 				}
 			}
 		}
@@ -2511,35 +2377,25 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result graphics.Point
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2552,20 +2408,21 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetBrightnessEvents(
 	ctx context.Context,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessEvents)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2589,7 +2446,7 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -2609,35 +2466,25 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2650,20 +2497,21 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	ctx context.Context,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetAmbientBrightnessStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2685,7 +2533,7 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _di, _err)
 				}
 			}
 		}
@@ -2703,35 +2551,25 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2824,9 +2662,6 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2920,9 +2755,6 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2933,20 +2765,21 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	ctx context.Context,
 	uniqueDisplayId string,
-) (_result BrightnessConfiguration, _err error) {
+) (_published_result BrightnessConfiguration, _err error) {
+	var _result BrightnessConfiguration
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForDisplay)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2971,7 +2804,7 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(uniqueDisplayId)
@@ -2993,35 +2826,25 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BrightnessConfiguration
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3034,20 +2857,21 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	ctx context.Context,
-) (_result BrightnessConfiguration, _err error) {
+) (_published_result BrightnessConfiguration, _err error) {
+	var _result BrightnessConfiguration
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3071,7 +2895,7 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -3091,35 +2915,25 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BrightnessConfiguration
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3132,20 +2946,21 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	ctx context.Context,
-) (_result BrightnessConfiguration, _err error) {
+) (_published_result BrightnessConfiguration, _err error) {
+	var _result BrightnessConfiguration
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDefaultBrightnessConfiguration)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3167,7 +2982,7 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _di, _err)
 				}
 			}
 		}
@@ -3185,35 +3000,25 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BrightnessConfiguration
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3292,24 +3097,11 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3389,9 +3181,6 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3471,9 +3260,6 @@ func (p *DisplayManagerProxy) SetBrightness(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3549,24 +3335,11 @@ func (p *DisplayManagerProxy) GetBrightness(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3642,9 +3415,6 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3654,20 +3424,21 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	ctx context.Context,
-) (_result Curve, _err error) {
+) (_published_result Curve, _err error) {
+	var _result Curve
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetMinimumBrightnessCurve)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3689,7 +3460,7 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _di, _err)
 				}
 			}
 		}
@@ -3707,35 +3478,25 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Curve
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3749,20 +3510,21 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 func (p *DisplayManagerProxy) GetBrightnessInfo(
 	ctx context.Context,
 	displayId int32,
-) (_result BrightnessInfo, _err error) {
+) (_published_result BrightnessInfo, _err error) {
+	var _result BrightnessInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3785,7 +3547,7 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -3805,35 +3567,25 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result BrightnessInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3908,24 +3660,11 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4019,9 +3758,6 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4032,20 +3768,21 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-) (_result *view.DisplayMode, _err error) {
+) (_published_result *view.DisplayMode, _err error) {
+	var _result *view.DisplayMode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetUserPreferredDisplayMode)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4068,7 +3805,7 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -4088,36 +3825,26 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *view.DisplayMode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		_value := new(view.DisplayMode)
 		if _err = _value.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_result = _value
 	}
@@ -4132,20 +3859,21 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-) (_result *view.DisplayMode, _err error) {
+) (_published_result *view.DisplayMode, _err error) {
+	var _result *view.DisplayMode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetSystemPreferredDisplayMode)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4168,7 +3896,7 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -4188,36 +3916,26 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *view.DisplayMode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		_value := new(view.DisplayMode)
 		if _err = _value.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_result = _value
 	}
@@ -4303,9 +4021,6 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4315,20 +4030,21 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	ctx context.Context,
-) (_result HdrConversionMode, _err error) {
+) (_published_result HdrConversionMode, _err error) {
+	var _result HdrConversionMode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionModeSetting)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4350,7 +4066,7 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _di, _err)
 				}
 			}
 		}
@@ -4368,35 +4084,25 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result HdrConversionMode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4409,20 +4115,21 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetHdrConversionMode(
 	ctx context.Context,
-) (_result HdrConversionMode, _err error) {
+) (_published_result HdrConversionMode, _err error) {
+	var _result HdrConversionMode
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionMode)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4444,7 +4151,7 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _di, _err)
 				}
 			}
 		}
@@ -4462,35 +4169,25 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result HdrConversionMode
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4503,20 +4200,21 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetSupportedHdrOutputTypes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4538,7 +4236,7 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _di, _err)
 				}
 			}
 		}
@@ -4556,34 +4254,22 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4591,11 +4277,10 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4671,9 +4356,6 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4745,24 +4427,11 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4838,9 +4507,6 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4912,24 +4578,11 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4940,20 +4593,21 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	displayId int32,
-) (_result common.DisplayDecorationSupport, _err error) {
+) (_published_result common.DisplayDecorationSupport, _err error) {
+	var _result common.DisplayDecorationSupport
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayDecorationSupport)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4976,7 +4630,7 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -4996,35 +4650,25 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.DisplayDecorationSupport
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5119,9 +4763,6 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5131,20 +4772,21 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetOverlaySupport(
 	ctx context.Context,
-) (_result hardware.OverlayProperties, _err error) {
+) (_published_result hardware.OverlayProperties, _err error) {
+	var _result hardware.OverlayProperties
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetOverlaySupport)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5166,7 +4808,7 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _di, _err)
 				}
 			}
 		}
@@ -5184,35 +4826,25 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result hardware.OverlayProperties
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5291,9 +4923,6 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5369,9 +4998,6 @@ func (p *DisplayManagerProxy) DisableConnectedDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5534,14 +5160,11 @@ func (s *DisplayManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDisplayManagerGetDisplayInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result view.DisplayInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayInfo(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5555,14 +5178,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetDisplayIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_includeDisabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayIds(ctx, _arg_includeDisabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5580,8 +5200,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerIsUidPresentOnDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5591,7 +5209,6 @@ func (s *DisplayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUidPresentOnDisplay(ctx, _arg_uid, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5675,10 +5292,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerStartWifiDisplayScan:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StartWifiDisplayScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5688,10 +5302,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerStopWifiDisplayScan:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopWifiDisplayScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5701,13 +5312,10 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerConnectWifiDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ConnectWifiDisplay(ctx, _arg_address)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5717,10 +5325,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerDisconnectWifiDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DisconnectWifiDisplay(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5730,8 +5335,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerRenameWifiDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5740,7 +5343,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RenameWifiDisplay(ctx, _arg_address, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5750,13 +5352,10 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerForgetWifiDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ForgetWifiDisplay(ctx, _arg_address)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5766,10 +5365,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerPauseWifiDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PauseWifiDisplay(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5779,10 +5375,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerResumeWifiDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResumeWifiDisplay(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5792,11 +5385,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetWifiDisplayStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result WifiDisplayStatus
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWifiDisplayStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5810,8 +5400,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerSetUserDisabledHdrTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_userDisabledTypes []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -5832,7 +5420,6 @@ func (s *DisplayManagerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserDisabledHdrTypes(ctx, _arg_userDisabledTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5842,13 +5429,10 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerSetAreUserDisabledHdrTypesAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_areUserDisabledHdrTypesAllowed, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAreUserDisabledHdrTypesAllowed(ctx, _arg_areUserDisabledHdrTypesAllowed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5858,11 +5442,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerAreUserDisabledHdrTypesAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AreUserDisabledHdrTypesAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5873,11 +5454,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDisplayManagerGetUserDisabledHdrTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserDisabledHdrTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5895,8 +5473,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerOverrideHdrTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5920,7 +5496,6 @@ func (s *DisplayManagerStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OverrideHdrTypes(ctx, _arg_displayId, _arg_modes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5930,8 +5505,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerRequestColorMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5940,7 +5513,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RequestColorMode(ctx, _arg_displayId, _arg_colorMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6178,11 +5750,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerGetStableDisplaySize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result graphics.Point
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStableDisplaySize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6196,14 +5765,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetBrightnessEvents:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBrightnessEvents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6217,11 +5783,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetAmbientBrightnessStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.ParceledListSlice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAmbientBrightnessStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6301,8 +5864,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetBrightnessConfigurationForDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uniqueDisplayId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6311,7 +5872,6 @@ func (s *DisplayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result BrightnessConfiguration
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBrightnessConfigurationForDisplay(ctx, _arg_uniqueDisplayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6325,14 +5885,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetBrightnessConfigurationForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result BrightnessConfiguration
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBrightnessConfigurationForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6346,11 +5903,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetDefaultBrightnessConfiguration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result BrightnessConfiguration
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultBrightnessConfiguration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6364,14 +5918,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerIsMinimalPostProcessingRequested:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsMinimalPostProcessingRequested(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6382,8 +5933,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDisplayManagerSetTemporaryBrightness:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6392,7 +5941,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTemporaryBrightness(ctx, _arg_displayId, _arg_brightness)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6402,8 +5950,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerSetBrightness:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6412,7 +5958,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetBrightness(ctx, _arg_displayId, _arg_brightness)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6422,14 +5967,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetBrightness:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result float32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBrightness(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6440,13 +5982,10 @@ func (s *DisplayManagerStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIDisplayManagerSetTemporaryAutoBrightnessAdjustment:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_adjustment, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTemporaryAutoBrightnessAdjustment(ctx, _arg_adjustment)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6456,11 +5995,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetMinimumBrightnessCurve:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result Curve
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMinimumBrightnessCurve(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6474,14 +6010,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetBrightnessInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result BrightnessInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBrightnessInfo(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6495,11 +6028,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetPreferredWideGamutColorSpaceId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreferredWideGamutColorSpaceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6539,14 +6069,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetUserPreferredDisplayMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *view.DisplayMode
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserPreferredDisplayMode(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6564,14 +6091,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetSystemPreferredDisplayMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *view.DisplayMode
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemPreferredDisplayMode(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6614,11 +6138,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetHdrConversionModeSetting:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result HdrConversionMode
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrConversionModeSetting(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6632,11 +6153,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetHdrConversionMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result HdrConversionMode
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrConversionMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6650,11 +6168,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetSupportedHdrOutputTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedHdrOutputTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6672,13 +6187,10 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerSetShouldAlwaysRespectAppRequestedMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetShouldAlwaysRespectAppRequestedMode(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6688,11 +6200,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerShouldAlwaysRespectAppRequestedMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldAlwaysRespectAppRequestedMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6703,13 +6212,10 @@ func (s *DisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDisplayManagerSetRefreshRateSwitchingType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newValue, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRefreshRateSwitchingType(ctx, _arg_newValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6719,11 +6225,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetRefreshRateSwitchingType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRefreshRateSwitchingType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6734,14 +6237,11 @@ func (s *DisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDisplayManagerGetDisplayDecorationSupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.DisplayDecorationSupport
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayDecorationSupport(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6755,8 +6255,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerSetDisplayIdToMirror:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6769,7 +6267,6 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayIdToMirror(ctx, _arg_token, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6791,11 +6288,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerGetOverlaySupport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result hardware.OverlayProperties
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlaySupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6809,13 +6303,10 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerEnableConnectedDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableConnectedDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6825,13 +6316,10 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerDisableConnectedDisplay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisableConnectedDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {

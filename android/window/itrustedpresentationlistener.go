@@ -182,8 +182,6 @@ func (s *TrustedPresentationListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionITrustedPresentationListenerOnTrustedPresentationChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_enteredTrustedStateIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -223,7 +221,6 @@ func (s *TrustedPresentationListenerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnTrustedPresentationChanged(ctx, _arg_enteredTrustedStateIds, _arg_exitedTrustedStateIds)
 		return nil, _err
 	default:

@@ -166,8 +166,6 @@ func (s *ForegroundServiceObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIForegroundServiceObserverOnForegroundStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_serviceToken binder.IBinder
 		{
 			_serviceTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -187,7 +185,6 @@ func (s *ForegroundServiceObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnForegroundStateChanged(ctx, _arg_serviceToken, _arg_packageName, _arg_isForeground)
 		return nil, _err
 	default:

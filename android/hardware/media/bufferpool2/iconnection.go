@@ -49,20 +49,21 @@ var _ IConnection = (*ConnectionProxy)(nil)
 func (p *ConnectionProxy) Fetch(
 	ctx context.Context,
 	fetchInfos []IConnectionFetchInfo,
-) (_result []IConnectionFetchResult, _err error) {
+) (_published_result []IConnectionFetchResult, _err error) {
+	var _result []IConnectionFetchResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConnection, MethodIConnectionFetch, binder.MethodMetadata{Code: TransactionIConnectionFetch, Signature: []string{"[Landroid/hardware/media/bufferpool2/IConnection$FetchInfo;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/media/bufferpool2/IConnection$FetchInfo;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _err)
 		}
 	}
 	_data := parcel.New()
@@ -84,7 +85,7 @@ func (p *ConnectionProxy) Fetch(
 			for _, _item := range fetchInfos {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -93,7 +94,7 @@ func (p *ConnectionProxy) Fetch(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _di, _err)
 				}
 			case 0:
 				{
@@ -101,7 +102,7 @@ func (p *ConnectionProxy) Fetch(
 					for _, _item := range fetchInfos {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -121,34 +122,24 @@ func (p *ConnectionProxy) Fetch(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnection+"."+MethodIConnectionFetch)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnection+"."+MethodIConnectionFetch)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []IConnectionFetchResult
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -157,11 +148,11 @@ func (p *ConnectionProxy) Fetch(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -239,9 +230,6 @@ func (p *ConnectionProxy) Sync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -343,10 +331,7 @@ func (s *ConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectionSync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Sync(ctx)
 		_reply := parcel.New()
 		if _err != nil {

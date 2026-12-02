@@ -150,13 +150,10 @@ func (s *VrStateCallbacksStub) OnTransaction(
 
 	switch code {
 	case TransactionIVrStateCallbacksOnVrStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVrStateChanged(ctx, _arg_enabled)
 		return nil, _err
 	default:

@@ -1395,8 +1395,6 @@ func (s *RadioModemStub) OnTransaction(
 
 	switch code {
 	case TransactionIRadioModemEnableModem:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1405,67 +1403,48 @@ func (s *RadioModemStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableModem(ctx, _arg_serial, _arg_on)
 		return nil, _err
 	case TransactionIRadioModemGetBasebandVersion:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetBasebandVersion(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioModemGetDeviceIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetDeviceIdentity(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioModemGetHardwareConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetHardwareConfig(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioModemGetModemActivityInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetModemActivityInfo(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioModemGetModemStackStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetModemStackStatus(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioModemGetRadioCapability:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetRadioCapability(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioModemNvReadItem:
@@ -1499,8 +1478,6 @@ func (s *RadioModemStub) OnTransaction(
 		_err = s.Impl.NvResetConfig(ctx, _arg_serial, _arg_resetType)
 		return nil, _err
 	case TransactionIRadioModemNvWriteCdmaPrl:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1513,7 +1490,6 @@ func (s *RadioModemStub) OnTransaction(
 			}
 			_arg_prl = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NvWriteCdmaPrl(ctx, _arg_serial, _arg_prl)
 		return nil, _err
 	case TransactionIRadioModemNvWriteItem:
@@ -1539,20 +1515,14 @@ func (s *RadioModemStub) OnTransaction(
 		_err = s.Impl.NvWriteItem(ctx, _arg_serial, _arg_item)
 		return nil, _err
 	case TransactionIRadioModemRequestShutdown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RequestShutdown(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioModemResponseAcknowledgement:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioModemSendDeviceState:
@@ -1597,8 +1567,6 @@ func (s *RadioModemStub) OnTransaction(
 		_err = s.Impl.SetRadioCapability(ctx, _arg_serial, _arg_rc)
 		return nil, _err
 	case TransactionIRadioModemSetRadioPower:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1615,7 +1583,6 @@ func (s *RadioModemStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetRadioPower(ctx, _arg_serial, _arg_powerOn, _arg_forEmergencyCall, _arg_preferredForEmergencyCall)
 		return nil, _err
 	case TransactionIRadioModemSetResponseFunctions:
@@ -1646,13 +1613,10 @@ func (s *RadioModemStub) OnTransaction(
 		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioModemResponse, _arg_radioModemIndication)
 		return nil, _err
 	case TransactionIRadioModemGetImei:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GetImei(ctx, _arg_serial)
 		return nil, _err
 	default:

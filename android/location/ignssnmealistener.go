@@ -154,8 +154,6 @@ func (s *GnssNmeaListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIGnssNmeaListenerOnNmeaReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timestamp, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -164,7 +162,6 @@ func (s *GnssNmeaListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNmeaReceived(ctx, _arg_timestamp, _arg_nmea)
 		return nil, _err
 	default:

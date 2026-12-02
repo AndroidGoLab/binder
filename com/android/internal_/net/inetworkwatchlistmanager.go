@@ -119,24 +119,11 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -208,24 +195,11 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -297,9 +271,6 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -371,9 +342,6 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -383,20 +351,21 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
 		}
 	}
 	_data := parcel.New()
@@ -418,7 +387,7 @@ func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _di, _err)
 				}
 			}
 		}
@@ -436,33 +405,20 @@ func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -521,11 +477,8 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionINetworkWatchlistManagerStartWatchlistLogging:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StartWatchlistLogging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -536,11 +489,8 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkWatchlistManagerStopWatchlistLogging:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.StopWatchlistLogging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -551,10 +501,7 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkWatchlistManagerReloadWatchlist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReloadWatchlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -564,10 +511,7 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkWatchlistManagerReportWatchlistIfNecessary:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReportWatchlistIfNecessary(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -577,11 +521,8 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkWatchlistManagerGetWatchlistConfigHash:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWatchlistConfigHash(ctx)
 		_reply := parcel.New()
 		if _err != nil {

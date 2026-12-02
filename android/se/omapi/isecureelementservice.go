@@ -51,20 +51,21 @@ var _ ISecureElementService = (*SecureElementServiceProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementServiceProxy) GetReaders(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReaders, binder.MethodMetadata{Code: TransactionISecureElementServiceGetReaders, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _err)
 		}
 	}
 	_data := parcel.New()
@@ -86,7 +87,7 @@ func (p *SecureElementServiceProxy) GetReaders(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _di, _err)
 				}
 			}
 		}
@@ -104,34 +105,22 @@ func (p *SecureElementServiceProxy) GetReaders(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -139,11 +128,10 @@ func (p *SecureElementServiceProxy) GetReaders(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -154,19 +142,20 @@ func (p *SecureElementServiceProxy) GetReaders(
 func (p *SecureElementServiceProxy) GetReader(
 	ctx context.Context,
 	reader string,
-) (_result ISecureElementReader, _err error) {
+) (_published_result ISecureElementReader, _err error) {
+	var _result ISecureElementReader
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReader, binder.MethodMetadata{Code: TransactionISecureElementServiceGetReader, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _err)
 		}
 	}
 	_data := parcel.New()
@@ -190,7 +179,7 @@ func (p *SecureElementServiceProxy) GetReader(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(reader)
@@ -210,10 +199,10 @@ func (p *SecureElementServiceProxy) GetReader(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -225,24 +214,14 @@ func (p *SecureElementServiceProxy) GetReader(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISecureElementReader
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSecureElementReaderProxy(_binder)
@@ -260,20 +239,21 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 	reader string,
 	aid []byte,
 	packageNames []string,
-) (_result []bool, _err error) {
+) (_published_result []bool, _err error) {
+	var _result []bool
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceIsNfcEventAllowed, binder.MethodMetadata{Code: TransactionISecureElementServiceIsNfcEventAllowed, Signature: []string{"Ljava/lang/String;", "[B", "[Ljava/lang/String;", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B", "[Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -309,7 +289,7 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(reader)
@@ -344,34 +324,22 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []bool
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -379,11 +347,10 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadBool()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -438,11 +405,8 @@ func (s *SecureElementServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionISecureElementServiceGetReaders:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReaders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -458,14 +422,11 @@ func (s *SecureElementServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementServiceGetReader:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reader, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISecureElementReader
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReader(ctx, _arg_reader)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -490,8 +451,6 @@ func (s *SecureElementServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecureElementServiceIsNfcEventAllowed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reader, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -527,7 +486,6 @@ func (s *SecureElementServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNfcEventAllowed(ctx, _arg_reader, _arg_aid, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {

@@ -324,8 +324,6 @@ func (s *BackupObserverStub) OnTransaction(
 		_err = s.Impl.OnUpdate(ctx, _arg_currentPackage, _arg_backupProgress)
 		return nil, _err
 	case TransactionIBackupObserverOnResult:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_target, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -334,17 +332,13 @@ func (s *BackupObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnResult(ctx, _arg_target, _arg_status)
 		return nil, _err
 	case TransactionIBackupObserverBackupFinished:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.BackupFinished(ctx, _arg_status)
 		return nil, _err
 	default:

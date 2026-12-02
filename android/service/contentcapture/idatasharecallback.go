@@ -236,10 +236,7 @@ func (s *DataShareCallbackStub) OnTransaction(
 		_err = s.Impl.Accept(ctx, _arg_adapter)
 		return nil, _err
 	case TransactionIDataShareCallbackReject:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Reject(ctx)
 		return nil, _err
 	default:

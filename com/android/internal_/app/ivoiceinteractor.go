@@ -71,19 +71,20 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 	callback IVoiceInteractorCallback,
 	prompt types.VoiceInteractorPrompt,
 	extras os.Bundle,
-) (_result IVoiceInteractorRequest, _err error) {
+) (_published_result IVoiceInteractorRequest, _err error) {
+	var _result IVoiceInteractorRequest
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartConfirmation)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractorCallback;", "Landroid/app/VoiceInteractor$Prompt;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -104,38 +105,38 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
 				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -153,10 +154,10 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -168,24 +169,14 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IVoiceInteractorRequest
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
@@ -204,19 +195,20 @@ func (p *VoiceInteractorProxy) StartPickOption(
 	prompt types.VoiceInteractorPrompt,
 	options []types.VoiceInteractorPickOptionRequestOption,
 	extras os.Bundle,
-) (_result IVoiceInteractorRequest, _err error) {
+) (_published_result IVoiceInteractorRequest, _err error) {
+	var _result IVoiceInteractorRequest
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartPickOption)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractorCallback;", "Landroid/app/VoiceInteractor$Prompt;", "[Landroid/app/VoiceInteractor$PickOptionRequest$Option;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -237,11 +229,11 @@ func (p *VoiceInteractorProxy) StartPickOption(
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if options == nil {
 			_data.WriteInt32(-1)
@@ -250,31 +242,31 @@ func (p *VoiceInteractorProxy) StartPickOption(
 			for _, _item := range options {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				if options == nil {
@@ -284,14 +276,14 @@ func (p *VoiceInteractorProxy) StartPickOption(
 					for _, _item := range options {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
 			case 4:
 				_data.WriteInt32(1)
 				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -309,10 +301,10 @@ func (p *VoiceInteractorProxy) StartPickOption(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -324,24 +316,14 @@ func (p *VoiceInteractorProxy) StartPickOption(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IVoiceInteractorRequest
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
@@ -359,19 +341,20 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 	callback IVoiceInteractorCallback,
 	prompt types.VoiceInteractorPrompt,
 	extras os.Bundle,
-) (_result IVoiceInteractorRequest, _err error) {
+) (_published_result IVoiceInteractorRequest, _err error) {
+	var _result IVoiceInteractorRequest
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCompleteVoice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractorCallback;", "Landroid/app/VoiceInteractor$Prompt;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -392,38 +375,38 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
 				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -441,10 +424,10 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -456,24 +439,14 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IVoiceInteractorRequest
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
@@ -491,19 +464,20 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 	callback IVoiceInteractorCallback,
 	prompt types.VoiceInteractorPrompt,
 	extras os.Bundle,
-) (_result IVoiceInteractorRequest, _err error) {
+) (_published_result IVoiceInteractorRequest, _err error) {
+	var _result IVoiceInteractorRequest
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartAbortVoice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractorCallback;", "Landroid/app/VoiceInteractor$Prompt;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -524,38 +498,38 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
 				if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
 				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -573,10 +547,10 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -588,24 +562,14 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IVoiceInteractorRequest
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
@@ -623,19 +587,20 @@ func (p *VoiceInteractorProxy) StartCommand(
 	callback IVoiceInteractorCallback,
 	command string,
 	extras os.Bundle,
-) (_result IVoiceInteractorRequest, _err error) {
+) (_published_result IVoiceInteractorRequest, _err error) {
+	var _result IVoiceInteractorRequest
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCommand)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractorCallback;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -656,32 +621,32 @@ func (p *VoiceInteractorProxy) StartCommand(
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(command)
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(command)
 			case 3:
 				_data.WriteInt32(1)
 				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -699,10 +664,10 @@ func (p *VoiceInteractorProxy) StartCommand(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -714,24 +679,14 @@ func (p *VoiceInteractorProxy) StartCommand(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IVoiceInteractorRequest
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
@@ -747,20 +702,21 @@ func (p *VoiceInteractorProxy) StartCommand(
 func (p *VoiceInteractorProxy) SupportsCommands(
 	ctx context.Context,
 	commands []string,
-) (_result []bool, _err error) {
+) (_published_result []bool, _err error) {
+	var _result []bool
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorSupportsCommands)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -792,7 +748,7 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -821,34 +777,22 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []bool
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -856,11 +800,10 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadBool()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -952,9 +895,6 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1042,9 +982,6 @@ func (p *VoiceInteractorProxy) SetKillCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1456,8 +1393,6 @@ func (s *VoiceInteractorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractorSupportsCommands:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1482,7 +1417,6 @@ func (s *VoiceInteractorStub) OnTransaction(
 		}
 		var _result []bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsCommands(ctx, _arg_commands)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1500,8 +1434,6 @@ func (s *VoiceInteractorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractorNotifyDirectActionsChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1514,7 +1446,6 @@ func (s *VoiceInteractorStub) OnTransaction(
 			}
 			_arg_assistToken = _assistTokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDirectActionsChanged(ctx, _arg_taskId, _arg_assistToken)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -964,8 +964,6 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		_err = s.Impl.EnableWindowMagnification(ctx, _arg_displayId, _arg_scale, _arg_centerX, _arg_centerY, _arg_magnificationFrameOffsetRatioX, _arg_magnificationFrameOffsetRatioY, _arg_callback)
 		return nil, _err
 	case TransactionIMagnificationConnectionSetScaleForWindowMagnification:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -974,7 +972,6 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetScaleForWindowMagnification(ctx, _arg_displayId, _arg_scale)
 		return nil, _err
 	case TransactionIMagnificationConnectionDisableWindowMagnification:
@@ -998,8 +995,6 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		_err = s.Impl.DisableWindowMagnification(ctx, _arg_displayId, _arg_callback)
 		return nil, _err
 	case TransactionIMagnificationConnectionMoveWindowMagnifier:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1012,7 +1007,6 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MoveWindowMagnifier(ctx, _arg_displayId, _arg_offsetX, _arg_offsetY)
 		return nil, _err
 	case TransactionIMagnificationConnectionMoveWindowMagnifierToPosition:
@@ -1044,8 +1038,6 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		_err = s.Impl.MoveWindowMagnifierToPosition(ctx, _arg_displayId, _arg_positionX, _arg_positionY, _arg_callback)
 		return nil, _err
 	case TransactionIMagnificationConnectionShowMagnificationButton:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1054,27 +1046,20 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ShowMagnificationButton(ctx, _arg_displayId, _arg_magnificationMode)
 		return nil, _err
 	case TransactionIMagnificationConnectionRemoveMagnificationButton:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveMagnificationButton(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIMagnificationConnectionRemoveMagnificationSettingsPanel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveMagnificationSettingsPanel(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIMagnificationConnectionSetConnectionCallback:
@@ -1095,8 +1080,6 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		_err = s.Impl.SetConnectionCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIMagnificationConnectionOnUserMagnificationScaleChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1108,12 +1091,9 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUserMagnificationScaleChanged(ctx, _arg_displayId, _arg_scale)
 		return nil, _err
 	case TransactionIMagnificationConnectionOnFullscreenMagnificationActivationChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1122,7 +1102,6 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFullscreenMagnificationActivationChanged(ctx, _arg_displayId, _arg_activated)
 		return nil, _err
 	default:

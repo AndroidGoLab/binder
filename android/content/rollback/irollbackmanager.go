@@ -68,20 +68,21 @@ var _ IRollbackManager = (*RollbackManagerProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	ctx context.Context,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -103,7 +104,7 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _di, _err)
 				}
 			}
 		}
@@ -121,35 +122,25 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -162,20 +153,21 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	ctx context.Context,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
 		}
 	}
 	_data := parcel.New()
@@ -197,7 +189,7 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _di, _err)
 				}
 			}
 		}
@@ -215,35 +207,25 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -354,9 +336,6 @@ func (p *RollbackManagerProxy) CommitRollback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -466,9 +445,6 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -540,9 +516,6 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -618,9 +591,6 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -696,24 +666,11 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -789,9 +746,6 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -856,11 +810,8 @@ func (s *RollbackManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIRollbackManagerGetAvailableRollbacks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.ParceledListSlice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableRollbacks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -874,11 +825,8 @@ func (s *RollbackManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRollbackManagerGetRecentlyCommittedRollbacks:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.ParceledListSlice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecentlyCommittedRollbacks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -948,8 +896,6 @@ func (s *RollbackManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRollbackManagerSnapshotAndRestoreUserData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -989,7 +935,6 @@ func (s *RollbackManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SnapshotAndRestoreUserData(ctx, _arg_packageName, _arg_userIds, _arg_appId, _arg_ceDataInode, _arg_seInfo, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
@@ -999,10 +944,7 @@ func (s *RollbackManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRollbackManagerReloadPersistedData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReloadPersistedData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1012,13 +954,10 @@ func (s *RollbackManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRollbackManagerExpireRollbackForPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ExpireRollbackForPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1028,14 +967,11 @@ func (s *RollbackManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRollbackManagerNotifyStagedSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.NotifyStagedSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1046,13 +982,10 @@ func (s *RollbackManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIRollbackManagerBlockRollbackManager:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_millis, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.BlockRollbackManager(ctx, _arg_millis)
 		_reply := parcel.New()
 		if _err != nil {

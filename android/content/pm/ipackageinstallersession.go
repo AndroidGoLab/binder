@@ -212,9 +212,6 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -290,9 +287,6 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -302,20 +296,21 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetNames(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -337,7 +332,7 @@ func (p *PackageInstallerSessionProxy) GetNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _di, _err)
 				}
 			}
 		}
@@ -355,34 +350,22 @@ func (p *PackageInstallerSessionProxy) GetNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -390,38 +373,39 @@ func (p *PackageInstallerSessionProxy) GetNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
 
 // OpenWrite invokes openWrite on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *PackageInstallerSessionProxy) OpenWrite(
 	ctx context.Context,
 	name string,
 	offsetBytes int64,
 	lengthBytes int64,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
 		}
 	}
 	_data := parcel.New()
@@ -446,7 +430,7 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -470,30 +454,21 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -502,25 +477,27 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 
 // OpenRead invokes openRead on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *PackageInstallerSessionProxy) OpenRead(
 	ctx context.Context,
 	name string,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
 		}
 	}
 	_data := parcel.New()
@@ -543,7 +520,7 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -563,30 +540,21 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -676,9 +644,6 @@ func (p *PackageInstallerSessionProxy) Write(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -754,9 +719,6 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -860,9 +822,6 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -974,9 +933,6 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1052,9 +1008,6 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1126,9 +1079,6 @@ func (p *PackageInstallerSessionProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1222,9 +1172,6 @@ func (p *PackageInstallerSessionProxy) Commit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1300,9 +1247,6 @@ func (p *PackageInstallerSessionProxy) Transfer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1374,9 +1318,6 @@ func (p *PackageInstallerSessionProxy) Abandon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1448,9 +1389,6 @@ func (p *PackageInstallerSessionProxy) Seal(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1460,20 +1398,21 @@ func (p *PackageInstallerSessionProxy) Seal(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) FetchPackageNames(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1495,7 +1434,7 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _di, _err)
 				}
 			}
 		}
@@ -1513,34 +1452,22 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1548,11 +1475,10 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1562,20 +1488,21 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 	ctx context.Context,
-) (_result DataLoaderParamsParcel, _err error) {
+) (_published_result DataLoaderParamsParcel, _err error) {
+	var _result DataLoaderParamsParcel
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1597,7 +1524,7 @@ func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _di, _err)
 				}
 			}
 		}
@@ -1615,35 +1542,25 @@ func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DataLoaderParamsParcel
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1738,9 +1655,6 @@ func (p *PackageInstallerSessionProxy) AddFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1820,9 +1734,6 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1894,24 +1805,11 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1921,20 +1819,21 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1956,7 +1855,7 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _di, _err)
 				}
 			}
 		}
@@ -1974,34 +1873,22 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2009,11 +1896,10 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2089,9 +1975,6 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2167,9 +2050,6 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2241,24 +2121,11 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2330,24 +2197,11 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2419,24 +2273,11 @@ func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2536,9 +2377,6 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2610,24 +2448,11 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2699,48 +2524,37 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
 
 // GetAppMetadataFd invokes getAppMetadataFd on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	ctx context.Context,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2762,7 +2576,7 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _di, _err)
 				}
 			}
 		}
@@ -2780,30 +2594,21 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -2812,24 +2617,26 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 
 // OpenWriteAppMetadata invokes openWriteAppMetadata on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	ctx context.Context,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2851,7 +2658,7 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _di, _err)
 				}
 			}
 		}
@@ -2869,30 +2676,21 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -2966,9 +2764,6 @@ func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3050,9 +2845,6 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3062,20 +2854,21 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 	ctx context.Context,
-) (_result domain.DomainSet, _err error) {
+) (_published_result domain.DomainSet, _err error) {
+	var _result domain.DomainSet
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3097,7 +2890,7 @@ func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _di, _err)
 				}
 			}
 		}
@@ -3115,35 +2908,25 @@ func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result domain.DomainSet
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3263,13 +3046,10 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIPackageInstallerSessionSetClientProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_progress, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetClientProgress(ctx, _arg_progress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3279,13 +3059,10 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionAddClientProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_progress, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddClientProgress(ctx, _arg_progress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3295,11 +3072,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3317,8 +3091,6 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageInstallerSessionOpenWrite:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3332,7 +3104,6 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenWrite(ctx, _arg_name, _arg_offsetBytes, _arg_lengthBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3343,14 +3114,11 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionOpenRead:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenRead(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3389,13 +3157,10 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionStageViaHardLink:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_target, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StageViaHardLink(ctx, _arg_target)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3514,13 +3279,10 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageInstallerSessionRemoveSplit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_splitName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveSplit(ctx, _arg_splitName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3530,10 +3292,7 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionClose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3583,13 +3342,10 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageInstallerSessionTransfer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Transfer(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3599,10 +3355,7 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionAbandon:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Abandon(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3612,10 +3365,7 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionSeal:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Seal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3625,11 +3375,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionFetchPackageNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.FetchPackageNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3647,11 +3394,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetDataLoaderParams:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result DataLoaderParamsParcel
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDataLoaderParams(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3665,8 +3409,6 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageInstallerSessionAddFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_location, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3695,7 +3437,6 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 			}
 			_arg_signature = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddFile(ctx, _arg_location, _arg_name, _arg_lengthBytes, _arg_metadata, _arg_signature)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3705,8 +3446,6 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionRemoveFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_location, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3715,7 +3454,6 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveFile(ctx, _arg_location, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3725,11 +3463,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsMultiPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsMultiPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3740,11 +3475,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetChildSessionIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChildSessionIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3762,13 +3494,10 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageInstallerSessionAddChildSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddChildSessionId(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3778,13 +3507,10 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionRemoveChildSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveChildSessionId(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3794,11 +3520,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetParentSessionId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetParentSessionId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3809,11 +3532,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsStaged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsStaged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3824,11 +3544,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetInstallFlags:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInstallFlags(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3888,11 +3605,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsApplicationEnabledSettingPersistent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsApplicationEnabledSettingPersistent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3903,11 +3617,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsRequestUpdateOwnership:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsRequestUpdateOwnership(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3918,11 +3629,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetAppMetadataFd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppMetadataFd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3933,11 +3641,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionOpenWriteAppMetadata:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenWriteAppMetadata(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3948,10 +3653,7 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionRemoveAppMetadata:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveAppMetadata(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3986,11 +3688,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetPreVerifiedDomains:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result domain.DomainSet
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreVerifiedDomains(ctx)
 		_reply := parcel.New()
 		if _err != nil {

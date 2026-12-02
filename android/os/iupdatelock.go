@@ -130,9 +130,6 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -220,9 +217,6 @@ func (p *UpdateLockProxy) ReleaseUpdateLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -275,8 +269,6 @@ func (s *UpdateLockStub) OnTransaction(
 
 	switch code {
 	case TransactionIUpdateLockAcquireUpdateLock:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -289,7 +281,6 @@ func (s *UpdateLockStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AcquireUpdateLock(ctx, _arg_token, _arg_tag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -311,8 +302,6 @@ func (s *UpdateLockStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUpdateLockReleaseUpdateLock:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -322,7 +311,6 @@ func (s *UpdateLockStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseUpdateLock(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true

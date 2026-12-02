@@ -63,26 +63,28 @@ var _ ITranscodingClientCallback = (*TranscodingClientCallbackProxy)(nil)
 
 // OpenFileDescriptor invokes openFileDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 	ctx context.Context,
 	fileUri string,
 	mode string,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOpenFileDescriptor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -106,7 +108,7 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(fileUri)
@@ -128,30 +130,21 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -692,8 +685,6 @@ func (s *TranscodingClientCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITranscodingClientCallbackOpenFileDescriptor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fileUri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -703,7 +694,6 @@ func (s *TranscodingClientCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenFileDescriptor(ctx, _arg_fileUri, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -714,33 +704,24 @@ func (s *TranscodingClientCallbackStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionITranscodingClientCallbackOnTranscodingStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTranscodingStarted(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionITranscodingClientCallbackOnTranscodingPaused:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTranscodingPaused(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionITranscodingClientCallbackOnTranscodingResumed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTranscodingResumed(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionITranscodingClientCallbackOnTranscodingFinished:
@@ -781,8 +762,6 @@ func (s *TranscodingClientCallbackStub) OnTransaction(
 		_err = s.Impl.OnTranscodingFailed(ctx, _arg_sessionId, _arg_errorCode)
 		return nil, _err
 	case TransactionITranscodingClientCallbackOnAwaitNumberOfSessionsChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -795,12 +774,9 @@ func (s *TranscodingClientCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAwaitNumberOfSessionsChanged(ctx, _arg_sessionId, _arg_oldAwaitNumber, _arg_newAwaitNumber)
 		return nil, _err
 	case TransactionITranscodingClientCallbackOnProgressUpdate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -809,7 +785,6 @@ func (s *TranscodingClientCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnProgressUpdate(ctx, _arg_sessionId, _arg_progress)
 		return nil, _err
 	default:

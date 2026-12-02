@@ -121,24 +121,11 @@ func (p *PinItemRequestProxy) IsValid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -228,24 +215,11 @@ func (p *PinItemRequestProxy) Accept(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -255,20 +229,21 @@ func (p *PinItemRequestProxy) Accept(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PinItemRequestProxy) GetShortcutInfo(
 	ctx context.Context,
-) (_result ShortcutInfo, _err error) {
+) (_published_result ShortcutInfo, _err error) {
+	var _result ShortcutInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetShortcutInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -290,7 +265,7 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _di, _err)
 				}
 			}
 		}
@@ -308,35 +283,25 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ShortcutInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -349,20 +314,21 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	ctx context.Context,
-) (_result appwidget.AppWidgetProviderInfo, _err error) {
+) (_published_result appwidget.AppWidgetProviderInfo, _err error) {
+	var _result appwidget.AppWidgetProviderInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetAppWidgetProviderInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -384,7 +350,7 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _di, _err)
 				}
 			}
 		}
@@ -402,35 +368,25 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result appwidget.AppWidgetProviderInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -443,19 +399,20 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PinItemRequestProxy) GetExtras(
 	ctx context.Context,
-) (_result os.Bundle, _err error) {
+) (_published_result os.Bundle, _err error) {
+	var _result os.Bundle
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetExtras)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _err)
 		}
 	}
 	_data := parcel.New()
@@ -478,7 +435,7 @@ func (p *PinItemRequestProxy) GetExtras(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _di, _err)
 				}
 			}
 		}
@@ -496,10 +453,10 @@ func (p *PinItemRequestProxy) GetExtras(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -511,28 +468,18 @@ func (p *PinItemRequestProxy) GetExtras(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.Bundle
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -594,11 +541,8 @@ func (s *PinItemRequestStub) OnTransaction(
 
 	switch code {
 	case TransactionIPinItemRequestIsValid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsValid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -648,11 +592,8 @@ func (s *PinItemRequestStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPinItemRequestGetShortcutInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ShortcutInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -666,11 +607,8 @@ func (s *PinItemRequestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPinItemRequestGetAppWidgetProviderInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result appwidget.AppWidgetProviderInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetProviderInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -684,11 +622,8 @@ func (s *PinItemRequestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPinItemRequestGetExtras:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.Bundle
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtras(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

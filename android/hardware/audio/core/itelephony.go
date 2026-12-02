@@ -52,20 +52,21 @@ var _ ITelephony = (*TelephonyProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyProxy) GetSupportedAudioModes(
 	ctx context.Context,
-) (_result []common.AudioMode, _err error) {
+) (_published_result []common.AudioMode, _err error) {
+	var _result []common.AudioMode
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonyGetSupportedAudioModes, binder.MethodMetadata{Code: TransactionITelephonyGetSupportedAudioModes, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -87,7 +88,7 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _di, _err)
 				}
 			}
 		}
@@ -105,34 +106,24 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []common.AudioMode
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -140,7 +131,7 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = common.AudioMode(_raw)
 		}
@@ -221,9 +212,6 @@ func (p *TelephonyProxy) SwitchAudioMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -234,20 +222,21 @@ func (p *TelephonyProxy) SwitchAudioMode(
 func (p *TelephonyProxy) SetTelecomConfig(
 	ctx context.Context,
 	config ITelephonyTelecomConfig,
-) (_result ITelephonyTelecomConfig, _err error) {
+) (_published_result ITelephonyTelecomConfig, _err error) {
+	var _result ITelephonyTelecomConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonySetTelecomConfig, binder.MethodMetadata{Code: TransactionITelephonySetTelecomConfig, Signature: []string{"Landroid/hardware/audio/core/ITelephony$TelecomConfig;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/ITelephony$TelecomConfig;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -266,19 +255,19 @@ func (p *TelephonyProxy) SetTelecomConfig(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -296,35 +285,25 @@ func (p *TelephonyProxy) SetTelecomConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ITelephonyTelecomConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -382,11 +361,8 @@ func (s *TelephonyStub) OnTransaction(
 
 	switch code {
 	case TransactionITelephonyGetSupportedAudioModes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.AudioMode
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedAudioModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {

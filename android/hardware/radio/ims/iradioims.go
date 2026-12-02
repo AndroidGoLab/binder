@@ -819,8 +819,6 @@ func (s *RadioImsStub) OnTransaction(
 		_err = s.Impl.StartImsTraffic(ctx, _arg_serial, _arg_token, _arg_imsTrafficType, _arg_accessNetworkType, _arg_trafficDirection)
 		return nil, _err
 	case TransactionIRadioImsStopImsTraffic:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -829,7 +827,6 @@ func (s *RadioImsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopImsTraffic(ctx, _arg_serial, _arg_token)
 		return nil, _err
 	case TransactionIRadioImsTriggerEpsFallback:

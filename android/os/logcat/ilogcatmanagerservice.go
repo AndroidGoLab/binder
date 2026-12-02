@@ -243,8 +243,6 @@ func (s *LogcatManagerServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionILogcatManagerServiceStartThread:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -261,12 +259,9 @@ func (s *LogcatManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartThread(ctx, _arg_uid, _arg_gid, _arg_pid, _arg_fd)
 		return nil, _err
 	case TransactionILogcatManagerServiceFinishThread:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -283,7 +278,6 @@ func (s *LogcatManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FinishThread(ctx, _arg_uid, _arg_gid, _arg_pid, _arg_fd)
 		return nil, _err
 	default:

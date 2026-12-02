@@ -1652,17 +1652,11 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		_err = s.Impl.PerformAccessibilityAction(ctx, _arg_accessibilityNodeId, _arg_action, _arg_arguments, _arg_interactionId, _arg_callback, _arg_flags, _arg_interrogatingPid, _arg_interrogatingTid)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionClearAccessibilityFocus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearAccessibilityFocus(ctx)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionNotifyOutsideTouch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyOutsideTouch(ctx)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionTakeScreenshotOfWindow:

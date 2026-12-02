@@ -619,8 +619,6 @@ func (s *BluetoothHapClientCallbackStub) OnTransaction(
 		_err = s.Impl.OnPresetSelectionFailed(ctx, _arg_device, _arg_statusCode)
 		return nil, _err
 	case TransactionIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hapGroupId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -629,7 +627,6 @@ func (s *BluetoothHapClientCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPresetSelectionForGroupFailed(ctx, _arg_hapGroupId, _arg_statusCode)
 		return nil, _err
 	case TransactionIBluetoothHapClientCallbackOnPresetInfoChanged:
@@ -703,8 +700,6 @@ func (s *BluetoothHapClientCallbackStub) OnTransaction(
 		_err = s.Impl.OnSetPresetNameFailed(ctx, _arg_device, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hapGroupId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -713,7 +708,6 @@ func (s *BluetoothHapClientCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSetPresetNameForGroupFailed(ctx, _arg_hapGroupId, _arg_status)
 		return nil, _err
 	default:

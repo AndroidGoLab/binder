@@ -49,20 +49,21 @@ var _ IConfig = (*ConfigProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigProxy) GetSurroundSoundConfig(
 	ctx context.Context,
-) (_result SurroundSoundConfig, _err error) {
+) (_published_result SurroundSoundConfig, _err error) {
+	var _result SurroundSoundConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, binder.MethodMetadata{Code: TransactionIConfigGetSurroundSoundConfig, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -84,7 +85,7 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _di, _err)
 				}
 			}
 		}
@@ -102,35 +103,25 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SurroundSoundConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -143,20 +134,21 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigProxy) GetEngineConfig(
 	ctx context.Context,
-) (_result common.AudioHalEngineConfig, _err error) {
+) (_published_result common.AudioHalEngineConfig, _err error) {
+	var _result common.AudioHalEngineConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetEngineConfig, binder.MethodMetadata{Code: TransactionIConfigGetEngineConfig, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -178,7 +170,7 @@ func (p *ConfigProxy) GetEngineConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _di, _err)
 				}
 			}
 		}
@@ -196,35 +188,25 @@ func (p *ConfigProxy) GetEngineConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfig+"."+MethodIConfigGetEngineConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfig+"."+MethodIConfigGetEngineConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result common.AudioHalEngineConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -280,11 +262,8 @@ func (s *ConfigStub) OnTransaction(
 
 	switch code {
 	case TransactionIConfigGetSurroundSoundConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result SurroundSoundConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSurroundSoundConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -298,11 +277,8 @@ func (s *ConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConfigGetEngineConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result common.AudioHalEngineConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEngineConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {

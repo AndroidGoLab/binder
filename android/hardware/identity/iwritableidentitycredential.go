@@ -68,20 +68,21 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 	ctx context.Context,
 	attestationApplicationId []byte,
 	attestationChallenge []byte,
-) (_result []Certificate, _err error) {
+) (_published_result []Certificate, _err error) {
+	var _result []Certificate
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialGetAttestationCertificate, binder.MethodMetadata{Code: TransactionIWritableIdentityCredentialGetAttestationCertificate, Signature: []string{"[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -113,7 +114,7 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _di, _err)
 				}
 			case 0:
 				if attestationApplicationId == nil {
@@ -143,34 +144,24 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []Certificate
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -179,11 +170,11 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -279,9 +270,6 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -296,20 +284,21 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 	userAuthenticationRequired bool,
 	timeoutMillis int64,
 	secureUserId int64,
-) (_result SecureAccessControlProfile, _err error) {
+) (_published_result SecureAccessControlProfile, _err error) {
+	var _result SecureAccessControlProfile
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddAccessControlProfile, binder.MethodMetadata{Code: TransactionIWritableIdentityCredentialAddAccessControlProfile, Signature: []string{"I", "Landroid/hardware/identity/Certificate;", "Z", "J", "J"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/identity/Certificate;", "Z", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -329,7 +318,7 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
 		if _err := readerCertificate.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(userAuthenticationRequired)
 		_data.WriteInt64(timeoutMillis)
@@ -339,14 +328,14 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := readerCertificate.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteBool(userAuthenticationRequired)
@@ -370,35 +359,25 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SecureAccessControlProfile
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -499,9 +478,6 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -512,20 +488,21 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 func (p *WritableIdentityCredentialProxy) AddEntryValue(
 	ctx context.Context,
 	content []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddEntryValue, binder.MethodMetadata{Code: TransactionIWritableIdentityCredentialAddEntryValue, Signature: []string{"[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _err)
 		}
 	}
 	_data := parcel.New()
@@ -552,7 +529,7 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _di, _err)
 				}
 			case 0:
 				if content == nil {
@@ -576,33 +553,20 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -614,20 +578,22 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 	ctx context.Context,
 	credentialDataLen int,
 	proofOfProvisioningSignatureLen int,
-) (_outCredentialData []byte, _outProofOfProvisioningSignature []byte, _err error) {
+) (_published_outCredentialData []byte, _published_outProofOfProvisioningSignature []byte, _err error) {
+	var _outCredentialData []byte
+	var _outProofOfProvisioningSignature []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, binder.MethodMetadata{Code: TransactionIWritableIdentityCredentialFinishAddingEntries, Signature: []string{"[B", "[B"}})
 	if _err != nil {
-		return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("resolving %s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _err)
+		return _published_outCredentialData, _published_outProofOfProvisioningSignature, fmt.Errorf("resolving %s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _err)
+		return _published_outCredentialData, _published_outProofOfProvisioningSignature, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _err)
+			return _published_outCredentialData, _published_outProofOfProvisioningSignature, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _err)
 		}
 	}
 	_data := parcel.New()
@@ -651,7 +617,7 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _di, _err)
+					return _published_outCredentialData, _published_outProofOfProvisioningSignature, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(credentialDataLen))
@@ -673,37 +639,23 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 		}()
 	}
 	if _err != nil {
-		return _outCredentialData, _outProofOfProvisioningSignature, _err
+		return _published_outCredentialData, _published_outProofOfProvisioningSignature, _err
 	}
 	if !_replyOwned {
-		return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
+		return _published_outCredentialData, _published_outProofOfProvisioningSignature, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outCredentialData, _outProofOfProvisioningSignature, _err
+		return _published_outCredentialData, _published_outProofOfProvisioningSignature, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_outCredentialData []byte
-		_outCredentialData = _zero_outCredentialData
-		var _zero_outProofOfProvisioningSignature []byte
-		_outProofOfProvisioningSignature = _zero_outProofOfProvisioningSignature
-	}()
 	if _paramMap == nil {
 		_outCredentialData, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _outCredentialData, _outProofOfProvisioningSignature, _err
+			return _published_outCredentialData, _published_outProofOfProvisioningSignature, _err
 		}
 		_outProofOfProvisioningSignature, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _outCredentialData, _outProofOfProvisioningSignature, _err
+			return _published_outCredentialData, _published_outProofOfProvisioningSignature, _err
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -711,17 +663,16 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 			case 0:
 				_outCredentialData, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _outCredentialData, _outProofOfProvisioningSignature, _err
+					return _published_outCredentialData, _published_outProofOfProvisioningSignature, _err
 				}
 			case 1:
 				_outProofOfProvisioningSignature, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _outCredentialData, _outProofOfProvisioningSignature, _err
+					return _published_outCredentialData, _published_outProofOfProvisioningSignature, _err
 				}
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _outCredentialData, _outProofOfProvisioningSignature, nil
 }
@@ -797,9 +748,6 @@ func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -895,9 +843,6 @@ func (p *WritableIdentityCredentialProxy) SetRemotelyProvisionedAttestationKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -962,8 +907,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 
 	switch code {
 	case TransactionIWritableIdentityCredentialGetAttestationCertificate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attestationApplicationId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -982,7 +925,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		var _result []Certificate
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAttestationCertificate(ctx, _arg_attestationApplicationId, _arg_attestationChallenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1001,8 +943,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialStartPersonalization:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessControlProfileCount, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1026,7 +966,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartPersonalization(ctx, _arg_accessControlProfileCount, _arg_entryCounts)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1081,8 +1020,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialBeginAddEntry:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessControlProfileIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1114,7 +1051,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.BeginAddEntry(ctx, _arg_accessControlProfileIds, _arg_nameSpace, _arg_name, _arg_entrySize)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1124,8 +1060,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialAddEntryValue:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_content []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1136,7 +1070,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddEntryValue(ctx, _arg_content)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1151,8 +1084,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialFinishAddingEntries:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_credentialDataLen int
 		{
 			_outLen, _err := _data.ReadInt32()
@@ -1178,7 +1109,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		var _arg_credentialData []byte
 		var _arg_proofOfProvisioningSignature []byte
 		var _err error
-		_decodeScope.Commit()
 		_arg_credentialData, _arg_proofOfProvisioningSignature, _err = s.Impl.FinishAddingEntries(ctx, _arg_credentialDataLen, _arg_proofOfProvisioningSignatureLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1198,13 +1128,10 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialSetExpectedProofOfProvisioningSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_expectedProofOfProvisioningSize, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetExpectedProofOfProvisioningSize(ctx, _arg_expectedProofOfProvisioningSize)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1214,8 +1141,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attestationKeyBlob []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1233,7 +1158,6 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			_arg_attestationCertificate = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetRemotelyProvisionedAttestationKey(ctx, _arg_attestationKeyBlob, _arg_attestationCertificate)
 		_reply := parcel.New()
 		if _err != nil {

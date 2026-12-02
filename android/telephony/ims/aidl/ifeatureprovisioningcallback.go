@@ -235,8 +235,6 @@ func (s *FeatureProvisioningCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIFeatureProvisioningCallbackOnFeatureProvisioningChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capability, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -249,12 +247,9 @@ func (s *FeatureProvisioningCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnFeatureProvisioningChanged(ctx, _arg_capability, _arg_tech, _arg_isProvisioned)
 		return nil, _err
 	case TransactionIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capability, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -267,7 +262,6 @@ func (s *FeatureProvisioningCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRcsFeatureProvisioningChanged(ctx, _arg_capability, _arg_tech, _arg_isProvisioned)
 		return nil, _err
 	default:

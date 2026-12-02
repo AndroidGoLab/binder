@@ -221,24 +221,11 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -317,24 +304,11 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -417,24 +391,11 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -517,24 +478,11 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -617,24 +565,11 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -713,24 +648,11 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -813,24 +735,11 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -906,24 +815,11 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1003,24 +899,11 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1103,24 +986,11 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1203,24 +1073,11 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1296,24 +1153,11 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1392,24 +1236,11 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1492,24 +1323,11 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1588,24 +1406,11 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1688,24 +1493,11 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1784,24 +1576,11 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1884,24 +1663,11 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1980,24 +1746,11 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2080,24 +1833,11 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2176,24 +1916,11 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2276,24 +2003,11 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2305,20 +2019,21 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 	ctx context.Context,
 	subId int32,
 	keyType int32,
-) (_result androidTelephony.ImsiEncryptionInfo, _err error) {
+) (_published_result androidTelephony.ImsiEncryptionInfo, _err error) {
+	var _result androidTelephony.ImsiEncryptionInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2344,7 +2059,7 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -2368,35 +2083,25 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result androidTelephony.ImsiEncryptionInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2489,9 +2194,6 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2571,9 +2273,6 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2652,24 +2351,11 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2752,24 +2438,11 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2845,24 +2518,11 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2945,24 +2605,11 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3038,24 +2685,11 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3066,20 +2700,21 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 func (p *PhoneSubInfoProxy) GetIsimImpu(
 	ctx context.Context,
 	subId int32,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpu)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3102,7 +2737,7 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -3122,34 +2757,22 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3157,11 +2780,10 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3172,19 +2794,20 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	ctx context.Context,
 	subId int32,
-) (_result []types.Uri, _err error) {
+) (_published_result []types.Uri, _err error) {
+	var _result []types.Uri
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3211,7 +2834,7 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -3235,10 +2858,10 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3250,27 +2873,17 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []types.Uri
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3279,11 +2892,11 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -3365,24 +2978,11 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3393,20 +2993,21 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 func (p *PhoneSubInfoProxy) GetIsimPcscf(
 	ctx context.Context,
 	subId int32,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimPcscf)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3429,7 +3030,7 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -3449,34 +3050,22 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3484,11 +3073,10 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3583,24 +3171,11 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3612,19 +3187,20 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	ctx context.Context,
 	subId int32,
 	appType int32,
-) (_result types.Uri, _err error) {
+) (_published_result types.Uri, _err error) {
+	var _result types.Uri
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3649,7 +3225,7 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(subId)
@@ -3671,10 +3247,10 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3686,28 +3262,18 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.Uri
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3790,24 +3356,11 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3930,14 +3483,11 @@ func (s *PhoneSubInfoStub) OnTransaction(
 
 	switch code {
 	case TransactionIPhoneSubInfoGetDeviceId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3948,8 +3498,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetDeviceIdWithFeature:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3958,7 +3506,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceIdWithFeature(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3969,8 +3516,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetNaiForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3982,7 +3527,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNaiForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3993,8 +3537,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetDeviceIdForPhone:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4006,7 +3548,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceIdForPhone(ctx, _arg_phoneId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4017,8 +3558,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetImeiForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4030,7 +3569,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImeiForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4041,8 +3579,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetDeviceSvn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4051,7 +3587,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceSvn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4062,8 +3597,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetDeviceSvnUsingSubId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4075,7 +3608,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceSvnUsingSubId(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4086,14 +3618,11 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetSubscriberId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSubscriberId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4104,8 +3633,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetSubscriberIdWithFeature:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4114,7 +3641,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSubscriberIdWithFeature(ctx, _arg_callingComponenId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4125,8 +3651,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetSubscriberIdForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4138,7 +3662,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSubscriberIdForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4149,8 +3672,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetGroupIdLevel1ForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4162,7 +3683,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGroupIdLevel1ForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4173,14 +3693,11 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIccSerialNumber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIccSerialNumber(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4191,8 +3708,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIccSerialNumberWithFeature:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4201,7 +3716,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIccSerialNumberWithFeature(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4212,8 +3726,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIccSerialNumberForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4225,7 +3737,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIccSerialNumberForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4236,8 +3747,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetLine1Number:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4246,7 +3755,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLine1Number(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4257,8 +3765,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetLine1NumberForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4270,7 +3776,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLine1NumberForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4281,8 +3786,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetLine1AlphaTag:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4291,7 +3794,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLine1AlphaTag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4302,8 +3804,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetLine1AlphaTagForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4315,7 +3815,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLine1AlphaTagForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4326,8 +3825,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetMsisdn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4336,7 +3833,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMsisdn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4347,8 +3843,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetMsisdnForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4360,7 +3854,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMsisdnForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4371,8 +3864,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetVoiceMailNumber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4381,7 +3872,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVoiceMailNumber(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4392,8 +3882,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetVoiceMailNumberForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4405,7 +3893,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVoiceMailNumberForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4416,8 +3903,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetCarrierInfoForImsiEncryption:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4430,7 +3915,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result androidTelephony.ImsiEncryptionInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCarrierInfoForImsiEncryption(ctx, _arg_subId, _arg_keyType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4475,8 +3959,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPhoneSubInfoResetCarrierKeysForImsiEncryption:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4484,7 +3966,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ResetCarrierKeysForImsiEncryption(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4494,8 +3975,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetVoiceMailAlphaTag:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4504,7 +3983,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVoiceMailAlphaTag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4515,8 +3993,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4528,7 +4004,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVoiceMailAlphaTagForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4539,14 +4014,11 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIsimImpi:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIsimImpi(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4557,8 +4029,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetImsPrivateUserIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4570,7 +4040,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImsPrivateUserIdentity(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4581,14 +4050,11 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIsimDomain:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIsimDomain(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4599,14 +4065,11 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIsimImpu:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIsimImpu(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4624,8 +4087,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetImsPublicUserIdentities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4637,7 +4098,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []types.Uri
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImsPublicUserIdentities(ctx, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4670,14 +4130,11 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIsimIst:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIsimIst(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4688,14 +4145,11 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIsimPcscf:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIsimPcscf(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4713,8 +4167,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIccSimChallengeResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4738,7 +4190,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIccSimChallengeResponse(ctx, _arg_subId, _arg_appType, _arg_authType, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4749,8 +4200,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetSmscIdentity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4760,7 +4209,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.Uri
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSmscIdentity(ctx, _arg_subId, _arg_appType)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4786,8 +4234,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetSimServiceTable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4797,7 +4243,6 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSimServiceTable(ctx, _arg_subId, _arg_appType)
 		_reply := parcel.New()
 		if _err != nil {

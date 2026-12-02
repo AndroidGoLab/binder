@@ -260,8 +260,6 @@ func (s *PackageMoveObserverStub) OnTransaction(
 		_err = s.Impl.OnCreated(ctx, _arg_moveId, _arg_extras)
 		return nil, _err
 	case TransactionIPackageMoveObserverOnStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_moveId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -274,7 +272,6 @@ func (s *PackageMoveObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStatusChanged(ctx, _arg_moveId, _arg_status, _arg_estMillis)
 		return nil, _err
 	default:

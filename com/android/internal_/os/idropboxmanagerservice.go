@@ -132,9 +132,6 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -218,9 +215,6 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -296,24 +290,11 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -326,20 +307,21 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	tag string,
 	millis int64,
 	packageName string,
-) (_result types.DropBoxManagerEntry, _err error) {
+) (_published_result types.DropBoxManagerEntry, _err error) {
+	var _result types.DropBoxManagerEntry
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
 		}
 	}
 	_data := parcel.New()
@@ -364,7 +346,7 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(tag)
@@ -388,35 +370,25 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.DropBoxManagerEntry
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -432,20 +404,21 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 	tag string,
 	millis int64,
 	packageName string,
-) (_result types.DropBoxManagerEntry, _err error) {
+) (_published_result types.DropBoxManagerEntry, _err error) {
+	var _result types.DropBoxManagerEntry
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -472,7 +445,7 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(tag)
@@ -498,35 +471,25 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.DropBoxManagerEntry
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -588,8 +551,6 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIDropBoxManagerServiceAddData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -606,7 +567,6 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddData(ctx, _arg_tag, _arg_data, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -640,14 +600,11 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDropBoxManagerServiceIsTagEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTagEnabled(ctx, _arg_tag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -658,8 +615,6 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDropBoxManagerServiceGetNextEntry:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -673,7 +628,6 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.DropBoxManagerEntry
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNextEntry(ctx, _arg_tag, _arg_millis, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -687,8 +641,6 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDropBoxManagerServiceGetNextEntryWithAttribution:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -705,7 +657,6 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.DropBoxManagerEntry
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNextEntryWithAttribution(ctx, _arg_tag, _arg_millis, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

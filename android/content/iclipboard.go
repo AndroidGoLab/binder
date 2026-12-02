@@ -172,9 +172,6 @@ func (p *ClipboardProxy) SetPrimaryClip(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -282,9 +279,6 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -370,9 +364,6 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -384,19 +375,20 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	ctx context.Context,
 	pkg string,
 	deviceId int32,
-) (_result ClipData, _err error) {
+) (_published_result ClipData, _err error) {
+	var _result ClipData
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClip)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -424,7 +416,7 @@ func (p *ClipboardProxy) GetPrimaryClip(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(pkg)
@@ -450,10 +442,10 @@ func (p *ClipboardProxy) GetPrimaryClip(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -465,28 +457,18 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ClipData
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -500,19 +482,20 @@ func (p *ClipboardProxy) GetPrimaryClip(
 func (p *ClipboardProxy) GetPrimaryClipDescription(
 	ctx context.Context,
 	deviceId int32,
-) (_result ClipDescription, _err error) {
+) (_published_result ClipDescription, _err error) {
+	var _result ClipDescription
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -540,7 +523,7 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -566,10 +549,10 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -581,28 +564,18 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ClipDescription
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -691,24 +664,11 @@ func (p *ClipboardProxy) HasPrimaryClip(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -810,9 +770,6 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -914,9 +871,6 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1002,24 +956,11 @@ func (p *ClipboardProxy) HasClipboardText(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1105,24 +1046,11 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1198,24 +1126,11 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1295,9 +1210,6 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1472,8 +1384,6 @@ func (s *ClipboardStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardClearPrimaryClip:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1487,7 +1397,6 @@ func (s *ClipboardStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearPrimaryClip(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1497,8 +1406,6 @@ func (s *ClipboardStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIClipboardGetPrimaryClip:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1514,7 +1421,6 @@ func (s *ClipboardStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ClipData
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrimaryClip(ctx, _arg_pkg, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1540,8 +1446,6 @@ func (s *ClipboardStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardGetPrimaryClipDescription:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1556,7 +1460,6 @@ func (s *ClipboardStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ClipDescription
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrimaryClipDescription(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1582,8 +1485,6 @@ func (s *ClipboardStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardHasPrimaryClip:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1598,7 +1499,6 @@ func (s *ClipboardStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasPrimaryClip(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1703,8 +1603,6 @@ func (s *ClipboardStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardHasClipboardText:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1719,7 +1617,6 @@ func (s *ClipboardStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasClipboardText(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1730,8 +1627,6 @@ func (s *ClipboardStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIClipboardGetPrimaryClipSource:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1746,7 +1641,6 @@ func (s *ClipboardStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrimaryClipSource(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1757,14 +1651,11 @@ func (s *ClipboardStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIClipboardAreClipboardAccessNotificationsEnabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AreClipboardAccessNotificationsEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1775,8 +1666,6 @@ func (s *ClipboardStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIClipboardSetClipboardAccessNotificationsEnabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1784,7 +1673,6 @@ func (s *ClipboardStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetClipboardAccessNotificationsEnabledForUser(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {

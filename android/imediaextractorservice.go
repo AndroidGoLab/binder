@@ -53,19 +53,20 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	ctx context.Context,
 	source IDataSource,
 	mime string,
-) (_result IMediaExtractor, _err error) {
+) (_published_result IMediaExtractor, _err error) {
+	var _result IMediaExtractor
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/IDataSource;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _err)
 		}
 	}
 	_data := parcel.New()
@@ -84,7 +85,7 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	_data.WriteInterfaceToken(DescriptorIMediaExtractorService)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(source), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(mime)
 	} else {
@@ -92,11 +93,11 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(source), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(mime)
@@ -116,10 +117,10 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -131,24 +132,14 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IMediaExtractor
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewMediaExtractorProxy(_binder)
@@ -166,19 +157,20 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	fd int32,
 	offset int64,
 	length int64,
-) (_result IDataSource, _err error) {
+) (_published_result IDataSource, _err error) {
+	var _result IDataSource
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/io/FileDescriptor;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _err)
 		}
 	}
 	_data := parcel.New()
@@ -204,7 +196,7 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _di, _err)
 				}
 			case 0:
 				_data.WriteFileDescriptor(fd)
@@ -228,10 +220,10 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -243,24 +235,14 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IDataSource
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewDataSourceProxy(_binder)
@@ -275,20 +257,21 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceGetSupportedTypes)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -310,7 +293,7 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _di, _err)
 				}
 			}
 		}
@@ -328,34 +311,22 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -363,11 +334,10 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -504,11 +474,8 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaExtractorServiceGetSupportedTypes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {

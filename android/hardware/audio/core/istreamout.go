@@ -92,19 +92,20 @@ var _ IStreamOut = (*StreamOutProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetStreamCommon(
 	ctx context.Context,
-) (_result IStreamCommon, _err error) {
+) (_published_result IStreamCommon, _err error) {
+	var _result IStreamCommon
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetStreamCommon, binder.MethodMetadata{Code: TransactionIStreamOutGetStreamCommon, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
 		}
 	}
 	_data := parcel.New()
@@ -127,7 +128,7 @@ func (p *StreamOutProxy) GetStreamCommon(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _di, _err)
 				}
 			}
 		}
@@ -145,10 +146,10 @@ func (p *StreamOutProxy) GetStreamCommon(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -160,24 +161,14 @@ func (p *StreamOutProxy) GetStreamCommon(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IStreamCommon
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewStreamCommonProxy(_binder)
@@ -264,9 +255,6 @@ func (p *StreamOutProxy) UpdateMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -348,9 +336,6 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -360,20 +345,21 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetHwVolume(
 	ctx context.Context,
-) (_result []float32, _err error) {
+) (_published_result []float32, _err error) {
+	var _result []float32
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetHwVolume, binder.MethodMetadata{Code: TransactionIStreamOutGetHwVolume, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
 		}
 	}
 	_data := parcel.New()
@@ -395,7 +381,7 @@ func (p *StreamOutProxy) GetHwVolume(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _di, _err)
 				}
 			}
 		}
@@ -413,34 +399,22 @@ func (p *StreamOutProxy) GetHwVolume(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []float32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -448,11 +422,10 @@ func (p *StreamOutProxy) GetHwVolume(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -538,9 +511,6 @@ func (p *StreamOutProxy) SetHwVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -612,24 +582,11 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result float32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -705,9 +662,6 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -717,20 +671,21 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetDualMonoMode(
 	ctx context.Context,
-) (_result audioCommon.AudioDualMonoMode, _err error) {
+) (_published_result audioCommon.AudioDualMonoMode, _err error) {
+	var _result audioCommon.AudioDualMonoMode
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetDualMonoMode, binder.MethodMetadata{Code: TransactionIStreamOutGetDualMonoMode, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
 		}
 	}
 	_data := parcel.New()
@@ -752,7 +707,7 @@ func (p *StreamOutProxy) GetDualMonoMode(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _di, _err)
 				}
 			}
 		}
@@ -770,31 +725,21 @@ func (p *StreamOutProxy) GetDualMonoMode(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result audioCommon.AudioDualMonoMode
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = audioCommon.AudioDualMonoMode(_raw)
 	_decodeScope.Commit()
@@ -873,9 +818,6 @@ func (p *StreamOutProxy) SetDualMonoMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -885,20 +827,21 @@ func (p *StreamOutProxy) SetDualMonoMode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	ctx context.Context,
-) (_result []audioCommon.AudioLatencyMode, _err error) {
+) (_published_result []audioCommon.AudioLatencyMode, _err error) {
+	var _result []audioCommon.AudioLatencyMode
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetRecommendedLatencyModes, binder.MethodMetadata{Code: TransactionIStreamOutGetRecommendedLatencyModes, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -920,7 +863,7 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _di, _err)
 				}
 			}
 		}
@@ -938,34 +881,24 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []audioCommon.AudioLatencyMode
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -973,7 +906,7 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 		for _i := int32(0); _i < _count; _i++ {
 			_raw, _err := _reply.ReadPaddedByte()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 			_result[_i] = audioCommon.AudioLatencyMode(_raw)
 		}
@@ -1054,9 +987,6 @@ func (p *StreamOutProxy) SetLatencyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1066,20 +996,21 @@ func (p *StreamOutProxy) SetLatencyMode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetPlaybackRateParameters(
 	ctx context.Context,
-) (_result audioCommon.AudioPlaybackRate, _err error) {
+) (_published_result audioCommon.AudioPlaybackRate, _err error) {
+	var _result audioCommon.AudioPlaybackRate
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetPlaybackRateParameters, binder.MethodMetadata{Code: TransactionIStreamOutGetPlaybackRateParameters, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1101,7 +1032,7 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _di, _err)
 				}
 			}
 		}
@@ -1119,35 +1050,25 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result audioCommon.AudioPlaybackRate
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1232,9 +1153,6 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1314,9 +1232,6 @@ func (p *StreamOutProxy) SelectPresentation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1393,11 +1308,8 @@ func (s *StreamOutStub) OnTransaction(
 
 	switch code {
 	case TransactionIStreamOutGetStreamCommon:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IStreamCommon
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStreamCommon(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1472,11 +1384,8 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetHwVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHwVolume(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1492,8 +1401,6 @@ func (s *StreamOutStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStreamOutSetHwVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_channelVolumes []float32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1514,7 +1421,6 @@ func (s *StreamOutStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetHwVolume(ctx, _arg_channelVolumes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1524,11 +1430,8 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetAudioDescriptionMixLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioDescriptionMixLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1539,13 +1442,10 @@ func (s *StreamOutStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIStreamOutSetAudioDescriptionMixLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_leveldB, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAudioDescriptionMixLevel(ctx, _arg_leveldB)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1555,11 +1455,8 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetDualMonoMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result audioCommon.AudioDualMonoMode
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDualMonoMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1587,11 +1484,8 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetRecommendedLatencyModes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []audioCommon.AudioLatencyMode
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecommendedLatencyModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1624,11 +1518,8 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetPlaybackRateParameters:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result audioCommon.AudioPlaybackRate
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPlaybackRateParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1667,8 +1558,6 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutSelectPresentation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presentationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1677,7 +1566,6 @@ func (s *StreamOutStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SelectPresentation(ctx, _arg_presentationId, _arg_programId)
 		_reply := parcel.New()
 		if _err != nil {

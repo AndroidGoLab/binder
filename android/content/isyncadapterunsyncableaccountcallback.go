@@ -150,13 +150,10 @@ func (s *SyncAdapterUnsyncableAccountCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISyncAdapterUnsyncableAccountCallbackOnUnsyncableAccountDone:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isReady, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUnsyncableAccountDone(ctx, _arg_isReady)
 		return nil, _err
 	default:

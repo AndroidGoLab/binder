@@ -130,9 +130,6 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -142,19 +139,20 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	ctx context.Context,
-) (_result ICameraDeviceSession, _err error) {
+) (_published_result ICameraDeviceSession, _err error) {
+	var _result ICameraDeviceSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraInjectionSession, MethodICameraInjectionSessionGetCameraDeviceSession, binder.MethodMetadata{Code: TransactionICameraInjectionSessionGetCameraDeviceSession, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -177,7 +175,7 @@ func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _di, _err)
 				}
 			}
 		}
@@ -195,10 +193,10 @@ func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -210,24 +208,14 @@ func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ICameraDeviceSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewCameraDeviceSessionProxy(_binder)
@@ -322,11 +310,8 @@ func (s *CameraInjectionSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraInjectionSessionGetCameraDeviceSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ICameraDeviceSession
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraDeviceSession(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

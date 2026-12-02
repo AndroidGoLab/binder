@@ -123,9 +123,6 @@ func (p *GameModeListenerProxy) OnGameModeChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -176,8 +173,6 @@ func (s *GameModeListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIGameModeListenerOnGameModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -193,7 +188,6 @@ func (s *GameModeListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnGameModeChanged(ctx, _arg_packageName, _arg_gameModeFrom, _arg_gameModeTo)
 		_reply := parcel.New()
 		if _err != nil {

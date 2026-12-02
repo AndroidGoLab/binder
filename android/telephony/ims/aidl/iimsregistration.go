@@ -131,24 +131,11 @@ func (p *ImsRegistrationProxy) GetRegistrationTechnology(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -739,11 +726,8 @@ func (s *ImsRegistrationStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsRegistrationGetRegistrationTechnology:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRegistrationTechnology(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -822,8 +806,6 @@ func (s *ImsRegistrationStub) OnTransaction(
 		_err = s.Impl.RemoveEmergencyRegistrationCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRegistrationTriggerFullNetworkRegistration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sipCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -832,31 +814,21 @@ func (s *ImsRegistrationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TriggerFullNetworkRegistration(ctx, _arg_sipCode, _arg_sipReason)
 		return nil, _err
 	case TransactionIImsRegistrationTriggerUpdateSipDelegateRegistration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TriggerUpdateSipDelegateRegistration(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationTriggerSipDelegateDeregistration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TriggerSipDelegateDeregistration(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationTriggerDeregistration:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TriggerDeregistration(ctx, _arg_reason)
 		return nil, _err
 	default:

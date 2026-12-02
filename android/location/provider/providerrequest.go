@@ -50,16 +50,7 @@ func (s *ProviderRequest) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	s.IntervalMillis, _err = p.ReadInt64()
 	if _err != nil {
 		return _err
@@ -70,6 +61,8 @@ func (s *ProviderRequest) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Quality: cannot skip unknown-size typed object
 		}
 	}
@@ -79,6 +72,8 @@ func (s *ProviderRequest) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null MaxUpdateDelayMillis: cannot skip unknown-size typed object
 		}
 	}
@@ -88,6 +83,8 @@ func (s *ProviderRequest) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null LowPower: cannot skip unknown-size typed object
 		}
 	}
@@ -97,6 +94,8 @@ func (s *ProviderRequest) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null AdasGnssBypass: cannot skip unknown-size typed object
 		}
 	}
@@ -106,6 +105,8 @@ func (s *ProviderRequest) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null LocationSettingsIgnored: cannot skip unknown-size typed object
 		}
 	}
@@ -121,5 +122,7 @@ func (s *ProviderRequest) UnmarshalParcel(
 			}
 		}
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

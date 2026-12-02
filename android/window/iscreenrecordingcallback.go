@@ -150,13 +150,10 @@ func (s *ScreenRecordingCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIScreenRecordingCallbackOnScreenRecordingStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visibleInScreenRecording, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnScreenRecordingStateChanged(ctx, _arg_visibleInScreenRecording)
 		return nil, _err
 	default:

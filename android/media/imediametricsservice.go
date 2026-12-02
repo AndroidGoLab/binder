@@ -158,8 +158,6 @@ func (s *MediaMetricsServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaMetricsServiceSubmitBuffer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_buffer []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -169,7 +167,6 @@ func (s *MediaMetricsServiceStub) OnTransaction(
 			_arg_buffer = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SubmitBuffer(ctx, _arg_buffer)
 		return nil, _err
 	default:

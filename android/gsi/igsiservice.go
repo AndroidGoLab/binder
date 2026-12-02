@@ -200,24 +200,11 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -227,20 +214,21 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GsiServiceProxy) GetInstallProgress(
 	ctx context.Context,
-) (_result GsiProgress, _err error) {
+) (_published_result GsiProgress, _err error) {
+	var _result GsiProgress
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstallProgress)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
 		}
 	}
 	_data := parcel.New()
@@ -262,7 +250,7 @@ func (p *GsiServiceProxy) GetInstallProgress(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _di, _err)
 				}
 			}
 		}
@@ -280,35 +268,25 @@ func (p *GsiServiceProxy) GetInstallProgress(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result GsiProgress
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -391,24 +369,11 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -484,24 +449,11 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -581,24 +533,11 @@ func (p *GsiServiceProxy) EnableGsi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -746,24 +685,11 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -835,24 +761,11 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -924,24 +837,11 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1013,24 +913,11 @@ func (p *GsiServiceProxy) RemoveGsi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1170,24 +1057,11 @@ func (p *GsiServiceProxy) DisableGsi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1259,24 +1133,11 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1348,24 +1209,11 @@ func (p *GsiServiceProxy) IsGsiRunning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1437,24 +1285,11 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1526,24 +1361,11 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1553,20 +1375,21 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1588,7 +1411,7 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _di, _err)
 				}
 			}
 		}
@@ -1606,34 +1429,22 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1641,11 +1452,10 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1721,24 +1531,11 @@ func (p *GsiServiceProxy) OpenInstall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1810,24 +1607,11 @@ func (p *GsiServiceProxy) CloseInstall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1911,24 +1695,11 @@ func (p *GsiServiceProxy) CreatePartition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2000,24 +1771,11 @@ func (p *GsiServiceProxy) ClosePartition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2093,24 +1851,11 @@ func (p *GsiServiceProxy) ZeroPartition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2121,19 +1866,20 @@ func (p *GsiServiceProxy) ZeroPartition(
 func (p *GsiServiceProxy) OpenImageService(
 	ctx context.Context,
 	prefix string,
-) (_result IImageService, _err error) {
+) (_published_result IImageService, _err error) {
+	var _result IImageService
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceOpenImageService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2157,7 +1903,7 @@ func (p *GsiServiceProxy) OpenImageService(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(prefix)
@@ -2177,10 +1923,10 @@ func (p *GsiServiceProxy) OpenImageService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2192,24 +1938,14 @@ func (p *GsiServiceProxy) OpenImageService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IImageService
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewImageServiceProxy(_binder)
@@ -2286,24 +2022,11 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2313,20 +2036,22 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GsiServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
-) (_result int32, _outDst AvbPublicKey, _err error) {
+) (_published_result int32, _published_outDst AvbPublicKey, _err error) {
+	var _result int32
+	var _outDst AvbPublicKey
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey)
 	if _err != nil {
-		return _result, _outDst, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
+		return _published_result, _published_outDst, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gsi/AvbPublicKey;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
+		return _published_result, _published_outDst, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
+			return _published_result, _published_outDst, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2348,7 +2073,7 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outDst, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _di, _err)
+					return _published_result, _published_outDst, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _di, _err)
 				}
 			case 0:
 			}
@@ -2367,43 +2092,31 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 		}()
 	}
 	if _err != nil {
-		return _result, _outDst, _err
+		return _published_result, _published_outDst, _err
 	}
 	if !_replyOwned {
-		return _result, _outDst, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey)
+		return _published_result, _published_outDst, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outDst, _err
+		return _published_result, _published_outDst, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-		var _zero_outDst AvbPublicKey
-		_outDst = _zero_outDst
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _outDst, _err
+		return _published_result, _published_outDst, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _outDst, _err
+				return _published_result, _published_outDst, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outDst.UnmarshalParcel(_reply); _err != nil {
-					return _result, _outDst, _err
+					return _published_result, _published_outDst, _err
 				}
 			}
 		}
@@ -2414,11 +2127,11 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _outDst, _err
+						return _published_result, _published_outDst, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outDst.UnmarshalParcel(_reply); _err != nil {
-							return _result, _outDst, _err
+							return _published_result, _published_outDst, _err
 						}
 					}
 				}
@@ -2497,24 +2210,11 @@ func (p *GsiServiceProxy) SuggestScratchSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2637,11 +2337,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetInstallProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result GsiProgress
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInstallProgress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2677,14 +2374,11 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceCommitGsiChunkFromAshmem:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bytes, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CommitGsiChunkFromAshmem(ctx, _arg_bytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2695,8 +2389,6 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceEnableGsi:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_oneShot, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -2706,7 +2398,6 @@ func (s *GsiServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableGsi(ctx, _arg_oneShot, _arg_dsuSlot)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2741,11 +2432,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_err = s.Impl.EnableGsiAsync(ctx, _arg_oneShot, _arg_dsuSlot, _arg_result)
 		return nil, _err
 	case TransactionIGsiServiceIsGsiEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsGsiEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2756,11 +2444,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceCancelGsiInstall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CancelGsiInstall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2771,11 +2456,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceIsGsiInstallInProgress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsGsiInstallInProgress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2786,11 +2468,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceRemoveGsi:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveGsi(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2818,11 +2497,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_err = s.Impl.RemoveGsiAsync(ctx, _arg_result)
 		return nil, _err
 	case TransactionIGsiServiceDisableGsi:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DisableGsi(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2833,11 +2509,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceIsGsiInstalled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsGsiInstalled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2848,11 +2521,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceIsGsiRunning:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsGsiRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2863,11 +2533,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetActiveDsuSlot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveDsuSlot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2878,11 +2545,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetInstalledGsiImageDir:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInstalledGsiImageDir(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2893,11 +2557,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetInstalledDsuSlots:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInstalledDsuSlots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2913,14 +2574,11 @@ func (s *GsiServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGsiServiceOpenInstall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_installDir, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenInstall(ctx, _arg_installDir)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2931,11 +2589,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIGsiServiceCloseInstall:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CloseInstall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2946,8 +2601,6 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIGsiServiceCreatePartition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2961,7 +2614,6 @@ func (s *GsiServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreatePartition(ctx, _arg_name, _arg_size, _arg_readOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2972,11 +2624,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIGsiServiceClosePartition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ClosePartition(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2987,14 +2636,11 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIGsiServiceZeroPartition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ZeroPartition(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3005,14 +2651,11 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIGsiServiceOpenImageService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_prefix, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IImageService
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenImageService(ctx, _arg_prefix)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3037,11 +2680,8 @@ func (s *GsiServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGsiServiceDumpDeviceMapperDevices:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DumpDeviceMapperDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3052,12 +2692,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetAvbPublicKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _arg_dst AvbPublicKey
 		var _err error
-		_decodeScope.Commit()
 		_result, _arg_dst, _err = s.Impl.GetAvbPublicKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3072,11 +2709,8 @@ func (s *GsiServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGsiServiceSuggestScratchSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SuggestScratchSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {

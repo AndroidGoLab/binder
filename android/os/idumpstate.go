@@ -134,9 +134,6 @@ func (p *DumpstateProxy) PreDumpUiData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -251,9 +248,6 @@ func (p *DumpstateProxy) StartBugreport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -332,9 +326,6 @@ func (p *DumpstateProxy) CancelBugreport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -444,9 +435,6 @@ func (p *DumpstateProxy) RetrieveBugreport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -503,13 +491,10 @@ func (s *DumpstateStub) OnTransaction(
 
 	switch code {
 	case TransactionIDumpstatePreDumpUiData:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PreDumpUiData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -579,8 +564,6 @@ func (s *DumpstateStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDumpstateCancelBugreport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -588,7 +571,6 @@ func (s *DumpstateStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CancelBugreport(ctx)
 		_reply := parcel.New()
 		if _err != nil {

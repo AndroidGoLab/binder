@@ -241,10 +241,7 @@ func (s *TextClassifierCallbackStub) OnTransaction(
 		_err = s.Impl.OnSuccess(ctx, _arg_result)
 		return nil, _err
 	case TransactionITextClassifierCallbackOnFailure:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx)
 		return nil, _err
 	default:

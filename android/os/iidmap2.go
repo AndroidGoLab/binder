@@ -142,24 +142,11 @@ func (p *Idmap2Proxy) GetIdmapPath(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -239,24 +226,11 @@ func (p *Idmap2Proxy) RemoveIdmap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -352,24 +326,11 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -465,24 +426,11 @@ func (p *Idmap2Proxy) CreateIdmap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -493,20 +441,21 @@ func (p *Idmap2Proxy) CreateIdmap(
 func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	ctx context.Context,
 	overlay FabricatedOverlayInternal,
-) (_result FabricatedOverlayInfo, _err error) {
+) (_published_result FabricatedOverlayInfo, _err error) {
+	var _result FabricatedOverlayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/FabricatedOverlayInternal;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _err)
 		}
 	}
 	_data := parcel.New()
@@ -525,19 +474,19 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -555,35 +504,25 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result FabricatedOverlayInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -662,24 +601,11 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -751,24 +677,11 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -844,9 +757,6 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -857,20 +767,21 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	ctx context.Context,
 	iteratorId int32,
-) (_result []FabricatedOverlayInfo, _err error) {
+) (_published_result []FabricatedOverlayInfo, _err error) {
+	var _result []FabricatedOverlayInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _err)
 		}
 	}
 	_data := parcel.New()
@@ -893,7 +804,7 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(iteratorId)
@@ -913,34 +824,24 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []FabricatedOverlayInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -949,11 +850,11 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1035,24 +936,11 @@ func (p *Idmap2Proxy) DumpIdmap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1121,8 +1009,6 @@ func (s *Idmap2Stub) OnTransaction(
 
 	switch code {
 	case TransactionIIdmap2GetIdmapPath:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_overlayApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1131,7 +1017,6 @@ func (s *Idmap2Stub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIdmapPath(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1142,8 +1027,6 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIIdmap2RemoveIdmap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_overlayApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1152,7 +1035,6 @@ func (s *Idmap2Stub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveIdmap(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1163,8 +1045,6 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIdmap2VerifyIdmap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1189,7 +1069,6 @@ func (s *Idmap2Stub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.VerifyIdmap(ctx, _arg_targetApkPath, _arg_overlayApkPath, _arg_overlayName, _arg_fulfilledPolicies, _arg_enforceOverlayable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1200,8 +1079,6 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIdmap2CreateIdmap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1226,7 +1103,6 @@ func (s *Idmap2Stub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateIdmap(ctx, _arg_targetApkPath, _arg_overlayApkPath, _arg_overlayName, _arg_fulfilledPolicies, _arg_enforceOverlayable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1267,14 +1143,11 @@ func (s *Idmap2Stub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdmap2DeleteFabricatedOverlay:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteFabricatedOverlay(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1285,11 +1158,8 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIdmap2AcquireFabricatedOverlayIterator:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AcquireFabricatedOverlayIterator(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1300,13 +1170,10 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIdmap2ReleaseFabricatedOverlayIterator:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iteratorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseFabricatedOverlayIterator(ctx, _arg_iteratorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1316,14 +1183,11 @@ func (s *Idmap2Stub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIdmap2NextFabricatedOverlayInfos:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iteratorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []FabricatedOverlayInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.NextFabricatedOverlayInfos(ctx, _arg_iteratorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1344,14 +1208,11 @@ func (s *Idmap2Stub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdmap2DumpIdmap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_overlayApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DumpIdmap(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {

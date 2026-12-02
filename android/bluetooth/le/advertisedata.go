@@ -38,22 +38,15 @@ func (s *AdvertiseData) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
+	defer _fdScope.Finish(&_err)
+	{
+		_arrLen, _arrErr := p.ReadInt32()
+		if _arrErr != nil {
+			return _arrErr
+		}
+		if _arrLen > 0 {
+			_fdScope.Commit()
 			*_original = _staged
-		}
-	}()
-	{
-		_arrLen, _arrErr := p.ReadInt32()
-		if _arrErr != nil {
-			return _arrErr
-		}
-		if _arrLen > 0 {
 			return nil // non-empty typed_array Size()]): cannot skip
 		}
 	}
@@ -63,8 +56,12 @@ func (s *AdvertiseData) UnmarshalParcel(
 			return _arrErr
 		}
 		if _arrLen > 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-empty typed_array Size()]): cannot skip
 		}
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil // opaque TransportDiscoveryData: cannot skip without known wire format
 }

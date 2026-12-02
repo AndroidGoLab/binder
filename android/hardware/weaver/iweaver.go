@@ -57,20 +57,21 @@ var _ IWeaver = (*WeaverProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WeaverProxy) GetConfig(
 	ctx context.Context,
-) (_result WeaverConfig, _err error) {
+) (_published_result WeaverConfig, _err error) {
+	var _result WeaverConfig
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverGetConfig, binder.MethodMetadata{Code: TransactionIWeaverGetConfig, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -92,7 +93,7 @@ func (p *WeaverProxy) GetConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _di, _err)
 				}
 			}
 		}
@@ -110,35 +111,25 @@ func (p *WeaverProxy) GetConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWeaver+"."+MethodIWeaverGetConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWeaver+"."+MethodIWeaverGetConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WeaverConfig
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -153,20 +144,21 @@ func (p *WeaverProxy) Read(
 	ctx context.Context,
 	slotId int32,
 	key []byte,
-) (_result WeaverReadResponse, _err error) {
+) (_published_result WeaverReadResponse, _err error) {
+	var _result WeaverReadResponse
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverRead, binder.MethodMetadata{Code: TransactionIWeaverRead, Signature: []string{"I", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _err)
 		}
 	}
 	_data := parcel.New()
@@ -194,7 +186,7 @@ func (p *WeaverProxy) Read(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(slotId)
@@ -220,35 +212,25 @@ func (p *WeaverProxy) Read(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWeaver+"."+MethodIWeaverRead)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWeaver+"."+MethodIWeaverRead)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WeaverReadResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -351,9 +333,6 @@ func (p *WeaverProxy) Write(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -408,11 +387,8 @@ func (s *WeaverStub) OnTransaction(
 
 	switch code {
 	case TransactionIWeaverGetConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result WeaverConfig
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -426,8 +402,6 @@ func (s *WeaverStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWeaverRead:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -441,7 +415,6 @@ func (s *WeaverStub) OnTransaction(
 			_arg_key = _bytes
 		}
 		var _result WeaverReadResponse
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Read(ctx, _arg_slotId, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
@@ -455,8 +428,6 @@ func (s *WeaverStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWeaverWrite:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -477,7 +448,6 @@ func (s *WeaverStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Write(ctx, _arg_slotId, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {

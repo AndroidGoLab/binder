@@ -45,19 +45,20 @@ var _ IComponentInterface = (*ComponentInterfaceProxy)(nil)
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentInterfaceProxy) GetConfigurable(
 	ctx context.Context,
-) (_result IConfigurable, _err error) {
+) (_published_result IConfigurable, _err error) {
+	var _result IConfigurable
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentInterface, MethodIComponentInterfaceGetConfigurable, binder.MethodMetadata{Code: TransactionIComponentInterfaceGetConfigurable, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable, _err)
 		}
 	}
 	_data := parcel.New()
@@ -80,7 +81,7 @@ func (p *ComponentInterfaceProxy) GetConfigurable(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable, _di, _err)
 				}
 			}
 		}
@@ -98,10 +99,10 @@ func (p *ComponentInterfaceProxy) GetConfigurable(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentInterface+"."+MethodIComponentInterfaceGetConfigurable)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -113,24 +114,14 @@ func (p *ComponentInterfaceProxy) GetConfigurable(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IConfigurable
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewConfigurableProxy(_binder)
@@ -186,11 +177,8 @@ func (s *ComponentInterfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIComponentInterfaceGetConfigurable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IConfigurable
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigurable(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -3174,33 +3174,24 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		_err = s.Impl.OnServiceStateChanged(ctx, _arg_serviceState)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnSignalStrengthChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_asu, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSignalStrengthChanged(ctx, _arg_asu)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnMessageWaitingIndicatorChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mwi, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnMessageWaitingIndicatorChanged(ctx, _arg_mwi)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCallForwardingIndicatorChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cfi, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallForwardingIndicatorChanged(ctx, _arg_cfi)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCellLocationChanged:
@@ -3223,8 +3214,6 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		_err = s.Impl.OnCellLocationChanged(ctx, _arg_location)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnLegacyCallStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3233,22 +3222,16 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLegacyCallStateChanged(ctx, _arg_state, _arg_incomingNumber)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCallStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallStateChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnDataConnectionStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3257,17 +3240,13 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDataConnectionStateChanged(ctx, _arg_state, _arg_networkType)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnDataActivity:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_direction, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDataActivity(ctx, _arg_direction)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnSignalStrengthsChanged:
@@ -3380,38 +3359,27 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		_err = s.Impl.OnDataConnectionRealTimeInfoChanged(ctx, _arg_dcRtInfo)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnSrvccStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSrvccStateChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnVoiceActivationStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activationState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnVoiceActivationStateChanged(ctx, _arg_activationState)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnDataActivationStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activationState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDataActivationStateChanged(ctx, _arg_activationState)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnOemHookRawEvent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_rawData []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3421,27 +3389,20 @@ func (s *PhoneStateListenerStub) OnTransaction(
 			_arg_rawData = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnOemHookRawEvent(ctx, _arg_rawData)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCarrierNetworkChange:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCarrierNetworkChange(ctx, _arg_active)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnUserMobileDataStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUserMobileDataStateChanged(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnDisplayInfoChanged:
@@ -3483,23 +3444,17 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		_err = s.Impl.OnPhoneCapabilityChanged(ctx, _arg_capability)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnActiveDataSubIdChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnActiveDataSubIdChanged(ctx, _arg_subId)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnRadioPowerStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRadioPowerStateChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCallStatesChanged:
@@ -3623,8 +3578,6 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		_err = s.Impl.OnOutgoingEmergencySms(ctx, _arg_sentEmergencyNumber, _arg_subscriptionId)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCallDisconnectCauseChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_disconnectCause, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3633,7 +3586,6 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallDisconnectCauseChanged(ctx, _arg_disconnectCause, _arg_preciseDisconnectCause)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnImsCallDisconnectCauseChanged:
@@ -3742,8 +3694,6 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		_err = s.Impl.OnPhysicalChannelConfigChanged(ctx, _arg_configs)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnDataEnabledChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -3752,12 +3702,9 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDataEnabledChanged(ctx, _arg_enabled, _arg_reason)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnAllowedNetworkTypesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3766,7 +3713,6 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAllowedNetworkTypesChanged(ctx, _arg_reason, _arg_allowedNetworkType)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnLinkCapacityEstimateChanged:
@@ -3822,18 +3768,13 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		_err = s.Impl.OnMediaQualityStatusChanged(ctx, _arg_mediaQualityStatus)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCallBackModeStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallBackModeStarted(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCallBackModeStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3842,12 +3783,9 @@ func (s *PhoneStateListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCallBackModeStopped(ctx, _arg_type_, _arg_reason)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnSimultaneousCallingStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -3868,17 +3806,13 @@ func (s *PhoneStateListenerStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSimultaneousCallingStateChanged(ctx, _arg_subIds)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCarrierRoamingNtnModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCarrierRoamingNtnModeChanged(ctx, _arg_active)
 		return nil, _err
 	default:

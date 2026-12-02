@@ -116,24 +116,11 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -143,19 +130,20 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementReaderProxy) OpenSession(
 	ctx context.Context,
-) (_result ISecureElementSession, _err error) {
+) (_published_result ISecureElementSession, _err error) {
+	var _result ISecureElementSession
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, binder.MethodMetadata{Code: TransactionISecureElementReaderOpenSession, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -178,7 +166,7 @@ func (p *SecureElementReaderProxy) OpenSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _di, _err)
 				}
 			}
 		}
@@ -196,10 +184,10 @@ func (p *SecureElementReaderProxy) OpenSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -211,24 +199,14 @@ func (p *SecureElementReaderProxy) OpenSession(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISecureElementSession
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSecureElementSessionProxy(_binder)
@@ -305,9 +283,6 @@ func (p *SecureElementReaderProxy) CloseSessions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -379,24 +354,11 @@ func (p *SecureElementReaderProxy) Reset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -453,11 +415,8 @@ func (s *SecureElementReaderStub) OnTransaction(
 
 	switch code {
 	case TransactionISecureElementReaderIsSecureElementPresent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSecureElementPresent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -468,11 +427,8 @@ func (s *SecureElementReaderStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISecureElementReaderOpenSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result ISecureElementSession
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSession(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -497,10 +453,7 @@ func (s *SecureElementReaderStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecureElementReaderCloseSessions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CloseSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -510,11 +463,8 @@ func (s *SecureElementReaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementReaderReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {

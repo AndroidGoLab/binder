@@ -266,9 +266,6 @@ func (p *WifiChipProxy) ConfigureChip(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -278,19 +275,20 @@ func (p *WifiChipProxy) ConfigureChip(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) CreateApIface(
 	ctx context.Context,
-) (_result IWifiApIface, _err error) {
+) (_published_result IWifiApIface, _err error) {
+	var _result IWifiApIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipCreateApIface, binder.MethodMetadata{Code: TransactionIWifiChipCreateApIface, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -313,7 +311,7 @@ func (p *WifiChipProxy) CreateApIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface, _di, _err)
 				}
 			}
 		}
@@ -331,10 +329,10 @@ func (p *WifiChipProxy) CreateApIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateApIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -346,24 +344,14 @@ func (p *WifiChipProxy) CreateApIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiApIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiApIfaceProxy(_binder)
@@ -378,19 +366,20 @@ func (p *WifiChipProxy) CreateApIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) CreateBridgedApIface(
 	ctx context.Context,
-) (_result IWifiApIface, _err error) {
+) (_published_result IWifiApIface, _err error) {
+	var _result IWifiApIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipCreateBridgedApIface, binder.MethodMetadata{Code: TransactionIWifiChipCreateBridgedApIface, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -413,7 +402,7 @@ func (p *WifiChipProxy) CreateBridgedApIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface, _di, _err)
 				}
 			}
 		}
@@ -431,10 +420,10 @@ func (p *WifiChipProxy) CreateBridgedApIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateBridgedApIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -446,24 +435,14 @@ func (p *WifiChipProxy) CreateBridgedApIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiApIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiApIfaceProxy(_binder)
@@ -478,19 +457,20 @@ func (p *WifiChipProxy) CreateBridgedApIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) CreateNanIface(
 	ctx context.Context,
-) (_result IWifiNanIface, _err error) {
+) (_published_result IWifiNanIface, _err error) {
+	var _result IWifiNanIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipCreateNanIface, binder.MethodMetadata{Code: TransactionIWifiChipCreateNanIface, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -513,7 +493,7 @@ func (p *WifiChipProxy) CreateNanIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface, _di, _err)
 				}
 			}
 		}
@@ -531,10 +511,10 @@ func (p *WifiChipProxy) CreateNanIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateNanIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -546,24 +526,14 @@ func (p *WifiChipProxy) CreateNanIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiNanIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiNanIfaceProxy(_binder)
@@ -578,19 +548,20 @@ func (p *WifiChipProxy) CreateNanIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) CreateP2pIface(
 	ctx context.Context,
-) (_result IWifiP2pIface, _err error) {
+) (_published_result IWifiP2pIface, _err error) {
+	var _result IWifiP2pIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipCreateP2pIface, binder.MethodMetadata{Code: TransactionIWifiChipCreateP2pIface, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -613,7 +584,7 @@ func (p *WifiChipProxy) CreateP2pIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface, _di, _err)
 				}
 			}
 		}
@@ -631,10 +602,10 @@ func (p *WifiChipProxy) CreateP2pIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateP2pIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -646,24 +617,14 @@ func (p *WifiChipProxy) CreateP2pIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiP2pIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiP2pIfaceProxy(_binder)
@@ -679,19 +640,20 @@ func (p *WifiChipProxy) CreateP2pIface(
 func (p *WifiChipProxy) CreateRttController(
 	ctx context.Context,
 	boundIface IWifiStaIface,
-) (_result IWifiRttController, _err error) {
+) (_published_result IWifiRttController, _err error) {
+	var _result IWifiRttController
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipCreateRttController, binder.MethodMetadata{Code: TransactionIWifiChipCreateRttController, Signature: []string{"Landroid/hardware/wifi/IWifiStaIface;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/IWifiStaIface;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController, _err)
 		}
 	}
 	_data := parcel.New()
@@ -710,18 +672,18 @@ func (p *WifiChipProxy) CreateRttController(
 	_data.WriteInterfaceToken(DescriptorIWifiChip)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(boundIface), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(boundIface), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -739,10 +701,10 @@ func (p *WifiChipProxy) CreateRttController(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateRttController)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -754,24 +716,14 @@ func (p *WifiChipProxy) CreateRttController(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiRttController
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiRttControllerProxy(_binder)
@@ -786,19 +738,20 @@ func (p *WifiChipProxy) CreateRttController(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) CreateStaIface(
 	ctx context.Context,
-) (_result IWifiStaIface, _err error) {
+) (_published_result IWifiStaIface, _err error) {
+	var _result IWifiStaIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipCreateStaIface, binder.MethodMetadata{Code: TransactionIWifiChipCreateStaIface, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -821,7 +774,7 @@ func (p *WifiChipProxy) CreateStaIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface, _di, _err)
 				}
 			}
 		}
@@ -839,10 +792,10 @@ func (p *WifiChipProxy) CreateStaIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateStaIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -854,24 +807,14 @@ func (p *WifiChipProxy) CreateStaIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiStaIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiStaIfaceProxy(_binder)
@@ -952,9 +895,6 @@ func (p *WifiChipProxy) EnableDebugErrorAlerts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1026,9 +966,6 @@ func (p *WifiChipProxy) FlushRingBufferToFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1104,9 +1041,6 @@ func (p *WifiChipProxy) ForceDumpToDebugRingBuffer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1117,19 +1051,20 @@ func (p *WifiChipProxy) ForceDumpToDebugRingBuffer(
 func (p *WifiChipProxy) GetApIface(
 	ctx context.Context,
 	ifname string,
-) (_result IWifiApIface, _err error) {
+) (_published_result IWifiApIface, _err error) {
+	var _result IWifiApIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetApIface, binder.MethodMetadata{Code: TransactionIWifiChipGetApIface, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1153,7 +1088,7 @@ func (p *WifiChipProxy) GetApIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ifname)
@@ -1173,10 +1108,10 @@ func (p *WifiChipProxy) GetApIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetApIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1188,24 +1123,14 @@ func (p *WifiChipProxy) GetApIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiApIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiApIfaceProxy(_binder)
@@ -1220,20 +1145,21 @@ func (p *WifiChipProxy) GetApIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetApIfaceNames(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetApIfaceNames, binder.MethodMetadata{Code: TransactionIWifiChipGetApIfaceNames, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1255,7 +1181,7 @@ func (p *WifiChipProxy) GetApIfaceNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames, _di, _err)
 				}
 			}
 		}
@@ -1273,34 +1199,22 @@ func (p *WifiChipProxy) GetApIfaceNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetApIfaceNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1308,11 +1222,10 @@ func (p *WifiChipProxy) GetApIfaceNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1322,20 +1235,21 @@ func (p *WifiChipProxy) GetApIfaceNames(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetAvailableModes(
 	ctx context.Context,
-) (_result []IWifiChipChipMode, _err error) {
+) (_published_result []IWifiChipChipMode, _err error) {
+	var _result []IWifiChipChipMode
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetAvailableModes, binder.MethodMetadata{Code: TransactionIWifiChipGetAvailableModes, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1357,7 +1271,7 @@ func (p *WifiChipProxy) GetAvailableModes(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes, _di, _err)
 				}
 			}
 		}
@@ -1375,34 +1289,24 @@ func (p *WifiChipProxy) GetAvailableModes(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetAvailableModes)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []IWifiChipChipMode
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1411,11 +1315,11 @@ func (p *WifiChipProxy) GetAvailableModes(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1493,24 +1397,11 @@ func (p *WifiChipProxy) GetFeatureSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1520,20 +1411,21 @@ func (p *WifiChipProxy) GetFeatureSet(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetDebugHostWakeReasonStats(
 	ctx context.Context,
-) (_result WifiDebugHostWakeReasonStats, _err error) {
+) (_published_result WifiDebugHostWakeReasonStats, _err error) {
+	var _result WifiDebugHostWakeReasonStats
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetDebugHostWakeReasonStats, binder.MethodMetadata{Code: TransactionIWifiChipGetDebugHostWakeReasonStats, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1555,7 +1447,7 @@ func (p *WifiChipProxy) GetDebugHostWakeReasonStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats, _di, _err)
 				}
 			}
 		}
@@ -1573,35 +1465,25 @@ func (p *WifiChipProxy) GetDebugHostWakeReasonStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugHostWakeReasonStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WifiDebugHostWakeReasonStats
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1614,20 +1496,21 @@ func (p *WifiChipProxy) GetDebugHostWakeReasonStats(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetDebugRingBuffersStatus(
 	ctx context.Context,
-) (_result []WifiDebugRingBufferStatus, _err error) {
+) (_published_result []WifiDebugRingBufferStatus, _err error) {
+	var _result []WifiDebugRingBufferStatus
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetDebugRingBuffersStatus, binder.MethodMetadata{Code: TransactionIWifiChipGetDebugRingBuffersStatus, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1649,7 +1532,7 @@ func (p *WifiChipProxy) GetDebugRingBuffersStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus, _di, _err)
 				}
 			}
 		}
@@ -1667,34 +1550,24 @@ func (p *WifiChipProxy) GetDebugRingBuffersStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetDebugRingBuffersStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []WifiDebugRingBufferStatus
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1703,11 +1576,11 @@ func (p *WifiChipProxy) GetDebugRingBuffersStatus(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1785,24 +1658,11 @@ func (p *WifiChipProxy) GetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1874,24 +1734,11 @@ func (p *WifiChipProxy) GetMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1902,19 +1749,20 @@ func (p *WifiChipProxy) GetMode(
 func (p *WifiChipProxy) GetNanIface(
 	ctx context.Context,
 	ifname string,
-) (_result IWifiNanIface, _err error) {
+) (_published_result IWifiNanIface, _err error) {
+	var _result IWifiNanIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetNanIface, binder.MethodMetadata{Code: TransactionIWifiChipGetNanIface, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1938,7 +1786,7 @@ func (p *WifiChipProxy) GetNanIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ifname)
@@ -1958,10 +1806,10 @@ func (p *WifiChipProxy) GetNanIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1973,24 +1821,14 @@ func (p *WifiChipProxy) GetNanIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiNanIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiNanIfaceProxy(_binder)
@@ -2005,20 +1843,21 @@ func (p *WifiChipProxy) GetNanIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetNanIfaceNames(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetNanIfaceNames, binder.MethodMetadata{Code: TransactionIWifiChipGetNanIfaceNames, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2040,7 +1879,7 @@ func (p *WifiChipProxy) GetNanIfaceNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames, _di, _err)
 				}
 			}
 		}
@@ -2058,34 +1897,22 @@ func (p *WifiChipProxy) GetNanIfaceNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetNanIfaceNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2093,11 +1920,10 @@ func (p *WifiChipProxy) GetNanIfaceNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2108,19 +1934,20 @@ func (p *WifiChipProxy) GetNanIfaceNames(
 func (p *WifiChipProxy) GetP2pIface(
 	ctx context.Context,
 	ifname string,
-) (_result IWifiP2pIface, _err error) {
+) (_published_result IWifiP2pIface, _err error) {
+	var _result IWifiP2pIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetP2pIface, binder.MethodMetadata{Code: TransactionIWifiChipGetP2pIface, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2144,7 +1971,7 @@ func (p *WifiChipProxy) GetP2pIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ifname)
@@ -2164,10 +1991,10 @@ func (p *WifiChipProxy) GetP2pIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2179,24 +2006,14 @@ func (p *WifiChipProxy) GetP2pIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiP2pIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiP2pIfaceProxy(_binder)
@@ -2211,20 +2028,21 @@ func (p *WifiChipProxy) GetP2pIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetP2pIfaceNames(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetP2pIfaceNames, binder.MethodMetadata{Code: TransactionIWifiChipGetP2pIfaceNames, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2246,7 +2064,7 @@ func (p *WifiChipProxy) GetP2pIfaceNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames, _di, _err)
 				}
 			}
 		}
@@ -2264,34 +2082,22 @@ func (p *WifiChipProxy) GetP2pIfaceNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetP2pIfaceNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2299,11 +2105,10 @@ func (p *WifiChipProxy) GetP2pIfaceNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2314,19 +2119,20 @@ func (p *WifiChipProxy) GetP2pIfaceNames(
 func (p *WifiChipProxy) GetStaIface(
 	ctx context.Context,
 	ifname string,
-) (_result IWifiStaIface, _err error) {
+) (_published_result IWifiStaIface, _err error) {
+	var _result IWifiStaIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetStaIface, binder.MethodMetadata{Code: TransactionIWifiChipGetStaIface, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2350,7 +2156,7 @@ func (p *WifiChipProxy) GetStaIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ifname)
@@ -2370,10 +2176,10 @@ func (p *WifiChipProxy) GetStaIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2385,24 +2191,14 @@ func (p *WifiChipProxy) GetStaIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiStaIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiStaIfaceProxy(_binder)
@@ -2417,20 +2213,21 @@ func (p *WifiChipProxy) GetStaIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetStaIfaceNames(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetStaIfaceNames, binder.MethodMetadata{Code: TransactionIWifiChipGetStaIfaceNames, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2452,7 +2249,7 @@ func (p *WifiChipProxy) GetStaIfaceNames(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames, _di, _err)
 				}
 			}
 		}
@@ -2470,34 +2267,22 @@ func (p *WifiChipProxy) GetStaIfaceNames(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetStaIfaceNames)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2505,11 +2290,10 @@ func (p *WifiChipProxy) GetStaIfaceNames(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2519,20 +2303,21 @@ func (p *WifiChipProxy) GetStaIfaceNames(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetSupportedRadioCombinations(
 	ctx context.Context,
-) (_result []WifiRadioCombination, _err error) {
+) (_published_result []WifiRadioCombination, _err error) {
+	var _result []WifiRadioCombination
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetSupportedRadioCombinations, binder.MethodMetadata{Code: TransactionIWifiChipGetSupportedRadioCombinations, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2554,7 +2339,7 @@ func (p *WifiChipProxy) GetSupportedRadioCombinations(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations, _di, _err)
 				}
 			}
 		}
@@ -2572,34 +2357,24 @@ func (p *WifiChipProxy) GetSupportedRadioCombinations(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetSupportedRadioCombinations)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []WifiRadioCombination
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2608,11 +2383,11 @@ func (p *WifiChipProxy) GetSupportedRadioCombinations(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2628,20 +2403,21 @@ func (p *WifiChipProxy) GetSupportedRadioCombinations(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) GetWifiChipCapabilities(
 	ctx context.Context,
-) (_result WifiChipCapabilities, _err error) {
+) (_published_result WifiChipCapabilities, _err error) {
+	var _result WifiChipCapabilities
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetWifiChipCapabilities, binder.MethodMetadata{Code: TransactionIWifiChipGetWifiChipCapabilities, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2663,7 +2439,7 @@ func (p *WifiChipProxy) GetWifiChipCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities, _di, _err)
 				}
 			}
 		}
@@ -2681,35 +2457,25 @@ func (p *WifiChipProxy) GetWifiChipCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetWifiChipCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result WifiChipCapabilities
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2725,20 +2491,21 @@ func (p *WifiChipProxy) GetUsableChannels(
 	band WifiBand,
 	ifaceModeMask int32,
 	filterMask int32,
-) (_result []WifiUsableChannel, _err error) {
+) (_published_result []WifiUsableChannel, _err error) {
+	var _result []WifiUsableChannel
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipGetUsableChannels, binder.MethodMetadata{Code: TransactionIWifiChipGetUsableChannels, Signature: []string{"I", "I", "I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2763,7 +2530,7 @@ func (p *WifiChipProxy) GetUsableChannels(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(band))
@@ -2787,34 +2554,24 @@ func (p *WifiChipProxy) GetUsableChannels(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipGetUsableChannels)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []WifiUsableChannel
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2823,11 +2580,11 @@ func (p *WifiChipProxy) GetUsableChannels(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2915,9 +2672,6 @@ func (p *WifiChipProxy) SetAfcChannelAllowance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3005,9 +2759,6 @@ func (p *WifiChipProxy) RegisterEventCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3083,9 +2834,6 @@ func (p *WifiChipProxy) RemoveApIface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3165,9 +2913,6 @@ func (p *WifiChipProxy) RemoveIfaceInstanceFromBridgedApIface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3243,9 +2988,6 @@ func (p *WifiChipProxy) RemoveNanIface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3321,9 +3063,6 @@ func (p *WifiChipProxy) RemoveP2pIface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3399,9 +3138,6 @@ func (p *WifiChipProxy) RemoveStaIface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3411,20 +3147,21 @@ func (p *WifiChipProxy) RemoveStaIface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) RequestChipDebugInfo(
 	ctx context.Context,
-) (_result IWifiChipChipDebugInfo, _err error) {
+) (_published_result IWifiChipChipDebugInfo, _err error) {
+	var _result IWifiChipChipDebugInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipRequestChipDebugInfo, binder.MethodMetadata{Code: TransactionIWifiChipRequestChipDebugInfo, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3446,7 +3183,7 @@ func (p *WifiChipProxy) RequestChipDebugInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo, _di, _err)
 				}
 			}
 		}
@@ -3464,35 +3201,25 @@ func (p *WifiChipProxy) RequestChipDebugInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipRequestChipDebugInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiChipChipDebugInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3505,20 +3232,21 @@ func (p *WifiChipProxy) RequestChipDebugInfo(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) RequestDriverDebugDump(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipRequestDriverDebugDump, binder.MethodMetadata{Code: TransactionIWifiChipRequestDriverDebugDump, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3540,7 +3268,7 @@ func (p *WifiChipProxy) RequestDriverDebugDump(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump, _di, _err)
 				}
 			}
 		}
@@ -3558,33 +3286,20 @@ func (p *WifiChipProxy) RequestDriverDebugDump(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipRequestDriverDebugDump)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3594,20 +3309,21 @@ func (p *WifiChipProxy) RequestDriverDebugDump(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiChipProxy) RequestFirmwareDebugDump(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipRequestFirmwareDebugDump, binder.MethodMetadata{Code: TransactionIWifiChipRequestFirmwareDebugDump, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3629,7 +3345,7 @@ func (p *WifiChipProxy) RequestFirmwareDebugDump(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump, _di, _err)
 				}
 			}
 		}
@@ -3647,33 +3363,20 @@ func (p *WifiChipProxy) RequestFirmwareDebugDump(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipRequestFirmwareDebugDump)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3745,9 +3448,6 @@ func (p *WifiChipProxy) ResetTxPowerScenario(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3823,9 +3523,6 @@ func (p *WifiChipProxy) SelectTxPowerScenario(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3921,9 +3618,6 @@ func (p *WifiChipProxy) SetCoexUnsafeChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4007,9 +3701,6 @@ func (p *WifiChipProxy) SetCountryCode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4085,9 +3776,6 @@ func (p *WifiChipProxy) SetLatencyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4163,9 +3851,6 @@ func (p *WifiChipProxy) SetMultiStaPrimaryConnection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4241,9 +3926,6 @@ func (p *WifiChipProxy) SetMultiStaUseCase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4331,9 +4013,6 @@ func (p *WifiChipProxy) StartLoggingToDebugRingBuffer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4405,9 +4084,6 @@ func (p *WifiChipProxy) StopLoggingToDebugRingBuffer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4479,9 +4155,6 @@ func (p *WifiChipProxy) TriggerSubsystemRestart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4557,9 +4230,6 @@ func (p *WifiChipProxy) EnableStaChannelForPeerNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4635,9 +4305,6 @@ func (p *WifiChipProxy) SetMloMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4649,19 +4316,20 @@ func (p *WifiChipProxy) CreateApOrBridgedApIface(
 	ctx context.Context,
 	iface IfaceConcurrencyType,
 	vendorData []common.OuiKeyedData,
-) (_result IWifiApIface, _err error) {
+) (_published_result IWifiApIface, _err error) {
+	var _result IWifiApIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChip, MethodIWifiChipCreateApOrBridgedApIface, binder.MethodMetadata{Code: TransactionIWifiChipCreateApOrBridgedApIface, Signature: []string{"I", "[Landroid/hardware/wifi/common/OuiKeyedData;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/hardware/wifi/common/OuiKeyedData;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4685,7 +4353,7 @@ func (p *WifiChipProxy) CreateApOrBridgedApIface(
 			for _, _item := range vendorData {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -4694,7 +4362,7 @@ func (p *WifiChipProxy) CreateApOrBridgedApIface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(iface))
@@ -4704,7 +4372,7 @@ func (p *WifiChipProxy) CreateApOrBridgedApIface(
 					for _, _item := range vendorData {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -4724,10 +4392,10 @@ func (p *WifiChipProxy) CreateApOrBridgedApIface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiChip+"."+MethodIWifiChipCreateApOrBridgedApIface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4739,24 +4407,14 @@ func (p *WifiChipProxy) CreateApOrBridgedApIface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IWifiApIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewWifiApIfaceProxy(_binder)
@@ -4837,9 +4495,6 @@ func (p *WifiChipProxy) SetVoipMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4990,13 +4645,10 @@ func (s *WifiChipStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiChipConfigureChip:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modeId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ConfigureChip(ctx, _arg_modeId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5006,11 +4658,8 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipCreateApIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiApIface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateApIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5035,11 +4684,8 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipCreateBridgedApIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiApIface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateBridgedApIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5064,11 +4710,8 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipCreateNanIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiNanIface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateNanIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5093,11 +4736,8 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipCreateP2pIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiP2pIface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateP2pIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5161,11 +4801,8 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipCreateStaIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiStaIface
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateStaIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5190,13 +4827,10 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipEnableDebugErrorAlerts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableDebugErrorAlerts(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5206,10 +4840,7 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipFlushRingBufferToFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FlushRingBufferToFile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5219,13 +4850,10 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipForceDumpToDebugRingBuffer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ringName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ForceDumpToDebugRingBuffer(ctx, _arg_ringName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5235,14 +4863,11 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipGetApIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IWifiApIface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5267,11 +4892,8 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipGetApIfaceNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApIfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5287,11 +4909,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetAvailableModes:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []IWifiChipChipMode
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5310,11 +4929,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetFeatureSet:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFeatureSet(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5325,11 +4941,8 @@ func (s *WifiChipStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiChipGetDebugHostWakeReasonStats:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result WifiDebugHostWakeReasonStats
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDebugHostWakeReasonStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5343,11 +4956,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetDebugRingBuffersStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []WifiDebugRingBufferStatus
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDebugRingBuffersStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5366,11 +4976,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5381,11 +4988,8 @@ func (s *WifiChipStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiChipGetMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5396,14 +5000,11 @@ func (s *WifiChipStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiChipGetNanIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IWifiNanIface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNanIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5428,11 +5029,8 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipGetNanIfaceNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNanIfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5448,14 +5046,11 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetP2pIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IWifiP2pIface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetP2pIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5480,11 +5075,8 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipGetP2pIfaceNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetP2pIfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5500,14 +5092,11 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetStaIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IWifiStaIface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStaIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5532,11 +5121,8 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipGetStaIfaceNames:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStaIfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5552,11 +5138,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetSupportedRadioCombinations:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []WifiRadioCombination
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedRadioCombinations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5575,11 +5158,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetWifiChipCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result WifiChipCapabilities
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWifiChipCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5688,13 +5268,10 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipRemoveApIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveApIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5704,8 +5281,6 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipRemoveIfaceInstanceFromBridgedApIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_brIfaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5714,7 +5289,6 @@ func (s *WifiChipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveIfaceInstanceFromBridgedApIface(ctx, _arg_brIfaceName, _arg_ifaceInstanceName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5724,13 +5298,10 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipRemoveNanIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveNanIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5740,13 +5311,10 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipRemoveP2pIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveP2pIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5756,13 +5324,10 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipRemoveStaIface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveStaIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5772,11 +5337,8 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipRequestChipDebugInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiChipChipDebugInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestChipDebugInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5790,11 +5352,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipRequestDriverDebugDump:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestDriverDebugDump(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5809,11 +5368,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipRequestFirmwareDebugDump:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestFirmwareDebugDump(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5828,10 +5384,7 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipResetTxPowerScenario:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetTxPowerScenario(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5900,8 +5453,6 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipSetCountryCode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_code []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -5911,7 +5462,6 @@ func (s *WifiChipStub) OnTransaction(
 			_arg_code = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetCountryCode(ctx, _arg_code)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5938,13 +5488,10 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipSetMultiStaPrimaryConnection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMultiStaPrimaryConnection(ctx, _arg_ifName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6000,10 +5547,7 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipStopLoggingToDebugRingBuffer:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopLoggingToDebugRingBuffer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6013,10 +5557,7 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipTriggerSubsystemRestart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.TriggerSubsystemRestart(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6026,13 +5567,10 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipEnableStaChannelForPeerNetwork:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_channelCategoryEnableFlag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableStaChannelForPeerNetwork(ctx, _arg_channelCategoryEnableFlag)
 		_reply := parcel.New()
 		if _err != nil {

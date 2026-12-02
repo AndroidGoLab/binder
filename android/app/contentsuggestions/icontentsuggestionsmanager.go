@@ -877,18 +877,13 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 		_err = s.Impl.IsEnabled(ctx, _arg_receiver)
 		return nil, _err
 	case TransactionIContentSuggestionsManagerResetTemporaryService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetTemporaryService(ctx)
 		return nil, _err
 	case TransactionIContentSuggestionsManagerSetTemporaryService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -900,12 +895,9 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTemporaryService(ctx, _arg_serviceName, _arg_duration)
 		return nil, _err
 	case TransactionIContentSuggestionsManagerSetDefaultServiceEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -913,7 +905,6 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetDefaultServiceEnabled(ctx, _arg_enabled)
 		return nil, _err
 	default:

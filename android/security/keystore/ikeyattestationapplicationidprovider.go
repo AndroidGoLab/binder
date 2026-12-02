@@ -50,20 +50,21 @@ var _ IKeyAttestationApplicationIdProvider = (*KeyAttestationApplicationIdProvid
 func (p *KeyAttestationApplicationIdProviderProxy) GetKeyAttestationApplicationId(
 	ctx context.Context,
 	uid int32,
-) (_result KeyAttestationApplicationId, _err error) {
+) (_published_result KeyAttestationApplicationId, _err error) {
+	var _result KeyAttestationApplicationId
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyAttestationApplicationIdProvider, MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
 		}
 	}
 	_data := parcel.New()
@@ -86,7 +87,7 @@ func (p *KeyAttestationApplicationIdProviderProxy) GetKeyAttestationApplicationI
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -106,35 +107,25 @@ func (p *KeyAttestationApplicationIdProviderProxy) GetKeyAttestationApplicationI
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyAttestationApplicationId
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -188,14 +179,11 @@ func (s *KeyAttestationApplicationIdProviderStub) OnTransaction(
 
 	switch code {
 	case TransactionIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result KeyAttestationApplicationId
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyAttestationApplicationId(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {

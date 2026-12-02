@@ -80,22 +80,15 @@ func (s *FillResponse) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	{
 		_opaqueFlag, _opaqueErr := p.ReadInt32()
 		if _opaqueErr != nil {
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Datasets: cannot skip unknown-size typed object
 		}
 	}
@@ -105,6 +98,8 @@ func (s *FillResponse) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null SaveInfo: cannot skip unknown-size typed object
 		}
 	}
@@ -114,8 +109,12 @@ func (s *FillResponse) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null ClientState: cannot skip unknown-size typed object
 		}
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil // opaque AuthenticationIds: cannot skip without known wire format
 }

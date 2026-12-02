@@ -198,24 +198,11 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -226,20 +213,21 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 func (p *KeyChainServiceProxy) GetCertificate(
 	ctx context.Context,
 	alias string,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -262,7 +250,7 @@ func (p *KeyChainServiceProxy) GetCertificate(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(alias)
@@ -282,33 +270,20 @@ func (p *KeyChainServiceProxy) GetCertificate(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -319,20 +294,21 @@ func (p *KeyChainServiceProxy) GetCertificate(
 func (p *KeyChainServiceProxy) GetCaCertificates(
 	ctx context.Context,
 	alias string,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
 		}
 	}
 	_data := parcel.New()
@@ -355,7 +331,7 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(alias)
@@ -375,33 +351,20 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -477,24 +440,11 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -574,9 +524,6 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -662,24 +609,11 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -763,24 +697,11 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -856,24 +777,11 @@ func (p *KeyChainServiceProxy) InstallCaCertificate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -965,24 +873,11 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1058,24 +953,11 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1151,24 +1033,11 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1179,20 +1048,21 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 func (p *KeyChainServiceProxy) GetGrants(
 	ctx context.Context,
 	alias string,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1215,7 +1085,7 @@ func (p *KeyChainServiceProxy) GetGrants(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(alias)
@@ -1235,34 +1105,22 @@ func (p *KeyChainServiceProxy) GetGrants(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1270,11 +1128,10 @@ func (p *KeyChainServiceProxy) GetGrants(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1350,24 +1207,11 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1439,24 +1283,11 @@ func (p *KeyChainServiceProxy) Reset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1466,20 +1297,21 @@ func (p *KeyChainServiceProxy) Reset(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyChainServiceProxy) GetUserCaAliases(
 	ctx context.Context,
-) (_result pm.StringParceledListSlice, _err error) {
+) (_published_result pm.StringParceledListSlice, _err error) {
+	var _result pm.StringParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1501,7 +1333,7 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _di, _err)
 				}
 			}
 		}
@@ -1519,35 +1351,25 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.StringParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1560,20 +1382,21 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyChainServiceProxy) GetSystemCaAliases(
 	ctx context.Context,
-) (_result pm.StringParceledListSlice, _err error) {
+) (_published_result pm.StringParceledListSlice, _err error) {
+	var _result pm.StringParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1595,7 +1418,7 @@ func (p *KeyChainServiceProxy) GetSystemCaAliases(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _di, _err)
 				}
 			}
 		}
@@ -1613,35 +1436,25 @@ func (p *KeyChainServiceProxy) GetSystemCaAliases(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.StringParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1720,24 +1533,11 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1749,20 +1549,21 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 	ctx context.Context,
 	alias string,
 	includeDeletedSystem bool,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1786,7 +1587,7 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(alias)
@@ -1808,33 +1609,20 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1846,20 +1634,21 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 	ctx context.Context,
 	rootAlias string,
 	includeDeletedSystem bool,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1883,7 +1672,7 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(rootAlias)
@@ -1905,34 +1694,22 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1940,11 +1717,10 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2030,9 +1806,6 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2104,24 +1877,11 @@ func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2193,24 +1953,11 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2220,20 +1967,21 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 	ctx context.Context,
-) (_result AppUriAuthenticationPolicy, _err error) {
+) (_published_result AppUriAuthenticationPolicy, _err error) {
+	var _result AppUriAuthenticationPolicy
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2255,7 +2003,7 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _di, _err)
 				}
 			}
 		}
@@ -2273,35 +2021,25 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AppUriAuthenticationPolicy
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2398,24 +2136,11 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2487,9 +2212,6 @@ func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2565,24 +2287,11 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2666,24 +2375,11 @@ func (p *KeyChainServiceProxy) SetGrant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2763,24 +2459,11 @@ func (p *KeyChainServiceProxy) HasGrant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2856,24 +2539,11 @@ func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2980,14 +2650,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIKeyChainServiceRequestPrivateKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestPrivateKey(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2998,14 +2665,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetCertificate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCertificate(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3016,14 +2680,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetCaCertificates:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaCertificates(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3034,14 +2695,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceIsUserSelectable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserSelectable(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3052,8 +2710,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceSetUserSelectable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3062,7 +2718,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetUserSelectable(ctx, _arg_alias, _arg_isUserSelectable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3102,8 +2757,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceSetKeyPairCertificate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3125,7 +2778,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 			_arg_certChain = _bytes
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetKeyPairCertificate(ctx, _arg_alias, _arg_userCert, _arg_certChain)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3136,8 +2788,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceInstallCaCertificate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caCertificate []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3148,7 +2798,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.InstallCaCertificate(ctx, _arg_caCertificate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3159,8 +2808,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceInstallKeyPair:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_privateKey []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3194,7 +2841,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.InstallKeyPair(ctx, _arg_privateKey, _arg_userCert, _arg_certChain, _arg_alias, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3205,14 +2851,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceRemoveKeyPair:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveKeyPair(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3223,14 +2866,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceContainsKeyPair:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ContainsKeyPair(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3241,14 +2881,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetGrants:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGrants(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3266,14 +2903,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyChainServiceDeleteCaCertificate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteCaCertificate(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3284,11 +2918,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3299,11 +2930,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetUserCaAliases:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.StringParceledListSlice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserCaAliases(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3317,11 +2945,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyChainServiceGetSystemCaAliases:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.StringParceledListSlice
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemCaAliases(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3335,14 +2960,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyChainServiceContainsCaAlias:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ContainsCaAlias(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3353,8 +2975,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetEncodedCaCertificate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3364,7 +2984,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEncodedCaCertificate(ctx, _arg_alias, _arg_includeDeletedSystem)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3375,8 +2994,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetCaCertificateChainAliases:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rootAlias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3386,7 +3003,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaCertificateChainAliases(ctx, _arg_rootAlias, _arg_includeDeletedSystem)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3432,11 +3048,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyChainServiceHasCredentialManagementApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasCredentialManagementApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3447,11 +3060,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetCredentialManagementAppPackageName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredentialManagementAppPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3462,11 +3072,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetCredentialManagementAppPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result AppUriAuthenticationPolicy
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredentialManagementAppPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3522,10 +3129,7 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeyChainServiceRemoveCredentialManagementApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveCredentialManagementApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3535,14 +3139,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyChainServiceIsCredentialManagementApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCredentialManagementApp(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3553,8 +3154,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceSetGrant:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3568,7 +3167,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetGrant(ctx, _arg_uid, _arg_alias, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3579,8 +3177,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceHasGrant:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3590,7 +3186,6 @@ func (s *KeyChainServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasGrant(ctx, _arg_uid, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3601,14 +3196,11 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetWifiKeyGrantAsUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWifiKeyGrantAsUser(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {

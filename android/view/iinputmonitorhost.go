@@ -211,17 +211,11 @@ func (s *InputMonitorHostStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputMonitorHostPilferPointers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PilferPointers(ctx)
 		return nil, _err
 	case TransactionIInputMonitorHostDispose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Dispose(ctx)
 		return nil, _err
 	default:

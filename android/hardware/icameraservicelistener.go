@@ -596,8 +596,6 @@ func (s *CameraServiceListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraServiceListenerOnStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -606,12 +604,9 @@ func (s *CameraServiceListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStatusChanged(ctx, _arg_status, _arg_cameraId)
 		return nil, _err
 	case TransactionICameraServiceListenerOnPhysicalCameraStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -624,12 +619,9 @@ func (s *CameraServiceListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnPhysicalCameraStatusChanged(ctx, _arg_status, _arg_cameraId, _arg_physicalCameraId)
 		return nil, _err
 	case TransactionICameraServiceListenerOnTorchStatusChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -638,12 +630,9 @@ func (s *CameraServiceListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTorchStatusChanged(ctx, _arg_status, _arg_cameraId)
 		return nil, _err
 	case TransactionICameraServiceListenerOnTorchStrengthLevelChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -652,19 +641,13 @@ func (s *CameraServiceListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTorchStrengthLevelChanged(ctx, _arg_cameraId, _arg_newTorchStrength)
 		return nil, _err
 	case TransactionICameraServiceListenerOnCameraAccessPrioritiesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCameraAccessPrioritiesChanged(ctx)
 		return nil, _err
 	case TransactionICameraServiceListenerOnCameraOpened:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -673,17 +656,13 @@ func (s *CameraServiceListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCameraOpened(ctx, _arg_cameraId, _arg_clientPackageId)
 		return nil, _err
 	case TransactionICameraServiceListenerOnCameraClosed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCameraClosed(ctx, _arg_cameraId)
 		return nil, _err
 	default:

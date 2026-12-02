@@ -335,13 +335,10 @@ func (s *ImsMediaListenerStub) OnTransaction(
 		_err = s.Impl.OnOpenSessionFailure(ctx, _arg_sessionId, _arg_error_)
 		return nil, _err
 	case TransactionIImsMediaListenerOnSessionClosed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSessionClosed(ctx, _arg_sessionId)
 		return nil, _err
 	default:

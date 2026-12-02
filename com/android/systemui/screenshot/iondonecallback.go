@@ -111,9 +111,6 @@ func (p *OnDoneCallbackProxy) OnDone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -164,13 +161,10 @@ func (s *OnDoneCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIOnDoneCallbackOnDone:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_success, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDone(ctx, _arg_success)
 		_reply := parcel.New()
 		if _err != nil {

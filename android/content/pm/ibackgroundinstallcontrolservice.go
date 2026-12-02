@@ -53,20 +53,21 @@ var _ IBackgroundInstallControlService = (*BackgroundInstallControlServiceProxy)
 func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 	ctx context.Context,
 	flags int64,
-) (_result ParceledListSlice, _err error) {
+) (_published_result ParceledListSlice, _err error) {
+	var _result ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -91,7 +92,7 @@ func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(flags)
@@ -113,35 +114,25 @@ func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackgroundInstallControlService+"."+MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -232,9 +223,6 @@ func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -322,9 +310,6 @@ func (p *BackgroundInstallControlServiceProxy) UnregisterBackgroundInstallCallba
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -379,8 +364,6 @@ func (s *BackgroundInstallControlServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBackgroundInstallControlServiceGetBackgroundInstalledPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -389,7 +372,6 @@ func (s *BackgroundInstallControlServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackgroundInstalledPackages(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {

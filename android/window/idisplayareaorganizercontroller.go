@@ -57,19 +57,20 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 	ctx context.Context,
 	organizer IDisplayAreaOrganizer,
 	displayAreaFeature int32,
-) (_result types.ParceledListSlice, _err error) {
+) (_published_result types.ParceledListSlice, _err error) {
+	var _result types.ParceledListSlice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/IDisplayAreaOrganizer;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
 		}
 	}
 	_data := parcel.New()
@@ -88,7 +89,7 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(displayAreaFeature)
 	} else {
@@ -96,11 +97,11 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(displayAreaFeature)
@@ -120,10 +121,10 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -135,28 +136,18 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result types.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -247,9 +238,6 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -263,19 +251,20 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 	displayId int32,
 	parentFeatureId int32,
 	name string,
-) (_result DisplayAreaAppearedInfo, _err error) {
+) (_published_result DisplayAreaAppearedInfo, _err error) {
+	var _result DisplayAreaAppearedInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/IDisplayAreaOrganizer;", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
 		}
 	}
 	_data := parcel.New()
@@ -294,7 +283,7 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(parentFeatureId)
@@ -304,11 +293,11 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(displayId)
@@ -332,10 +321,10 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -347,28 +336,18 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DisplayAreaAppearedInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -461,9 +440,6 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }

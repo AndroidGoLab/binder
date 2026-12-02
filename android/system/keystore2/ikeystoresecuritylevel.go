@@ -68,19 +68,20 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 	key KeyDescriptor,
 	operationParameters []keymint.KeyParameter,
 	forced bool,
-) (_result CreateOperationResponse, _err error) {
+) (_published_result CreateOperationResponse, _err error) {
+	var _result CreateOperationResponse
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelCreateOperation, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "Z"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _err)
 		}
 	}
 	_data := parcel.New()
@@ -100,14 +101,14 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		{
 			_data.WriteInt32(int32(len(operationParameters)))
 			for _, _item := range operationParameters {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -117,12 +118,12 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				{
@@ -130,7 +131,7 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 					for _, _item := range operationParameters {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -152,10 +153,10 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -167,28 +168,18 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result CreateOperationResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -206,20 +197,21 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 	params []keymint.KeyParameter,
 	flags int32,
 	entropy []byte,
-) (_result KeyMetadata, _err error) {
+) (_published_result KeyMetadata, _err error) {
+	var _result KeyMetadata
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelGenerateKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _err)
 		}
 	}
 	_data := parcel.New()
@@ -238,12 +230,12 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if attestationKey != nil {
 			_data.WriteInt32(1)
 			if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -253,7 +245,7 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 			for _, _item := range params {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -268,18 +260,18 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if attestationKey != nil {
 					_data.WriteInt32(1)
 					if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -290,7 +282,7 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 					for _, _item := range params {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -318,35 +310,25 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyMetadata
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -364,20 +346,21 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 	params []keymint.KeyParameter,
 	flags int32,
 	keyData []byte,
-) (_result KeyMetadata, _err error) {
+) (_published_result KeyMetadata, _err error) {
+	var _result KeyMetadata
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelImportKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _err)
 		}
 	}
 	_data := parcel.New()
@@ -396,12 +379,12 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if attestationKey != nil {
 			_data.WriteInt32(1)
 			if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		} else {
 			_data.WriteInt32(0)
@@ -411,7 +394,7 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 			for _, _item := range params {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -426,18 +409,18 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				if attestationKey != nil {
 					_data.WriteInt32(1)
 					if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				} else {
 					_data.WriteInt32(0)
@@ -448,7 +431,7 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 					for _, _item := range params {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -476,35 +459,25 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyMetadata
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -522,20 +495,21 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 	maskingKey []byte,
 	params []keymint.KeyParameter,
 	authenticators []AuthenticatorSpec,
-) (_result KeyMetadata, _err error) {
+) (_published_result KeyMetadata, _err error) {
+	var _result KeyMetadata
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelImportWrappedKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "[Landroid/system/keystore2/AuthenticatorSpec;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "[Landroid/system/keystore2/AuthenticatorSpec;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _err)
 		}
 	}
 	_data := parcel.New()
@@ -554,11 +528,11 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := wrappingKey.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteByteArray(maskingKey)
 		{
@@ -566,7 +540,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 			for _, _item := range params {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -575,7 +549,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 			for _, _item := range authenticators {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -584,17 +558,17 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := wrappingKey.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteByteArray(maskingKey)
@@ -604,7 +578,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 					for _, _item := range params {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -614,7 +588,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 					for _, _item := range authenticators {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -634,35 +608,25 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyMetadata
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -676,20 +640,21 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKey KeyDescriptor,
-) (_result EphemeralStorageKeyResponse, _err error) {
+) (_published_result EphemeralStorageKeyResponse, _err error) {
+	var _result EphemeralStorageKeyResponse
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelConvertStorageKeyToEphemeral, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
 		}
 	}
 	_data := parcel.New()
@@ -708,19 +673,19 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := storageKey.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := storageKey.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -738,35 +703,25 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result EphemeralStorageKeyResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -851,9 +806,6 @@ func (p *KeystoreSecurityLevelProxy) DeleteKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }

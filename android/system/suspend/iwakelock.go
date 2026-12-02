@@ -146,10 +146,7 @@ func (s *WakeLockStub) OnTransaction(
 
 	switch code {
 	case TransactionIWakeLockRelease:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Release(ctx)
 		return nil, _err
 	default:

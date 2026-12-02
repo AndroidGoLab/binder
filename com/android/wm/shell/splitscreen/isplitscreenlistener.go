@@ -231,8 +231,6 @@ func (s *SplitScreenListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionISplitScreenListenerOnStagePositionChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_stage, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -241,12 +239,9 @@ func (s *SplitScreenListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnStagePositionChanged(ctx, _arg_stage, _arg_position)
 		return nil, _err
 	case TransactionISplitScreenListenerOnTaskStageChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -259,7 +254,6 @@ func (s *SplitScreenListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTaskStageChanged(ctx, _arg_taskId, _arg_stage, _arg_visible)
 		return nil, _err
 	default:

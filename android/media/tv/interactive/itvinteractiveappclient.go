@@ -2626,18 +2626,13 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		_err = s.Impl.OnSessionCreated(ctx, _arg_iAppServiceId, _arg_token, _arg_channel, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnSessionReleased:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSessionReleased(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnLayoutSurface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_left, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2658,7 +2653,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutSurface(ctx, _arg_left, _arg_top, _arg_right, _arg_bottom, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnBroadcastInfoRequest:
@@ -2684,8 +2678,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		_err = s.Impl.OnBroadcastInfoRequest(ctx, _arg_request, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRemoveBroadcastInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2694,12 +2686,9 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRemoveBroadcastInfo(ctx, _arg_id, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnSessionStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2712,7 +2701,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSessionStateChanged(ctx, _arg_state, _arg_err, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnBiInteractiveAppCreated:
@@ -2742,8 +2730,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		_err = s.Impl.OnBiInteractiveAppCreated(ctx, _arg_biIAppUri, _arg_biIAppId, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnTeletextAppStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2752,7 +2738,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTeletextAppStateChanged(ctx, _arg_state, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnAdBufferReady:
@@ -2852,93 +2837,66 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		_err = s.Impl.OnSetVideoBounds(ctx, _arg_rect, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestCurrentVideoBounds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentVideoBounds(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestCurrentChannelUri:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentChannelUri(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestCurrentChannelLcn:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentChannelLcn(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestStreamVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestStreamVolume(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestTrackInfoList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTrackInfoList(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestSelectedTrackInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestSelectedTrackInfo(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestCurrentTvInputId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentTvInputId(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestTimeShiftMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTimeShiftMode(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestAvailableSpeeds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_seq, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestAvailableSpeeds(ctx, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestStartRecording:
@@ -2968,8 +2926,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		_err = s.Impl.OnRequestStartRecording(ctx, _arg_requestId, _arg_programUri, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestStopRecording:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2978,7 +2934,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestStopRecording(ctx, _arg_recordingId, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestScheduleRecording:
@@ -3116,8 +3071,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		_err = s.Impl.OnSetTvRecordingInfo(ctx, _arg_recordingId, _arg_recordingInfo, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestTvRecordingInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3126,12 +3079,9 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTvRecordingInfo(ctx, _arg_recordingId, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestTvRecordingInfoList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3140,12 +3090,9 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTvRecordingInfoList(ctx, _arg_type_, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestSigning:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3170,12 +3117,9 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestSigning(ctx, _arg_id, _arg_algorithm, _arg_alias, _arg_data, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestSigning2:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3204,12 +3148,9 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestSigning2(ctx, _arg_id, _arg_algorithm, _arg_host, _arg_port, _arg_data, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnRequestCertificate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_host, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3222,7 +3163,6 @@ func (s *TvInteractiveAppClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCertificate(ctx, _arg_host, _arg_port, _arg_seq)
 		return nil, _err
 	case TransactionITvInteractiveAppClientOnAdRequest:

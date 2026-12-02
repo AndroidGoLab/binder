@@ -211,17 +211,11 @@ func (s *VisualQueryRecognitionStatusListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVisualQueryRecognitionStatusListenerOnStartPerceiving:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStartPerceiving(ctx)
 		return nil, _err
 	case TransactionIVisualQueryRecognitionStatusListenerOnStopPerceiving:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnStopPerceiving(ctx)
 		return nil, _err
 	default:

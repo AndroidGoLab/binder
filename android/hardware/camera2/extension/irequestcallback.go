@@ -137,9 +137,6 @@ func (p *RequestCallbackProxy) OnCaptureStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -225,9 +222,6 @@ func (p *RequestCallbackProxy) OnCaptureProgressed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -313,9 +307,6 @@ func (p *RequestCallbackProxy) OnCaptureCompleted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -401,9 +392,6 @@ func (p *RequestCallbackProxy) OnCaptureFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -487,9 +475,6 @@ func (p *RequestCallbackProxy) OnCaptureBufferLost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -569,9 +554,6 @@ func (p *RequestCallbackProxy) OnCaptureSequenceCompleted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -647,9 +629,6 @@ func (p *RequestCallbackProxy) OnCaptureSequenceAborted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -712,8 +691,6 @@ func (s *RequestCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIRequestCallbackOnCaptureStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -726,7 +703,6 @@ func (s *RequestCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureStarted(ctx, _arg_requestId, _arg_frameNumber, _arg_timestamp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -820,8 +796,6 @@ func (s *RequestCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRequestCallbackOnCaptureBufferLost:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -834,7 +808,6 @@ func (s *RequestCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureBufferLost(ctx, _arg_requestId, _arg_frameNumber, _arg_outputStreamId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -844,8 +817,6 @@ func (s *RequestCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRequestCallbackOnCaptureSequenceCompleted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -854,7 +825,6 @@ func (s *RequestCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureSequenceCompleted(ctx, _arg_sequenceId, _arg_frameNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -864,13 +834,10 @@ func (s *RequestCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRequestCallbackOnCaptureSequenceAborted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureSequenceAborted(ctx, _arg_sequenceId)
 		_reply := parcel.New()
 		if _err != nil {

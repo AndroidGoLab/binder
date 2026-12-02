@@ -219,23 +219,17 @@ func (s *SpatializerHeadTrackingModeCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DispatchSpatializerActualHeadTrackingModeChanged(ctx, _arg_mode)
 		return nil, _err
 	case TransactionISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DispatchSpatializerDesiredHeadTrackingModeChanged(ctx, _arg_mode)
 		return nil, _err
 	default:

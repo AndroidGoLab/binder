@@ -89,19 +89,20 @@ var _ ISupplicant = (*SupplicantProxy)(nil)
 func (p *SupplicantProxy) AddP2pInterface(
 	ctx context.Context,
 	ifName string,
-) (_result ISupplicantP2pIface, _err error) {
+) (_published_result ISupplicantP2pIface, _err error) {
+	var _result ISupplicantP2pIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddP2pInterface, binder.MethodMetadata{Code: TransactionISupplicantAddP2pInterface, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -125,7 +126,7 @@ func (p *SupplicantProxy) AddP2pInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ifName)
@@ -145,10 +146,10 @@ func (p *SupplicantProxy) AddP2pInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -160,24 +161,14 @@ func (p *SupplicantProxy) AddP2pInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISupplicantP2pIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSupplicantP2pIfaceProxy(_binder)
@@ -193,19 +184,20 @@ func (p *SupplicantProxy) AddP2pInterface(
 func (p *SupplicantProxy) AddStaInterface(
 	ctx context.Context,
 	ifName string,
-) (_result ISupplicantStaIface, _err error) {
+) (_published_result ISupplicantStaIface, _err error) {
+	var _result ISupplicantStaIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddStaInterface, binder.MethodMetadata{Code: TransactionISupplicantAddStaInterface, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -229,7 +221,7 @@ func (p *SupplicantProxy) AddStaInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ifName)
@@ -249,10 +241,10 @@ func (p *SupplicantProxy) AddStaInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -264,24 +256,14 @@ func (p *SupplicantProxy) AddStaInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISupplicantStaIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSupplicantStaIfaceProxy(_binder)
@@ -296,20 +278,21 @@ func (p *SupplicantProxy) AddStaInterface(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) GetDebugLevel(
 	ctx context.Context,
-) (_result DebugLevel, _err error) {
+) (_published_result DebugLevel, _err error) {
+	var _result DebugLevel
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetDebugLevel, binder.MethodMetadata{Code: TransactionISupplicantGetDebugLevel, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -331,7 +314,7 @@ func (p *SupplicantProxy) GetDebugLevel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _di, _err)
 				}
 			}
 		}
@@ -349,31 +332,21 @@ func (p *SupplicantProxy) GetDebugLevel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result DebugLevel
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = DebugLevel(_raw)
 	_decodeScope.Commit()
@@ -387,19 +360,20 @@ func (p *SupplicantProxy) GetDebugLevel(
 func (p *SupplicantProxy) GetP2pInterface(
 	ctx context.Context,
 	ifName string,
-) (_result ISupplicantP2pIface, _err error) {
+) (_published_result ISupplicantP2pIface, _err error) {
+	var _result ISupplicantP2pIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetP2pInterface, binder.MethodMetadata{Code: TransactionISupplicantGetP2pInterface, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -423,7 +397,7 @@ func (p *SupplicantProxy) GetP2pInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ifName)
@@ -443,10 +417,10 @@ func (p *SupplicantProxy) GetP2pInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -458,24 +432,14 @@ func (p *SupplicantProxy) GetP2pInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISupplicantP2pIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSupplicantP2pIfaceProxy(_binder)
@@ -491,19 +455,20 @@ func (p *SupplicantProxy) GetP2pInterface(
 func (p *SupplicantProxy) GetStaInterface(
 	ctx context.Context,
 	ifName string,
-) (_result ISupplicantStaIface, _err error) {
+) (_published_result ISupplicantStaIface, _err error) {
+	var _result ISupplicantStaIface
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetStaInterface, binder.MethodMetadata{Code: TransactionISupplicantGetStaInterface, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _err)
 		}
 	}
 	_data := parcel.New()
@@ -527,7 +492,7 @@ func (p *SupplicantProxy) GetStaInterface(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(ifName)
@@ -547,10 +512,10 @@ func (p *SupplicantProxy) GetStaInterface(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -562,24 +527,14 @@ func (p *SupplicantProxy) GetStaInterface(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ISupplicantStaIface
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewSupplicantStaIfaceProxy(_binder)
@@ -656,24 +611,11 @@ func (p *SupplicantProxy) IsDebugShowKeysEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -745,24 +687,11 @@ func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -772,20 +701,21 @@ func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) ListInterfaces(
 	ctx context.Context,
-) (_result []IfaceInfo, _err error) {
+) (_published_result []IfaceInfo, _err error) {
+	var _result []IfaceInfo
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantListInterfaces, binder.MethodMetadata{Code: TransactionISupplicantListInterfaces, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _err)
 		}
 	}
 	_data := parcel.New()
@@ -807,7 +737,7 @@ func (p *SupplicantProxy) ListInterfaces(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _di, _err)
 				}
 			}
 		}
@@ -825,34 +755,24 @@ func (p *SupplicantProxy) ListInterfaces(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantListInterfaces)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicant+"."+MethodISupplicantListInterfaces)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []IfaceInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -861,11 +781,11 @@ func (p *SupplicantProxy) ListInterfaces(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -959,9 +879,6 @@ func (p *SupplicantProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1043,9 +960,6 @@ func (p *SupplicantProxy) RemoveInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1121,9 +1035,6 @@ func (p *SupplicantProxy) SetConcurrencyPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1207,9 +1118,6 @@ func (p *SupplicantProxy) SetDebugParams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1357,9 +1265,6 @@ func (p *SupplicantProxy) RegisterNonStandardCertCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1436,14 +1341,11 @@ func (s *SupplicantStub) OnTransaction(
 
 	switch code {
 	case TransactionISupplicantAddP2pInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISupplicantP2pIface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddP2pInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1468,14 +1370,11 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantAddStaInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISupplicantStaIface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddStaInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1500,11 +1399,8 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantGetDebugLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result DebugLevel
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDebugLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1515,14 +1411,11 @@ func (s *SupplicantStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantGetP2pInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISupplicantP2pIface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetP2pInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1547,14 +1440,11 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantGetStaInterface:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISupplicantStaIface
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStaInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1579,11 +1469,8 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantIsDebugShowKeysEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDebugShowKeysEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1594,11 +1481,8 @@ func (s *SupplicantStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantIsDebugShowTimestampEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDebugShowTimestampEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1609,11 +1493,8 @@ func (s *SupplicantStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantListInterfaces:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []IfaceInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ListInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1734,10 +1615,7 @@ func (s *SupplicantStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantTerminate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Terminate(ctx)
 		return nil, _err
 	case TransactionISupplicantRegisterNonStandardCertCallback:

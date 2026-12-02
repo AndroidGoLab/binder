@@ -99,20 +99,6 @@ func (u *DemuxFilterScIndexMask) MarshalParcel(
 func (u *DemuxFilterScIndexMask) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
-	_original := u
-	_staged := *u
-	u = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
 
 	_tagRaw, _err := p.ReadInt32()
 	if _err != nil {

@@ -382,13 +382,10 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 		_err = s.Impl.OnCreated(ctx, _arg_selector)
 		return nil, _err
 	case TransactionITransportSelectorCallbackOnWlanSelected:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_useEmergencyPdn, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnWlanSelected(ctx, _arg_useEmergencyPdn)
 		return nil, _err
 	case TransactionITransportSelectorCallbackOnWwanSelectedAsync:
@@ -409,13 +406,10 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 		_err = s.Impl.OnWwanSelectedAsync(ctx, _arg_cb)
 		return nil, _err
 	case TransactionITransportSelectorCallbackOnSelectionTerminated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cause, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSelectionTerminated(ctx, _arg_cause)
 		return nil, _err
 	default:

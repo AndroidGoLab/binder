@@ -3726,10 +3726,7 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionConferenceExtendReceived(ctx, _arg_newSession, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionInviteParticipantsRequestDelivered(ctx)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed:
@@ -3752,10 +3749,7 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionInviteParticipantsRequestFailed(ctx, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionRemoveParticipantsRequestDelivered(ctx)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed:
@@ -3797,8 +3791,6 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionConferenceStateUpdated(ctx, _arg_state)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionUssdMessageReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3807,7 +3799,6 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionUssdMessageReceived(ctx, _arg_mode, _arg_ussdMessage)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionHandover:
@@ -3863,8 +3854,6 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionHandoverFailed(ctx, _arg_srcNetworkType, _arg_targetNetworkType, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionMayHandover:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_srcNetworkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3873,27 +3862,20 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionMayHandover(ctx, _arg_srcNetworkType, _arg_targetNetworkType)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionTtyModeReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionTtyModeReceived(ctx, _arg_mode)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionMultipartyStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isMultiParty, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionMultipartyStateChanged(ctx, _arg_isMultiParty)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionSuppServiceReceived:
@@ -3935,23 +3917,17 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionRttModifyRequestReceived(ctx, _arg_callProfile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRttModifyResponseReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionRttModifyResponseReceived(ctx, _arg_status)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRttMessageReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rttMessage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionRttMessageReceived(ctx, _arg_rttMessage)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRttAudioIndicatorChanged:
@@ -3974,10 +3950,7 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionRttAudioIndicatorChanged(ctx, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionTransferred:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionTransferred(ctx)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionTransferFailed:
@@ -4000,14 +3973,11 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionTransferFailed(ctx, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionDtmfReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_raw_dtmf, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_dtmf := uint16(_raw_dtmf)
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionDtmfReceived(ctx, _arg_dtmf)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallQualityChanged:
@@ -4063,8 +4033,6 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		_err = s.Impl.CallSessionRtpHeaderExtensionsReceived(ctx, _arg_extensions)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionSendAnbrQuery:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mediaType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4077,7 +4045,6 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CallSessionSendAnbrQuery(ctx, _arg_mediaType, _arg_direction, _arg_bitsPerSecond)
 		return nil, _err
 	default:

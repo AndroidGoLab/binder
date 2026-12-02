@@ -475,8 +475,6 @@ func (s *RemoteTransitionStub) OnTransaction(
 		_err = s.Impl.MergeAnimation(ctx, _arg_transition, _arg_info, _arg_t, _arg_mergeTarget, _arg_finishCallback)
 		return nil, _err
 	case TransactionIRemoteTransitionOnTransitionConsumed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_transition binder.IBinder
 		{
 			_transitionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -489,7 +487,6 @@ func (s *RemoteTransitionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnTransitionConsumed(ctx, _arg_transition, _arg_aborted)
 		return nil, _err
 	default:

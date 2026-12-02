@@ -234,20 +234,21 @@ func (p *LocationManagerProxy) GetLastLocation(
 	provider string,
 	request LastLocationRequest,
 	packageName string,
-) (_result Location, _err error) {
+) (_published_result Location, _err error) {
+	var _result Location
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetLastLocation)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/location/LastLocationRequest;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -268,7 +269,7 @@ func (p *LocationManagerProxy) GetLastLocation(
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
@@ -277,14 +278,14 @@ func (p *LocationManagerProxy) GetLastLocation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(provider)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				_data.WriteString16(packageName)
@@ -306,35 +307,25 @@ func (p *LocationManagerProxy) GetLastLocation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result Location
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -352,19 +343,20 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 	callback ILocationCallback,
 	packageName string,
 	listenerId string,
-) (_result os.ICancellationSignal, _err error) {
+) (_published_result os.ICancellationSignal, _err error) {
+	var _result os.ICancellationSignal
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetCurrentLocation)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/location/LocationRequest;", "Landroid/location/ILocationCallback;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -386,10 +378,10 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
@@ -399,18 +391,18 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(provider)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteString16(packageName)
@@ -434,10 +426,10 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -449,24 +441,14 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.ICancellationSignal
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = os.NewCancellationSignalProxy(_binder)
@@ -585,9 +567,6 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -675,9 +654,6 @@ func (p *LocationManagerProxy) UnregisterLocationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -789,9 +765,6 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -881,9 +854,6 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -965,9 +935,6 @@ func (p *LocationManagerProxy) InjectLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1063,9 +1030,6 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1163,9 +1127,6 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1273,9 +1234,6 @@ func (p *LocationManagerProxy) RequestGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1365,9 +1323,6 @@ func (p *LocationManagerProxy) RemoveGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1439,24 +1394,11 @@ func (p *LocationManagerProxy) IsGeocodeAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1554,9 +1496,6 @@ func (p *LocationManagerProxy) ReverseGeocode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1654,9 +1593,6 @@ func (p *LocationManagerProxy) ForwardGeocode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1666,20 +1602,21 @@ func (p *LocationManagerProxy) ForwardGeocode(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssCapabilities(
 	ctx context.Context,
-) (_result GnssCapabilities, _err error) {
+) (_published_result GnssCapabilities, _err error) {
+	var _result GnssCapabilities
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssCapabilities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1701,7 +1638,7 @@ func (p *LocationManagerProxy) GetGnssCapabilities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _di, _err)
 				}
 			}
 		}
@@ -1719,35 +1656,25 @@ func (p *LocationManagerProxy) GetGnssCapabilities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result GnssCapabilities
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1822,24 +1749,11 @@ func (p *LocationManagerProxy) GetGnssYearOfHardware(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1911,24 +1825,11 @@ func (p *LocationManagerProxy) GetGnssHardwareModelName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1938,20 +1839,21 @@ func (p *LocationManagerProxy) GetGnssHardwareModelName(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssAntennaInfos(
 	ctx context.Context,
-) (_result []GnssAntennaInfo, _err error) {
+) (_published_result []GnssAntennaInfo, _err error) {
+	var _result []GnssAntennaInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssAntennaInfos)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1973,7 +1875,7 @@ func (p *LocationManagerProxy) GetGnssAntennaInfos(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _di, _err)
 				}
 			}
 		}
@@ -1991,34 +1893,24 @@ func (p *LocationManagerProxy) GetGnssAntennaInfos(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []GnssAntennaInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2027,11 +1919,11 @@ func (p *LocationManagerProxy) GetGnssAntennaInfos(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2137,9 +2029,6 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2227,9 +2116,6 @@ func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2329,9 +2215,6 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2419,9 +2302,6 @@ func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2531,9 +2411,6 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2621,9 +2498,6 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2705,9 +2579,6 @@ func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2807,9 +2678,6 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2897,9 +2765,6 @@ func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2999,9 +2864,6 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3089,9 +2951,6 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3179,9 +3038,6 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3269,9 +3125,6 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3343,24 +3196,11 @@ func (p *LocationManagerProxy) GetGnssBatchSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3464,9 +3304,6 @@ func (p *LocationManagerProxy) StartGnssBatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3538,9 +3375,6 @@ func (p *LocationManagerProxy) FlushGnssBatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3612,9 +3446,6 @@ func (p *LocationManagerProxy) StopGnssBatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3690,24 +3521,11 @@ func (p *LocationManagerProxy) HasProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3717,20 +3535,21 @@ func (p *LocationManagerProxy) HasProvider(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetAllProviders(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetAllProviders)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3752,7 +3571,7 @@ func (p *LocationManagerProxy) GetAllProviders(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _di, _err)
 				}
 			}
 		}
@@ -3770,34 +3589,22 @@ func (p *LocationManagerProxy) GetAllProviders(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3805,11 +3612,10 @@ func (p *LocationManagerProxy) GetAllProviders(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3821,20 +3627,21 @@ func (p *LocationManagerProxy) GetProviders(
 	ctx context.Context,
 	criteria Criteria,
 	enabledOnly bool,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetProviders)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/Criteria;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3853,7 +3660,7 @@ func (p *LocationManagerProxy) GetProviders(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := criteria.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(enabledOnly)
 	} else {
@@ -3861,12 +3668,12 @@ func (p *LocationManagerProxy) GetProviders(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := criteria.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteBool(enabledOnly)
@@ -3886,34 +3693,22 @@ func (p *LocationManagerProxy) GetProviders(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviders)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviders)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3921,11 +3716,10 @@ func (p *LocationManagerProxy) GetProviders(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4011,24 +3805,11 @@ func (p *LocationManagerProxy) GetBestProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4039,20 +3820,21 @@ func (p *LocationManagerProxy) GetBestProvider(
 func (p *LocationManagerProxy) GetProviderProperties(
 	ctx context.Context,
 	provider string,
-) (_result locationProvider.ProviderProperties, _err error) {
+) (_published_result locationProvider.ProviderProperties, _err error) {
+	var _result locationProvider.ProviderProperties
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetProviderProperties)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4075,7 +3857,7 @@ func (p *LocationManagerProxy) GetProviderProperties(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(provider)
@@ -4095,35 +3877,25 @@ func (p *LocationManagerProxy) GetProviderProperties(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result locationProvider.ProviderProperties
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4210,24 +3982,11 @@ func (p *LocationManagerProxy) IsProviderPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4238,20 +3997,21 @@ func (p *LocationManagerProxy) IsProviderPackage(
 func (p *LocationManagerProxy) GetProviderPackages(
 	ctx context.Context,
 	provider string,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetProviderPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4274,7 +4034,7 @@ func (p *LocationManagerProxy) GetProviderPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(provider)
@@ -4294,34 +4054,22 @@ func (p *LocationManagerProxy) GetProviderPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4329,11 +4077,10 @@ func (p *LocationManagerProxy) GetProviderPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4409,9 +4156,6 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4483,24 +4227,11 @@ func (p *LocationManagerProxy) GetExtraLocationControllerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4576,9 +4307,6 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackageEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4650,24 +4378,11 @@ func (p *LocationManagerProxy) IsExtraLocationControllerPackageEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4747,24 +4462,11 @@ func (p *LocationManagerProxy) IsProviderEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4840,24 +4542,11 @@ func (p *LocationManagerProxy) IsLocationEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4937,9 +4626,6 @@ func (p *LocationManagerProxy) SetLocationEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5015,24 +4701,11 @@ func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5112,9 +4785,6 @@ func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5186,24 +4856,11 @@ func (p *LocationManagerProxy) IsAutomotiveGnssSuspended(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5279,9 +4936,6 @@ func (p *LocationManagerProxy) SetAutomotiveGnssSuspended(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5393,9 +5047,6 @@ func (p *LocationManagerProxy) AddTestProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5479,9 +5130,6 @@ func (p *LocationManagerProxy) RemoveTestProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5575,9 +5223,6 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5665,9 +5310,6 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5677,20 +5319,21 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssTimeMillis(
 	ctx context.Context,
-) (_result LocationTime, _err error) {
+) (_published_result LocationTime, _err error) {
+	var _result LocationTime
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssTimeMillis)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5712,7 +5355,7 @@ func (p *LocationManagerProxy) GetGnssTimeMillis(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _di, _err)
 				}
 			}
 		}
@@ -5730,35 +5373,25 @@ func (p *LocationManagerProxy) GetGnssTimeMillis(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LocationTime
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5774,20 +5407,22 @@ func (p *LocationManagerProxy) SendExtraCommand(
 	provider string,
 	command string,
 	extras os.Bundle,
-) (_outExtras os.Bundle, _err error) {
+) (_published_outExtras os.Bundle, _err error) {
+	var _outExtras os.Bundle
 	_outExtras = extras
+	_published_outExtras = extras
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerSendExtraCommand)
 	if _err != nil {
-		return _outExtras, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _err)
+		return _published_outExtras, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
-		return _outExtras, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _err)
+		return _published_outExtras, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _outExtras, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _err)
+			return _published_outExtras, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5809,14 +5444,14 @@ func (p *LocationManagerProxy) SendExtraCommand(
 		_data.WriteString16(command)
 		_data.WriteInt32(1)
 		if _err := _outExtras.MarshalParcel(ctx, _data); _err != nil {
-			return _outExtras, _err
+			return _published_outExtras, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _outExtras, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _di, _err)
+					return _published_outExtras, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(provider)
@@ -5825,7 +5460,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 			case 2:
 				_data.WriteInt32(1)
 				if _err := _outExtras.MarshalParcel(ctx, _data); _err != nil {
-					return _outExtras, _err
+					return _published_outExtras, _err
 				}
 			}
 		}
@@ -5843,10 +5478,10 @@ func (p *LocationManagerProxy) SendExtraCommand(
 		}()
 	}
 	if _err != nil {
-		return _outExtras, _err
+		return _published_outExtras, _err
 	}
 	if !_replyOwned {
-		return _outExtras, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand)
+		return _published_outExtras, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -5858,29 +5493,20 @@ func (p *LocationManagerProxy) SendExtraCommand(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _outExtras, _err
+		return _published_outExtras, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_outExtras = extras
-	}()
 	if _paramMap == nil {
 		_outExtras = *new(os.Bundle)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _outExtras, _err
+				return _published_outExtras, _err
 			}
 			if _nullInd != 0 {
 				if _err = _outExtras.UnmarshalParcel(_reply); _err != nil {
-					return _outExtras, _err
+					return _published_outExtras, _err
 				}
 			}
 		}
@@ -5892,11 +5518,11 @@ func (p *LocationManagerProxy) SendExtraCommand(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _outExtras, _err
+						return _published_outExtras, _err
 					}
 					if _nullInd != 0 {
 						if _err = _outExtras.UnmarshalParcel(_reply); _err != nil {
-							return _outExtras, _err
+							return _published_outExtras, _err
 						}
 					}
 				}
@@ -5913,20 +5539,21 @@ func (p *LocationManagerProxy) SendExtraCommand(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetBackgroundThrottlingWhitelist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5948,7 +5575,7 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _di, _err)
 				}
 			}
 		}
@@ -5966,34 +5593,22 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -6001,11 +5616,10 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6015,20 +5629,21 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 	ctx context.Context,
-) (_result os.PackageTagsList, _err error) {
+) (_published_result os.PackageTagsList, _err error) {
+	var _result os.PackageTagsList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetIgnoreSettingsAllowlist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6050,7 +5665,7 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _di, _err)
 				}
 			}
 		}
@@ -6068,35 +5683,25 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.PackageTagsList
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6109,20 +5714,21 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetAdasAllowlist(
 	ctx context.Context,
-) (_result os.PackageTagsList, _err error) {
+) (_published_result os.PackageTagsList, _err error) {
+	var _result os.PackageTagsList
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationManager, MethodILocationManagerGetAdasAllowlist)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6144,7 +5750,7 @@ func (p *LocationManagerProxy) GetAdasAllowlist(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _di, _err)
 				}
 			}
 		}
@@ -6162,35 +5768,25 @@ func (p *LocationManagerProxy) GetAdasAllowlist(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result os.PackageTagsList
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6866,11 +6462,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerIsGeocodeAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsGeocodeAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6975,11 +6568,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetGnssCapabilities:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result GnssCapabilities
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6993,11 +6583,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetGnssYearOfHardware:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssYearOfHardware(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7008,11 +6595,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssHardwareModelName:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssHardwareModelName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7023,11 +6607,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssAntennaInfos:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []GnssAntennaInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssAntennaInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7555,11 +7136,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetGnssBatchSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssBatchSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7619,10 +7197,7 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerFlushGnssBatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FlushGnssBatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7632,10 +7207,7 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerStopGnssBatch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.StopGnssBatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7645,14 +7217,11 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerHasProvider:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.HasProvider(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7663,11 +7232,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetAllProviders:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllProviders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7752,14 +7318,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetProviderProperties:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result locationProvider.ProviderProperties
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProviderProperties(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7773,8 +7336,6 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerIsProviderPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7787,7 +7348,6 @@ func (s *LocationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsProviderPackage(ctx, _arg_provider, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7798,14 +7358,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetProviderPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProviderPackages(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7823,13 +7380,10 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerSetExtraLocationControllerPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetExtraLocationControllerPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7839,11 +7393,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerGetExtraLocationControllerPackage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtraLocationControllerPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7854,13 +7405,10 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILocationManagerSetExtraLocationControllerPackageEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetExtraLocationControllerPackageEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7870,11 +7418,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerIsExtraLocationControllerPackageEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsExtraLocationControllerPackageEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7885,8 +7430,6 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerIsProviderEnabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7895,7 +7438,6 @@ func (s *LocationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsProviderEnabledForUser(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7906,14 +7448,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerIsLocationEnabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLocationEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7924,8 +7463,6 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerSetLocationEnabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -7933,7 +7470,6 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetLocationEnabledForUser(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7943,14 +7479,11 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerIsAdasGnssLocationEnabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAdasGnssLocationEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7961,8 +7494,6 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerSetAdasGnssLocationEnabledForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -7970,7 +7501,6 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAdasGnssLocationEnabledForUser(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7980,11 +7510,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerIsAutomotiveGnssSuspended:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAutomotiveGnssSuspended(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7995,13 +7522,10 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerSetAutomotiveGnssSuspended:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_suspended, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAutomotiveGnssSuspended(ctx, _arg_suspended)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8065,8 +7589,6 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerRemoveTestProvider:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8078,7 +7600,6 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveTestProvider(ctx, _arg_provider, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8123,8 +7644,6 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerSetTestProviderEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8140,7 +7659,6 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetTestProviderEnabled(ctx, _arg_provider, _arg_enabled, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8150,11 +7668,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssTimeMillis:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result LocationTime
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssTimeMillis(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8216,11 +7731,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetBackgroundThrottlingWhitelist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackgroundThrottlingWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8238,11 +7750,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetIgnoreSettingsAllowlist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.PackageTagsList
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIgnoreSettingsAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8256,11 +7765,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetAdasAllowlist:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.PackageTagsList
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAdasAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -140,9 +140,6 @@ func (p *SecureElementProxy) CloseChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -152,20 +149,21 @@ func (p *SecureElementProxy) CloseChannel(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) GetAtr(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementGetAtr, binder.MethodMetadata{Code: TransactionISecureElementGetAtr, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElement+"."+MethodISecureElementGetAtr, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecureElement+"."+MethodISecureElementGetAtr, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementGetAtr, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementGetAtr, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementGetAtr, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementGetAtr, _err)
 		}
 	}
 	_data := parcel.New()
@@ -187,7 +185,7 @@ func (p *SecureElementProxy) GetAtr(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElement+"."+MethodISecureElementGetAtr, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElement+"."+MethodISecureElementGetAtr, _di, _err)
 				}
 			}
 		}
@@ -205,33 +203,20 @@ func (p *SecureElementProxy) GetAtr(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElement+"."+MethodISecureElementGetAtr)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElement+"."+MethodISecureElementGetAtr)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -319,9 +304,6 @@ func (p *SecureElementProxy) Init(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -393,24 +375,11 @@ func (p *SecureElementProxy) IsCardPresent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -422,20 +391,21 @@ func (p *SecureElementProxy) OpenBasicChannel(
 	ctx context.Context,
 	aid []byte,
 	p2 byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementOpenBasicChannel, binder.MethodMetadata{Code: TransactionISecureElementOpenBasicChannel, Signature: []string{"[B", "B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -463,7 +433,7 @@ func (p *SecureElementProxy) OpenBasicChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel, _di, _err)
 				}
 			case 0:
 				if aid == nil {
@@ -489,33 +459,20 @@ func (p *SecureElementProxy) OpenBasicChannel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElement+"."+MethodISecureElementOpenBasicChannel)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -527,20 +484,21 @@ func (p *SecureElementProxy) OpenLogicalChannel(
 	ctx context.Context,
 	aid []byte,
 	p2 byte,
-) (_result LogicalChannelResponse, _err error) {
+) (_published_result LogicalChannelResponse, _err error) {
+	var _result LogicalChannelResponse
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementOpenLogicalChannel, binder.MethodMetadata{Code: TransactionISecureElementOpenLogicalChannel, Signature: []string{"[B", "B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -568,7 +526,7 @@ func (p *SecureElementProxy) OpenLogicalChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel, _di, _err)
 				}
 			case 0:
 				if aid == nil {
@@ -594,35 +552,25 @@ func (p *SecureElementProxy) OpenLogicalChannel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElement+"."+MethodISecureElementOpenLogicalChannel)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result LogicalChannelResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -697,9 +645,6 @@ func (p *SecureElementProxy) Reset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -710,20 +655,21 @@ func (p *SecureElementProxy) Reset(
 func (p *SecureElementProxy) Transmit(
 	ctx context.Context,
 	data []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementTransmit, binder.MethodMetadata{Code: TransactionISecureElementTransmit, Signature: []string{"[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElement+"."+MethodISecureElementTransmit, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISecureElement+"."+MethodISecureElementTransmit, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementTransmit, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementTransmit, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementTransmit, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISecureElement+"."+MethodISecureElementTransmit, _err)
 		}
 	}
 	_data := parcel.New()
@@ -750,7 +696,7 @@ func (p *SecureElementProxy) Transmit(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElement+"."+MethodISecureElementTransmit, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElement+"."+MethodISecureElementTransmit, _di, _err)
 				}
 			case 0:
 				if data == nil {
@@ -774,33 +720,20 @@ func (p *SecureElementProxy) Transmit(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElement+"."+MethodISecureElementTransmit)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElement+"."+MethodISecureElementTransmit)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -865,13 +798,10 @@ func (s *SecureElementStub) OnTransaction(
 
 	switch code {
 	case TransactionISecureElementCloseChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_channelNumber, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CloseChannel(ctx, _arg_channelNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -881,11 +811,8 @@ func (s *SecureElementStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementGetAtr:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAtr(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -935,11 +862,8 @@ func (s *SecureElementStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecureElementIsCardPresent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCardPresent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -950,8 +874,6 @@ func (s *SecureElementStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISecureElementOpenBasicChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_aid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -965,7 +887,6 @@ func (s *SecureElementStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenBasicChannel(ctx, _arg_aid, _arg_p2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -980,8 +901,6 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementOpenLogicalChannel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_aid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -995,7 +914,6 @@ func (s *SecureElementStub) OnTransaction(
 			return nil, _err
 		}
 		var _result LogicalChannelResponse
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenLogicalChannel(ctx, _arg_aid, _arg_p2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1009,10 +927,7 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1022,8 +937,6 @@ func (s *SecureElementStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementTransmit:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1034,7 +947,6 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Transmit(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {

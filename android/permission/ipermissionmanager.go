@@ -139,20 +139,21 @@ var _ IPermissionManager = (*PermissionManagerProxy)(nil)
 func (p *PermissionManagerProxy) GetAllPermissionGroups(
 	ctx context.Context,
 	flags int32,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _err)
 		}
 	}
 	_data := parcel.New()
@@ -175,7 +176,7 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(flags)
@@ -195,35 +196,25 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -238,19 +229,20 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	ctx context.Context,
 	groupName string,
 	flags int32,
-) (_result pm.PermissionGroupInfo, _err error) {
+) (_published_result pm.PermissionGroupInfo, _err error) {
+	var _result pm.PermissionGroupInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -275,7 +267,7 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(groupName)
@@ -297,10 +289,10 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -312,28 +304,18 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.PermissionGroupInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -349,19 +331,20 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 	permissionName string,
 	packageName string,
 	flags int32,
-) (_result pm.PermissionInfo, _err error) {
+) (_published_result pm.PermissionInfo, _err error) {
+	var _result pm.PermissionInfo
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _err)
 		}
 	}
 	_data := parcel.New()
@@ -387,7 +370,7 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(permissionName)
@@ -411,10 +394,10 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -426,28 +409,18 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.PermissionInfo
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -462,20 +435,21 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 	ctx context.Context,
 	groupName string,
 	flags int32,
-) (_result pm.ParceledListSlice, _err error) {
+) (_published_result pm.ParceledListSlice, _err error) {
+	var _result pm.ParceledListSlice
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _err)
 		}
 	}
 	_data := parcel.New()
@@ -499,7 +473,7 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(groupName)
@@ -521,35 +495,25 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result pm.ParceledListSlice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -646,24 +610,11 @@ func (p *PermissionManagerProxy) AddPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -739,9 +690,6 @@ func (p *PermissionManagerProxy) RemovePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -829,24 +777,11 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -946,9 +881,6 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1032,9 +964,6 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1122,9 +1051,6 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1212,9 +1138,6 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1226,20 +1149,21 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	ctx context.Context,
 	packageName string,
 	flags int32,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -1265,7 +1189,7 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -1289,34 +1213,22 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1324,11 +1236,10 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1416,24 +1327,11 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1521,24 +1419,11 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1626,9 +1511,6 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1720,9 +1602,6 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1802,9 +1681,6 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1892,24 +1768,11 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1997,24 +1860,11 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2024,20 +1874,21 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionManagerProxy) GetSplitPermissions(
 	ctx context.Context,
-) (_result []pmPermission.SplitPermissionInfoParcelable, _err error) {
+) (_published_result []pmPermission.SplitPermissionInfoParcelable, _err error) {
+	var _result []pmPermission.SplitPermissionInfoParcelable
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetSplitPermissions)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2059,7 +1910,7 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _di, _err)
 				}
 			}
 		}
@@ -2077,34 +1928,24 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []pmPermission.SplitPermissionInfoParcelable
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2113,11 +1954,11 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2215,9 +2056,6 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2297,9 +2135,6 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2309,20 +2144,21 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2346,7 +2182,7 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2366,34 +2202,22 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2401,11 +2225,10 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2415,20 +2238,21 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	ctx context.Context,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2452,7 +2276,7 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -2472,34 +2296,22 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2507,11 +2319,10 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2595,24 +2406,11 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2692,24 +2490,11 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2799,25 +2584,12 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result binder.IBinder
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2907,24 +2679,11 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3012,24 +2771,11 @@ func (p *PermissionManagerProxy) CheckPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3113,24 +2859,11 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3142,20 +2875,21 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 	ctx context.Context,
 	packageName string,
 	persistentDeviceId string,
-) (_result map[string]PermissionManagerPermissionState, _err error) {
+) (_published_result map[string]PermissionManagerPermissionState, _err error) {
+	var _result map[string]PermissionManagerPermissionState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3181,7 +2915,7 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(packageName)
@@ -3205,32 +2939,22 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[string]PermissionManagerPermissionState
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]PermissionManagerPermissionState, _mapCount)
@@ -3239,24 +2963,24 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				var _mv PermissionManagerPermissionState
 				{
 					_present, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					if _present != 0 {
 						if _err = _mv.UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -3381,14 +3105,11 @@ func (s *PermissionManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPermissionManagerGetAllPermissionGroups:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPermissionGroups(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3402,8 +3123,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPermissionManagerGetPermissionGroupInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3413,7 +3132,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.PermissionGroupInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPermissionGroupInfo(ctx, _arg_groupName, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3439,8 +3157,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerGetPermissionInfo:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_permissionName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3454,7 +3170,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.PermissionInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPermissionInfo(ctx, _arg_permissionName, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3480,8 +3195,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerQueryPermissionsByGroup:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3491,7 +3204,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryPermissionsByGroup(ctx, _arg_groupName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3547,13 +3259,10 @@ func (s *PermissionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerRemovePermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_permissionName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemovePermission(ctx, _arg_permissionName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3563,8 +3272,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPermissionManagerGetPermissionFlags:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3581,7 +3288,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPermissionFlags(ctx, _arg_packageName, _arg_permissionName, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3592,8 +3298,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerUpdatePermissionFlags:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3621,7 +3325,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdatePermissionFlags(ctx, _arg_packageName, _arg_permissionName, _arg_flagMask, _arg_flagValues, _arg_checkAdjustPolicyFlagPermission, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3631,8 +3334,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPermissionManagerUpdatePermissionFlagsForAllApps:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flagMask, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3644,7 +3345,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UpdatePermissionFlagsForAllApps(ctx, _arg_flagMask, _arg_flagValues)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3724,8 +3424,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerGetAllowlistedRestrictedPermissions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3738,7 +3436,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowlistedRestrictedPermissions(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3756,8 +3453,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPermissionManagerAddAllowlistedRestrictedPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3774,7 +3469,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.AddAllowlistedRestrictedPermission(ctx, _arg_packageName, _arg_permissionName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3785,8 +3479,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerRemoveAllowlistedRestrictedPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3803,7 +3495,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveAllowlistedRestrictedPermission(ctx, _arg_packageName, _arg_permissionName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3814,8 +3505,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerGrantRuntimePermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3831,7 +3520,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.GrantRuntimePermission(ctx, _arg_packageName, _arg_permissionName, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3841,8 +3529,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPermissionManagerRevokeRuntimePermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3862,7 +3548,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RevokeRuntimePermission(ctx, _arg_packageName, _arg_permissionName, _arg_persistentDeviceId, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3872,8 +3557,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3881,7 +3564,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RevokePostNotificationPermissionWithoutKillForTest(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3891,8 +3573,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPermissionManagerShouldShowRequestPermissionRationale:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3909,7 +3589,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldShowRequestPermissionRationale(ctx, _arg_packageName, _arg_permissionName, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3920,8 +3599,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerIsPermissionRevokedByPolicy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3938,7 +3615,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPermissionRevokedByPolicy(ctx, _arg_packageName, _arg_permissionName, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3949,11 +3625,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerGetSplitPermissions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []pmPermission.SplitPermissionInfoParcelable
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSplitPermissions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3974,8 +3647,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPermissionManagerStartOneTimePermissionSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3995,7 +3666,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartOneTimePermissionSession(ctx, _arg_packageName, _arg_deviceId, _arg_timeout, _arg_revokeAfterKilledDelay)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4005,8 +3675,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPermissionManagerStopOneTimePermissionSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4014,7 +3682,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopOneTimePermissionSession(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4024,14 +3691,11 @@ func (s *PermissionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPermissionManagerGetAutoRevokeExemptionRequestedPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutoRevokeExemptionRequestedPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4049,14 +3713,11 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPermissionManagerGetAutoRevokeExemptionGrantedPackages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutoRevokeExemptionGrantedPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4074,8 +3735,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPermissionManagerSetAutoRevokeExempted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4088,7 +3747,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SetAutoRevokeExempted(ctx, _arg_packageName, _arg_exempted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4099,8 +3757,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerIsAutoRevokeExempted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4109,7 +3765,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAutoRevokeExempted(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4200,8 +3855,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerCheckPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4218,7 +3871,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckPermission(ctx, _arg_packageName, _arg_permissionName, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4229,8 +3881,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerCheckUidPermission:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4244,7 +3894,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckUidPermission(ctx, _arg_uid, _arg_permissionName, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4255,8 +3904,6 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerGetAllPermissionStates:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4269,7 +3916,6 @@ func (s *PermissionManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result map[string]PermissionManagerPermissionState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPermissionStates(ctx, _arg_packageName, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		if _err != nil {

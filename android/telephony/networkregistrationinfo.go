@@ -69,16 +69,7 @@ func (s *NetworkRegistrationInfo) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	s.Domain, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
@@ -132,6 +123,8 @@ func (s *NetworkRegistrationInfo) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null VoiceSpecificInfo: cannot skip unknown-size typed object
 		}
 	}
@@ -141,6 +134,8 @@ func (s *NetworkRegistrationInfo) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null DataSpecificInfo: cannot skip unknown-size typed object
 		}
 	}
@@ -160,5 +155,7 @@ func (s *NetworkRegistrationInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

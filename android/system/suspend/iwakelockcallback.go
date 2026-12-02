@@ -211,17 +211,11 @@ func (s *WakelockCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIWakelockCallbackNotifyAcquired:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyAcquired(ctx)
 		return nil, _err
 	case TransactionIWakelockCallbackNotifyReleased:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyReleased(ctx)
 		return nil, _err
 	default:

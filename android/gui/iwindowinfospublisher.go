@@ -154,8 +154,6 @@ func (s *WindowInfosPublisherStub) OnTransaction(
 
 	switch code {
 	case TransactionIWindowInfosPublisherAckWindowInfosReceived:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_vsyncId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -164,7 +162,6 @@ func (s *WindowInfosPublisherStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AckWindowInfosReceived(ctx, _arg_vsyncId, _arg_listenerId)
 		return nil, _err
 	default:

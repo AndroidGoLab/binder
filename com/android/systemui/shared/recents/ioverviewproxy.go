@@ -1261,25 +1261,17 @@ func (s *OverviewProxyStub) OnTransaction(
 		_err = s.Impl.OnInitialize(ctx, _arg_params)
 		return nil, _err
 	case TransactionIOverviewProxyOnOverviewToggle:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnOverviewToggle(ctx)
 		return nil, _err
 	case TransactionIOverviewProxyOnOverviewShown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_triggeredFromAltTab, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnOverviewShown(ctx, _arg_triggeredFromAltTab)
 		return nil, _err
 	case TransactionIOverviewProxyOnOverviewHidden:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_triggeredFromAltTab, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1288,12 +1280,9 @@ func (s *OverviewProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnOverviewHidden(ctx, _arg_triggeredFromAltTab, _arg_triggeredFromHomeKey)
 		return nil, _err
 	case TransactionIOverviewProxyOnAssistantAvailable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_available, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1302,42 +1291,30 @@ func (s *OverviewProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAssistantAvailable(ctx, _arg_available, _arg_longPressHomeEnabled)
 		return nil, _err
 	case TransactionIOverviewProxyOnAssistantVisibilityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visibility, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAssistantVisibilityChanged(ctx, _arg_visibility)
 		return nil, _err
 	case TransactionIOverviewProxyOnAssistantOverrideInvoked:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_invocationType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAssistantOverrideInvoked(ctx, _arg_invocationType)
 		return nil, _err
 	case TransactionIOverviewProxyOnSystemUiStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_stateFlags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSystemUiStateChanged(ctx, _arg_stateFlags)
 		return nil, _err
 	case TransactionIOverviewProxyOnRotationProposal:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rotation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1346,12 +1323,9 @@ func (s *OverviewProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRotationProposal(ctx, _arg_rotation, _arg_isValid)
 		return nil, _err
 	case TransactionIOverviewProxyDisable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1368,12 +1342,9 @@ func (s *OverviewProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Disable(ctx, _arg_displayId, _arg_state1, _arg_state2, _arg_animate)
 		return nil, _err
 	case TransactionIOverviewProxyOnSystemBarAttributesChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1382,22 +1353,16 @@ func (s *OverviewProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSystemBarAttributesChanged(ctx, _arg_displayId, _arg_behavior)
 		return nil, _err
 	case TransactionIOverviewProxyOnNavButtonsDarkIntensityChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_darkIntensity, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNavButtonsDarkIntensityChanged(ctx, _arg_darkIntensity)
 		return nil, _err
 	case TransactionIOverviewProxyOnNavigationBarLumaSamplingEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1406,24 +1371,17 @@ func (s *OverviewProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnNavigationBarLumaSamplingEnabled(ctx, _arg_displayId, _arg_enable)
 		return nil, _err
 	case TransactionIOverviewProxyEnterStageSplitFromRunningApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_leftOrTop, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnterStageSplitFromRunningApp(ctx, _arg_leftOrTop)
 		return nil, _err
 	case TransactionIOverviewProxyOnTaskbarToggled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnTaskbarToggled(ctx)
 		return nil, _err
 	default:

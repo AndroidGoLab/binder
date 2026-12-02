@@ -233,9 +233,6 @@ func (p *DrmPluginProxy) CloseSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -249,20 +246,21 @@ func (p *DrmPluginProxy) Decrypt(
 	keyId []byte,
 	input []byte,
 	iv []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginDecrypt, binder.MethodMetadata{Code: TransactionIDrmPluginDecrypt, Signature: []string{"[B", "[B", "[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
 		}
 	}
 	_data := parcel.New()
@@ -304,7 +302,7 @@ func (p *DrmPluginProxy) Decrypt(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _di, _err)
 				}
 			case 0:
 				if sessionId == nil {
@@ -346,33 +344,20 @@ func (p *DrmPluginProxy) Decrypt(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -386,20 +371,21 @@ func (p *DrmPluginProxy) Encrypt(
 	keyId []byte,
 	input []byte,
 	iv []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginEncrypt, binder.MethodMetadata{Code: TransactionIDrmPluginEncrypt, Signature: []string{"[B", "[B", "[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
 		}
 	}
 	_data := parcel.New()
@@ -441,7 +427,7 @@ func (p *DrmPluginProxy) Encrypt(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _di, _err)
 				}
 			case 0:
 				if sessionId == nil {
@@ -483,33 +469,20 @@ func (p *DrmPluginProxy) Encrypt(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -519,20 +492,21 @@ func (p *DrmPluginProxy) Encrypt(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetHdcpLevels(
 	ctx context.Context,
-) (_result HdcpLevels, _err error) {
+) (_published_result HdcpLevels, _err error) {
+	var _result HdcpLevels
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetHdcpLevels, binder.MethodMetadata{Code: TransactionIDrmPluginGetHdcpLevels, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
 		}
 	}
 	_data := parcel.New()
@@ -554,7 +528,7 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _di, _err)
 				}
 			}
 		}
@@ -572,35 +546,25 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result HdcpLevels
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -618,20 +582,21 @@ func (p *DrmPluginProxy) GetKeyRequest(
 	mimeType string,
 	keyType KeyType,
 	optionalParameters []KeyValue,
-) (_result KeyRequest, _err error) {
+) (_published_result KeyRequest, _err error) {
+	var _result KeyRequest
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetKeyRequest, binder.MethodMetadata{Code: TransactionIDrmPluginGetKeyRequest, Signature: []string{"[B", "[B", "Ljava/lang/String;", "I", "[Landroid/hardware/drm/KeyValue;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "Ljava/lang/String;", "I", "[Landroid/hardware/drm/KeyValue;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
 		}
 	}
 	_data := parcel.New()
@@ -665,7 +630,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 			for _, _item := range optionalParameters {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -674,7 +639,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _di, _err)
 				}
 			case 0:
 				if scope == nil {
@@ -698,7 +663,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 					for _, _item := range optionalParameters {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _published_result, _err
 						}
 					}
 				}
@@ -718,35 +683,25 @@ func (p *DrmPluginProxy) GetKeyRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyRequest
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -759,20 +714,21 @@ func (p *DrmPluginProxy) GetKeyRequest(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetLogMessages(
 	ctx context.Context,
-) (_result []LogMessage, _err error) {
+) (_published_result []LogMessage, _err error) {
+	var _result []LogMessage
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetLogMessages, binder.MethodMetadata{Code: TransactionIDrmPluginGetLogMessages, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
 		}
 	}
 	_data := parcel.New()
@@ -794,7 +750,7 @@ func (p *DrmPluginProxy) GetLogMessages(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _di, _err)
 				}
 			}
 		}
@@ -812,34 +768,24 @@ func (p *DrmPluginProxy) GetLogMessages(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []LogMessage
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -848,11 +794,11 @@ func (p *DrmPluginProxy) GetLogMessages(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -868,20 +814,21 @@ func (p *DrmPluginProxy) GetLogMessages(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetMetrics(
 	ctx context.Context,
-) (_result []DrmMetricGroup, _err error) {
+) (_published_result []DrmMetricGroup, _err error) {
+	var _result []DrmMetricGroup
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetMetrics, binder.MethodMetadata{Code: TransactionIDrmPluginGetMetrics, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
 		}
 	}
 	_data := parcel.New()
@@ -903,7 +850,7 @@ func (p *DrmPluginProxy) GetMetrics(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _di, _err)
 				}
 			}
 		}
@@ -921,34 +868,24 @@ func (p *DrmPluginProxy) GetMetrics(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []DrmMetricGroup
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -957,11 +894,11 @@ func (p *DrmPluginProxy) GetMetrics(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -977,20 +914,21 @@ func (p *DrmPluginProxy) GetMetrics(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetNumberOfSessions(
 	ctx context.Context,
-) (_result NumberOfSessions, _err error) {
+) (_published_result NumberOfSessions, _err error) {
+	var _result NumberOfSessions
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetNumberOfSessions, binder.MethodMetadata{Code: TransactionIDrmPluginGetNumberOfSessions, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1012,7 +950,7 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _di, _err)
 				}
 			}
 		}
@@ -1030,35 +968,25 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result NumberOfSessions
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1071,20 +999,21 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	ctx context.Context,
-) (_result []KeySetId, _err error) {
+) (_published_result []KeySetId, _err error) {
+	var _result []KeySetId
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseKeySetIds, binder.MethodMetadata{Code: TransactionIDrmPluginGetOfflineLicenseKeySetIds, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1106,7 +1035,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _di, _err)
 				}
 			}
 		}
@@ -1124,34 +1053,24 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []KeySetId
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1160,11 +1079,11 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1181,20 +1100,21 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 func (p *DrmPluginProxy) GetOfflineLicenseState(
 	ctx context.Context,
 	keySetId KeySetId,
-) (_result OfflineLicenseState, _err error) {
+) (_published_result OfflineLicenseState, _err error) {
+	var _result OfflineLicenseState
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseState, binder.MethodMetadata{Code: TransactionIDrmPluginGetOfflineLicenseState, Signature: []string{"Landroid/hardware/drm/KeySetId;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/KeySetId;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1213,19 +1133,19 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1243,31 +1163,21 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result OfflineLicenseState
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = OfflineLicenseState(_raw)
 	_decodeScope.Commit()
@@ -1281,20 +1191,21 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 func (p *DrmPluginProxy) GetPropertyByteArray(
 	ctx context.Context,
 	propertyName string,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyByteArray, binder.MethodMetadata{Code: TransactionIDrmPluginGetPropertyByteArray, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1317,7 +1228,7 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(propertyName)
@@ -1337,33 +1248,20 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1439,24 +1337,11 @@ func (p *DrmPluginProxy) GetPropertyString(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1468,20 +1353,21 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 	ctx context.Context,
 	certificateType string,
 	certificateAuthority string,
-) (_result ProvisionRequest, _err error) {
+) (_published_result ProvisionRequest, _err error) {
+	var _result ProvisionRequest
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetProvisionRequest, binder.MethodMetadata{Code: TransactionIDrmPluginGetProvisionRequest, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1505,7 +1391,7 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(certificateType)
@@ -1527,35 +1413,25 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ProvisionRequest
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1569,20 +1445,21 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 func (p *DrmPluginProxy) GetSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
-) (_result SecureStop, _err error) {
+) (_published_result SecureStop, _err error) {
+	var _result SecureStop
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStop, binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStop, Signature: []string{"Landroid/hardware/drm/SecureStopId;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/SecureStopId;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1601,19 +1478,19 @@ func (p *DrmPluginProxy) GetSecureStop(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1631,35 +1508,25 @@ func (p *DrmPluginProxy) GetSecureStop(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SecureStop
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1672,20 +1539,21 @@ func (p *DrmPluginProxy) GetSecureStop(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetSecureStopIds(
 	ctx context.Context,
-) (_result []SecureStopId, _err error) {
+) (_published_result []SecureStopId, _err error) {
+	var _result []SecureStopId
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStopIds, binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStopIds, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1707,7 +1575,7 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _di, _err)
 				}
 			}
 		}
@@ -1725,34 +1593,24 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SecureStopId
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1761,11 +1619,11 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1781,20 +1639,21 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetSecureStops(
 	ctx context.Context,
-) (_result []SecureStop, _err error) {
+) (_published_result []SecureStop, _err error) {
+	var _result []SecureStop
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStops, binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStops, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1816,7 +1675,7 @@ func (p *DrmPluginProxy) GetSecureStops(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _di, _err)
 				}
 			}
 		}
@@ -1834,34 +1693,24 @@ func (p *DrmPluginProxy) GetSecureStops(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []SecureStop
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1870,11 +1719,11 @@ func (p *DrmPluginProxy) GetSecureStops(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1891,20 +1740,21 @@ func (p *DrmPluginProxy) GetSecureStops(
 func (p *DrmPluginProxy) GetSecurityLevel(
 	ctx context.Context,
 	sessionId []byte,
-) (_result SecurityLevel, _err error) {
+) (_published_result SecurityLevel, _err error) {
+	var _result SecurityLevel
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecurityLevel, binder.MethodMetadata{Code: TransactionIDrmPluginGetSecurityLevel, Signature: []string{"[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1931,7 +1781,7 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _di, _err)
 				}
 			case 0:
 				if sessionId == nil {
@@ -1955,31 +1805,21 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result SecurityLevel
-		_result = _zero_result
-	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_result = SecurityLevel(_raw)
 	_decodeScope.Commit()
@@ -1993,20 +1833,21 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 func (p *DrmPluginProxy) OpenSession(
 	ctx context.Context,
 	securityLevel SecurityLevel,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginOpenSession, binder.MethodMetadata{Code: TransactionIDrmPluginOpenSession, Signature: []string{"I"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2029,7 +1870,7 @@ func (p *DrmPluginProxy) OpenSession(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(securityLevel))
@@ -2049,33 +1890,20 @@ func (p *DrmPluginProxy) OpenSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2087,20 +1915,21 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 	ctx context.Context,
 	scope []byte,
 	response []byte,
-) (_result KeySetId, _err error) {
+) (_published_result KeySetId, _err error) {
+	var _result KeySetId
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideKeyResponse, binder.MethodMetadata{Code: TransactionIDrmPluginProvideKeyResponse, Signature: []string{"[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2132,7 +1961,7 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _di, _err)
 				}
 			case 0:
 				if scope == nil {
@@ -2162,35 +1991,25 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeySetId
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2204,20 +2023,21 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 func (p *DrmPluginProxy) ProvideProvisionResponse(
 	ctx context.Context,
 	response []byte,
-) (_result ProvideProvisionResponseResult, _err error) {
+) (_published_result ProvideProvisionResponseResult, _err error) {
+	var _result ProvideProvisionResponseResult
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideProvisionResponse, binder.MethodMetadata{Code: TransactionIDrmPluginProvideProvisionResponse, Signature: []string{"[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2244,7 +2064,7 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _di, _err)
 				}
 			case 0:
 				if response == nil {
@@ -2268,35 +2088,25 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result ProvideProvisionResponseResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2310,20 +2120,21 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 func (p *DrmPluginProxy) QueryKeyStatus(
 	ctx context.Context,
 	sessionId []byte,
-) (_result []KeyValue, _err error) {
+) (_published_result []KeyValue, _err error) {
+	var _result []KeyValue
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginQueryKeyStatus, binder.MethodMetadata{Code: TransactionIDrmPluginQueryKeyStatus, Signature: []string{"[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2350,7 +2161,7 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _di, _err)
 				}
 			case 0:
 				if sessionId == nil {
@@ -2374,34 +2185,24 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []KeyValue
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2410,11 +2211,11 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2492,9 +2293,6 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2576,9 +2374,6 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2660,9 +2455,6 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2734,9 +2526,6 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2820,9 +2609,6 @@ func (p *DrmPluginProxy) RemoveKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2904,9 +2690,6 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2988,9 +2771,6 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3070,24 +2850,11 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3181,9 +2948,6 @@ func (p *DrmPluginProxy) RestoreKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3271,9 +3035,6 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3361,9 +3122,6 @@ func (p *DrmPluginProxy) SetListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3451,9 +3209,6 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3541,9 +3296,6 @@ func (p *DrmPluginProxy) SetPlaybackId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3631,9 +3383,6 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3713,9 +3462,6 @@ func (p *DrmPluginProxy) SetPropertyString(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3728,20 +3474,21 @@ func (p *DrmPluginProxy) Sign(
 	sessionId []byte,
 	keyId []byte,
 	message []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSign, binder.MethodMetadata{Code: TransactionIDrmPluginSign, Signature: []string{"[B", "[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3778,7 +3525,7 @@ func (p *DrmPluginProxy) Sign(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _di, _err)
 				}
 			case 0:
 				if sessionId == nil {
@@ -3814,33 +3561,20 @@ func (p *DrmPluginProxy) Sign(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3854,20 +3588,21 @@ func (p *DrmPluginProxy) SignRSA(
 	algorithm string,
 	message []byte,
 	wrappedkey []byte,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSignRSA, binder.MethodMetadata{Code: TransactionIDrmPluginSignRSA, Signature: []string{"[B", "Ljava/lang/String;", "[B", "[B"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Ljava/lang/String;", "[B", "[B"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3905,7 +3640,7 @@ func (p *DrmPluginProxy) SignRSA(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _di, _err)
 				}
 			case 0:
 				if sessionId == nil {
@@ -3943,33 +3678,20 @@ func (p *DrmPluginProxy) SignRSA(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4089,24 +3811,11 @@ func (p *DrmPluginProxy) Verify(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4233,8 +3942,6 @@ func (s *DrmPluginStub) OnTransaction(
 
 	switch code {
 	case TransactionIDrmPluginCloseSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4244,7 +3951,6 @@ func (s *DrmPluginStub) OnTransaction(
 			_arg_sessionId = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CloseSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4254,8 +3960,6 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginDecrypt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4290,7 +3994,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Decrypt(ctx, _arg_sessionId, _arg_keyId, _arg_input, _arg_iv)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4305,8 +4008,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginEncrypt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4341,7 +4042,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Encrypt(ctx, _arg_sessionId, _arg_keyId, _arg_input, _arg_iv)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4356,11 +4056,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetHdcpLevels:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result HdcpLevels
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdcpLevels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4442,11 +4139,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetLogMessages:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []LogMessage
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLogMessages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4465,11 +4159,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetMetrics:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []DrmMetricGroup
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMetrics(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4488,11 +4179,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetNumberOfSessions:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result NumberOfSessions
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNumberOfSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4506,11 +4194,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetOfflineLicenseKeySetIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []KeySetId
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOfflineLicenseKeySetIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4556,14 +4241,11 @@ func (s *DrmPluginStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIDrmPluginGetPropertyByteArray:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_propertyName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPropertyByteArray(ctx, _arg_propertyName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4578,14 +4260,11 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetPropertyString:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_propertyName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPropertyString(ctx, _arg_propertyName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4596,8 +4275,6 @@ func (s *DrmPluginStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDrmPluginGetProvisionRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_certificateType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4607,7 +4284,6 @@ func (s *DrmPluginStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ProvisionRequest
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProvisionRequest(ctx, _arg_certificateType, _arg_certificateAuthority)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4651,11 +4327,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecureStopIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SecureStopId
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSecureStopIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4674,11 +4347,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecureStops:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SecureStop
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4697,8 +4367,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecurityLevel:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4709,7 +4377,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result SecurityLevel
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSecurityLevel(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4743,8 +4410,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginProvideKeyResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_scope []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4763,7 +4428,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result KeySetId
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ProvideKeyResponse(ctx, _arg_scope, _arg_response)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4777,8 +4441,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginProvideProvisionResponse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4789,7 +4451,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result ProvideProvisionResponseResult
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.ProvideProvisionResponse(ctx, _arg_response)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4803,8 +4464,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginQueryKeyStatus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4815,7 +4474,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result []KeyValue
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryKeyStatus(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4834,10 +4492,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginReleaseAllSecureStops:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAllSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4897,10 +4552,7 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginRemoveAllSecureStops:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveAllSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4910,8 +4562,6 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginRemoveKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4921,7 +4571,6 @@ func (s *DrmPluginStub) OnTransaction(
 			_arg_sessionId = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveKeys(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5037,8 +4686,6 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetCipherAlgorithm:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -5051,7 +4698,6 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetCipherAlgorithm(ctx, _arg_sessionId, _arg_algorithm)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5096,8 +4742,6 @@ func (s *DrmPluginStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDrmPluginSetMacAlgorithm:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -5110,7 +4754,6 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetMacAlgorithm(ctx, _arg_sessionId, _arg_algorithm)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5120,8 +4763,6 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetPlaybackId:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -5134,7 +4775,6 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPlaybackId(ctx, _arg_sessionId, _arg_playbackId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5144,8 +4784,6 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetPropertyByteArray:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_propertyName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5158,7 +4796,6 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPropertyByteArray(ctx, _arg_propertyName, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5168,8 +4805,6 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetPropertyString:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_propertyName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5178,7 +4813,6 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPropertyString(ctx, _arg_propertyName, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5188,8 +4822,6 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSign:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -5216,7 +4848,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Sign(ctx, _arg_sessionId, _arg_keyId, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5231,8 +4862,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginSignRSA:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -5262,7 +4891,6 @@ func (s *DrmPluginStub) OnTransaction(
 			_arg_wrappedkey = _bytes
 		}
 		var _result []byte
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SignRSA(ctx, _arg_sessionId, _arg_algorithm, _arg_message, _arg_wrappedkey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5277,8 +4905,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginVerify:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -5313,7 +4939,6 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Verify(ctx, _arg_sessionId, _arg_keyId, _arg_message, _arg_signature)
 		_reply := parcel.New()
 		if _err != nil {

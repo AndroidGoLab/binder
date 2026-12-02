@@ -101,16 +101,7 @@ func (s *JobInfo) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	s.JobId, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
@@ -149,6 +140,8 @@ func (s *JobInfo) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null ClipGrantFlags: cannot skip unknown-size typed object
 		}
 	}
@@ -158,6 +151,8 @@ func (s *JobInfo) UnmarshalParcel(
 			return _opaqueErr
 		}
 		if _opaqueFlag != 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-null Service: cannot skip unknown-size typed object
 		}
 	}
@@ -171,6 +166,8 @@ func (s *JobInfo) UnmarshalParcel(
 			return _arrErr
 		}
 		if _arrLen > 0 {
+			_fdScope.Commit()
+			*_original = _staged
 			return nil // non-empty typed_array TriggerContentUris: cannot skip
 		}
 	}
@@ -267,5 +264,7 @@ func (s *JobInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

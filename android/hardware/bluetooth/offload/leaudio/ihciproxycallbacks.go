@@ -332,18 +332,13 @@ func (s *HciProxyCallbacksStub) OnTransaction(
 		_err = s.Impl.StartStream(ctx, _arg_handle, _arg_configuration)
 		return nil, _err
 	case TransactionIHciProxyCallbacksStopStream:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StopStream(ctx, _arg_handle)
 		return nil, _err
 	case TransactionIHciProxyCallbacksLinkFeedback:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -360,7 +355,6 @@ func (s *HciProxyCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.LinkFeedback(ctx, _arg_handle, _arg_sequence_number, _arg_anchor_point_delay, _arg_sdu_input_status)
 		return nil, _err
 	default:

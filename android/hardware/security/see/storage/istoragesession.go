@@ -122,9 +122,6 @@ func (p *StorageSessionProxy) CommitChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -196,9 +193,6 @@ func (p *StorageSessionProxy) AbandonChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -210,19 +204,20 @@ func (p *StorageSessionProxy) OpenFile(
 	ctx context.Context,
 	filePath string,
 	options OpenOptions,
-) (_result IFile, _err error) {
+) (_published_result IFile, _err error) {
+	var _result IFile
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageSession, MethodIStorageSessionOpenFile)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/security/see/storage/OpenOptions;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -243,21 +238,21 @@ func (p *StorageSessionProxy) OpenFile(
 		_data.WriteString16(filePath)
 		_data.WriteInt32(1)
 		if _err := options.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(filePath)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := options.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -275,10 +270,10 @@ func (p *StorageSessionProxy) OpenFile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -290,24 +285,14 @@ func (p *StorageSessionProxy) OpenFile(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IFile
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewFileProxy(_binder)
@@ -398,9 +383,6 @@ func (p *StorageSessionProxy) DeleteFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -490,9 +472,6 @@ func (p *StorageSessionProxy) RenameFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -504,19 +483,20 @@ func (p *StorageSessionProxy) OpenDir(
 	ctx context.Context,
 	path string,
 	readIntegrity ReadIntegrity,
-) (_result IDir, _err error) {
+) (_published_result IDir, _err error) {
+	var _result IDir
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageSession, MethodIStorageSessionOpenDir)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _err)
 		}
 	}
 	_data := parcel.New()
@@ -541,7 +521,7 @@ func (p *StorageSessionProxy) OpenDir(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(path)
@@ -563,10 +543,10 @@ func (p *StorageSessionProxy) OpenDir(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -578,24 +558,14 @@ func (p *StorageSessionProxy) OpenDir(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IDir
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewDirProxy(_binder)
@@ -661,10 +631,7 @@ func (s *StorageSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIStorageSessionCommitChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CommitChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -674,10 +641,7 @@ func (s *StorageSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageSessionAbandonChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AbandonChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -260,9 +260,6 @@ func (p *CompanionDeviceManagerProxy) Associate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -272,20 +269,21 @@ func (p *CompanionDeviceManagerProxy) Associate(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) GetAssociations(
 	ctx context.Context,
-) (_result []AssociationInfo, _err error) {
+) (_published_result []AssociationInfo, _err error) {
+	var _result []AssociationInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetAssociations)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -310,7 +308,7 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -332,34 +330,24 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAssociations)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AssociationInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -368,11 +356,11 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -388,20 +376,21 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 	ctx context.Context,
-) (_result []AssociationInfo, _err error) {
+) (_published_result []AssociationInfo, _err error) {
+	var _result []AssociationInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetAllAssociationsForUser)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -425,7 +414,7 @@ func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -445,34 +434,24 @@ func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetAllAssociationsForUser)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []AssociationInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -481,11 +460,11 @@ func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -574,9 +553,6 @@ func (p *CompanionDeviceManagerProxy) LegacyDisassociate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -652,9 +628,6 @@ func (p *CompanionDeviceManagerProxy) Disassociate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -736,24 +709,11 @@ func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -764,19 +724,20 @@ func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 	ctx context.Context,
 	component content.ComponentName,
-) (_result app.PendingIntent, _err error) {
+) (_published_result app.PendingIntent, _err error) {
+	var _result app.PendingIntent
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRequestNotificationAccess)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -797,7 +758,7 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -805,12 +766,12 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := component.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
@@ -830,10 +791,10 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerRequestNotificationAccess)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -845,28 +806,18 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result app.PendingIntent
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -953,24 +904,11 @@ func (p *CompanionDeviceManagerProxy) IsDeviceAssociatedForWifiConnection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1053,9 +991,6 @@ func (p *CompanionDeviceManagerProxy) RegisterDevicePresenceListenerService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1138,9 +1073,6 @@ func (p *CompanionDeviceManagerProxy) UnregisterDevicePresenceListenerService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1224,24 +1156,11 @@ func (p *CompanionDeviceManagerProxy) CanPairWithoutPrompt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1329,9 +1248,6 @@ func (p *CompanionDeviceManagerProxy) CreateAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1423,9 +1339,6 @@ func (p *CompanionDeviceManagerProxy) AddOnAssociationsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1517,9 +1430,6 @@ func (p *CompanionDeviceManagerProxy) RemoveOnAssociationsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1607,9 +1517,6 @@ func (p *CompanionDeviceManagerProxy) AddOnTransportsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1697,9 +1604,6 @@ func (p *CompanionDeviceManagerProxy) RemoveOnTransportsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1797,9 +1701,6 @@ func (p *CompanionDeviceManagerProxy) SendMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1891,9 +1792,6 @@ func (p *CompanionDeviceManagerProxy) AddOnMessageReceivedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1985,9 +1883,6 @@ func (p *CompanionDeviceManagerProxy) RemoveOnMessageReceivedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2063,9 +1958,6 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceAppeared(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2141,9 +2033,6 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2154,19 +2043,20 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 	ctx context.Context,
 	associationId int32,
-) (_result app.PendingIntent, _err error) {
+) (_published_result app.PendingIntent, _err error) {
+	var _result app.PendingIntent
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2193,7 +2083,7 @@ func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -2217,10 +2107,10 @@ func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2232,28 +2122,18 @@ func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result app.PendingIntent
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2339,24 +2219,11 @@ func (p *CompanionDeviceManagerProxy) IsPermissionTransferUserConsented(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2456,9 +2323,6 @@ func (p *CompanionDeviceManagerProxy) StartSystemDataTransfer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2546,9 +2410,6 @@ func (p *CompanionDeviceManagerProxy) AttachSystemDataTransport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2632,9 +2493,6 @@ func (p *CompanionDeviceManagerProxy) DetachSystemDataTransport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2714,24 +2572,11 @@ func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2741,19 +2586,20 @@ func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 	ctx context.Context,
-) (_result app.PendingIntent, _err error) {
+) (_published_result app.PendingIntent, _err error) {
+	var _result app.PendingIntent
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerBuildAssociationCancellationIntent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2779,7 +2625,7 @@ func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
@@ -2801,10 +2647,10 @@ func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerBuildAssociationCancellationIntent)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2816,28 +2662,18 @@ func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result app.PendingIntent
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2920,9 +2756,6 @@ func (p *CompanionDeviceManagerProxy) EnableSystemDataSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3002,9 +2835,6 @@ func (p *CompanionDeviceManagerProxy) DisableSystemDataSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3080,9 +2910,6 @@ func (p *CompanionDeviceManagerProxy) EnablePermissionsSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3158,9 +2985,6 @@ func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3171,20 +2995,21 @@ func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 	ctx context.Context,
 	associationId int32,
-) (_result datatransfer.PermissionSyncRequest, _err error) {
+) (_published_result datatransfer.PermissionSyncRequest, _err error) {
+	var _result datatransfer.PermissionSyncRequest
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetPermissionSyncRequest)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3207,7 +3032,7 @@ func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(associationId)
@@ -3227,35 +3052,25 @@ func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetPermissionSyncRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result datatransfer.PermissionSyncRequest
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -3334,9 +3149,6 @@ func (p *CompanionDeviceManagerProxy) EnableSecureTransport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3416,9 +3228,6 @@ func (p *CompanionDeviceManagerProxy) SetAssociationTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3494,9 +3303,6 @@ func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3506,20 +3312,21 @@ func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 	ctx context.Context,
-) (_result []byte, _err error) {
+) (_published_result []byte, _err error) {
+	var _result []byte
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetBackupPayload)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -3543,7 +3350,7 @@ func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
@@ -3563,33 +3370,20 @@ func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICompanionDeviceManager+"."+MethodICompanionDeviceManagerGetBackupPayload)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []byte
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3669,9 +3463,6 @@ func (p *CompanionDeviceManagerProxy) ApplyRestoredPayload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3761,9 +3552,6 @@ func (p *CompanionDeviceManagerProxy) StartObservingDevicePresence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3853,9 +3641,6 @@ func (p *CompanionDeviceManagerProxy) StopObservingDevicePresence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4037,8 +3822,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICompanionDeviceManagerGetAssociations:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4047,7 +3830,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		}
 		var _result []AssociationInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAssociations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4068,14 +3850,11 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICompanionDeviceManagerGetAllAssociationsForUser:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []AssociationInfo
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllAssociationsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4096,8 +3875,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICompanionDeviceManagerLegacyDisassociate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceMacAddress, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4108,7 +3885,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.LegacyDisassociate(ctx, _arg_deviceMacAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4118,13 +3894,10 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerDisassociate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Disassociate(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4206,8 +3979,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICompanionDeviceManagerIsDeviceAssociatedForWifiConnection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4220,7 +3991,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDeviceAssociatedForWifiConnection(ctx, _arg_packageName, _arg_macAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4231,8 +4001,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerRegisterDevicePresenceListenerService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceAddress, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4243,7 +4011,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RegisterDevicePresenceListenerService(ctx, _arg_deviceAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4253,8 +4020,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerUnregisterDevicePresenceListenerService:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceAddress, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4265,7 +4030,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnregisterDevicePresenceListenerService(ctx, _arg_deviceAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4275,8 +4039,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerCanPairWithoutPrompt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4289,7 +4051,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CanPairWithoutPrompt(ctx, _arg_packageName, _arg_deviceMacAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4300,8 +4061,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerCreateAssociation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4321,7 +4080,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 			}
 			_arg_certificate = _bytes
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateAssociation(ctx, _arg_packageName, _arg_macAddress, _arg_certificate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4477,8 +4235,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICompanionDeviceManagerSendMessage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_messageType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4510,7 +4266,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SendMessage(ctx, _arg_messageType, _arg_data, _arg_associationIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4596,13 +4351,10 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICompanionDeviceManagerNotifyDeviceAppeared:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDeviceAppeared(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4612,13 +4364,10 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerNotifyDeviceDisappeared:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.NotifyDeviceDisappeared(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4628,8 +4377,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerBuildPermissionTransferUserConsentIntent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4641,7 +4388,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result app.PendingIntent
-		_decodeScope.Commit()
 		_result, _err = s.Impl.BuildPermissionTransferUserConsentIntent(ctx, _arg_associationId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4667,8 +4413,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICompanionDeviceManagerIsPermissionTransferUserConsented:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4680,7 +4424,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPermissionTransferUserConsented(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4763,8 +4506,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerDetachSystemDataTransport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4776,7 +4517,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DetachSystemDataTransport(ctx, _arg_packageName, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4786,8 +4526,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerIsCompanionApplicationBound:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4796,7 +4534,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCompanionApplicationBound(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4807,8 +4544,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerBuildAssociationCancellationIntent:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4817,7 +4552,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		}
 		var _result app.PendingIntent
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.BuildAssociationCancellationIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4843,8 +4577,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICompanionDeviceManagerEnableSystemDataSync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4853,7 +4585,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableSystemDataSync(ctx, _arg_associationId, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4863,8 +4594,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerDisableSystemDataSync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4873,7 +4602,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisableSystemDataSync(ctx, _arg_associationId, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4883,13 +4611,10 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerEnablePermissionsSync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnablePermissionsSync(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4899,13 +4624,10 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerDisablePermissionsSync:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisablePermissionsSync(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4915,14 +4637,11 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerGetPermissionSyncRequest:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result datatransfer.PermissionSyncRequest
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPermissionSyncRequest(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4936,13 +4655,10 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICompanionDeviceManagerEnableSecureTransport:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableSecureTransport(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4952,8 +4668,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerSetAssociationTag:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4962,7 +4676,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetAssociationTag(ctx, _arg_associationId, _arg_tag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4972,13 +4685,10 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerClearAssociationTag:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_associationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ClearAssociationTag(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4988,14 +4698,11 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerGetBackupPayload:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []byte
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackupPayload(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5006,8 +4713,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionICompanionDeviceManagerApplyRestoredPayload:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_payload []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -5020,7 +4725,6 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ApplyRestoredPayload(ctx, _arg_payload)
 		_reply := parcel.New()
 		if _err != nil {

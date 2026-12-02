@@ -47,19 +47,20 @@ func (p *NsdManagerProxy) Connect(
 	ctx context.Context,
 	cb INsdManagerCallback,
 	useJavaBackend bool,
-) (_result INsdServiceConnector, _err error) {
+) (_published_result INsdServiceConnector, _err error) {
+	var _result INsdServiceConnector
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManager, MethodINsdManagerConnect)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/nsd/INsdManagerCallback;", "Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _err)
 		}
 	}
 	_data := parcel.New()
@@ -78,7 +79,7 @@ func (p *NsdManagerProxy) Connect(
 	_data.WriteInterfaceToken(DescriptorINsdManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteBool(useJavaBackend)
 	} else {
@@ -86,11 +87,11 @@ func (p *NsdManagerProxy) Connect(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteBool(useJavaBackend)
@@ -110,10 +111,10 @@ func (p *NsdManagerProxy) Connect(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdManager+"."+MethodINsdManagerConnect)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdManager+"."+MethodINsdManagerConnect)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -125,24 +126,14 @@ func (p *NsdManagerProxy) Connect(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result INsdServiceConnector
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = NewNsdServiceConnectorProxy(_binder)

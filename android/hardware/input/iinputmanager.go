@@ -324,24 +324,11 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -352,19 +339,20 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 func (p *InputManagerProxy) GetInputDevice(
 	ctx context.Context,
 	deviceId int32,
-) (_result view.InputDevice, _err error) {
+) (_published_result view.InputDevice, _err error) {
+	var _result view.InputDevice
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -388,7 +376,7 @@ func (p *InputManagerProxy) GetInputDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -408,10 +396,10 @@ func (p *InputManagerProxy) GetInputDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -423,28 +411,18 @@ func (p *InputManagerProxy) GetInputDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.InputDevice
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -457,20 +435,21 @@ func (p *InputManagerProxy) GetInputDevice(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetInputDeviceIds(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDeviceIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -492,7 +471,7 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _di, _err)
 				}
 			}
 		}
@@ -510,34 +489,22 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -545,11 +512,10 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -625,24 +591,11 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -718,9 +671,6 @@ func (p *InputManagerProxy) EnableInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -796,9 +746,6 @@ func (p *InputManagerProxy) DisableInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -812,20 +759,22 @@ func (p *InputManagerProxy) HasKeys(
 	sourceMask int32,
 	keyCodes []int32,
 	keyExistsLen int,
-) (_result bool, _outKeyExists []bool, _err error) {
+) (_published_result bool, _published_outKeyExists []bool, _err error) {
+	var _result bool
+	var _outKeyExists []bool
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerHasKeys)
 	if _err != nil {
-		return _result, _outKeyExists, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
+		return _published_result, _published_outKeyExists, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[I", "[Z"}, _method.Signature, false)
 	if _err != nil {
-		return _result, _outKeyExists, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
+		return _published_result, _published_outKeyExists, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, _outKeyExists, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
+			return _published_result, _published_outKeyExists, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
 		}
 	}
 	_data := parcel.New()
@@ -858,7 +807,7 @@ func (p *InputManagerProxy) HasKeys(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, _outKeyExists, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _di, _err)
+					return _published_result, _published_outKeyExists, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -891,48 +840,34 @@ func (p *InputManagerProxy) HasKeys(
 		}()
 	}
 	if _err != nil {
-		return _result, _outKeyExists, _err
+		return _published_result, _published_outKeyExists, _err
 	}
 	if !_replyOwned {
-		return _result, _outKeyExists, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerHasKeys)
+		return _published_result, _published_outKeyExists, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerHasKeys)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _outKeyExists, _err
+		return _published_result, _published_outKeyExists, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-		var _zero_outKeyExists []bool
-		_outKeyExists = _zero_outKeyExists
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _outKeyExists, _err
+		return _published_result, _published_outKeyExists, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _outKeyExists, _err
+			return _published_result, _published_outKeyExists, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, _outKeyExists, fmt.Errorf("array count too large: %d", _outCount0)
+			return _published_result, _published_outKeyExists, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
 			_outKeyExists = make([]bool, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				_outKeyExists[_i], _err = _reply.ReadBool()
 				if _err != nil {
-					return _result, _outKeyExists, _err
+					return _published_result, _published_outKeyExists, _err
 				}
 			}
 		} else {
@@ -944,17 +879,17 @@ func (p *InputManagerProxy) HasKeys(
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _outKeyExists, _err
+					return _published_result, _published_outKeyExists, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, _outKeyExists, fmt.Errorf("array count too large: %d", _outCount1)
+					return _published_result, _published_outKeyExists, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
 					_outKeyExists = make([]bool, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						_outKeyExists[_i], _err = _reply.ReadBool()
 						if _err != nil {
-							return _result, _outKeyExists, _err
+							return _published_result, _published_outKeyExists, _err
 						}
 					}
 				} else {
@@ -963,7 +898,6 @@ func (p *InputManagerProxy) HasKeys(
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, _outKeyExists, nil
 }
@@ -1043,24 +977,11 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1071,19 +992,20 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 func (p *InputManagerProxy) GetKeyCharacterMap(
 	ctx context.Context,
 	layoutDescriptor string,
-) (_result view.KeyCharacterMap, _err error) {
+) (_published_result view.KeyCharacterMap, _err error) {
+	var _result view.KeyCharacterMap
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCharacterMap)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1107,7 +1029,7 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(layoutDescriptor)
@@ -1127,10 +1049,10 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -1142,28 +1064,18 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.KeyCharacterMap
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1238,24 +1150,11 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1331,9 +1230,6 @@ func (p *InputManagerProxy) TryPointerSpeed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1419,24 +1315,11 @@ func (p *InputManagerProxy) InjectInputEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1526,24 +1409,11 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1554,20 +1424,21 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 func (p *InputManagerProxy) VerifyInputEvent(
 	ctx context.Context,
 	ev view.InputEvent,
-) (_result view.VerifiedInputEvent, _err error) {
+) (_published_result view.VerifiedInputEvent, _err error) {
+	var _result view.VerifiedInputEvent
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerVerifyInputEvent)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputEvent;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1586,19 +1457,19 @@ func (p *InputManagerProxy) VerifyInputEvent(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ev.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ev.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -1616,35 +1487,25 @@ func (p *InputManagerProxy) VerifyInputEvent(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.VerifiedInputEvent
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1659,20 +1520,21 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	ctx context.Context,
 	inputDeviceDescriptor string,
 	rotation int32,
-) (_result TouchCalibration, _err error) {
+) (_published_result TouchCalibration, _err error) {
+	var _result TouchCalibration
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetTouchCalibrationForInputDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1696,7 +1558,7 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(inputDeviceDescriptor)
@@ -1718,35 +1580,25 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result TouchCalibration
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -1839,9 +1691,6 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1851,20 +1700,21 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetKeyboardLayouts(
 	ctx context.Context,
-) (_result []KeyboardLayout, _err error) {
+) (_published_result []KeyboardLayout, _err error) {
+	var _result []KeyboardLayout
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayouts)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1886,7 +1736,7 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _di, _err)
 				}
 			}
 		}
@@ -1904,34 +1754,24 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []KeyboardLayout
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -1940,11 +1780,11 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -1961,20 +1801,21 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
-) (_result []KeyboardLayout, _err error) {
+) (_published_result []KeyboardLayout, _err error) {
+	var _result []KeyboardLayout
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutsForInputDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -1993,19 +1834,19 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2023,34 +1864,24 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []KeyboardLayout
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2059,11 +1890,11 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -2080,20 +1911,21 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 func (p *InputManagerProxy) GetKeyboardLayout(
 	ctx context.Context,
 	keyboardLayoutDescriptor string,
-) (_result KeyboardLayout, _err error) {
+) (_published_result KeyboardLayout, _err error) {
+	var _result KeyboardLayout
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayout)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2116,7 +1948,7 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(keyboardLayoutDescriptor)
@@ -2136,35 +1968,25 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyboardLayout
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2249,24 +2071,11 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2352,9 +2161,6 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2365,20 +2171,21 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
-) (_result []string, _err error) {
+) (_published_result []string, _err error) {
+	var _result []string
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
 		}
 	}
 	_data := parcel.New()
@@ -2397,19 +2204,19 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2427,34 +2234,22 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []string
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2462,11 +2257,10 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadString16()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2552,9 +2346,6 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2640,9 +2431,6 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2655,19 +2443,20 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	identifier InputDeviceIdentifier,
 	imeInfo inputmethod.InputMethodInfo,
 	imeSubtype inputmethod.InputMethodSubtype,
-) (_result KeyboardLayoutSelectionResult, _err error) {
+) (_published_result KeyboardLayoutSelectionResult, _err error) {
+	var _result KeyboardLayoutSelectionResult
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2688,40 +2477,40 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
 				if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2739,10 +2528,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -2754,28 +2543,18 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result KeyboardLayoutSelectionResult
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -2896,9 +2675,6 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2911,19 +2687,20 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	identifier InputDeviceIdentifier,
 	imeInfo inputmethod.InputMethodInfo,
 	imeSubtype inputmethod.InputMethodSubtype,
-) (_result []KeyboardLayout, _err error) {
+) (_published_result []KeyboardLayout, _err error) {
+	var _result []KeyboardLayout
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
 		}
 	}
 	_identity := p.Remote.Identity()
@@ -2944,40 +2721,40 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteInt32(1)
 		if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
 				if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -2995,10 +2772,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -3010,27 +2787,17 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []KeyboardLayout
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -3039,11 +2806,11 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -3129,9 +2896,6 @@ func (p *InputManagerProxy) RemapModifierKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3203,9 +2967,6 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3215,20 +2976,21 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetModifierKeyRemapping(
 	ctx context.Context,
-) (_result map[any]any, _err error) {
+) (_published_result map[any]any, _err error) {
+	var _result map[any]any
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetModifierKeyRemapping)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3250,7 +3012,7 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _di, _err)
 				}
 			}
 		}
@@ -3268,32 +3030,22 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result map[any]any
-		_result = _zero_result
-	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
@@ -3302,16 +3054,16 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_mv, _err := _reply.ReadString16()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				_entryGroup := _reply.GroupFDDecode(_entryMark)
 				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
 					if _err := _oldGroup.Discard(); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 					delete(_mapFDGroups, _mk)
 				}
@@ -3413,9 +3165,6 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3487,24 +3236,11 @@ func (p *InputManagerProxy) IsInTabletMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3592,9 +3328,6 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3666,24 +3399,11 @@ func (p *InputManagerProxy) IsMicMuted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3785,9 +3505,6 @@ func (p *InputManagerProxy) Vibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3889,9 +3606,6 @@ func (p *InputManagerProxy) VibrateCombined(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3983,9 +3697,6 @@ func (p *InputManagerProxy) CancelVibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3996,20 +3707,21 @@ func (p *InputManagerProxy) CancelVibrate(
 func (p *InputManagerProxy) GetVibratorIds(
 	ctx context.Context,
 	deviceId int32,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetVibratorIds)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4032,7 +3744,7 @@ func (p *InputManagerProxy) GetVibratorIds(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -4052,34 +3764,22 @@ func (p *InputManagerProxy) GetVibratorIds(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4087,11 +3787,10 @@ func (p *InputManagerProxy) GetVibratorIds(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4167,24 +3866,11 @@ func (p *InputManagerProxy) IsVibrating(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4276,24 +3962,11 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4385,24 +4058,11 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4413,20 +4073,21 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 func (p *InputManagerProxy) GetBatteryState(
 	ctx context.Context,
 	deviceId int32,
-) (_result IInputDeviceBatteryState, _err error) {
+) (_published_result IInputDeviceBatteryState, _err error) {
+	var _result IInputDeviceBatteryState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetBatteryState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4449,7 +4110,7 @@ func (p *InputManagerProxy) GetBatteryState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -4469,35 +4130,25 @@ func (p *InputManagerProxy) GetBatteryState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IInputDeviceBatteryState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -4576,9 +4227,6 @@ func (p *InputManagerProxy) SetPointerIconType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4660,9 +4308,6 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4772,24 +4417,11 @@ func (p *InputManagerProxy) SetPointerIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4874,19 +4506,20 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	token binder.IBinder,
 	name string,
 	displayId int32,
-) (_result view.InputMonitor, _err error) {
+) (_published_result view.InputMonitor, _err error) {
+	var _result view.InputMonitor
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerMonitorGestureInput)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4905,7 +4538,7 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		_data.WriteString16(name)
 		_data.WriteInt32(displayId)
@@ -4914,11 +4547,11 @@ func (p *InputManagerProxy) MonitorGestureInput(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			case 1:
 				_data.WriteString16(name)
@@ -4940,10 +4573,10 @@ func (p *InputManagerProxy) MonitorGestureInput(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4955,28 +4588,18 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result view.InputMonitor
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -5059,9 +4682,6 @@ func (p *InputManagerProxy) AddPortAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5137,9 +4757,6 @@ func (p *InputManagerProxy) RemovePortAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5219,9 +4836,6 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5297,9 +4911,6 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5310,20 +4921,21 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 func (p *InputManagerProxy) GetSensorList(
 	ctx context.Context,
 	deviceId int32,
-) (_result []InputSensorInfo, _err error) {
+) (_published_result []InputSensorInfo, _err error) {
+	var _result []InputSensorInfo
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetSensorList)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5346,7 +4958,7 @@ func (p *InputManagerProxy) GetSensorList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -5366,34 +4978,24 @@ func (p *InputManagerProxy) GetSensorList(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []InputSensorInfo
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -5402,11 +5004,11 @@ func (p *InputManagerProxy) GetSensorList(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -5500,24 +5102,11 @@ func (p *InputManagerProxy) RegisterSensorListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5605,9 +5194,6 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5695,24 +5281,11 @@ func (p *InputManagerProxy) EnableSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5792,9 +5365,6 @@ func (p *InputManagerProxy) DisableSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5874,24 +5444,11 @@ func (p *InputManagerProxy) FlushSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5902,20 +5459,21 @@ func (p *InputManagerProxy) FlushSensor(
 func (p *InputManagerProxy) GetLights(
 	ctx context.Context,
 	deviceId int32,
-) (_result []lights.Light, _err error) {
+) (_published_result []lights.Light, _err error) {
+	var _result []lights.Light
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetLights)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
 		}
 	}
 	_data := parcel.New()
@@ -5938,7 +5496,7 @@ func (p *InputManagerProxy) GetLights(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -5958,34 +5516,24 @@ func (p *InputManagerProxy) GetLights(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetLights)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetLights)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []lights.Light
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -5994,11 +5542,11 @@ func (p *InputManagerProxy) GetLights(
 			{
 				_present, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 				if _present != 0 {
 					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
+						return _published_result, _err
 					}
 				}
 			}
@@ -6016,20 +5564,21 @@ func (p *InputManagerProxy) GetLightState(
 	ctx context.Context,
 	deviceId int32,
 	lightId int32,
-) (_result lights.LightState, _err error) {
+) (_published_result lights.LightState, _err error) {
+	var _result lights.LightState
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetLightState)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6053,7 +5602,7 @@ func (p *InputManagerProxy) GetLightState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -6075,35 +5624,25 @@ func (p *InputManagerProxy) GetLightState(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetLightState)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetLightState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result lights.LightState
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6240,9 +5779,6 @@ func (p *InputManagerProxy) SetLightStates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6338,9 +5874,6 @@ func (p *InputManagerProxy) OpenLightSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6432,9 +5965,6 @@ func (p *InputManagerProxy) CloseLightSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6506,9 +6036,6 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6600,9 +6127,6 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6694,9 +6218,6 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6772,24 +6293,11 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6877,9 +6385,6 @@ func (p *InputManagerProxy) PilferPointers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6967,9 +6472,6 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7057,9 +6559,6 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7070,20 +6569,21 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	ctx context.Context,
 	displayId int32,
-) (_result HostUsiVersion, _err error) {
+) (_published_result HostUsiVersion, _err error) {
+	var _result HostUsiVersion
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetHostUsiVersionFromDisplayConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
 		}
 	}
 	_data := parcel.New()
@@ -7106,7 +6606,7 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -7126,35 +6626,25 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result HostUsiVersion
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -7245,9 +6735,6 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7335,9 +6822,6 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -7530,11 +7014,8 @@ func (s *InputManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputManagerGetVelocityTrackerStrategy:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVelocityTrackerStrategy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7545,14 +7026,11 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIInputManagerGetInputDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result view.InputDevice
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7578,11 +7056,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetInputDeviceIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputDeviceIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7600,14 +7075,11 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerIsInputDeviceEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInputDeviceEnabled(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7618,13 +7090,10 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerEnableInputDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EnableInputDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7634,13 +7103,10 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerDisableInputDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisableInputDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7650,8 +7116,6 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerHasKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7692,7 +7156,6 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _arg_keyExists []bool
-		_decodeScope.Commit()
 		_result, _arg_keyExists, _err = s.Impl.HasKeys(ctx, _arg_deviceId, _arg_sourceMask, _arg_keyCodes, _arg_keyExistsLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7711,8 +7174,6 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetKeyCodeForKeyLocation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7722,7 +7183,6 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyCodeForKeyLocation(ctx, _arg_deviceId, _arg_locationKeyCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7733,14 +7193,11 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIInputManagerGetKeyCharacterMap:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_layoutDescriptor, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result view.KeyCharacterMap
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyCharacterMap(ctx, _arg_layoutDescriptor)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7766,11 +7223,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetMousePointerSpeed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMousePointerSpeed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7781,13 +7235,10 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIInputManagerTryPointerSpeed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_speed, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.TryPointerSpeed(ctx, _arg_speed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7891,8 +7342,6 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetTouchCalibrationForInputDevice:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputDeviceDescriptor, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7902,7 +7351,6 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result TouchCalibration
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTouchCalibrationForInputDevice(ctx, _arg_inputDeviceDescriptor, _arg_rotation)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7948,11 +7396,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayouts:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []KeyboardLayout
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyboardLayouts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8010,14 +7455,11 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayout:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyboardLayoutDescriptor, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result KeyboardLayout
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyboardLayout(ctx, _arg_keyboardLayoutDescriptor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8388,8 +7830,6 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerRemapModifierKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fromKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8398,7 +7838,6 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemapModifierKey(ctx, _arg_fromKey, _arg_toKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8408,10 +7847,7 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerClearAllModifierKeyRemappings:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ClearAllModifierKeyRemappings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8421,11 +7857,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetModifierKeyRemapping:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result map[any]any
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetModifierKeyRemapping(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8479,11 +7912,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerIsInTabletMode:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInTabletMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8529,11 +7959,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerIsMicMuted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsMicMuted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8640,8 +8067,6 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCancelVibrate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8654,7 +8079,6 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CancelVibrate(ctx, _arg_deviceId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8676,14 +8100,11 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetVibratorIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVibratorIds(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8701,14 +8122,11 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerIsVibrating:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsVibrating(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8799,14 +8217,11 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetBatteryState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IInputDeviceBatteryState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBatteryState(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8820,13 +8235,10 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerSetPointerIconType:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_typeId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetPointerIconType(ctx, _arg_typeId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8919,8 +8331,6 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerRequestPointerCapture:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inputChannelToken binder.IBinder
 		{
 			_inputChannelTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8933,12 +8343,9 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RequestPointerCapture(ctx, _arg_inputChannelToken, _arg_enabled)
 		return nil, _err
 	case TransactionIInputManagerMonitorGestureInput:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8956,7 +8363,6 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result view.InputMonitor
-		_decodeScope.Commit()
 		_result, _err = s.Impl.MonitorGestureInput(ctx, _arg_token, _arg_name, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8982,8 +8388,6 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerAddPortAssociation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputPort, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8992,7 +8396,6 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddPortAssociation(ctx, _arg_inputPort, _arg_displayPort)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9002,13 +8405,10 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerRemovePortAssociation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputPort, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemovePortAssociation(ctx, _arg_inputPort)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9018,8 +8418,6 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerAddUniqueIdAssociation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputPort, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -9028,7 +8426,6 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AddUniqueIdAssociation(ctx, _arg_inputPort, _arg_displayUniqueId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9038,13 +8435,10 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerRemoveUniqueIdAssociation:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputPort, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemoveUniqueIdAssociation(ctx, _arg_inputPort)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9054,14 +8448,11 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetSensorList:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []InputSensorInfo
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorList(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9154,8 +8545,6 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerEnableSensor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9173,7 +8562,6 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableSensor(ctx, _arg_deviceId, _arg_sensorType, _arg_samplingPeriodUs, _arg_maxBatchReportLatencyUs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9184,8 +8572,6 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerDisableSensor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9194,7 +8580,6 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DisableSensor(ctx, _arg_deviceId, _arg_sensorType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9204,8 +8589,6 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerFlushSensor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9215,7 +8598,6 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.FlushSensor(ctx, _arg_deviceId, _arg_sensorType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9226,14 +8608,11 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerGetLights:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []lights.Light
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLights(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9254,8 +8633,6 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetLightState:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9265,7 +8642,6 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result lights.LightState
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLightState(ctx, _arg_deviceId, _arg_lightId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9360,8 +8736,6 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerOpenLightSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9378,7 +8752,6 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OpenLightSession(ctx, _arg_deviceId, _arg_opPkg, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9400,8 +8773,6 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCloseLightSession:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9414,7 +8785,6 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CloseLightSession(ctx, _arg_deviceId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9436,10 +8806,7 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCancelCurrentTouch:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CancelCurrentTouch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9525,14 +8892,11 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetInputDeviceBluetoothAddress:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputDeviceBluetoothAddress(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9543,8 +8907,6 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIInputManagerPilferPointers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inputChannelToken binder.IBinder
 		{
 			_inputChannelTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -9554,7 +8916,6 @@ func (s *InputManagerStub) OnTransaction(
 			_arg_inputChannelToken = _inputChannelTokenBinder
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PilferPointers(ctx, _arg_inputChannelToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9646,14 +9007,11 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetHostUsiVersionFromDisplayConfig:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result HostUsiVersion
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHostUsiVersionFromDisplayConfig(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {

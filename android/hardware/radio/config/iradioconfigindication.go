@@ -287,8 +287,6 @@ func (s *RadioConfigIndicationStub) OnTransaction(
 		_err = s.Impl.SimSlotsStatusChanged(ctx, _arg_type_, _arg_slotStatus)
 		return nil, _err
 	case TransactionIRadioConfigIndicationOnSimultaneousCallingSupportChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_enabledLogicalSlots []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -309,7 +307,6 @@ func (s *RadioConfigIndicationStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnSimultaneousCallingSupportChanged(ctx, _arg_enabledLogicalSlots)
 		return nil, _err
 	default:

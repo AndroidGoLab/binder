@@ -182,8 +182,6 @@ func (s *UidFrozenStateChangedCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIUidFrozenStateChangedCallbackOnUidFrozenStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -223,7 +221,6 @@ func (s *UidFrozenStateChangedCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUidFrozenStateChanged(ctx, _arg_uids, _arg_frozenStates)
 		return nil, _err
 	default:

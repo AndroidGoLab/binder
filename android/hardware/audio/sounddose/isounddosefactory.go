@@ -47,19 +47,20 @@ var _ ISoundDoseFactory = (*SoundDoseFactoryProxy)(nil)
 func (p *SoundDoseFactoryProxy) GetSoundDose(
 	ctx context.Context,
 	module string,
-) (_result coreSounddose.ISoundDose, _err error) {
+) (_published_result coreSounddose.ISoundDose, _err error) {
+	var _result coreSounddose.ISoundDose
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundDoseFactory, MethodISoundDoseFactoryGetSoundDose, binder.MethodMetadata{Code: TransactionISoundDoseFactoryGetSoundDose, Signature: []string{"Ljava/lang/String;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose, _err)
 	}
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose, _err)
 		}
 	}
 	_data := parcel.New()
@@ -83,7 +84,7 @@ func (p *SoundDoseFactoryProxy) GetSoundDose(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(module)
@@ -103,10 +104,10 @@ func (p *SoundDoseFactoryProxy) GetSoundDose(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundDoseFactory+"."+MethodISoundDoseFactoryGetSoundDose)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -118,24 +119,14 @@ func (p *SoundDoseFactoryProxy) GetSoundDose(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result coreSounddose.ISoundDose
-		_result = _zero_result
-	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _binder != nil {
 		_result = coreSounddose.NewSoundDoseProxy(_binder)
@@ -191,14 +182,11 @@ func (s *SoundDoseFactoryStub) OnTransaction(
 
 	switch code {
 	case TransactionISoundDoseFactoryGetSoundDose:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_module, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result coreSounddose.ISoundDose
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSoundDose(ctx, _arg_module)
 		_reply := parcel.New()
 		_replyOwned := true

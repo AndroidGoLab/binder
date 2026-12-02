@@ -146,10 +146,7 @@ func (s *CheckCredentialProgressCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionICheckCredentialProgressCallbackOnCredentialVerified:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnCredentialVerified(ctx)
 		return nil, _err
 	default:

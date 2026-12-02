@@ -394,8 +394,6 @@ func (s *FocusListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIFocusListenerAbandonAudioFocus:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_usage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -404,7 +402,6 @@ func (s *FocusListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AbandonAudioFocus(ctx, _arg_usage, _arg_zoneId)
 		return nil, _err
 	case TransactionIFocusListenerRequestAudioFocus:

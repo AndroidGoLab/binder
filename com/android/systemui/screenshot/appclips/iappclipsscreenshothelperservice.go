@@ -46,20 +46,21 @@ var _ IAppClipsScreenshotHelperService = (*AppClipsScreenshotHelperServiceProxy)
 func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 	ctx context.Context,
 	displayId int32,
-) (_result *ScreenshotHardwareBufferInternal, _err error) {
+) (_published_result *ScreenshotHardwareBufferInternal, _err error) {
+	var _result *ScreenshotHardwareBufferInternal
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppClipsScreenshotHelperService, MethodIAppClipsScreenshotHelperServiceTakeScreenshot)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
 		}
 	}
 	_data := parcel.New()
@@ -82,7 +83,7 @@ func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -102,35 +103,25 @@ func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result *ScreenshotHardwareBufferInternal
-		_result = _zero_result
-	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 		if _marker != 0 {
-			return _result, fmt.Errorf("com.android.systemui.screenshot.appclips.ScreenshotHardwareBufferInternal _result: %w", parcel.ErrIncompleteResult)
+			return _published_result, fmt.Errorf("com.android.systemui.screenshot.appclips.ScreenshotHardwareBufferInternal _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
 	_decodeScope.Commit()
@@ -184,14 +175,11 @@ func (s *AppClipsScreenshotHelperServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIAppClipsScreenshotHelperServiceTakeScreenshot:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *ScreenshotHardwareBufferInternal
-		_decodeScope.Commit()
 		_result, _err = s.Impl.TakeScreenshot(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {

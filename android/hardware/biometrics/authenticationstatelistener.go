@@ -444,25 +444,17 @@ func (s *AuthenticationStateListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionAuthenticationStateListenerOnAuthenticationStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationStarted(ctx, _arg_requestReason)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationStopped(ctx)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationSucceeded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -470,12 +462,9 @@ func (s *AuthenticationStateListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationSucceeded(ctx, _arg_requestReason)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationFailed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -483,7 +472,6 @@ func (s *AuthenticationStateListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationFailed(ctx, _arg_requestReason)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationAcquired:

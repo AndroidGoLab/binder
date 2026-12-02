@@ -49,20 +49,21 @@ var _ IAltitudeService = (*AltitudeServiceProxy)(nil)
 func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	ctx context.Context,
 	request AddMslAltitudeToLocationRequest,
-) (_result AddMslAltitudeToLocationResponse, _err error) {
+) (_published_result AddMslAltitudeToLocationResponse, _err error) {
+	var _result AddMslAltitudeToLocationResponse
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAltitudeService, MethodIAltitudeServiceAddMslAltitudeToLocation, binder.MethodMetadata{Code: TransactionIAltitudeServiceAddMslAltitudeToLocation, Signature: []string{"Landroid/frameworks/location/altitude/AddMslAltitudeToLocationRequest;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/location/altitude/AddMslAltitudeToLocationRequest;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, _err)
 		}
 	}
 	_data := parcel.New()
@@ -81,19 +82,19 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -111,35 +112,25 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result AddMslAltitudeToLocationResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -153,20 +144,21 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 func (p *AltitudeServiceProxy) GetGeoidHeight(
 	ctx context.Context,
 	request GetGeoidHeightRequest,
-) (_result GetGeoidHeightResponse, _err error) {
+) (_published_result GetGeoidHeightResponse, _err error) {
+	var _result GetGeoidHeightResponse
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAltitudeService, MethodIAltitudeServiceGetGeoidHeight, binder.MethodMetadata{Code: TransactionIAltitudeServiceGetGeoidHeight, Signature: []string{"Landroid/frameworks/location/altitude/GetGeoidHeightRequest;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/location/altitude/GetGeoidHeightRequest;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, _err)
 		}
 	}
 	_data := parcel.New()
@@ -185,19 +177,19 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -215,35 +207,25 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result GetGeoidHeightResponse
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()

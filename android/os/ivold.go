@@ -384,9 +384,6 @@ func (p *VoldProxy) SetListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -458,9 +455,6 @@ func (p *VoldProxy) AbortFuse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -532,9 +526,6 @@ func (p *VoldProxy) Monitor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -606,9 +597,6 @@ func (p *VoldProxy) Reset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -680,9 +668,6 @@ func (p *VoldProxy) Shutdown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -766,9 +751,6 @@ func (p *VoldProxy) OnUserAdded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -844,9 +826,6 @@ func (p *VoldProxy) OnUserRemoved(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -922,9 +901,6 @@ func (p *VoldProxy) OnUserStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1000,9 +976,6 @@ func (p *VoldProxy) OnUserStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1102,9 +1075,6 @@ func (p *VoldProxy) AddAppIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1204,9 +1174,6 @@ func (p *VoldProxy) AddSandboxIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1282,9 +1249,6 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1368,9 +1332,6 @@ func (p *VoldProxy) Partition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1450,9 +1411,6 @@ func (p *VoldProxy) ForgetPartition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1552,9 +1510,6 @@ func (p *VoldProxy) Mount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1630,9 +1585,6 @@ func (p *VoldProxy) Unmount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1712,9 +1664,6 @@ func (p *VoldProxy) Format(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1806,9 +1755,6 @@ func (p *VoldProxy) Benchmark(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1904,9 +1850,6 @@ func (p *VoldProxy) MoveStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -1986,9 +1929,6 @@ func (p *VoldProxy) RemountUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2082,9 +2022,6 @@ func (p *VoldProxy) RemountAppStorageDirs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2178,9 +2115,6 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2260,9 +2194,6 @@ func (p *VoldProxy) SetupAppDir(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2342,9 +2273,6 @@ func (p *VoldProxy) FixupAppDir(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2434,9 +2362,6 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2516,24 +2441,11 @@ func (p *VoldProxy) CreateObb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2609,9 +2521,6 @@ func (p *VoldProxy) DestroyObb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2703,9 +2612,6 @@ func (p *VoldProxy) Fstrim(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2797,9 +2703,6 @@ func (p *VoldProxy) RunIdleMaint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2887,9 +2790,6 @@ func (p *VoldProxy) AbortIdleMaint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -2961,24 +2861,11 @@ func (p *VoldProxy) GetStorageLifeTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3078,9 +2965,6 @@ func (p *VoldProxy) SetGCUrgentPace(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3152,9 +3036,6 @@ func (p *VoldProxy) RefreshLatestWrite(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3226,50 +3107,39 @@ func (p *VoldProxy) GetWriteAmount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
 
 // MountAppFuse invokes mountAppFuse on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *VoldProxy) MountAppFuse(
 	ctx context.Context,
 	uid int32,
 	mountId int32,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMountAppFuse)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _err)
 		}
 	}
 	_data := parcel.New()
@@ -3293,7 +3163,7 @@ func (p *VoldProxy) MountAppFuse(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -3315,30 +3185,21 @@ func (p *VoldProxy) MountAppFuse(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVold+"."+MethodIVoldMountAppFuse)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVold+"."+MethodIVoldMountAppFuse)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -3420,9 +3281,6 @@ func (p *VoldProxy) UnmountAppFuse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3494,9 +3352,6 @@ func (p *VoldProxy) FbeEnable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3568,9 +3423,6 @@ func (p *VoldProxy) InitUser0(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3654,9 +3506,6 @@ func (p *VoldProxy) MountFstab(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3748,9 +3597,6 @@ func (p *VoldProxy) EncryptFstab(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3834,9 +3680,6 @@ func (p *VoldProxy) SetStorageBindingSeed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3916,9 +3759,6 @@ func (p *VoldProxy) CreateUserStorageKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -3994,9 +3834,6 @@ func (p *VoldProxy) DestroyUserStorageKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4076,9 +3913,6 @@ func (p *VoldProxy) SetCeStorageProtection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4088,20 +3922,21 @@ func (p *VoldProxy) SetCeStorageProtection(
 // Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoldProxy) GetUnlockedUsers(
 	ctx context.Context,
-) (_result []int32, _err error) {
+) (_published_result []int32, _err error) {
+	var _result []int32
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldGetUnlockedUsers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _err)
 		}
 	}
 	_data := parcel.New()
@@ -4123,7 +3958,7 @@ func (p *VoldProxy) GetUnlockedUsers(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _di, _err)
 				}
 			}
 		}
@@ -4141,34 +3976,22 @@ func (p *VoldProxy) GetUnlockedUsers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result []int32
-		_result = _zero_result
-	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _published_result, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -4176,11 +3999,10 @@ func (p *VoldProxy) GetUnlockedUsers(
 		for _i := int32(0); _i < _count; _i++ {
 			_result[_i], _err = _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _published_result, _err
 			}
 		}
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4260,9 +4082,6 @@ func (p *VoldProxy) UnlockCeStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4338,9 +4157,6 @@ func (p *VoldProxy) LockCeStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4424,9 +4240,6 @@ func (p *VoldProxy) PrepareUserStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4510,9 +4323,6 @@ func (p *VoldProxy) DestroyUserStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4600,9 +4410,6 @@ func (p *VoldProxy) PrepareSandboxForApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4686,9 +4493,6 @@ func (p *VoldProxy) DestroySandboxForApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4764,9 +4568,6 @@ func (p *VoldProxy) StartCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -4838,24 +4639,11 @@ func (p *VoldProxy) NeedsCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4927,24 +4715,11 @@ func (p *VoldProxy) NeedsRollback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5016,24 +4791,11 @@ func (p *VoldProxy) IsCheckpointing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5113,9 +4875,6 @@ func (p *VoldProxy) AbortChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5187,9 +4946,6 @@ func (p *VoldProxy) CommitChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5261,9 +5017,6 @@ func (p *VoldProxy) PrepareCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5339,9 +5092,6 @@ func (p *VoldProxy) RestoreCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5421,9 +5171,6 @@ func (p *VoldProxy) RestoreCheckpointPart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5495,9 +5242,6 @@ func (p *VoldProxy) MarkBootAttempt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5569,24 +5313,11 @@ func (p *VoldProxy) SupportsCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5658,24 +5389,11 @@ func (p *VoldProxy) SupportsBlockCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5747,24 +5465,11 @@ func (p *VoldProxy) SupportsFileCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5836,9 +5541,6 @@ func (p *VoldProxy) ResetCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -5910,9 +5612,6 @@ func (p *VoldProxy) EarlyBootEnded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6008,24 +5707,11 @@ func (p *VoldProxy) CreateStubVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result string
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6101,37 +5787,36 @@ func (p *VoldProxy) DestroyStubVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
 
 // OpenAppFuseFile invokes openAppFuseFile on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *VoldProxy) OpenAppFuseFile(
 	ctx context.Context,
 	uid int32,
 	mountId int32,
 	fileId int32,
 	flags int32,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldOpenAppFuseFile)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6157,7 +5842,7 @@ func (p *VoldProxy) OpenAppFuseFile(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(uid)
@@ -6183,30 +5868,21 @@ func (p *VoldProxy) OpenAppFuseFile(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -6280,24 +5956,11 @@ func (p *VoldProxy) IncFsEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6311,20 +5974,21 @@ func (p *VoldProxy) MountIncFs(
 	targetDir string,
 	flags int32,
 	sysfsName string,
-) (_result incremental.IncrementalFileSystemControlParcel, _err error) {
+) (_published_result incremental.IncrementalFileSystemControlParcel, _err error) {
+	var _result incremental.IncrementalFileSystemControlParcel
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMountIncFs)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _err)
 		}
 	}
 	_data := parcel.New()
@@ -6350,7 +6014,7 @@ func (p *VoldProxy) MountIncFs(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(backingPath)
@@ -6376,35 +6040,25 @@ func (p *VoldProxy) MountIncFs(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVold+"."+MethodIVoldMountIncFs)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVold+"."+MethodIVoldMountIncFs)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result incremental.IncrementalFileSystemControlParcel
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -6483,9 +6137,6 @@ func (p *VoldProxy) UnmountIncFs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6579,9 +6230,6 @@ func (p *VoldProxy) SetIncFsMountOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6661,9 +6309,6 @@ func (p *VoldProxy) BindMount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6739,9 +6384,6 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
 
 	return nil
 }
@@ -6813,24 +6455,11 @@ func (p *VoldProxy) GetStorageSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int64
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6902,24 +6531,11 @@ func (p *VoldProxy) GetStorageRemainingLifetime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7157,10 +6773,7 @@ func (s *VoldStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoldAbortFuse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AbortFuse(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7170,10 +6783,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldMonitor:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Monitor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7183,10 +6793,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldReset:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7196,10 +6803,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldShutdown:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.Shutdown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7209,8 +6813,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldOnUserAdded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -7222,7 +6824,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnUserAdded(ctx, _arg_userSerial, _arg_sharesStorageWithUserId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7232,13 +6833,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldOnUserRemoved:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUserRemoved(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7248,13 +6846,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldOnUserStarted:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUserStarted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7264,13 +6859,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldOnUserStopped:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.OnUserStopped(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7280,8 +6872,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldAddAppIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packageNames []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -7321,7 +6911,6 @@ func (s *VoldStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AddAppIds(ctx, _arg_packageNames, _arg_appIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7331,8 +6920,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldAddSandboxIds:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_appIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -7372,7 +6959,6 @@ func (s *VoldStub) OnTransaction(
 			}
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.AddSandboxIds(ctx, _arg_appIds, _arg_sandboxIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7382,13 +6968,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldOnSecureKeyguardStateChanged:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isShowing, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnSecureKeyguardStateChanged(ctx, _arg_isShowing)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7398,8 +6981,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldPartition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_diskId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7412,7 +6993,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Partition(ctx, _arg_diskId, _arg_partitionType, _arg_ratio)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7422,8 +7002,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldForgetPartition:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_partGuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7432,7 +7010,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.ForgetPartition(ctx, _arg_partGuid, _arg_fsUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7488,13 +7065,10 @@ func (s *VoldStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoldUnmount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Unmount(ctx, _arg_volId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7504,8 +7078,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldFormat:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7514,7 +7086,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.Format(ctx, _arg_volId, _arg_fsType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7604,8 +7175,6 @@ func (s *VoldStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoldRemountUid:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7614,7 +7183,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemountUid(ctx, _arg_uid, _arg_remountMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7624,8 +7192,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldRemountAppStorageDirs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7653,7 +7219,6 @@ func (s *VoldStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RemountAppStorageDirs(ctx, _arg_uid, _arg_pid, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7663,8 +7228,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldUnmountAppStorageDirs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7692,7 +7255,6 @@ func (s *VoldStub) OnTransaction(
 				}
 			}
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnmountAppStorageDirs(ctx, _arg_uid, _arg_pid, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7702,8 +7264,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldSetupAppDir:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7711,7 +7271,6 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetupAppDir(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7721,8 +7280,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldFixupAppDir:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7730,7 +7287,6 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.FixupAppDir(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7740,8 +7296,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldEnsureAppDirsCreated:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_paths []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -7765,7 +7319,6 @@ func (s *VoldStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.EnsureAppDirsCreated(ctx, _arg_paths)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7775,8 +7328,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldCreateObb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sourcePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7786,7 +7337,6 @@ func (s *VoldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateObb(ctx, _arg_sourcePath, _arg_ownerGid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7797,13 +7347,10 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIVoldDestroyObb:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyObb(ctx, _arg_volId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7924,11 +7471,8 @@ func (s *VoldStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoldGetStorageLifeTime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStorageLifeTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7939,8 +7483,6 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoldSetGCUrgentPace:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_neededSegments, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7969,7 +7511,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetGCUrgentPace(ctx, _arg_neededSegments, _arg_minSegmentThreshold, _arg_dirtyReclaimRate, _arg_reclaimWeight, _arg_gcPeriod, _arg_minGCSleepTime, _arg_targetDirtyRatio)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7979,10 +7520,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldRefreshLatestWrite:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.RefreshLatestWrite(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7992,11 +7530,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldGetWriteAmount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWriteAmount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8007,8 +7542,6 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoldMountAppFuse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8018,7 +7551,6 @@ func (s *VoldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.MountAppFuse(ctx, _arg_uid, _arg_mountId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8029,8 +7561,6 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIVoldUnmountAppFuse:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8039,7 +7569,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnmountAppFuse(ctx, _arg_uid, _arg_mountId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8049,10 +7578,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldFbeEnable:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.FbeEnable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8062,10 +7588,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldInitUser0:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.InitUser0(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8075,8 +7598,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldMountFstab:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_blkDevice, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8089,7 +7610,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.MountFstab(ctx, _arg_blkDevice, _arg_mountPoint, _arg_zonedDevice)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8099,8 +7619,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldEncryptFstab:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_blkDevice, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8121,7 +7639,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.EncryptFstab(ctx, _arg_blkDevice, _arg_mountPoint, _arg_shouldFormat, _arg_fsType, _arg_zonedDevice)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8131,8 +7648,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldSetStorageBindingSeed:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_seed []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -8142,7 +7657,6 @@ func (s *VoldStub) OnTransaction(
 			_arg_seed = _bytes
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.SetStorageBindingSeed(ctx, _arg_seed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8152,8 +7666,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldCreateUserStorageKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -8161,7 +7673,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.CreateUserStorageKeys(ctx, _arg_ephemeral)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8171,13 +7682,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldDestroyUserStorageKeys:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyUserStorageKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8187,8 +7695,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldSetCeStorageProtection:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -8196,7 +7702,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.SetCeStorageProtection(ctx, _arg_secret)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8206,11 +7711,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldGetUnlockedUsers:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUnlockedUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8226,8 +7728,6 @@ func (s *VoldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoldUnlockCeStorage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -8235,7 +7735,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnlockCeStorage(ctx, _arg_secret)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8245,13 +7744,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldLockCeStorage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.LockCeStorage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8261,8 +7757,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldPrepareUserStorage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8274,7 +7768,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PrepareUserStorage(ctx, _arg_uuid, _arg_storageFlags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8284,8 +7777,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldDestroyUserStorage:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8297,7 +7788,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyUserStorage(ctx, _arg_uuid, _arg_storageFlags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8307,8 +7797,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldPrepareSandboxForApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8324,7 +7812,6 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.PrepareSandboxForApp(ctx, _arg_packageName, _arg_appId, _arg_sandboxId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8334,8 +7821,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldDestroySandboxForApp:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8347,7 +7832,6 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroySandboxForApp(ctx, _arg_packageName, _arg_sandboxId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8357,13 +7841,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldStartCheckpoint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_retry, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.StartCheckpoint(ctx, _arg_retry)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8373,11 +7854,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldNeedsCheckpoint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.NeedsCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8388,11 +7866,8 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldNeedsRollback:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.NeedsRollback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8403,11 +7878,8 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldIsCheckpointing:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCheckpointing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8418,8 +7890,6 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldAbortChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_device, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8428,7 +7898,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.AbortChanges(ctx, _arg_device, _arg_retry)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8438,10 +7907,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldCommitChanges:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.CommitChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8451,10 +7917,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldPrepareCheckpoint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.PrepareCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8464,13 +7927,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldRestoreCheckpoint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_device, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreCheckpoint(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8480,8 +7940,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldRestoreCheckpointPart:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_device, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8490,7 +7948,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.RestoreCheckpointPart(ctx, _arg_device, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8500,10 +7957,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldMarkBootAttempt:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.MarkBootAttempt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8513,11 +7967,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldSupportsCheckpoint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8528,11 +7979,8 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldSupportsBlockCheckpoint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsBlockCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8543,11 +7991,8 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldSupportsFileCheckpoint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsFileCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8558,10 +8003,7 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldResetCheckpoint:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.ResetCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8571,10 +8013,7 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldEarlyBootEnded:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
-		_decodeScope.Commit()
 		_err = s.Impl.EarlyBootEnded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8584,8 +8023,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldCreateStubVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sourcePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8611,7 +8048,6 @@ func (s *VoldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
-		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateStubVolume(ctx, _arg_sourcePath, _arg_mountPath, _arg_fsType, _arg_fsUuid, _arg_fsLabel, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8622,13 +8058,10 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIVoldDestroyStubVolume:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyStubVolume(ctx, _arg_volId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8638,8 +8071,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldOpenAppFuseFile:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8657,7 +8088,6 @@ func (s *VoldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
-		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenAppFuseFile(ctx, _arg_uid, _arg_mountId, _arg_fileId, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8668,11 +8098,8 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIVoldIncFsEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.IncFsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8683,8 +8110,6 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldMountIncFs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_backingPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8702,7 +8127,6 @@ func (s *VoldStub) OnTransaction(
 			return nil, _err
 		}
 		var _result incremental.IncrementalFileSystemControlParcel
-		_decodeScope.Commit()
 		_result, _err = s.Impl.MountIncFs(ctx, _arg_backingPath, _arg_targetDir, _arg_flags, _arg_sysfsName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8716,13 +8140,10 @@ func (s *VoldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoldUnmountIncFs:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dir, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.UnmountIncFs(ctx, _arg_dir)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8768,8 +8189,6 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldBindMount:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sourceDir, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8778,7 +8197,6 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.BindMount(ctx, _arg_sourceDir, _arg_targetDir)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8788,13 +8206,10 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldDestroyDsuMetadataKey:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dsuSlot, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.DestroyDsuMetadataKey(ctx, _arg_dsuSlot)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8804,11 +8219,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldGetStorageSize:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStorageSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8819,11 +8231,8 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIVoldGetStorageRemainingLifetime:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStorageRemainingLifetime(ctx)
 		_reply := parcel.New()
 		if _err != nil {

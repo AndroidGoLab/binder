@@ -292,28 +292,20 @@ func (s *UdfpsRefreshRateRequestCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIUdfpsRefreshRateRequestCallbackOnRequestEnabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestEnabled(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIUdfpsRefreshRateRequestCallbackOnRequestDisabled:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnRequestDisabled(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -322,7 +314,6 @@ func (s *UdfpsRefreshRateRequestCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationPossible(ctx, _arg_displayId, _arg_isPossible)
 		return nil, _err
 	default:

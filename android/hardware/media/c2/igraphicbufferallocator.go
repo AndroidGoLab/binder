@@ -52,20 +52,21 @@ var _ IGraphicBufferAllocator = (*GraphicBufferAllocatorProxy)(nil)
 func (p *GraphicBufferAllocatorProxy) Allocate(
 	ctx context.Context,
 	desc IGraphicBufferAllocatorDescription,
-) (_result IGraphicBufferAllocatorAllocation, _err error) {
+) (_published_result IGraphicBufferAllocatorAllocation, _err error) {
+	var _result IGraphicBufferAllocatorAllocation
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorAllocate, binder.MethodMetadata{Code: TransactionIGraphicBufferAllocatorAllocate, Signature: []string{"Landroid/hardware/media/c2/IGraphicBufferAllocator$Description;"}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/IGraphicBufferAllocator$Description;"}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _err)
 		}
 	}
 	_data := parcel.New()
@@ -84,19 +85,19 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := desc.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _published_result, _err
 				}
 			}
 		}
@@ -114,35 +115,25 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result IGraphicBufferAllocatorAllocation
-		_result = _zero_result
-	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _published_result, _err
 		}
 	}
 	_decodeScope.Commit()
@@ -221,48 +212,37 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result bool
-		_result = _zero_result
-	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
-	_decodeScope.Commit()
 
 	return _result, nil
 }
 
 // GetWaitableFd invokes getWaitableFd on the Binder endpoint and processes its reply.
 //
-// Example: close any valid descriptor returned by a successful call when finished using it.
+// Example: close only newly received descriptors from a successful call when finished using them.
 func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	ctx context.Context,
-) (_result int32, _err error) {
+) (_published_result int32, _err error) {
+	var _result int32
 	_result = parcel.AbsentFileDescriptor
+	_published_result = _result
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorGetWaitableFd, binder.MethodMetadata{Code: TransactionIGraphicBufferAllocatorGetWaitableFd, Signature: []string{}})
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
+		return _published_result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
 	}
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
+		return _published_result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
 	}
 	var _adaptedAPI int
 	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
 		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
 		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
+			return _published_result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
 		}
 	}
 	_data := parcel.New()
@@ -284,7 +264,7 @@ func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _di, _err)
+					return _published_result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _di, _err)
 				}
 			}
 		}
@@ -302,30 +282,21 @@ func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd)
+		return _published_result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope := _reply.BeginTypedFDDecode()
 	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		_result = parcel.AbsentFileDescriptor
-	}()
 
 	_result, _err = _reply.ReadTypedParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _published_result, _err
 	}
 	_decodeScope.Commit()
 
@@ -412,14 +383,11 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGraphicBufferAllocatorDeallocate:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
-		_decodeScope.Commit()
 		_result, _err = s.Impl.Deallocate(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -430,11 +398,8 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGraphicBufferAllocatorGetWaitableFd:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
-		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWaitableFd(ctx)
 		_reply := parcel.New()
 		if _err != nil {

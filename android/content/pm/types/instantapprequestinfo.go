@@ -51,16 +51,7 @@ func (s *InstantAppRequestInfo) UnmarshalParcel(
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer
-	// Settle the provisional descriptor reads before publishing the decoded fields.
-	//
-	// Example: leave the old value intact if a later field rejects the body.
-	func() {
-		_fdScope.Finish(&_err)
-		if _err == nil {
-			*_original = _staged
-		}
-	}()
+	defer _fdScope.Finish(&_err)
 	s.Flg, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
@@ -102,5 +93,7 @@ func (s *InstantAppRequestInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil
 }

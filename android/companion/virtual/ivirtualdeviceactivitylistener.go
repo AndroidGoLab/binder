@@ -259,13 +259,10 @@ func (s *VirtualDeviceActivityListenerStub) OnTransaction(
 		_err = s.Impl.OnTopActivityChanged(ctx, _arg_displayId, _arg_topActivity)
 		return nil, _err
 	case TransactionIVirtualDeviceActivityListenerOnDisplayEmpty:
-		_decodeScope := _data.BeginTypedFDDecode()
-		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_decodeScope.Commit()
 		_err = s.Impl.OnDisplayEmpty(ctx, _arg_displayId)
 		return nil, _err
 	default:
