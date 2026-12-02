@@ -17,16 +17,18 @@ func (p *Parcel) RequiresBinderNamespace() bool {
 		if object == nil {
 			return true
 		}
-		switch binderObjectType(binary.LittleEndian.Uint32(object)) {
-		case binderTypeFD:
+		kind := binderObjectType(binary.LittleEndian.Uint32(object))
+		switch {
+		case kind == binderTypeFD:
 			continue
-		case binderTypeBinder:
-			if binary.LittleEndian.Uint64(object[flatBinderValueOffset:]) == 0 &&
-				binary.LittleEndian.Uint64(object[flatBinderCookieOffset:]) == 0 {
-				continue
-			}
+		case kind == binderTypeBinder && hasZeroFlatBinderIdentity(
+			binary.LittleEndian.Uint64(object[flatBinderValueOffset:]),
+			binary.LittleEndian.Uint64(object[flatBinderCookieOffset:]),
+		):
+			continue
+		default:
+			return true
 		}
-		return true
 	}
 	return false
 }

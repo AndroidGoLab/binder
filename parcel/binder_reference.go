@@ -171,7 +171,7 @@ func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 	}
 	switch kind {
 	case binderTypeBinder:
-		if value == 0 && cookie == 0 {
+		if hasZeroFlatBinderIdentity(value, cookie) {
 			if r.Stability != 0 {
 				return BinderReference{}, fmt.Errorf("parcel: null Binder has stability %d", r.Stability)
 			}

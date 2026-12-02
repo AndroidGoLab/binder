@@ -51,6 +51,17 @@ const (
 	binderFlagsWeakLegacy = binderFlags(0x7f) | binderFlags(0x100)
 )
 
+// hasZeroFlatBinderIdentity reports whether both identity words are absent.
+// The caller must distinguish a local Binder object from a handle.
+//
+// Example: identify an inert null without treating remote handle zero as null.
+func hasZeroFlatBinderIdentity(
+	value uint64,
+	cookie uint64,
+) bool {
+	return value == 0 && cookie == 0
+}
+
 // WriteLocalBinder writes a local binder object to the parcel.
 //
 // binderPtr is an opaque nonzero Binder node identity. The kernel uses it
