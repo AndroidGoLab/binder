@@ -82,6 +82,8 @@ func runRemoteMode(
 
 	tools.Register(mcpServer)
 	RegisterShellTools(mcpServer)
+	registerRemoteNativeReads(mcpServer, connection.serial, connection.session == nil)
+	registerRemoteNativeClear(mcpServer, connection.clearSerial, connection.session == nil)
 
 	logger.Debugf(ctx, "serving MCP over stdio (remote mode)")
 
@@ -94,8 +96,10 @@ func runRemoteMode(
 //
 // Example: an attached transport has no managed deployment to dispose.
 type remoteConnection struct {
-	transport *proxy.RemoteTransport
-	session   *proxy.Session
+	transport   *proxy.RemoteTransport
+	session     *proxy.Session
+	serial      string
+	clearSerial string
 }
 
 // Close releases the managed session or only the attached socket.
@@ -116,6 +120,14 @@ func connectRemote(
 	cmd *cobra.Command,
 ) (remoteConnection, error) {
 	flags := cmd.Flags()
+	readSerial, err := attachedNativeReadSerial(flags)
+	if err != nil {
+		return remoteConnection{}, err
+	}
+	clearSerial, err := remoteClearSerial(flags, readSerial)
+	if err != nil {
+		return remoteConnection{}, err
+	}
 	if flags.Changed("proxy") {
 		if flags.Changed("serial") {
 			return remoteConnection{}, fmt.Errorf("cannot combine --proxy and --serial")
@@ -133,7 +145,7 @@ func connectRemote(
 		if err != nil {
 			return remoteConnection{}, fmt.Errorf("attaching to daemon at %s: %w", address, err)
 		}
-		return remoteConnection{transport: transport}, nil
+		return remoteConnection{transport: transport, serial: readSerial, clearSerial: clearSerial}, nil
 	}
 	serial, err := flags.GetString("serial")
 	if err != nil {
@@ -150,7 +162,7 @@ func connectRemote(
 	if err != nil {
 		return remoteConnection{}, fmt.Errorf("creating proxy session: %w", err)
 	}
-	return remoteConnection{transport: session.Transport(), session: session}, nil
+	return remoteConnection{transport: session.Transport(), session: session, serial: serial, clearSerial: clearSerial}, nil
 }
 
 // discoverDeviceSerial connects to the ADB server and returns the serial

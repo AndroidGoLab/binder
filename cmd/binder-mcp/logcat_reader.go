@@ -88,7 +88,7 @@ func readLocalLogcat(ctx context.Context, tail int, tag string) (string, error) 
 	if err := reader.SetDeadline(deadline); err != nil {
 		return "", fmt.Errorf("set logdr deadline: %w", err)
 	}
-	request := fmt.Sprintf("dumpAndClose lids=0,3,4,7 tail=%d", tail)
+	request := logcatDumpRequest(tail)
 	n, err := io.WriteString(reader, request)
 	if err != nil {
 		return "", fmt.Errorf("request finite logdr snapshot: %w", err)
@@ -101,6 +101,24 @@ func readLocalLogcat(ctx context.Context, tail int, tag string) (string, error) 
 		return "", ctx.Err()
 	}
 	return text, err
+}
+
+// logcatDumpRequest uses the same fixed default buffers as device-local clearing.
+//
+// Example: a finite dump requests main, system, crash, and kernel in that order.
+func logcatDumpRequest(tail int) string {
+	var request strings.Builder
+	request.WriteString("dumpAndClose lids=")
+	separator := ""
+	for id, name := range logcatBufferNames {
+		if name == "" {
+			continue
+		}
+		fmt.Fprintf(&request, "%s%d", separator, id)
+		separator = ","
+	}
+	fmt.Fprintf(&request, " tail=%d", tail)
+	return request.String()
 }
 
 // decodeLogcatEntry distinguishes a malformed envelope from a skipped non-text payload.

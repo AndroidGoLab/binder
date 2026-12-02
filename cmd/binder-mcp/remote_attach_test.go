@@ -19,6 +19,14 @@ func TestProxyAttachValidation(t *testing.T) {
 		{[]string{"--mode", "remote", "--serial=", "--proxy", "127.0.0.1:1234"}, "cannot combine"},
 		{[]string{"--mode", "remote", "--proxy="}, "invalid --proxy"},
 		{[]string{"--mode", "remote", "--proxy", "host:65536"}, "invalid --proxy"},
+		{[]string{"--native-read-serial", "other"}, "requires --mode remote with --proxy"},
+		{[]string{"--mode", "remote", "--native-read-serial", "other"}, "requires --proxy"},
+		{[]string{"--mode", "remote", "--proxy", "127.0.0.1:1234", "--native-read-serial="}, "nonempty ADB serial"},
+		{[]string{"--mode", "remote", "--proxy", "127.0.0.1:1234", "--native-read-serial", "two devices"}, "nonempty ADB serial"},
+		{[]string{"--enable-native-clear"}, "native clear options require --mode remote"},
+		{[]string{"--mode", "remote", "--enable-native-clear"}, "requires an explicit nonempty --serial"},
+		{[]string{"--mode", "remote", "--proxy", "127.0.0.1:1234", "--enable-native-clear"}, "only for managed"},
+		{[]string{"--mode", "remote", "--proxy", "127.0.0.1:1234", "--native-read-serial", "one", "--native-clear-serial", "two"}, "must name the same ADB device"},
 	} {
 		cmd := newRootCmd()
 		cmd.SetArgs(tc.args)

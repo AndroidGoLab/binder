@@ -15,11 +15,11 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 )
 
-func registerListDirectory(s *server.MCPServer) {
+func registerListDirectory(s *server.MCPServer, target string, handler server.ToolHandlerFunc) {
 	tool := mcp.NewTool("list_directory",
 		mcp.WithDescription(
 			"List a device directory, including hidden files. "+
-				"Returns permissions, numeric owner and group, size, UTC modification time, and name.",
+				"Returns permissions, numeric owner and group, size, UTC modification time, and name."+target,
 		),
 		mcp.WithString("path",
 			mcp.Required(),
@@ -30,7 +30,7 @@ func registerListDirectory(s *server.MCPServer) {
 		mcp.WithIdempotentHintAnnotation(true),
 	)
 
-	s.AddTool(tool, handleListDirectory)
+	s.AddTool(tool, handler)
 }
 
 func handleListDirectory(

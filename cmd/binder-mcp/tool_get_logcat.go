@@ -13,11 +13,11 @@ import (
 
 const defaultLogcatLines = 100
 
-func registerGetLogcat(s *server.MCPServer) {
+func registerGetLogcat(s *server.MCPServer, target string, handler server.ToolHandlerFunc) {
 	tool := mcp.NewTool("get_logcat",
 		mcp.WithDescription(
-			"Read a finite snapshot of recent Android log entries on this device. "+
-				"The entry limit is applied before the optional exact tag filter.",
+			"Read a finite snapshot of recent Android log entries. "+
+				"The entry limit is applied before the optional exact tag filter."+target,
 		),
 		mcp.WithNumber("lines",
 			mcp.Description("Maximum recent entries to read (default: 100; range: 1–10000)"),
@@ -30,7 +30,7 @@ func registerGetLogcat(s *server.MCPServer) {
 		mcp.WithIdempotentHintAnnotation(true),
 	)
 
-	s.AddTool(tool, handleGetLogcat)
+	s.AddTool(tool, handler)
 }
 
 func handleGetLogcat(

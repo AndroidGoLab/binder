@@ -71,7 +71,9 @@ func runDevice(cmd *cobra.Command, _ []string) error {
 
 	tools.Register(mcpServer)
 	RegisterShellTools(mcpServer)
-	registerGetLogcat(mcpServer)
+	registerGetLogcat(mcpServer, " Reads this device.", handleGetLogcat)
+	registerListDirectory(mcpServer, " Reads this device.", handleListDirectory)
+	registerClearLogcat(mcpServer, " Clears this device.", handleClearLogcat)
 
 	logger.Debugf(ctx, "serving MCP over stdio")
 

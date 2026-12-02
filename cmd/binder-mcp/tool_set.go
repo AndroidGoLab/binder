@@ -187,7 +187,6 @@ func RegisterShellTools(s *server.MCPServer) {
 	// P1: Storage & files.
 	registerPushFile(s)
 	registerPullFile(s)
-	registerListDirectory(s)
 	registerReadFile(s)
 
 	// P1: Notifications.
@@ -216,7 +215,6 @@ func RegisterShellTools(s *server.MCPServer) {
 	registerGetDateTime(s)
 
 	// P1: Dev tools.
-	registerClearLogcat(s)
 	registerGetRunningServices(s)
 
 	// P1: Window management.

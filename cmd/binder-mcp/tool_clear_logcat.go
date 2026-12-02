@@ -5,36 +5,57 @@ package main
 import (
 	"context"
 	"fmt"
+	"net"
+	"strings"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )
 
-func registerClearLogcat(s *server.MCPServer) {
+func registerClearLogcat(s *server.MCPServer, target string, handler server.ToolHandlerFunc) {
 	tool := mcp.NewTool("clear_logcat",
 		mcp.WithDescription(
-			"Clear the logcat buffer using 'logcat -c'. "+
-				"Useful before running a test to get a clean log.",
+			"Ask Android to clear default log buffers under the current credentials. "+
+				"Reports the daemon's acknowledgement for each buffer; affected UIDs are not reported."+target,
 		),
 		mcp.WithDestructiveHintAnnotation(true),
-		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithIdempotentHintAnnotation(false),
 	)
 
-	s.AddTool(tool, handleClearLogcat)
+	s.AddTool(tool, handler)
 }
 
 func handleClearLogcat(
 	ctx context.Context,
-	_ mcp.CallToolRequest,
+	request mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	logger.Tracef(ctx, "handleClearLogcat")
 	defer func() { logger.Tracef(ctx, "/handleClearLogcat") }()
 
-	_, err := shellExec("logcat -c")
-	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("logcat -c: %v", err)), nil
+	if len(request.GetArguments()) != 0 {
+		return mcp.NewToolResultError("clear_logcat does not accept arguments"), nil
 	}
+	return logcatClearToolResult(clearLocalLogcat(ctx, &net.Dialer{})), nil
+}
 
-	return mcp.NewToolResultText("logcat buffer cleared"), nil
+// logcatClearToolResult reports per-buffer status without implying rollback or safe replay.
+//
+// Example: one acknowledged and one unknown outcome produce an MCP tool error.
+func logcatClearToolResult(outcomes []logcatClearOutcome) *mcp.CallToolResult {
+	var report strings.Builder
+	allAcknowledged := true
+	for _, outcome := range outcomes {
+		fmt.Fprintf(&report, "%s: %s", outcome.buffer, outcome.status)
+		if outcome.err != nil {
+			fmt.Fprintf(&report, " (%v)", outcome.err)
+		}
+		report.WriteByte('\n')
+		allAcknowledged = allAcknowledged && outcome.status == logcatClearAcknowledged
+	}
+	report.WriteString("Acknowledgement applies under current credentials; affected UIDs are not reported.")
+	if !allAcknowledged {
+		return mcp.NewToolResultError(report.String())
+	}
+	return mcp.NewToolResultText(report.String())
 }
