@@ -100,7 +100,6 @@ func RegisterShellTools(s *server.MCPServer) {
 	registerSetSetting(s)
 
 	// P0: Dev tools.
-	registerGetLogcat(s)
 	registerShellExec(s)
 
 	// P0: Activity & intent.
