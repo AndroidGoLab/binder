@@ -174,7 +174,7 @@ func writeStubType(
 	f.P("\tctx context.Context,")
 	f.P("\tcode binder.TransactionCode,")
 	f.P("\t_data *parcel.Parcel,")
-	f.P(") (*parcel.Parcel, error) {")
+	f.P(") (_ *parcel.Parcel, _decodeErr error) {")
 
 	// ReadInterfaceToken validates that the caller is addressing the
 	// correct interface. This must happen before dispatching to any
@@ -409,6 +409,8 @@ func writeStubCase(
 	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 
 	f.P("\tcase %s:", constName)
+	f.P("\t\t_decodeScope := _data.BeginTypedFDDecode()")
+	f.P("\t\tdefer _decodeScope.Finish(&_decodeErr)")
 
 	// Read parameters from data parcel. Track whether _err has been
 	// declared in this case scope so we can use = vs := correctly.
@@ -480,6 +482,7 @@ func writeStubCase(
 		f.P("\t\tvar _err error")
 	}
 	lhs = append(lhs, "_err")
+	f.P("\t\t_decodeScope.Commit()")
 	f.P("\t\t%s = s.Impl.%s(%s)", strings.Join(lhs, ", "), goName, strings.Join(callArgs, ", "))
 
 	if isOneway {
@@ -771,6 +774,9 @@ func writeStubReadParam(
 
 	info := marshalForTypeWithCycleCheck(param.Type, opts, typeRef)
 	readExpr := stubDataReadExpr(info.ReadExpr)
+	if typedRead := typedFDCodec(param.Type).readExpr("_data"); typedRead != "" {
+		readExpr = typedRead
+	}
 	if readExpr == "" {
 		goType := resolveTypeRef(typeRef, param.Type)
 		f.P("\t\tvar %s %s", varName, goType)
@@ -1381,8 +1387,8 @@ func writeProxyMethod(
 	// Name the results so deferred cleanup can preserve or augment the returned error.
 	f.P(") (%s) {", namedResults(resultList))
 	results := newProxyResults(resultList)
-	if !isOneway && scalarReplyFDReader(m.ReturnType) != "" {
-		writeReplyFDSlot(f, "_result", false)
+	if !isOneway && typedFDCodec(m.ReturnType) != fdCodecNone {
+		f.P("\t_result = parcel.AbsentFileDescriptor")
 	}
 	nameMap := disambiguateParams(regularParams)
 	valueMap := make(map[*parser.ParamDecl]string, len(nameMap))
@@ -1393,15 +1399,12 @@ func writeProxyMethod(
 		case parser.DirectionOut:
 			valueMap[param] = outResultName(name)
 			outLen[param] = outLengthName(name)
-			if !isOneway && scalarReplyFDReader(param.Type) != "" {
-				writeReplyFDSlot(f, valueMap[param], false)
+			if !isOneway && typedFDCodec(param.Type) != fdCodecNone {
+				f.P("\t%s = parcel.AbsentFileDescriptor", valueMap[param])
 			}
 		case parser.DirectionInOut:
 			valueMap[param] = outResultName(name)
 			f.P("\t%s = %s", outResultName(name), name)
-			if !isOneway && scalarReplyFDReader(param.Type) != "" {
-				writeReplyFDSlot(f, valueMap[param], true)
-			}
 		default:
 			valueMap[param] = name
 		}
@@ -1541,6 +1544,9 @@ func writeProxyMethod(
 		f.P("\tif _err = binder.ReadStatus(_reply); _err != nil {")
 		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
+		f.P("\t_decodeScope := _reply.BeginTypedFDDecode()")
+		f.P("\tdefer _decodeScope.Finish(&_err)")
+		writeReplyRollback(f, m, regularParams, resultList)
 
 		// AIDL writes the return value before out/inout arguments.
 		if m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void" {
@@ -1571,6 +1577,7 @@ func writeProxyMethod(
 		default:
 			readOutParamsInOrder(f, m, nameMap, results, opts, typeRef, &outArrayCounter)
 		}
+		f.P("\t_decodeScope.Commit()")
 
 		f.P("")
 		f.P("\treturn %snil", results)
@@ -1600,6 +1607,9 @@ func writeProxyMethodDoc(
 	f.P("//")
 	if hasDirectReplyFD(m) {
 		f.P("// Example: close any valid descriptor returned by a successful call when finished using it.")
+		if hasInOutFD(m) {
+			f.P("// An omitted inout descriptor retains the caller's original and does not transfer a new FD.")
+		}
 		return
 	}
 	f.P("// Example: check the returned error before proceeding with work that depends on the reply.")
@@ -1609,53 +1619,82 @@ func writeProxyMethodDoc(
 //
 // Example: distinguish a raw FileDescriptor result from an ordinary int32 result.
 func hasDirectReplyFD(m *parser.MethodDecl) bool {
-	if scalarReplyFDReader(m.ReturnType) != "" {
+	if typedFDCodec(m.ReturnType) != fdCodecNone {
 		return true
 	}
 	for _, param := range m.Params {
-		if isOutOrInOut(param) && scalarReplyFDReader(param.Type) != "" {
+		if isOutOrInOut(param) && typedFDCodec(param.Type) != fdCodecNone {
 			return true
 		}
 	}
 	return false
 }
 
-// scalarReplyFDReader selects the provisional reader from the scalar wire codec.
+// hasInOutFD reports whether an inout parameter can carry a scalar descriptor.
 //
-// Example: a parcelable named vendor.FileDescriptor is not itself a transferred raw descriptor.
-func scalarReplyFDReader(ts *parser.TypeSpecifier) string {
-	if ts == nil || ts.IsArray {
-		return ""
+// Example: distinguish retaining a caller FD from receiving a new descriptor.
+func hasInOutFD(m *parser.MethodDecl) bool {
+	for _, param := range m.Params {
+		if param.Direction == parser.DirectionInOut && typedFDCodec(param.Type) != fdCodecNone {
+			return true
+		}
 	}
-	return MarshalForType(ts).ScalarReplyFDReader
+	return false
 }
 
-// writeReplyFDSlot emits a provisional descriptor and a deferred commit or rollback.
+// writeReplyRollback restores the public preimages if a typed reply does not decode completely.
 //
-// Example: keep an inout input unchanged if the field is omitted or reply decoding fails.
-func writeReplyFDSlot(
+// Example: a late parcelable error exposes neither an acquired FD nor a replacement inout result.
+func writeReplyRollback(
 	f *GoFile,
-	result string,
-	inout bool,
+	m *parser.MethodDecl,
+	params []*parser.ParamDecl,
+	results []goParam,
 ) {
-	f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
-	if !inout {
-		f.P("\t%s = parcel.AbsentFileDescriptor", result)
+	if len(results) == 0 {
+		return
 	}
-	f.P("\tvar _replyFD%s parcel.ReplyFileDescriptor", result)
-	f.P("\tdefer _replyFD%s.Finalize(&%s, &_err)", result, result)
+	names := disambiguateParams(params)
+	preimages := make(map[string]string, len(results))
+	if typedFDCodec(m.ReturnType) != fdCodecNone {
+		preimages["_result"] = "parcel.AbsentFileDescriptor"
+	}
+	for _, p := range params {
+		name := names[p]
+		switch {
+		case p.Direction == parser.DirectionInOut:
+			preimages[outResultName(name)] = name
+		case p.Direction == parser.DirectionOut && typedFDCodec(p.Type) != fdCodecNone:
+			preimages[outResultName(name)] = "parcel.AbsentFileDescriptor"
+		}
+	}
+	f.P("\tdefer // Remove provisional values when reply decoding fails.")
+	f.P("\t//")
+	f.P("\t// Example: preserve the caller's inout arguments after a later field fails.")
+	f.P("\tfunc() {")
+	f.P("\t\tif _err == nil { return }")
+	for _, result := range results {
+		value := preimages[result.Name]
+		if value == "" {
+			f.P("\t\tvar _zero%s %s", result.Name, result.Type)
+			value = "_zero" + result.Name
+		}
+		f.P("\t\t%s = %s", result.Name, value)
+	}
+	f.P("\t}()")
 }
 
-// readReplyFD emits the selected codec's acquisition into the result's provisional slot.
+// writeTypedFDRead emits one descriptor acquisition into a provisional named result.
 //
-// Example: mapped and compiled out-field decoders use the same slot ownership rule.
-func readReplyFD(
+// Example: a reply error restores the absent output or caller-owned inout preimage.
+func writeTypedFDRead(
 	f *GoFile,
-	reader string,
 	result string,
+	readExpr string,
 	results proxyResults,
 ) {
-	f.P("\tif _err = _replyFD%s.%s(_reply); _err != nil {", result, reader)
+	f.P("\t%s, _err = %s", result, readExpr)
+	f.P("\tif _err != nil {")
 	f.P("\t\t%s", results.errReturn())
 	f.P("\t}")
 }
@@ -1974,8 +2013,8 @@ func readReturnValue(
 	typeRef *TypeRefResolver,
 	results proxyResults,
 ) {
-	if reader := scalarReplyFDReader(retType); reader != "" {
-		readReplyFD(f, reader, "_result", results)
+	if readExpr := typedFDCodec(retType).readExpr("_reply"); readExpr != "" {
+		writeTypedFDRead(f, "_result", readExpr, results)
 		return
 	}
 	if emitIncompleteRead(f, retType, opts, typeRef, "_result", "_reply", "\t", string(results), "parcel.ErrIncompleteResult", false) {
@@ -2181,8 +2220,13 @@ func readOutParam(
 	outArrayIdx *int,
 ) {
 	varName := paramGoName(param, nameMap)
-	if reader := scalarReplyFDReader(param.Type); reader != "" {
-		readReplyFD(f, reader, varName, results)
+	if param.Direction == parser.DirectionInOut {
+		// The named result held the caller's value until this field was present.
+		// Decode a fresh value so neither failure nor success mutates the original.
+		f.P("\t%s = *new(%s)", varName, interfaceWireType(typeRef, param.Type, opts))
+	}
+	if readExpr := typedFDCodec(param.Type).readExpr("_reply"); readExpr != "" {
+		writeTypedFDRead(f, varName, readExpr, results)
 		return
 	}
 	if emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_reply", "\t", string(results), "parcel.ErrIncompleteCodec", false) {
@@ -2216,6 +2260,9 @@ func readOutParam(
 		f.P("\t\t\t%s", errReturn)
 		f.P("\t\t}")
 		f.P("\t\tif _nullInd != 0 {")
+		if goType := interfaceWireType(typeRef, param.Type, opts); strings.HasPrefix(goType, "*") {
+			f.P("\t\t\t%s = new(%s)", varName, strings.TrimPrefix(goType, "*"))
+		}
 		unmarshalExpr := fmt.Sprintf(info.ReadExpr, varName)
 		f.P("\t\t\tif _err = %s; _err != nil {", unmarshalExpr)
 		f.P("\t\t\t\t%s", errReturn)

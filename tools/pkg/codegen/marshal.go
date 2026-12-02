@@ -17,8 +17,8 @@ type MarshalInfo struct {
 	// e.g., "_reply.ReadInt32()" which returns (T, error).
 	ReadExpr string
 
-	// ScalarReplyFDReader names the provisional reader for a direct typed reply.
-	ScalarReplyFDReader string
+	// FDCodec identifies a built-in descriptor wire codec.
+	FDCodec fdCodecKind
 
 	// NeedsCast is true if the read returns a different type that needs casting.
 	NeedsCast bool
@@ -82,15 +82,59 @@ var marshalPrimitiveMap = map[string]MarshalInfo{
 		IsIBinder: true,
 	},
 	"ParcelFileDescriptor": {
-		WriteExpr:           "_data.WriteParcelFileDescriptor(%s)",
-		ReadExpr:            "_reply.ReadParcelFileDescriptor()",
-		ScalarReplyFDReader: "ReadParcelable",
+		WriteExpr: "_data.WriteParcelFileDescriptor(%s)",
+		ReadExpr:  "_reply.ReadParcelFileDescriptor()",
+		FDCodec:   fdCodecParcelable,
 	},
 	"FileDescriptor": {
-		WriteExpr:           "_data.WriteFileDescriptor(%s)",
-		ReadExpr:            "_reply.ReadFileDescriptor()",
-		ScalarReplyFDReader: "ReadRaw",
+		WriteExpr: "_data.WriteFileDescriptor(%s)",
+		ReadExpr:  "_reply.ReadFileDescriptor()",
+		FDCodec:   fdCodecRaw,
 	},
+}
+
+// fdCodecKind identifies the canonical built-in descriptor wire codecs.
+//
+// Example: distinguish a received raw FD from a nullable PFD.
+type fdCodecKind uint8
+
+const (
+	// fdCodecNone identifies a type with no direct descriptor codec.
+	//
+	// Example: a descriptor array is classified by its elements, not as a scalar.
+	fdCodecNone fdCodecKind = iota
+	// fdCodecRaw identifies FileDescriptor.
+	//
+	// Example: reserve a received flat descriptor.
+	fdCodecRaw
+	// fdCodecParcelable identifies ParcelFileDescriptor.
+	//
+	// Example: read a null PFD without reserving a descriptor.
+	fdCodecParcelable
+)
+
+// typedFDCodec selects the descriptor codec from canonical scalar AIDL metadata.
+//
+// Example: a vendor parcelable named FileDescriptor is not a built-in FD.
+func typedFDCodec(ts *parser.TypeSpecifier) fdCodecKind {
+	if ts == nil || ts.IsArray {
+		return fdCodecNone
+	}
+	return MarshalForType(ts).FDCodec
+}
+
+// readExpr emits a scoped read for a recognized descriptor codec.
+//
+// Example: emit a typed PFD read from the generated reply parcel.
+func (k fdCodecKind) readExpr(parcelVar string) string {
+	switch k {
+	case fdCodecRaw:
+		return parcelVar + ".ReadTypedFileDescriptor()"
+	case fdCodecParcelable:
+		return parcelVar + ".ReadTypedParcelFileDescriptor()"
+	default:
+		return ""
+	}
 }
 
 // MarshalForType returns the MarshalInfo for an AIDL type.
