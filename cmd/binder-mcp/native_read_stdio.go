@@ -146,9 +146,16 @@ func serveNativeReadStdio(ctx context.Context, in io.Reader, out io.Writer) erro
 	default:
 		return fmt.Errorf("expected one native read operation")
 	}
+	return writeNativeReadResponse(out, text, err)
+}
+
+// writeNativeReadResponse preserves bounded partial text alongside a typed terminal error.
+//
+// Example: a peer may return completed records and an output limit error.
+func writeNativeReadResponse(out io.Writer, text string, err error) error {
 	response := nativeReadResponse{Version: nativeReadProtocol, Text: text}
 	if err != nil {
-		response = nativeReadResponse{Version: nativeReadProtocol, Error: err.Error()}
+		response.Error = err.Error()
 	}
 	data, err := json.Marshal(response)
 	if err != nil {
@@ -216,7 +223,7 @@ func runRemoteNativeRead(ctx context.Context, serial string, req nativeReadReque
 		return "", fmt.Errorf("incompatible native read peer on ADB device %q: protocol %d, want %d (install matching binder-mcp at %s)", serial, response.Version, nativeReadProtocol, deviceNativeReadPath)
 	}
 	if response.Error != "" {
-		return "", errors.New(response.Error)
+		return response.Text, errors.New(response.Error)
 	}
 	return response.Text, nil
 }
@@ -259,7 +266,11 @@ func registerRemoteNativeReads(s *server.MCPServer, serial string, independent b
 // Example: a successful empty string remains successful.
 func nativeReadToolResult(operation, text string, err error) *mcp.CallToolResult {
 	if err != nil {
-		return mcp.NewToolResultError(strings.Join([]string{operation, err.Error()}, ": "))
+		message := operation + ": " + err.Error()
+		if text != "" {
+			message += "\nPartial output before failure:\n" + text
+		}
+		return mcp.NewToolResultError(message)
 	}
 	return mcp.NewToolResultText(text)
 }

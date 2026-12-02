@@ -11,6 +11,7 @@ import (
 	"strings"
 	"syscall"
 	"testing"
+	"time"
 
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/pflag"
@@ -141,4 +142,50 @@ printf '%s' '{"version":1,"text":""}'
 	pid, err := strconv.Atoi(string(pidData))
 	require.NoError(t, err)
 	require.ErrorIs(t, syscall.Kill(pid, 0), syscall.ESRCH)
+}
+
+func TestLogcatPartialRemainsMCPErrorThroughNativePeer(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("PATH", dir)
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "adb"), []byte(`#!/bin/sh
+[ "$2" = chosen-device ] || exit 91
+printf '%s' "$PROOF_READ_REPLY"
+`), 0o700))
+	server := server.NewMCPServer("test", "1")
+	registerRemoteNativeReads(server, "chosen-device", false)
+
+	for _, trial := range []struct {
+		name        string
+		wantedError error
+		limit       int
+	}{
+		{"small", nil, 1000},
+		{"escape-heavy expansion", errLogcatOutputLimit, 100},
+	} {
+		t.Run(trial.name, func(t *testing.T) {
+			frames := logcatTestReader{
+				logcatFixture(0, 1, 4, "A", "prefix\x01"),
+				logcatFixture(0, 2, 4, "A", strings.Repeat("\x01\n", 8)),
+			}
+			text, err := renderLogcatSnapshot(&frames, 2, logcatFilter{global: 2}, "", time.UTC, trial.limit)
+			require.ErrorIs(t, err, trial.wantedError)
+			var encoded bytes.Buffer
+			require.NoError(t, writeNativeReadResponse(&encoded, text, err))
+			t.Setenv("PROOF_READ_REPLY", encoded.String())
+			input := json.RawMessage(`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_logcat","arguments":{"lines":2}}}`)
+			reply, marshalErr := json.Marshal(server.HandleMessage(t.Context(), input))
+			require.NoError(t, marshalErr)
+			require.Contains(t, string(reply), `prefix\u0001`)
+			device := nativeReadToolResult("logcat", text, err)
+			if trial.wantedError != nil {
+				require.True(t, device.IsError)
+				require.Contains(t, string(reply), `"isError":true`)
+				require.Contains(t, string(reply), "Partial output before failure:")
+				require.Contains(t, string(reply), errLogcatOutputLimit.Error())
+			} else {
+				require.False(t, device.IsError)
+				require.NotContains(t, string(reply), `"isError":true`)
+			}
+		})
+	}
 }

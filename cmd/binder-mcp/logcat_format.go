@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"strings"
 	"time"
-	"unicode"
 )
 
 // logcatFilter holds exact tag thresholds and the global fallback.
@@ -30,14 +29,14 @@ func newLogcatFilter(tag, environment string) (logcatFilter, error) {
 		return logcatFilter{global: 8, tags: map[string]byte{tag: 2}}, nil
 	}
 	filter := logcatFilter{global: 2}
-	for _, rule := range strings.FieldsFunc(environment,
+	for rule := range strings.FieldsFuncSeq(environment,
 		// Logcat separates filter rules on spaces, tabs and commas.
 		//
 		// Example: `A:I,B:W` configures two thresholds.
-		func(r rune) bool { return r == ',' || unicode.IsSpace(r) }) {
+		func(r rune) bool { return r == ',' || r == ' ' || r == '\t' }) {
 		name, level, explicit := strings.Cut(rule, ":")
 		if name == "" || (explicit && level == "") {
-			return logcatFilter{}, fmt.Errorf("invalid ANDROID_LOG_TAGS rule %q", rule)
+			return logcatFilter{}, fmt.Errorf("invalid ANDROID_LOG_TAGS rule %.96q", rule)
 		}
 		threshold := byte(2)
 		if name == "*" {
@@ -47,7 +46,7 @@ func newLogcatFilter(tag, environment string) (logcatFilter, error) {
 			code := strings.ToUpper(level[:1])[0]
 			switch {
 			case code == '*':
-			case code >= '0' && code < '8':
+			case code >= '1' && code < '8':
 				threshold = code - '0'
 				if threshold == 1 {
 					threshold = 2
@@ -60,7 +59,7 @@ func newLogcatFilter(tag, environment string) (logcatFilter, error) {
 			default:
 				index := strings.IndexByte(logcatPriorities[2:], code)
 				if index < 0 {
-					return logcatFilter{}, fmt.Errorf("invalid ANDROID_LOG_TAGS rule %q", rule)
+					return logcatFilter{}, fmt.Errorf("invalid ANDROID_LOG_TAGS rule %.96q", rule)
 				}
 				threshold = byte(index + 2)
 			}
@@ -99,13 +98,14 @@ type logcatFormat struct {
 // parseLogcatFormat applies recognized environment formats and records diagnostics.
 //
 // Example: invalid,raw warns and still renders raw messages.
-func parseLogcatFormat(environment string, out *strings.Builder) logcatFormat {
+func parseLogcatFormat(environment string, out *logcatOutput) (logcatFormat, error) {
 	result := logcatFormat{base: "threadtime"}
-	for _, token := range strings.FieldsFunc(environment,
-		// Format tokens can be separated by commas or spaces.
+	for token := range strings.FieldsFuncSeq(environment,
+		// Split on the exact Android logcat format separators.
 		//
-		// Example: `threadtime,usec` selects microsecond timestamps.
-		func(r rune) bool { return r == ',' || unicode.IsSpace(r) }) {
+		// Example: `threadtime:usec` selects microsecond timestamps.
+		func(r rune) bool { return strings.ContainsRune(",:; \t\n\r\f", r) }) {
+		var warning string
 		switch token {
 		case "brief", "long", "process", "raw", "tag", "thread", "threadtime", "time":
 			result.base = token
@@ -120,12 +120,19 @@ func parseLogcatFormat(environment string, out *strings.Builder) logcatFormat {
 		case "epoch":
 			result.epoch = true
 		case "UTC":
-			result.utc = true
+			result.utc, result.zone = true, true
+		case "color", "colour", "uid", "printable", "monotonic", "descriptive":
+			warning = fmt.Sprintf("unsupported Android logcat format option %q\n", token)
 		default:
-			fmt.Fprintf(out, "invalid format in ANDROID_PRINTF_LOG '%s'\n", token)
+			warning = fmt.Sprintf("unrecognized or unsupported ANDROID_PRINTF_LOG option %.96q\n", token)
+		}
+		if warning != "" {
+			if err := out.appendText(warning); err != nil {
+				return result, err
+			}
 		}
 	}
-	return result
+	return result, nil
 }
 
 // timestamp renders the selected local timestamp and precision.
@@ -161,36 +168,34 @@ func (f logcatFormat) timestamp(when time.Time, location *time.Location) string 
 // appendEntry writes one selected entry using the appropriate prefix and suffix.
 //
 // Example: default threadtime repeats its prefix on each message line.
-func (f logcatFormat) appendEntry(out *strings.Builder, e logcatEntry, location *time.Location) {
+func (f logcatFormat) appendEntry(out *logcatOutput, divider string, e logcatEntry, location *time.Location) error {
 	pri := byte('?')
 	if int(e.priority) < len(logcatPriorities) {
 		pri = logcatPriorities[e.priority]
 	}
 	prefix, suffix := "", "\n"
+	tag := e.tag[:min(len(e.tag), 127)]
+	if len(tag) < 8 {
+		tag += "        "[:8-len(tag)]
+	}
 	switch f.base {
 	case "raw":
 	case "brief":
-		prefix = fmt.Sprintf("%c/%-8s(%5d): ", pri, e.tag, e.pid)
+		prefix = fmt.Sprintf("%c/%s(%5d): ", pri, tag, e.pid)
 	case "tag":
-		prefix = fmt.Sprintf("%c/%-8s: ", pri, e.tag)
+		prefix = fmt.Sprintf("%c/%s: ", pri, tag)
 	case "process":
 		prefix = fmt.Sprintf("%c(%5d) ", pri, e.pid)
-		suffix = fmt.Sprintf("  (%s)\n", e.tag)
+		suffix = fmt.Sprintf("  (%s)\n", e.tag[:min(len(e.tag), 123)])
 	case "thread":
 		prefix = fmt.Sprintf("%c(%5d:%5d) ", pri, e.pid, e.tid)
 	case "time":
-		prefix = fmt.Sprintf("%s %c/%-8s(%5d): ", f.timestamp(e.when, location), pri, e.tag, e.pid)
+		prefix = fmt.Sprintf("%s %c/%s(%5d): ", f.timestamp(e.when, location), pri, tag, e.pid)
 	case "long":
-		fmt.Fprintf(out, "[ %s %5d:%5d %c/%-8s ]\n%s\n\n", f.timestamp(e.when, location), e.pid, e.tid, pri, e.tag, e.message)
-		return
+		prefix = fmt.Sprintf("[ %s %5d:%5d %c/%s ]\n", f.timestamp(e.when, location), e.pid, e.tid, pri, tag)
+		return out.appendText(divider, prefix[:min(len(prefix), 127)], e.message, "\n\n")
 	default:
-		prefix = fmt.Sprintf("%s %5d %5d %c %-8s: ", f.timestamp(e.when, location), e.pid, e.tid, pri, e.tag)
+		prefix = fmt.Sprintf("%s %5d %5d %c %s: ", f.timestamp(e.when, location), e.pid, e.tid, pri, tag)
 	}
-	for remaining := e.message; remaining != ""; {
-		line, next, _ := strings.Cut(remaining, "\n")
-		out.WriteString(prefix)
-		out.WriteString(line)
-		out.WriteString(suffix)
-		remaining = next
-	}
+	return out.appendLines(divider, prefix[:min(len(prefix), 127)], e.message, suffix)
 }

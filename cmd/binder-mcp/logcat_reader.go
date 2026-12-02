@@ -96,9 +96,9 @@ func readLocalLogcat(ctx context.Context, tail int, tag string) (string, error) 
 	if n != len(request) {
 		return "", io.ErrShortWrite
 	}
-	text, err := renderLogcatSnapshot(reader, tail, filter, os.Getenv("ANDROID_PRINTF_LOG"), time.Local)
+	text, err := renderLogcatSnapshot(reader, tail, filter, os.Getenv("ANDROID_PRINTF_LOG"), time.Local, logcatRenderLimit)
 	if err != nil && ctx.Err() != nil {
-		return "", ctx.Err()
+		return text, ctx.Err()
 	}
 	return text, err
 }
@@ -121,74 +121,104 @@ func logcatDumpRequest(tail int) string {
 	return request.String()
 }
 
-// decodeLogcatEntry distinguishes a malformed envelope from a skipped non-text payload.
+// logcatPayloadWarning marks recoverable text problems inside valid packet framing.
 //
-// Example: a truncated header is fatal, not an empty filtered snapshot.
-func decodeLogcatEntry(packet []byte) (logcatEntry, bool, error) {
+// Example: a too-short text payload is skipped but reported.
+type logcatPayloadWarning string
+
+// Error returns a bounded payload diagnostic.
+//
+// Example: a missing tag delimiter does not disclose packet contents.
+func (w logcatPayloadWarning) Error() string { return string(w) }
+
+// decodeLogcatEntry validates the envelope, then decodes bounded Android text.
+//
+// Example: a missing message NUL can be recovered after the tag delimiter.
+func decodeLogcatEntry(packet []byte) (logcatEntry, error) {
 	const header = 28
 	if len(packet) < header {
-		return logcatEntry{}, false, fmt.Errorf("short logdr frame: %d bytes", len(packet))
+		return logcatEntry{}, fmt.Errorf("short logdr frame: %d bytes", len(packet))
 	}
 	le := binary.LittleEndian
 	if le.Uint16(packet[2:4]) != header || header+int(le.Uint16(packet[:2])) != len(packet) {
-		return logcatEntry{}, false, fmt.Errorf("invalid logdr frame size: %d bytes", len(packet))
+		return logcatEntry{}, fmt.Errorf("invalid logdr frame size: %d bytes", len(packet))
 	}
 	lid := logcatBuffer(le.Uint32(packet[20:24]))
 	if lid >= logcatBuffer(len(logcatBufferNames)) || logcatBufferNames[lid] == "" {
-		return logcatEntry{}, false, fmt.Errorf("unexpected log buffer %d", lid)
+		return logcatEntry{}, fmt.Errorf("unexpected log buffer %d", lid)
 	}
 	nanos := le.Uint32(packet[16:20])
 	if nanos >= 1e9 {
-		return logcatEntry{}, false, fmt.Errorf("invalid logdr nanoseconds %d", nanos)
+		return logcatEntry{}, fmt.Errorf("invalid logdr nanoseconds %d", nanos)
 	}
 	payload := packet[header:]
 	if len(payload) < 3 {
-		return logcatEntry{}, false, nil
+		return logcatEntry{}, logcatPayloadWarning("text entry too small")
 	}
 	tag, rest, ok := bytes.Cut(payload[1:], []byte{0})
 	if !ok {
-		return logcatEntry{}, false, nil
+		return logcatEntry{}, logcatPayloadWarning("text entry has no tag delimiter")
 	}
 	message, _, ok := bytes.Cut(rest, []byte{0})
 	if !ok {
-		return logcatEntry{}, false, nil
+		// Android treats the final byte of a truncated message as its NUL.
+		message = rest[:max(0, len(rest)-1)]
 	}
-	return logcatEntry{buffer: lid, pid: int32(le.Uint32(packet[4:8])), tid: le.Uint32(packet[8:12]), when: time.Unix(int64(le.Uint32(packet[12:16])), int64(nanos)), priority: payload[0], tag: string(tag), message: string(message)}, true, nil
+	return logcatEntry{buffer: lid, pid: int32(le.Uint32(packet[4:8])), tid: le.Uint32(packet[8:12]), when: time.Unix(int64(le.Uint32(packet[12:16])), int64(nanos)), priority: payload[0], tag: string(tag), message: string(message)}, nil
 }
 
 // renderLogcatSnapshot reads records in arrival order, bounded before filtering.
 //
 // Example: a clean EOF after a tag miss returns an empty string.
-func renderLogcatSnapshot(reader logcatPacketReader, tail int, filter logcatFilter, format string, location *time.Location) (string, error) {
-	var output strings.Builder
-	style := parseLogcatFormat(format, &output)
+func renderLogcatSnapshot(
+	reader logcatPacketReader,
+	tail int,
+	filter logcatFilter,
+	format string,
+	location *time.Location,
+	limit int,
+) (string, error) {
+	output := logcatOutput{limit: limit}
+	style, err := parseLogcatFormat(format, &output)
+	if err != nil {
+		return output.text(), err
+	}
 	var seen [len(logcatBufferNames)]bool
 	var packet [5 * 1024]byte
 	for received := 0; ; received++ {
 		n, _, flags, _, err := reader.ReadMsgUnix(packet[:], nil)
 		if flags&syscall.MSG_TRUNC != 0 {
-			return "", fmt.Errorf("truncated logdr packet after %d entries", received)
+			return output.text(), fmt.Errorf("truncated logdr packet after %d entries", received)
 		}
 		if n == 0 && errors.Is(err, io.EOF) {
-			return strings.TrimSpace(output.String()), nil
+			return output.text(), nil
 		}
 		if err != nil {
-			return "", fmt.Errorf("read logdr after %d entries: %w", received, err)
+			return output.text(), fmt.Errorf("read logdr after %d entries: %w", received, err)
 		}
 		if received >= tail {
-			return "", fmt.Errorf("logdr exceeded requested tail of %d entries", tail)
+			return output.text(), fmt.Errorf("logdr exceeded requested tail of %d entries", tail)
 		}
-		entry, valid, err := decodeLogcatEntry(packet[:n])
-		if err != nil {
-			return "", err
-		}
-		if !valid || !filter.accepts(entry) {
+		entry, err := decodeLogcatEntry(packet[:n])
+		if warning, ok := err.(logcatPayloadWarning); ok {
+			if err := output.appendText("logcat: skipped ", string(warning), "\n"); err != nil {
+				return output.text(), err
+			}
 			continue
 		}
-		if !seen[entry.buffer] {
-			seen[entry.buffer] = true
-			fmt.Fprintf(&output, "--------- beginning of %s\n", logcatBufferNames[entry.buffer])
+		if err != nil {
+			return output.text(), err
 		}
-		style.appendEntry(&output, entry, location)
+		if !filter.accepts(entry) {
+			continue
+		}
+		var divider string
+		if !seen[entry.buffer] {
+			divider = "--------- beginning of " + logcatBufferNames[entry.buffer] + "\n"
+		}
+		if err := style.appendEntry(&output, divider, entry, location); err != nil {
+			return output.text(), err
+		}
+		seen[entry.buffer] = true
 	}
 }
