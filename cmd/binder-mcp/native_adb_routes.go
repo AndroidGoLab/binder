@@ -143,6 +143,7 @@ func (r attachedNativeRead) ReadNativeStdio(
 }
 
 // attachedNativeClear names a separately admitted independent clear device.
+// Different private field names prevent both value and pointer conversion between read and clear.
 //
 // Example: the clear route factory constructs this only after clear preflight.
 type attachedNativeClear struct {

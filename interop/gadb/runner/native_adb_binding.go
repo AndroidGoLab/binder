@@ -66,6 +66,7 @@ func (r MCPNativeRead) Serial() string {
 }
 
 // MCPNativeClear borrows only the fixed MCP clear stdio operation for an explicitly matched device.
+// Different private field names prevent both value and pointer conversion between read and clear.
 //
 // Example: read registration cannot issue or exercise this independently admitted borrow.
 type MCPNativeClear struct {
