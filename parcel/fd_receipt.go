@@ -153,24 +153,3 @@ func (p *Parcel) ReadTypedParcelFileDescriptor() (int32, error) {
 	}
 	return p.readParcelFileDescriptor(p.strictFDReadMode(fdReadProvisional))
 }
-
-// TakeOwnedFileDescriptor is a standalone immediate read with owned output.
-//
-// Example: explicitly duplicate a trusted borrowed FD outside a decode scope.
-func (p *Parcel) TakeOwnedFileDescriptor() (int32, error) {
-	return p.ReadOwnedFileDescriptor()
-}
-
-// TakeParcelFileDescriptor is a standalone immediate PFD read.
-//
-// Example: read a nullable PFD outside a decode scope.
-func (p *Parcel) TakeParcelFileDescriptor() (int32, error) {
-	return p.ReadParcelFileDescriptor()
-}
-
-// TakeFileDescriptorWithOwnership is a standalone immediate read reporting ownership.
-//
-// Example: distinguish trusted borrowed data from a transferred standalone FD.
-func (p *Parcel) TakeFileDescriptorWithOwnership() (int32, bool, error) {
-	return p.ReadFileDescriptorWithOwnership()
-}

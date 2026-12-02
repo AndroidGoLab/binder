@@ -19,7 +19,7 @@ type parcelSquash struct {
 // Example: refuse a back-reference after the underlying descriptor is disposed.
 type squashedValue struct {
 	value    Parcelable
-	group    *FDDecodeGroup
+	group    *fdDecodeGroupBody
 	borrowed bool
 }
 
@@ -119,16 +119,20 @@ func ReadSquashed[T any, PT interface {
 	if destination == nil {
 		destination = new(T)
 	}
-	mark := p.MarkFDDecode()
+	mark := p.markFDDecode()
 	if err := reader.ReadUnsquashed(destination, p); err != nil {
 		return nil, err
 	}
 	if p.squash.read == nil {
 		p.squash.read = make(map[int]squashedValue)
 	}
+	var group *fdDecodeGroupBody
+	if hold := p.groupFDDecode(mark); hold != nil {
+		group = hold.body
+	}
 	p.squash.read[body] = squashedValue{
 		value:    destination,
-		group:    p.GroupFDDecode(mark),
+		group:    group,
 		borrowed: p.fdDecode.borrowed != mark.borrowed,
 	}
 	scope.Commit()
@@ -143,10 +147,8 @@ func (s squashedValue) retainFDs(p *Parcel) error {
 	if s.borrowed && p.requiresFDCustody() {
 		return fmt.Errorf("borrowed descriptor cannot establish received provenance")
 	}
-	if s.group != nil && s.group.body.state != fdGroupPublished {
-		if _, err := s.group.Share(p); err != nil {
-			return err
-		}
+	if _, err := s.group.share(p); err != nil {
+		return err
 	}
 	if s.borrowed {
 		p.fdDecode.borrowed++

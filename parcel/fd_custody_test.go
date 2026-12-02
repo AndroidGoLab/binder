@@ -57,7 +57,9 @@ func TestFDCustodyNilOwnerLeavesOffsetZeroUnread(t *testing.T) {
 	wire.WriteFileDescriptor(fd)
 	p := FromReceivedBytes(wire.Data(), wire.Objects())
 	scope := p.BeginTypedFDDecode()
-	require.False(t, p.EnrollFDDecodeRelease(nil))
+	var invalid *custodyChildFD
+	require.Error(t, p.DecodeFDSemanticOwner(invalid))
+	require.Zero(t, p.Position())
 	scope.Commit()
 	requireDecodeFD(t, fd, true)
 	require.NoError(t, p.Close())
@@ -74,10 +76,7 @@ func TestFDCustodyImmediateReadsCannotDetach(t *testing.T) {
 		{"owned dup", false, func(p *Parcel) error { _, err := p.ReadOwnedFileDescriptor(); return err }},
 		{"ownership", false, func(p *Parcel) error { _, _, err := p.ReadFileDescriptorWithOwnership(); return err }},
 		{"offset", false, func(p *Parcel) error { _, err := p.TakeReceivedFileDescriptor(0); return err }},
-		{"bare semantic raw", false, func(p *Parcel) error { _, err := p.TakeOwnedFileDescriptor(); return err }},
-		{"bare semantic ownership", false, func(p *Parcel) error { _, _, err := p.TakeFileDescriptorWithOwnership(); return err }},
 		{"pfd", true, func(p *Parcel) error { _, err := p.ReadParcelFileDescriptor(); return err }},
-		{"bare semantic pfd", true, func(p *Parcel) error { _, err := p.TakeParcelFileDescriptor(); return err }},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			fd, _ := fdDecodePipe(t)
@@ -191,9 +190,10 @@ func (o *custodyRecoveringOwner) ReleaseFDDecode() error {
 	return nil
 }
 
-func (o *custodyRecoveringOwner) DecodeFDs(p *Parcel, _ SemanticFDReader) error {
+func (o *custodyRecoveringOwner) DecodeFDs(_ *Parcel, reader SemanticFDReader) error {
 	require.PanicsWithValue(o.t, "child decode", func() {
-		require.NoError(o.t, p.DecodeFDSemanticOwner(&custodyPanickingOwner{}))
+		_, err := reader.DecodeChild(&custodyPanickingOwner{})
+		require.NoError(o.t, err)
 	})
 	return nil
 }

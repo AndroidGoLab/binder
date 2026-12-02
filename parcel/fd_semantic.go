@@ -1,6 +1,7 @@
 package parcel
 
 import (
+	"errors"
 	"fmt"
 	"reflect"
 )
@@ -9,7 +10,10 @@ import (
 //
 // Example: a capture result owns its decoded buffer and fence as a single unit.
 type FDSemanticOwner interface {
-	FDDecodeRelease
+	// ReleaseFDDecode closes the resource without publishing it.
+	//
+	// Example: release a capture result rejected by a later outer field.
+	ReleaseFDDecode() error
 	// DecodeFDs builds the owner using only this invocation's immediate capability.
 	// On failure the owner must dispose its partial acquisition before returning.
 	//
@@ -32,22 +36,37 @@ type SemanticFDReader struct {
 // validFDDecodeOwner checks that the enrolled receiver is a stable nonnil pointer.
 //
 // Example: reject a typed-nil self owner before any receipt or journal change.
-func validFDDecodeOwner(owner FDDecodeRelease) bool {
+func validFDDecodeOwner(owner FDSemanticOwner) bool {
 	v := reflect.ValueOf(owner)
 	return v.Kind() == reflect.Pointer && !v.IsNil()
 }
 
-// DecodeFDSemanticOwner binds immediate takes to one explicit stable owner.
-// A successful outermost decoder that took an owned FD is enrolled in the
-// enclosing typed scope, if any. A nested owner is handed to its parent.
+// DecodeFDSemanticOwner binds immediate takes to one explicit stable top-level owner.
+// Enclosing typed custody enrolls a single completed owning value, never its raw children.
 //
 // Example: enroll a decoded capture owner once, not its individual buffer FDs.
 func (p *Parcel) DecodeFDSemanticOwner(owner FDSemanticOwner) error {
+	if p.fdDecode.semanticScope != 0 {
+		return fmt.Errorf("parcel: nested semantic FD decoder requires explicit child resolution")
+	}
+	took, _, err := p.decodeFDSemanticOwner(owner, false)
+	if err == nil && took {
+		p.enrollFDDecodeRelease(owner)
+	}
+	return err
+}
+
+// decodeFDSemanticOwner isolates a single invocation's ownership accounting and pending children.
+//
+// Example: a discarded nested buffer does not make its parent own a descriptor.
+func (p *Parcel) decodeFDSemanticOwner(owner FDSemanticOwner, nested bool) (took, borrowedFD bool, err error) {
 	if !validFDDecodeOwner(owner) {
-		return fmt.Errorf("parcel: invalid semantic FD decode owner")
+		return false, false, fmt.Errorf("parcel: invalid semantic FD decode owner")
 	}
 	d := &p.fdDecode
 	parent := d.semanticScope
+	parentChildren := d.semanticChildren
+	d.semanticChildren = nil
 	before := d.semanticTaken
 	borrowed := d.borrowed
 	d.nextScope++
@@ -55,27 +74,41 @@ func (p *Parcel) DecodeFDSemanticOwner(owner FDSemanticOwner) error {
 	reader := SemanticFDReader{parcel: p, identity: d.semanticScope}
 	completed := false
 	defer
-	// Invalidate the capability and restore failed decode accounting, including on panic.
+	// Invalidate the capability, release unresolved children and restore failed decode accounting, including on panic.
 	//
 	// Example: a saved reader cannot detach more descriptors after returning to a registry.
 	func() {
 		if d.semanticScope != reader.identity {
 			return
 		}
+		children := d.semanticChildren
 		d.semanticScope = parent
-		if !completed {
-			d.semanticTaken = before
+		d.semanticChildren = parentChildren
+		d.semanticTaken = before
+		if !completed || nested {
 			d.borrowed = borrowed
+		}
+		for child := children; child != nil; child = child.next {
+			if child.owner != nil {
+				err = errors.Join(err, child.release())
+			}
 		}
 	}()
 	if err := owner.DecodeFDs(p, reader); err != nil {
-		return err
+		return false, false, err
 	}
-	if parent == 0 && d.semanticTaken != before {
-		p.EnrollFDDecodeRelease(owner)
+	for child := d.semanticChildren; child != nil; child = child.next {
+		if child.owner == nil {
+			continue
+		}
+		err := fmt.Errorf("parcel: semantic FD child not adopted or discarded")
+		if d.semanticTaken != before {
+			err = errors.Join(err, owner.ReleaseFDDecode())
+		}
+		return false, false, err
 	}
 	completed = true
-	return nil
+	return d.semanticTaken != before, d.borrowed != borrowed, nil
 }
 
 // activeParcel verifies that this exact semantic decode still owns the capability.

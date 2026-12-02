@@ -31,34 +31,34 @@ func TestSquashedFDDecodeRetainsOnlyLiveAliases(t *testing.T) {
 	defer p.Recycle()
 	scope := p.BeginTypedFDDecode()
 	defer scope.Commit()
-	mark := p.MarkFDDecode()
+	mark := p.markFDDecode()
 	first, err := ReadSquashed[scopeFDValue](p, nil, scopeFDReader{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	holder := p.GroupFDDecode(mark)
-	mark = p.MarkFDDecode()
+	holder := p.groupFDDecode(mark)
+	mark = p.markFDDecode()
 	second, err := ReadSquashed[scopeFDValue](p, nil, scopeFDReader{})
 	if err != nil || second != first {
 		t.Fatalf("shared alias = %p, want %p: %v", second, first, err)
 	}
-	alias := p.GroupFDDecode(mark)
-	if err := holder.Discard(); err != nil {
+	alias := p.groupFDDecode(mark)
+	if err := holder.release(); err != nil {
 		t.Fatal(err)
 	}
-	mark = p.MarkFDDecode()
+	mark = p.markFDDecode()
 	third, err := ReadSquashed[scopeFDValue](p, nil, scopeFDReader{})
 	if err != nil || third != first {
 		t.Fatalf("alias after discarding original holder = %p: %v", third, err)
 	}
-	last := p.GroupFDDecode(mark)
-	if err := alias.Discard(); err != nil {
+	last := p.groupFDDecode(mark)
+	if err := alias.release(); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := unix.FcntlInt(uintptr(first.FD), unix.F_GETFD, 0); err != nil {
 		t.Fatalf("last holder lost its FD: %v", err)
 	}
-	if err := last.Discard(); err != nil {
+	if err := last.release(); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := unix.FcntlInt(uintptr(first.FD), unix.F_GETFD, 0); !errors.Is(err, unix.EBADF) {

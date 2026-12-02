@@ -6,29 +6,20 @@ import (
 	"slices"
 )
 
-// FDDecodeRelease releases a completed self-owning value on decode failure.
-//
-// Example: roll back a decoded graphic buffer and fence as one owner.
-type FDDecodeRelease interface {
-	// ReleaseFDDecode closes the resource without publishing it.
-	//
-	// Example: release a capture result rejected by a later outer field.
-	ReleaseFDDecode() error
-}
-
 // fdDecodeJournal holds one root and its active nested savepoints.
 //
 // Example: a standalone composite commits only after its complete frame parses.
 type fdDecodeJournal struct {
-	epoch         uint64
-	nextScope     uint64
-	activeScope   uint64
-	semanticScope uint64
-	semanticTaken uint64
-	borrowed      uint64
-	depth         int
-	strict        int
-	actions       []fdDecodeAction
+	epoch            uint64
+	nextScope        uint64
+	activeScope      uint64
+	semanticScope    uint64
+	semanticChildren *pendingFDChild
+	semanticTaken    uint64
+	borrowed         uint64
+	depth            int
+	strict           int
+	actions          []fdDecodeAction
 }
 
 // fdDecodeActionKind distinguishes an exact receipt, a retained group or a semantic owner.
@@ -57,16 +48,16 @@ const (
 type fdDecodeAction struct {
 	kind    fdDecodeActionKind
 	offset  int
-	release FDDecodeRelease
-	group   *FDDecodeGroup
+	release FDSemanticOwner
+	group   *fdDecodeHold
 }
 
-// FDDecodeScope is a stack-ordered transaction on a Parcel's received custody.
+// fdDecodeScope identifies one stack-ordered transaction on received custody.
 //
 // Example: defer Finish on a typed request and Commit just before invoking its implementation.
-type FDDecodeScope struct {
+type fdDecodeScope struct {
 	parcel *Parcel
-	mark   FDDecodeMark
+	mark   fdDecodeMark
 	id     uint64
 	parent uint64
 	strict bool
@@ -76,17 +67,17 @@ type FDDecodeScope struct {
 // Standalone borrowed parcels retain their ordinary borrowed read contract.
 //
 // Example: protect a nested structured Parcelable without publishing at its inner end.
-func (p *Parcel) BeginFDDecode() FDDecodeScope { return p.beginFDDecode(false) }
+func (p *Parcel) BeginFDDecode() fdDecodeScope { return p.beginFDDecode(false) }
 
 // BeginTypedFDDecode requires exact live received provenance for non-null descriptors.
 //
 // Example: use a strict root for generated RPC request and reply parsing.
-func (p *Parcel) BeginTypedFDDecode() FDDecodeScope { return p.beginFDDecode(true) }
+func (p *Parcel) BeginTypedFDDecode() fdDecodeScope { return p.beginFDDecode(true) }
 
 // beginFDDecode records a savepoint without allocating until a real owner appears.
 //
 // Example: null and primitive-only child reads have no journal entries.
-func (p *Parcel) beginFDDecode(strict bool) FDDecodeScope {
+func (p *Parcel) beginFDDecode(strict bool) fdDecodeScope {
 	d := &p.fdDecode
 	if d.depth == 0 {
 		d.epoch++
@@ -99,14 +90,14 @@ func (p *Parcel) beginFDDecode(strict bool) FDDecodeScope {
 	if strict {
 		d.strict++
 	}
-	return FDDecodeScope{parcel: p, mark: p.MarkFDDecode(), id: d.activeScope, parent: parent, strict: strict}
+	return fdDecodeScope{parcel: p, mark: p.markFDDecode(), id: d.activeScope, parent: parent, strict: strict}
 }
 
 // Finish aborts a still-open scope and joins cleanup errors to the supplied error.
 // Normal success requires an explicit Commit; Finish never publishes.
 //
 // Example: defer scope.Finish(&err) with a named return error.
-func (s *FDDecodeScope) Finish(err *error) {
+func (s fdDecodeScope) Finish(err *error) {
 	if s.parcel == nil {
 		return
 	}
@@ -123,8 +114,12 @@ func (s *FDDecodeScope) Finish(err *error) {
 // Commit finishes this savepoint without I/O, publishing only at the root.
 //
 // Example: detach request ownership before user code is called.
-func (s *FDDecodeScope) Commit() {
-	if p := s.leave(); p != nil && p.fdDecode.depth == 0 {
+func (s fdDecodeScope) Commit() {
+	p := s.leave()
+	if p == nil {
+		panic("parcel: FD decode scope is not active")
+	}
+	if p.fdDecode.depth == 0 {
 		p.publishFDActionList(p.fdDecode.actions)
 		p.fdDecode.actions = nil
 	}
@@ -133,9 +128,8 @@ func (s *FDDecodeScope) Commit() {
 // leave validates and pops one savepoint once, without disposing resources.
 //
 // Example: a deferred Finish after explicit Commit is harmless.
-func (s *FDDecodeScope) leave() *Parcel {
+func (s fdDecodeScope) leave() *Parcel {
 	p := s.parcel
-	s.parcel = nil
 	if p == nil || p.fdDecode.epoch != s.mark.epoch || p.fdDecode.activeScope != s.id {
 		return nil
 	}
@@ -147,29 +141,30 @@ func (s *FDDecodeScope) leave() *Parcel {
 	return p
 }
 
-// FDDecodeMark records the start of a candidate value in the active journal.
+// fdDecodeMark records the start of a candidate value in the active journal.
 //
 // Example: mark a candidate decoded under an existing map key.
-type FDDecodeMark struct {
+type fdDecodeMark struct {
 	parcel   *Parcel
 	epoch    uint64
+	scope    uint64
 	index    int
 	borrowed uint64
 }
 
-// MarkFDDecode returns a mark to be grouped after a successful child decode.
+// markFDDecode identifies a suffix of the exact active scope.
 //
 // Example: call before decoding a replaceable value.
-func (p *Parcel) MarkFDDecode() FDDecodeMark {
-	return FDDecodeMark{parcel: p, epoch: p.fdDecode.epoch, index: len(p.fdDecode.actions), borrowed: p.fdDecode.borrowed}
+func (p *Parcel) markFDDecode() fdDecodeMark {
+	d := &p.fdDecode
+	return fdDecodeMark{parcel: p, epoch: d.epoch, scope: d.activeScope, index: len(d.actions), borrowed: d.borrowed}
 }
 
-// FDDecodeGroup is one retained holder of a shared, provisionally decoded resource group.
+// fdDecodeHold is private shared state for one retained link to a decode group.
 //
 // Example: track each supported reference to one squashed owning value.
-type FDDecodeGroup struct {
+type fdDecodeHold struct {
 	parcel    *Parcel
-	epoch     uint64
 	body      *fdDecodeGroupBody
 	discarded bool
 }
@@ -203,13 +198,13 @@ type fdDecodeGroupBody struct {
 	actions []fdDecodeAction
 }
 
-// GroupFDDecode replaces the journal suffix since mark with one retained holder.
-// A descriptor-free suffix returns nil. The mark must belong to this root.
+// groupFDDecode replaces the journal suffix since mark with one retained link.
+// A descriptor-free suffix returns nil. The mark must belong to this exact scope.
 //
 // Example: attach a group to a map entry so replacement can discard its ownership.
-func (p *Parcel) GroupFDDecode(mark FDDecodeMark) *FDDecodeGroup {
+func (p *Parcel) groupFDDecode(mark fdDecodeMark) *fdDecodeHold {
 	d := &p.fdDecode
-	if d.depth == 0 || mark.parcel != p || mark.epoch != d.epoch || mark.index > len(d.actions) {
+	if d.depth == 0 || mark.parcel != p || mark.epoch != d.epoch || mark.scope != d.activeScope || mark.index > len(d.actions) {
 		panic("parcel: invalid FD decode mark")
 	}
 	suffix := d.actions[mark.index:]
@@ -231,43 +226,32 @@ func (p *Parcel) GroupFDDecode(mark FDDecodeMark) *FDDecodeGroup {
 // retainFDGroup appends one holder to the current root's ownership graph.
 //
 // Example: a squash alias shares a decoded group's live ownership.
-func (p *Parcel) retainFDGroup(body *fdDecodeGroupBody) *FDDecodeGroup {
+func (p *Parcel) retainFDGroup(body *fdDecodeGroupBody) *fdDecodeHold {
 	body.refs++
-	group := &FDDecodeGroup{parcel: p, epoch: p.fdDecode.epoch, body: body}
+	group := &fdDecodeHold{parcel: p, body: body}
 	p.fdDecode.actions = append(p.fdDecode.actions, fdDecodeAction{kind: fdDecodeRetainedGroup, group: group})
 	return group
 }
 
-// Share attaches another holder for this group's live underlying value.
-// A nil holder represents an FD-free value and is shareable without work.
+// share retains a provisional body; published bodies already have their owner.
+// A nil body represents an FD-free value and is shareable without work.
 //
 // Example: preserve a squash alias after a map drops its first occurrence.
-func (g *FDDecodeGroup) Share(p *Parcel) (*FDDecodeGroup, error) {
-	if g == nil {
+func (b *fdDecodeGroupBody) share(p *Parcel) (*fdDecodeHold, error) {
+	if b == nil || b.state == fdGroupPublished {
 		return nil, nil
 	}
-	if g.parcel != p || g.epoch != p.fdDecode.epoch || p.fdDecode.depth == 0 || g.body.state != fdGroupProvisional {
+	if b.state != fdGroupProvisional || p.fdDecode.depth == 0 {
 		return nil, fmt.Errorf("parcel: FD decode group is no longer live")
 	}
-	return p.retainFDGroup(g.body), nil
-}
-
-// Discard releases this holder once, disposing claims only if it was the last.
-// A nil or already settled holder needs no cleanup.
-//
-// Example: discard ownership of the overwritten entry after map replacement.
-func (g *FDDecodeGroup) Discard() error {
-	if g == nil || g.epoch != g.parcel.fdDecode.epoch || g.parcel.fdDecode.depth == 0 {
-		return nil
-	}
-	return g.release()
+	return p.retainFDGroup(b), nil
 }
 
 // release drops one provisional holder and settles the unaliased body.
 //
 // Example: root abort releases the last retained reference exactly once.
-func (g *FDDecodeGroup) release() error {
-	if g.discarded || g.body.state != fdGroupProvisional {
+func (g *fdDecodeHold) release() error {
+	if g == nil || g.discarded || g.body.state != fdGroupProvisional {
 		return nil
 	}
 	g.discarded = true
@@ -302,7 +286,7 @@ func (p *Parcel) publishFDActionList(actions []fdDecodeAction) {
 // publishFDGroup settles a retained body once without disposing its live values.
 //
 // Example: multiple retained aliases share one ownership handoff at root commit.
-func (p *Parcel) publishFDGroup(group *FDDecodeGroup) {
+func (p *Parcel) publishFDGroup(group *fdDecodeHold) {
 	if group.discarded || group.body.state != fdGroupProvisional {
 		return
 	}
@@ -352,14 +336,12 @@ func (p *Parcel) rollbackFDActions(actions []fdDecodeAction) error {
 	return errors.Join(errs...)
 }
 
-// EnrollFDDecodeRelease registers a completed semantic owner under the active root.
-// It returns false for a standalone owner with no enclosing decode scope.
+// enrollFDDecodeRelease registers a completed semantic owner under the active root.
 //
 // Example: register a native capture result as a single acquisition, not its child FDs.
-func (p *Parcel) EnrollFDDecodeRelease(owner FDDecodeRelease) bool {
-	if p.fdDecode.depth == 0 || !validFDDecodeOwner(owner) {
-		return false
+func (p *Parcel) enrollFDDecodeRelease(owner FDSemanticOwner) {
+	if p.fdDecode.depth == 0 {
+		return
 	}
 	p.fdDecode.actions = append(p.fdDecode.actions, fdDecodeAction{kind: fdDecodeSemanticOwner, release: owner})
-	return true
 }
