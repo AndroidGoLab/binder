@@ -1,0 +1,134 @@
+package parcel
+
+import (
+	"encoding/binary"
+	"errors"
+	"fmt"
+	"slices"
+)
+
+// RequiresBinderNamespace reports whether a registered object needs a Binder
+// namespace. Ordinary bytes, inert nulls and file descriptors do not.
+//
+// Example: admit a local FD-only request that has no transport context.
+func (p *Parcel) RequiresBinderNamespace() bool {
+	for _, offset := range p.objects {
+		object := p.flatLocalObject(offset)
+		if object == nil {
+			return true
+		}
+		switch binderObjectType(binary.LittleEndian.Uint32(object)) {
+		case binderTypeFD:
+			continue
+		case binderTypeBinder:
+			if binary.LittleEndian.Uint64(object[8:]) == 0 && binary.LittleEndian.Uint64(object[16:]) == 0 {
+				continue
+			}
+		}
+		return true
+	}
+	return false
+}
+
+// flatLocalObject returns one complete object at an authoritative offset.
+//
+// Example: read the type without interpreting unmarked payload bytes as objects.
+func (p *Parcel) flatLocalObject(offset uint64) []byte {
+	if len(p.data) < flatBinderObjectSize || offset > uint64(len(p.data)-flatBinderObjectSize) {
+		return nil
+	}
+	return p.data[offset : offset+flatBinderObjectSize]
+}
+
+// LocalDescriptorTransfer returns a received parcel with independent, CLOEXEC
+// descriptors. If there are no transferable descriptors, it returns p unchanged.
+// The caller must recycle any distinct result. The source retains its ownership.
+//
+// Example: hand a local generated stub its own copy of an outgoing FD.
+func (p *Parcel) LocalDescriptorTransfer() (*Parcel, error) {
+	var received *Parcel
+	for _, offset := range p.objects {
+		object := p.flatLocalObject(offset)
+		if object == nil || binderObjectType(binary.LittleEndian.Uint32(object)) != binderTypeFD {
+			continue
+		}
+		if received != nil {
+			if _, alreadyDuplicated := received.receivedFDs[int(offset)]; alreadyDuplicated {
+				continue
+			}
+		}
+		word := int(offset) + flatFDValueOffset
+		fd, tracked := p.receivedFDs[int(offset)]
+		if !tracked {
+			fd = int32(binary.LittleEndian.Uint32(p.data[word:]))
+		}
+		if tracked && fd < 0 {
+			continue
+		}
+		if err := p.duplicateLocalDescriptor(&received, int(offset), word, fd); err != nil {
+			return nil, err
+		}
+	}
+	for offset, fd := range p.receivedFDs {
+		if fd < 0 {
+			continue
+		}
+		if received != nil {
+			if _, alreadyDuplicated := received.receivedFDs[offset]; alreadyDuplicated {
+				continue
+			}
+		}
+		if err := p.duplicateLocalDescriptor(&received, offset, offset, fd); err != nil {
+			return nil, err
+		}
+	}
+	if received == nil {
+		return p, nil
+	}
+	received.binderLeases = slices.Clone(p.binderLeases)
+	for _, lease := range received.binderLeases {
+		lease.retain()
+	}
+	return received, nil
+}
+
+// flatFDValueOffset locates the descriptor number inside a flat Binder object.
+//
+// Example: replace only the borrowed descriptor number on local delivery.
+const flatFDValueOffset = 8
+
+// duplicateLocalDescriptor lazily creates the owned copy and unwinds on failure.
+//
+// Example: close earlier duplicates if a later descriptor cannot be duplicated.
+func (p *Parcel) duplicateLocalDescriptor(
+	received **Parcel,
+	offset int,
+	word int,
+	fd int32,
+) error {
+	dup, err := duplicateFileDescriptor(fd)
+	if err != nil {
+		err = fmt.Errorf("parcel: duplicate local descriptor at offset %d: %w", offset, err)
+		if *received != nil {
+			err = errors.Join(err, (*received).Recycle())
+		}
+		return err
+	}
+	if *received == nil {
+		view := *p
+		view.data = slices.Clone(p.data)
+		view.objects = slices.Clone(p.objects)
+		view.receivedFDs = make(map[int]int32)
+		for offset, fd := range p.receivedFDs {
+			if fd < 0 {
+				view.receivedFDs[offset] = fd
+			}
+		}
+		view.binderLeases = nil
+		view.squash = parcelSquash{}
+		*received = &view
+	}
+	binary.LittleEndian.PutUint32((*received).data[word:], uint32(dup))
+	(*received).receivedFDs[offset] = dup
+	return nil
+}

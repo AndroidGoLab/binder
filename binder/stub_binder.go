@@ -193,35 +193,36 @@ func sameBinderTransport(
 	a Transport,
 	b Transport,
 ) bool {
-	// canonical resolves wrappers to a comparable namespace owner.
-	//
-	// Example: resolve a version-aware transport to its driver.
-	canonical := func(t Transport) Transport {
-		// Bound traversal also rejects malformed cyclic wrappers.
-		for i := 0; i < 64; i++ {
-			if t == nil {
+	a, b = canonicalBinderTransport(a), canonicalBinderTransport(b)
+	return a != nil && b != nil && a == b
+}
+
+// canonicalBinderTransport unwraps the comparable owner of a Binder namespace.
+//
+// Example: resolve a version-aware transport to its driver.
+func canonicalBinderTransport(t Transport) Transport {
+	// Bound traversal also rejects malformed cyclic wrappers.
+	for range 64 {
+		if t == nil {
+			return nil
+		}
+		value := reflect.ValueOf(t)
+		switch value.Kind() {
+		case reflect.Chan, reflect.Func, reflect.Map, reflect.Pointer, reflect.Slice:
+			if value.IsNil() {
 				return nil
 			}
-			value := reflect.ValueOf(t)
-			switch value.Kind() {
-			case reflect.Chan, reflect.Func, reflect.Map, reflect.Pointer, reflect.Slice:
-				if value.IsNil() {
-					return nil
-				}
-			}
-			wrapper, ok := t.(BinderTransportUnwrapper)
-			if !ok {
-				if !value.Comparable() {
-					return nil
-				}
-				return t
-			}
-			t = wrapper.UnderlyingBinderTransport()
 		}
-		return nil
+		wrapper, ok := t.(BinderTransportUnwrapper)
+		if !ok {
+			if !value.Comparable() {
+				return nil
+			}
+			return t
+		}
+		t = wrapper.UnderlyingBinderTransport()
 	}
-	a, b = canonical(a), canonical(b)
-	return a != nil && b != nil && a == b
+	return nil
 }
 
 // nextLocalBinderIdentity assigns process-unique opaque Binder identities.
@@ -263,45 +264,77 @@ func (s *StubBinder) Transact(
 	code TransactionCode,
 	flags TransactionFlags,
 	data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _err error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	receiver, err := s.beginLocalCall()
+	receiver, transport, err := s.beginLocalCall()
 	if err != nil {
 		return nil, err
 	}
 	defer s.endLocalCall()
 
+	if data.RequiresBinderNamespace() {
+		source, ok := data.BinderSerializationContext().(binderSerializationContext)
+		if !ok || !sameBinderTransport(source.transport, transport) {
+			return nil, fmt.Errorf("binder: local request objects require the registration's Binder namespace")
+		}
+	}
+	incoming, err := data.LocalDescriptorTransfer()
+	if err != nil {
+		return nil, err
+	}
+	if incoming != data {
+		defer
+		// Release request descriptors that the local receiver did not consume.
+		//
+		// Example: dispose of an unread descriptor even when the handler errors.
+		func() {
+			ReportParcelRecycleError(ctx, &_err, "local Transact", "received request", incoming.Recycle())
+		}()
+	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	data.SetPosition(0)
-	reply, err := DispatchTransaction(ctx, receiver, code, flags, data)
-	if flags&FlagOneway != 0 {
-		if reply != nil && reply != data {
-			ReportParcelRecycleError(ctx, &err, "local Transact", "one-way reply", reply.Recycle())
+	incoming.SetPosition(0)
+	reply, err := DispatchTransaction(ctx, receiver, code, flags, incoming)
+	// Do not consume the request when a receiver returns it as its reply.
+	if reply == incoming {
+		reply = data
+	}
+	if reply == nil || reply == data {
+		if flags&FlagOneway != 0 || err != nil {
+			return nil, err
 		}
+		return reply, nil
+	}
+	if flags&FlagOneway != 0 || err != nil {
+		ReportParcelRecycleError(ctx, &err, "local Transact", "discarded reply", reply.Recycle())
 		return nil, err
 	}
-	if reply != nil && reply != data {
-		reply.SetPosition(0)
+	delivered, err := reply.LocalDescriptorTransfer()
+	if err != nil || delivered != reply {
+		ReportParcelRecycleError(ctx, &err, "local Transact", "original reply", reply.Recycle())
 	}
-	return reply, err
+	if err != nil {
+		return nil, err
+	}
+	delivered.SetPosition(0)
+	return delivered, nil
 }
 
 // beginLocalCall pins a live registration and returns its profiled receiver.
 //
 // Example: release the registry lock before invoking a callback.
-func (s *StubBinder) beginLocalCall() (TransactionReceiver, error) {
+func (s *StubBinder) beginLocalCall() (TransactionReceiver, Transport, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	receiver := s.registeredReceiverLocked()
 	if receiver == nil {
-		return nil, fmt.Errorf("binder: local stub is not available")
+		return nil, nil, fmt.Errorf("binder: local stub is not available")
 	}
 	s.localCalls++
-	return receiver, nil
+	return receiver, s.transport, nil
 }
 
 // endLocalCall drops a local dispatch pin independently of parcel leases.
