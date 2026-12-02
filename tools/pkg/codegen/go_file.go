@@ -9,9 +9,12 @@ import (
 
 // GoFile builds a Go source file with automatic import management.
 type GoFile struct {
-	Pkg     string
-	Imports map[string]string // import path -> alias (or "")
-	Buf     bytes.Buffer
+	Pkg           string
+	Imports       map[string]string // import path -> alias (or "")
+	Buf           bytes.Buffer
+	mapCodecOwner string
+	mapCodecDecls *GoFile
+	mapCodecs     map[mapCodecKey]string
 }
 
 // NewGoFile creates a new GoFile for the given package name.
@@ -66,6 +69,9 @@ func (f *GoFile) Bytes() ([]byte, error) {
 	}
 
 	out.Write(f.Buf.Bytes())
+	if f.mapCodecDecls != nil {
+		out.Write(f.mapCodecDecls.Buf.Bytes())
+	}
 
 	formatted, err := format.Source(out.Bytes())
 	if err != nil {

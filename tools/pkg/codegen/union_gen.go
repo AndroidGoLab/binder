@@ -34,6 +34,7 @@ func GenerateUnion(
 	}
 
 	structName := AIDLToGoName(decl.UnionName)
+	f.mapCodecOwner = structName
 	recFields := opts.recursiveFields()
 
 	// Check if a separate Tag enum exists in the registry (e.g.,

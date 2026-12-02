@@ -44,6 +44,7 @@ func GenerateInterface(
 	f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
 
 	interfaceName := AIDLToGoName(decl.IntfName)
+	f.mapCodecOwner = interfaceName
 	proxyName := deriveProxyName(interfaceName)
 	descriptorConst := "Descriptor" + interfaceName
 
@@ -1103,37 +1104,31 @@ func writeStubReadMapParam(
 	f.P("\t\t\t\treturn nil, _err")
 	f.P("\t\t\t}")
 	f.P("\t\t\tif _mapCount >= 0 {")
+	if emitOwningMapRead(f, ts, mapReadRequest, opts, typeRef, "_data", varName, "_mapCount", "\t\t\t\t", "return nil, _err") {
+		f.P("\t\t\t}")
+		f.P("\t\t}")
+		return
+	}
 	f.P("\t\t\t\t%s = make(%s, _mapCount)", varName, goType)
 
 	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
 	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
-		keyGoType := resolveTypeRef(typeRef, keyType)
-		ownsFD := decodeTypeMayOwnFD(ts)
-		if ownsFD {
-			emitMapFDGroupStorage(f, "\t\t\t\t", keyGoType)
-		}
 		f.P("\t\t\t\tfor _mi := int32(0); _mi < _mapCount; _mi++ {")
-		if ownsFD {
-			f.P("\t\t\t\t\t_entryMark := _data.MarkFDDecode()")
-		}
 
 		if keyIsList {
 			writeMapReadArrayElem(f, keyType, "_mk", "\t\t\t\t\t", opts, typeRef, "_data", "return nil, _err")
 		} else {
-			writeStubMapReadElem(f, keyInfo, keyReadExpr, keyType, "_mk", "\t\t\t\t\t", typeRef, "k")
+			writeMapReadSimpleElem(f, keyInfo, keyReadExpr, keyType, "_mk", "\t\t\t\t\t", typeRef, "_data", "k", "return nil, _err")
 		}
 
 		if valIsList {
 			writeMapReadArrayElem(f, valType, "_mv", "\t\t\t\t\t", opts, typeRef, "_data", "return nil, _err")
 		} else {
-			writeStubMapReadElem(f, valInfo, valReadExpr, valType, "_mv", "\t\t\t\t\t", typeRef, "v")
+			writeMapReadSimpleElem(f, valInfo, valReadExpr, valType, "_mv", "\t\t\t\t\t", typeRef, "_data", "v", "return nil, _err")
 		}
 
-		if ownsFD {
-			emitMapFDReplacement(f, "\t\t\t\t\t", keyGoType, "_data", "return nil, _err")
-		}
 		f.P("\t\t\t\t\t%s[_mk] = _mv", varName)
 		f.P("\t\t\t\t}")
 	}
@@ -1142,15 +1137,10 @@ func writeStubReadMapParam(
 	f.P("\t\t}")
 }
 
-// writeStubMapReadElem writes the code to read a single map element (key or
-// value) into a local variable within a stub's OnTransaction handler.
-// Unlike the proxy-side writeMapReadElem, error returns use (nil, _err)
-// since stubs return (*parcel.Parcel, error).
-// rawPrefix disambiguates the intermediate _raw variable when both key and
-// value use NeedsCast (e.g., "k" produces _rawK, "v" produces _rawV).
+// writeMapReadSimpleElem preserves the direct scalar read used by stub and field maps.
 //
-// Example: decode the descriptor value of a request map entry.
-func writeStubMapReadElem(
+// Example: decode a request-map key without introducing a proxy transport.
+func writeMapReadSimpleElem(
 	f *GoFile,
 	info MarshalInfo,
 	readExpr string,
@@ -1158,27 +1148,12 @@ func writeStubMapReadElem(
 	varName string,
 	indent string,
 	typeRef *TypeRefResolver,
+	parcelVar string,
 	rawPrefix string,
+	errReturn string,
 ) {
-	switch {
-	case strings.Contains(info.ReadExpr, ".UnmarshalParcel"):
-		goType := resolveTypeRef(typeRef, ts)
-		f.P("%svar %s %s", indent, varName, goType)
-		emitAggregateTypedElement(f, indent, "_data", varName, goType, "return nil, _err")
-	case info.NeedsCast:
-		goType := resolveTypeRef(typeRef, ts)
-		rawVar := fmt.Sprintf("_raw%s", strings.ToUpper(rawPrefix[:1])+rawPrefix[1:])
-		f.P("%s%s, _err := %s", indent, rawVar, readExpr)
-		f.P("%sif _err != nil {", indent)
-		f.P("%s\treturn nil, _err", indent)
-		f.P("%s}", indent)
-		f.P("%s%s := %s(%s)", indent, varName, goType, rawVar)
-	default:
-		f.P("%s%s, _err := %s", indent, varName, readExpr)
-		f.P("%sif _err != nil {", indent)
-		f.P("%s\treturn nil, _err", indent)
-		f.P("%s}", indent)
-	}
+	info.IsInterface, info.IsIBinder = false, false
+	writeMapReadElem(f, info, readExpr, ts, varName, indent, typeRef, parcelVar, rawPrefix, errReturn)
 }
 
 // writeStubWriteReturn generates code to write a return value to the
@@ -2725,21 +2700,18 @@ func readMapFromReply(
 	f.P("%s\t}", indent)
 
 	f.P("%s\tif _mapCount >= 0 {", indent)
+	if emitOwningMapRead(f, ts, mapReadReply, opts, typeRef, parcelVar, destVar, "_mapCount", indent+"\t\t", errReturn) {
+		f.P("%s\t}", indent)
+		f.P("%s}", indent)
+		return
+	}
 	f.P("%s\t\t%s = make(%s, _mapCount)", indent, destVar, goType)
 
 	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
 	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
-		keyGoType := resolveTypeRef(typeRef, keyType)
-		ownsFD := decodeTypeMayOwnFD(ts)
-		if ownsFD {
-			emitMapFDGroupStorage(f, indent+"\t\t", keyGoType)
-		}
 		f.P("%s\t\tfor _mi := int32(0); _mi < _mapCount; _mi++ {", indent)
-		if ownsFD {
-			f.P("%s\t\t\t_entryMark := %s.MarkFDDecode()", indent, parcelVar)
-		}
 
 		if keyIsList {
 			writeMapReadArrayElem(f, keyType, "_mk", indent+"\t\t\t", opts, typeRef, parcelVar, errReturn)
@@ -2753,9 +2725,6 @@ func readMapFromReply(
 			writeMapReadElem(f, valInfo, valReadExpr, valType, "_mv", indent+"\t\t\t", typeRef, parcelVar, "v", errReturn)
 		}
 
-		if ownsFD {
-			emitMapFDReplacement(f, indent+"\t\t\t", keyGoType, parcelVar, errReturn)
-		}
 		f.P("%s\t\t\t%s[_mk] = _mv", indent, destVar)
 		f.P("%s\t\t}", indent)
 	}
