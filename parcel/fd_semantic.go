@@ -120,10 +120,11 @@ func (p *Parcel) decodeFDSemanticOwner(
 			continue
 		}
 		err := fmt.Errorf("parcel: semantic FD child not adopted or discarded")
-		if d.semanticTaken != before {
-			if cleanupErr := owner.ReleaseFDDecode(); cleanupErr != nil {
-				errs = append(errs, err, cleanupErr)
-			}
+		if d.semanticTaken == before {
+			return false, false, err
+		}
+		if cleanupErr := owner.ReleaseFDDecode(); cleanupErr != nil {
+			errs = append(errs, err, cleanupErr)
 		}
 		return false, false, err
 	}
