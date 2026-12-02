@@ -26,6 +26,28 @@ func TestReadHonorsAlignedActiveExtent(t *testing.T) {
 	require.EqualValues(t, 9, follower)
 }
 
+func TestRecycleDropsPreviousPayloadExtent(t *testing.T) {
+	t.Parallel()
+	p := New()
+	p.WriteInt32(1)
+	p.WriteInt32(2)
+	p.SetReadLimit(4)
+	first, err := p.ReadInt32()
+	require.NoError(t, err)
+	require.EqualValues(t, 1, first)
+	_, err = p.ReadInt32()
+	require.Error(t, err)
+	require.Equal(t, 4, p.Position())
+
+	require.NoError(t, p.Recycle())
+	p.WriteInt32(11)
+	p.WriteInt32(22)
+	p.SetPosition(4)
+	second, err := p.ReadInt32()
+	require.NoError(t, err)
+	require.EqualValues(t, 22, second)
+}
+
 func TestSparseInt32ArrayChecksTagBeforeBody(t *testing.T) {
 	t.Parallel()
 	p := New()

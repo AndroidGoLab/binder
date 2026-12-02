@@ -5,11 +5,20 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"net/netip"
 	"testing"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/stretchr/testify/require"
 )
+
+type inertLogcatReader struct {
+	read func(nativeLogcatRequest) (string, error)
+}
+
+func (r inertLogcatReader) readLogcat(_ context.Context, query nativeLogcatRequest) (string, error) {
+	return r.read(query)
+}
 
 func TestNativeMCPArgumentAdmissionBeforeDispatch(t *testing.T) {
 	t.Parallel()
@@ -40,15 +49,19 @@ func TestNativeMCPArgumentAdmissionBeforeDispatch(t *testing.T) {
 		t.Run(tc.tool+tc.arguments, func(t *testing.T) {
 			s := newNativeMCPServer()
 			called := 0
-			s.AddTool(mcp.NewTool(tc.tool), func(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-				called++
-				if tc.want != nil {
-					got, err := parseLogcatArguments(req.GetRawArguments())
-					require.NoError(t, err)
+			if tc.tool == getLogcatTool {
+				registerGetLogcat(s, "", inertLogcatReader{read: func(got nativeLogcatRequest) (string, error) {
+					called++
+					require.NotNil(t, tc.want)
 					require.Equal(t, *tc.want, got)
-				}
-				return mcp.NewToolResultText("inert receiver"), nil
-			})
+					return "inert receiver", nil
+				}})
+			} else {
+				s.AddTool(mcp.NewTool(tc.tool), func(_ context.Context, _ mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+					called++
+					return mcp.NewToolResultText("inert receiver"), nil
+				})
+			}
 			input := json.RawMessage(`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"` + tc.tool + `"` + tc.arguments + `}}`)
 			response, err := json.Marshal(s.HandleMessage(t.Context(), input))
 			require.NoError(t, err)
@@ -58,7 +71,7 @@ func TestNativeMCPArgumentAdmissionBeforeDispatch(t *testing.T) {
 				return
 			}
 			require.Zero(t, called)
-			require.Contains(t, string(response), `"error":`)
+			require.Regexp(t, `"error":|"isError":true`, string(response))
 		})
 	}
 }
@@ -66,8 +79,13 @@ func TestNativeMCPArgumentAdmissionBeforeDispatch(t *testing.T) {
 func TestNativeADBSelectionKeepsAttachedEndpointIndependent(t *testing.T) {
 	t.Parallel()
 	const serial = "example.invalid:5555"
-	managed := nativeADBTarget{serial: serial}
-	attached := nativeADBTarget{serial: serial, independent: true}
-	require.Equal(t, []string{"-H", "localhost", "-P", "5037", "-s", serial}, managed.selectors())
+	attached := nativeADBTarget{serial: serial}
+	for _, trial := range []struct{ endpoint, socket string }{
+		{"127.0.0.1:5037", "tcp:127.0.0.1:5037"},
+		{"[::1]:5037", "tcp:[::1]:5037"},
+	} {
+		managed := nativeADBTarget{serial: serial, endpoint: netip.MustParseAddrPort(trial.endpoint)}
+		require.Equal(t, []string{"-L", trial.socket, "-s", serial}, managed.selectors())
+	}
 	require.Equal(t, []string{"-s", serial}, attached.selectors())
 }

@@ -5,6 +5,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"strings"
@@ -49,7 +50,11 @@ func TestRemoteNativeClearRequiresExplicitMatchingTarget(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, trial.serial, got)
 		s := server.NewMCPServer("test", "1")
-		registerRemoteNativeClear(s, got, flags.Changed("proxy"))
+		var endpoint netip.AddrPort
+		if !flags.Changed("proxy") {
+			endpoint = netip.MustParseAddrPort("127.0.0.1:5037")
+		}
+		registerRemoteNativeClear(s, got, endpoint)
 		if got == "" {
 			require.Nil(t, s.GetTool("clear_logcat"))
 			continue
@@ -82,14 +87,19 @@ func TestNativeClearStdioRejectsArgumentsBeforeControl(t *testing.T) {
 func TestRemoteNativeClearInvokesOnlySelectedPeerAndDoesNotReplay(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
+	t.Setenv("ADB_SERVER_SOCKET", "tcp:ambient.invalid:1")
+	t.Setenv("ANDROID_ADB_SERVER_ADDRESS", "ambient.invalid")
+	t.Setenv("ANDROID_ADB_SERVER_PORT", "2")
 	count := filepath.Join(dir, "calls")
 	t.Setenv("PROOF_CLEAR_CALLS", count)
 	script := `#!/bin/sh
+printf x >> "$PROOF_CLEAR_CALLS"
+[ "$1" = -L ] && [ "$2" = 'tcp:[::1]:5037' ] || exit 90
+shift 2
 [ "$#" -eq 10 ] && [ "$1" = -s ] && [ "$2" = chosen ] && [ "$3" = shell ] && [ "$4" = -T ] && [ "$5" = -e ] && [ "$6" = none ] && [ "$7" = exec ] && [ "$8" = /data/local/tmp/binder-mcp ] && [ "$9" = --mode ] && [ "${10}" = native-clear-stdio ] || exit 91
 request=
 IFS= read -r request
 [ "$request" = '{"version":1}' ] || exit 92
-printf x >> "$PROOF_CLEAR_CALLS"
 case "$PROOF_CLEAR_MODE" in
  partial) printf '%s' '{"version":1,"outcomes":[{"buffer":"main","status":"acknowledged"},{"buffer":"system","status":"failed","detail":"busy"},{"buffer":"crash","status":"unknown","detail":"lost reply"},{"buffer":"kernel","status":"skipped","detail":"cancelled"}]}' ;;
  missing) exit 127 ;;
@@ -97,16 +107,28 @@ case "$PROOF_CLEAR_MODE" in
 esac
 `
 	require.NoError(t, os.WriteFile(filepath.Join(dir, "adb"), []byte(script), 0o700))
+	flags := pflag.NewFlagSet("managed", pflag.ContinueOnError)
+	flags.String("proxy", "", "")
+	flags.String("serial", "", "")
+	flags.String(nativeClearSerialFlag, "", "")
+	flags.Bool(enableNativeClearFlag, false, "")
 	s := newNativeMCPServer()
-	registerRemoteNativeClear(s, "chosen", true)
 	call := func(args string) string {
 		input := `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"clear_logcat","arguments":` + args + `}}`
 		response, err := json.Marshal(s.HandleMessage(t.Context(), json.RawMessage(input)))
 		require.NoError(t, err)
 		return string(response)
 	}
+	serial, err := remoteClearSerial(flags, "")
+	require.NoError(t, err)
+	registerRemoteNativeClear(s, serial, netip.MustParseAddrPort("[::1]:5037"))
+	require.Contains(t, call(`{}`), "not found")
+	require.NoError(t, flags.Parse([]string{"--enable-native-clear", "--serial", "chosen"}))
+	serial, err = remoteClearSerial(flags, "")
+	require.NoError(t, err)
+	registerRemoteNativeClear(s, serial, netip.MustParseAddrPort("[::1]:5037"))
 	require.Contains(t, call(`{"buffer":0}`), "does not accept arguments")
-	_, err := os.Stat(count)
+	_, err = os.Stat(count)
 	require.ErrorIs(t, err, os.ErrNotExist)
 	t.Setenv("PROOF_CLEAR_MODE", "partial")
 	reply := call(`{}`)

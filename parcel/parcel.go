@@ -142,6 +142,7 @@ func (p *Parcel) Recycle() error {
 	p.displayInfoWireProfile = DisplayInfoWireProfileUnknown
 	p.data = nil
 	p.pos = 0
+	p.readLimit = 0
 	p.objects = nil
 	p.interfaceTokenEnd = 0
 	p.targetAPILevel = 0

@@ -6,7 +6,6 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )
@@ -16,13 +15,26 @@ import (
 // Example: get_logcat without arguments examines at most 100 records.
 const defaultLogcatLines = 100
 
+// logcatReader reads one already validated snapshot request.
+//
+// Example: local and selected-device readers share the same MCP argument conversion.
+type logcatReader interface {
+	// readLogcat returns text and the terminal read error, if any.
+	//
+	// Example: a tag miss is an empty success.
+	readLogcat(
+		ctx context.Context,
+		query nativeLogcatRequest,
+	) (string, error)
+}
+
 // registerGetLogcat exposes the finite snapshot contract for the specified target.
 //
 // Example: a selected ADB serial is described rather than implied to be local.
 func registerGetLogcat(
 	s *server.MCPServer,
 	target string,
-	handler server.ToolHandlerFunc,
+	reader logcatReader,
 ) {
 	tool := mcp.NewTool(getLogcatTool,
 		mcp.WithDescription(
@@ -42,27 +54,43 @@ func registerGetLogcat(
 		mcp.WithIdempotentHintAnnotation(true),
 	)
 
-	s.AddTool(tool, handler)
+	s.AddTool(tool, logcatToolCall{reader: reader}.call)
 }
 
-// handleGetLogcat reads a snapshot using this process's Android log reader.
+// logcatToolCall translates MCP arguments before contacting its bound reader.
 //
-// Example: a valid tag with no entries produces empty successful output.
-func handleGetLogcat(
+// Example: invalid bounds do not open logdr or launch an ADB child.
+type logcatToolCall struct {
+	reader logcatReader
+}
+
+// call admits one MCP snapshot and formats the result.
+//
+// Example: bounded partial output remains visible alongside a terminal read error.
+func (c logcatToolCall) call(
 	ctx context.Context,
 	request mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	logger.Tracef(ctx, "handleGetLogcat")
-	// Trace completion of the local request.
-	//
-	// Example: a failed logdr read still gets a terminal trace.
-	defer func() { logger.Tracef(ctx, "/handleGetLogcat") }()
-
 	query, err := parseLogcatArguments(request.GetRawArguments())
 	if err != nil {
 		return mcp.NewToolResultError(err.Error()), nil
 	}
 
-	out, err := readLocalLogcat(ctx, query.Lines, query.Tag)
+	out, err := c.reader.readLogcat(ctx, query)
 	return nativeReadToolResult("logcat", out, err), nil
+}
+
+// localLogcatReader reads snapshots from this process's Android log reader.
+//
+// Example: local MCP reads do not depend on an ADB server.
+type localLogcatReader struct{}
+
+// readLogcat reads the requested finite tail with the selected literal tag.
+//
+// Example: an empty tag uses target-local filtering.
+func (localLogcatReader) readLogcat(
+	ctx context.Context,
+	query nativeLogcatRequest,
+) (string, error) {
+	return readLocalLogcat(ctx, query.Lines, query.Tag)
 }

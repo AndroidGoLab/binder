@@ -8,12 +8,14 @@ import (
 )
 
 // DiscoverDevices enumerates Android devices connected via ADB.
+//
+// Example: list serials and connection states before selecting an explicit device.
 func DiscoverDevices(
 	ctx context.Context,
 ) ([]DeviceInfo, error) {
 	logger.Tracef(ctx, "DiscoverDevices")
 
-	client, err := NewLocalADBClient()
+	client, _, err := connectLocalADB(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("connecting to ADB server: %w", err)
 	}

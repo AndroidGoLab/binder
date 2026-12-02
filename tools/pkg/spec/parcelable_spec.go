@@ -1,6 +1,8 @@
 package spec
 
 // ParcelableSpec describes an AIDL parcelable (struct).
+//
+// Example: a source-confined Java layout records exact wire fields without changing the AIDL name.
 type ParcelableSpec struct {
 	Name string `yaml:"name"`
 

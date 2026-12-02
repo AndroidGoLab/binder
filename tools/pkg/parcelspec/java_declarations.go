@@ -160,7 +160,10 @@ func (d *JavaDeclarations) superclass(identity string) (string, error) {
 // writer returns the class that declares the instance parcel body.
 //
 // Example: a writer-free Carrier resolves to the nearest ancestor with writeToParcel.
-func (d *JavaDeclarations) writer(identity string, signature JavaParcelWriter) (string, error) {
+func (d *JavaDeclarations) writer(
+	identity string,
+	signature JavaParcelWriter,
+) (string, error) {
 	if signature != JavaParcelWriterBody && signature != JavaParcelWriterWithFlags {
 		return "", fmt.Errorf("unsupported Java writer signature for %s", identity)
 	}

@@ -131,7 +131,7 @@ func GenerateParcelable(
 			nullableStrings[wire.Name] = true
 		}
 	}
-	if isRepairedJavaWireBody(opts.CurrentDef) {
+	if isRepairedJavaWireBody(opts.CurrentDef) || decl.JavaBodyOnly && documentedPackageManagerBody(opts.CurrentDef) {
 		f.P("// %s carries the fields written by its Android Parcelable.", structName)
 		f.P("//")
 		f.P("// Example: read the complete body before decoding subsequent Binder arguments.")
@@ -269,6 +269,12 @@ func GenerateParcelable(
 		f.P("// Verify that Network implements the Android parcel body contract.")
 		f.P("//")
 		f.P("// Example: a VPN Network array delegates each present element to this codec.")
+	default:
+		if decl.JavaBodyOnly && documentedPackageManagerBody(opts.CurrentDef) {
+			f.P("// Verify that %s implements the Android parcel body contract.", structName)
+			f.P("//")
+			f.P("// Example: an enclosing Parcelable can delegate its body fields to this codec.")
+		}
 	}
 	f.P("var _ parcel.Parcelable = (*%s)(nil)", structName)
 	f.P("")
@@ -1264,10 +1270,26 @@ func isRepairedJavaWireBody(identity string) bool {
 	}
 }
 
+// documentedPackageManagerBody marks the package-manager layouts maintained as exact Java bodies.
+//
+// Example: canonical and cycle-split ApplicationInfo share the same body contract.
+func documentedPackageManagerBody(identity string) bool {
+	switch identity {
+	case "android.content.pm.ActivityInfo.WindowLayout", "android.content.pm.ComponentInfo", "android.content.pm.PackageItemInfo",
+		"android.content.pm.ActivityInfo", "android.content.pm.ApplicationInfo", "android.content.pm.SharedLibraryInfo",
+		"android.content.pm.VersionedPackage":
+		return true
+	default:
+		return false
+	}
+}
+
 // writeJavaWireMarshalParcel generates a MarshalParcel method that follows
 // the Java writeToParcel() wire format, including conditional fields.
 // Java-defined parcelables do not use the AIDL header/footer framing;
 // fields are written directly (matching the handwritten writeToParcel).
+//
+// Example: omit conditionally gated fields when the device feature is off.
 func writeJavaWireMarshalParcel(
 	f *GoFile,
 	structName string,
@@ -1275,10 +1297,15 @@ func writeJavaWireMarshalParcel(
 	typeRef *TypeRefResolver,
 	opts GenOptions,
 ) {
-	if isRepairedJavaWireBody(opts.CurrentDef) {
+	switch {
+	case isRepairedJavaWireBody(opts.CurrentDef):
 		f.P("// MarshalParcel writes the Android Parcelable body without a size header.")
 		f.P("//")
 		f.P("// Example: a typed object marker is written by the caller, not by this method.")
+	case documentedPackageManagerBody(opts.CurrentDef):
+		f.P("// MarshalParcel writes the Java package-manager layout of %s.", structName)
+		f.P("//")
+		f.P("// Example: write a typed object's presence marker before invoking this codec.")
 	}
 	f.P("func (s *%s) MarshalParcel(", structName)
 	f.P("\tctx context.Context,")
@@ -1542,6 +1569,8 @@ func writeJavaWireMarshalParcel(
 // and opaque field skipping.
 // Java-defined parcelables do not use the AIDL header/footer framing;
 // fields are read directly (matching the handwritten createFromParcel).
+//
+// Example: decode a nested package-manager value with its own creator layout.
 func writeJavaWireUnmarshalParcel(
 	f *GoFile,
 	structName string,
@@ -1549,10 +1578,15 @@ func writeJavaWireUnmarshalParcel(
 	typeRef *TypeRefResolver,
 	opts GenOptions,
 ) {
-	if isRepairedJavaWireBody(opts.CurrentDef) {
+	switch {
+	case isRepairedJavaWireBody(opts.CurrentDef):
 		f.P("// UnmarshalParcel reads the Android Parcelable body without a size header.")
 		f.P("//")
 		f.P("// Example: callers handle any enclosing typed object marker before decoding.")
+	case documentedPackageManagerBody(opts.CurrentDef):
+		f.P("// UnmarshalParcel reads the Java package-manager layout into this %s.", structName)
+		f.P("//")
+		f.P("// Example: read the enclosing typed object marker before invoking this codec.")
 	}
 	f.P("func (s *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")

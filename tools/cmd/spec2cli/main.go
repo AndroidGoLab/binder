@@ -2665,6 +2665,9 @@ func writeInterfaceGroup(
 	}
 }
 
+// writeMethodCmd emits one Binder method command with its argument and admission rules.
+//
+// Example: a nullable-only Bitmap command accepts an explicit null marker before opening Binder.
 func writeMethodCmd(
 	buf *bytes.Buffer,
 	iface *interfaceInfo,
@@ -2691,9 +2694,9 @@ func writeMethodCmd(
 		}
 		alias := gc.ensureImport(modulePath + "/parcel")
 		flag := p.Name + "-null"
-		fmt.Fprintf(buf, "\t\t\tif explicitNull, err := cmd.Flags().GetBool(%q); err != nil {\n", flag)
-		buf.WriteString("\t\t\t\treturn err\n")
-		fmt.Fprintf(buf, "\t\t\t} else if !explicitNull { return fmt.Errorf(%q, %s.ErrIncompleteCodec) }\n", "--"+flag+" is required: %w", alias)
+		fmt.Fprintf(buf, "\t\t\t{\n\t\t\t\texplicitNull, err := cmd.Flags().GetBool(%q)\n", flag)
+		buf.WriteString("\t\t\t\tif err != nil { return err }\n")
+		fmt.Fprintf(buf, "\t\t\t\tif !explicitNull { return fmt.Errorf(%q, %s.ErrIncompleteCodec) }\n\t\t\t}\n", "--"+flag+" is required: %w", alias)
 	}
 	buf.WriteString("\t\t\tctx := cmd.Context()\n\n")
 	buf.WriteString("\t\t\tconn, err := conn.Open(ctx, cmd)\n")

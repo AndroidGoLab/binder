@@ -77,13 +77,12 @@ func validateNativeMCPArguments(
 		return nil
 	}
 
-	var args map[string]any
-	if len(call.Arguments) != 0 {
-		decoder := json.NewDecoder(bytes.NewReader(call.Arguments))
-		decoder.UseNumber()
-		if err := decoder.Decode(&args); err != nil || args == nil {
-			return fmt.Errorf("%s arguments must be an object when provided", call.Name)
-		}
+	if len(call.Arguments) == 0 {
+		return nil
+	}
+	var args map[string]json.RawMessage
+	if err := json.Unmarshal(call.Arguments, &args); err != nil || args == nil {
+		return fmt.Errorf("%s arguments must be an object when provided", call.Name)
 	}
 	if call.Name == clearLogcatTool {
 		if len(args) != 0 {
@@ -91,8 +90,18 @@ func validateNativeMCPArguments(
 		}
 		return nil
 	}
-	_, err := parseLogcatArguments(args)
-	return err
+	if lines := args["lines"]; len(lines) != 0 {
+		if bytes.Equal(lines, []byte("null")) {
+			return fmt.Errorf("lines cannot be null")
+		}
+		if (lines[0] == '-' || lines[0] >= '0' && lines[0] <= '9') && !isIntegralJSONNumber(json.Number(lines)) {
+			return fmt.Errorf("lines must be an exact integer")
+		}
+	}
+	if bytes.Equal(args["tag"], []byte("null")) {
+		return fmt.Errorf("tag cannot be null")
+	}
+	return nil
 }
 
 // parseLogcatArguments interprets a finite native log snapshot with omission-only defaults.
@@ -128,20 +137,8 @@ func parseLogcatArguments(raw any) (nativeLogcatRequest, error) {
 //
 // Example: decimal and exponent spellings of the same integral count are accepted.
 func parseLogcatLines(value any) (int, error) {
-	var lines float64
-	switch v := value.(type) {
-	case float64:
-		lines = v
-	case json.Number:
-		if isIntegralJSONNumber(v) {
-			parsed, err := v.Float64()
-			if err != nil {
-				return 0, fmt.Errorf("invalid logcat lines: %w", err)
-			}
-			lines = parsed
-		}
-	}
-	if !(lines >= 1 && lines <= logcatMaxEntries && lines == math.Trunc(lines)) {
+	lines, ok := value.(float64)
+	if !ok || !(lines >= 1 && lines <= logcatMaxEntries && lines == math.Trunc(lines)) {
 		return 0, fmt.Errorf("lines must be an integer between 1 and %d", logcatMaxEntries)
 	}
 	return int(lines), nil

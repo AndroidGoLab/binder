@@ -91,11 +91,51 @@ func (f logcatFilter) accepts(e logcatEntry) bool {
 	return threshold < 8 && e.priority >= threshold
 }
 
+// logcatBaseFormat selects how a single Android log entry is presented.
+//
+// Example: the zero value renders threadtime.
+type logcatBaseFormat int
+
+const (
+	// logcatThreadtime prints the timestamp and both thread identifiers.
+	//
+	// Example: the default includes both PID and TID.
+	logcatThreadtime logcatBaseFormat = iota
+	// logcatBrief prints priority, tag and PID.
+	//
+	// Example: brief omits the timestamp.
+	logcatBrief
+	// logcatLong prints a separate metadata header.
+	//
+	// Example: multiline messages follow a single header.
+	logcatLong
+	// logcatProcess emphasizes the process ID and ends with the tag.
+	//
+	// Example: the tag appears after the message in parentheses.
+	logcatProcess
+	// logcatRaw displays only message text.
+	//
+	// Example: omit priority and tag for plain-text output.
+	logcatRaw
+	// logcatTag prefixes messages with priority and tag.
+	//
+	// Example: the prefix does not include process IDs.
+	logcatTag
+	// logcatThread prefixes messages with priority, PID and TID.
+	//
+	// Example: thread identifies a worker without reporting a timestamp.
+	logcatThread
+	// logcatTime adds a timestamp to the brief presentation.
+	//
+	// Example: retain the PID but omit the TID.
+	logcatTime
+)
+
 // logcatFormat holds base presentation plus compatible timestamp modifiers.
 //
 // Example: usec alone retains threadtime with microseconds.
 type logcatFormat struct {
-	base                               string
+	base                               logcatBaseFormat
 	usec, nsec, year, zone, epoch, utc bool
 }
 
@@ -111,12 +151,26 @@ func parseLogcatFormat(
 	environment string,
 	out *logcatOutput,
 ) (logcatFormat, error) {
-	result := logcatFormat{base: "threadtime"}
+	var result logcatFormat
 	for token := range strings.FieldsFuncSeq(environment, logcatFormatSeparator) {
 		var warning string
 		switch token {
-		case "brief", "long", "process", "raw", "tag", "thread", "threadtime", "time":
-			result.base = token
+		case "brief":
+			result.base = logcatBrief
+		case "long":
+			result.base = logcatLong
+		case "process":
+			result.base = logcatProcess
+		case "raw":
+			result.base = logcatRaw
+		case "tag":
+			result.base = logcatTag
+		case "thread":
+			result.base = logcatThread
+		case "threadtime":
+			result.base = logcatThreadtime
+		case "time":
+			result.base = logcatTime
 		case "usec":
 			result.usec = true
 		case "nsec":
@@ -195,23 +249,25 @@ func (f logcatFormat) appendEntry(
 		tag += "        "[:8-len(tag)]
 	}
 	switch f.base {
-	case "raw":
-	case "brief":
+	case logcatRaw:
+	case logcatBrief:
 		prefix = fmt.Sprintf("%c/%s(%5d): ", pri, tag, e.pid)
-	case "tag":
+	case logcatTag:
 		prefix = fmt.Sprintf("%c/%s: ", pri, tag)
-	case "process":
+	case logcatProcess:
 		prefix = fmt.Sprintf("%c(%5d) ", pri, e.pid)
 		suffix = fmt.Sprintf("  (%s)\n", e.tag[:min(len(e.tag), 123)])
-	case "thread":
+	case logcatThread:
 		prefix = fmt.Sprintf("%c(%5d:%5d) ", pri, e.pid, e.tid)
-	case "time":
+	case logcatTime:
 		prefix = fmt.Sprintf("%s %c/%s(%5d): ", f.timestamp(e.when, location), pri, tag, e.pid)
-	case "long":
+	case logcatLong:
 		prefix = fmt.Sprintf("[ %s %5d:%5d %c/%s ]\n", f.timestamp(e.when, location), e.pid, e.tid, pri, tag)
 		return out.appendText(divider, prefix[:min(len(prefix), 127)], e.message, "\n\n")
-	default:
+	case logcatThreadtime:
 		prefix = fmt.Sprintf("%s %5d %5d %c %s: ", f.timestamp(e.when, location), e.pid, e.tid, pri, tag)
+	default:
+		return fmt.Errorf("invalid logcat base format %d", f.base)
 	}
 	return out.appendLines(divider, prefix[:min(len(prefix), 127)], e.message, suffix)
 }

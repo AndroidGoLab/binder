@@ -3,19 +3,24 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
+	"context"
 	"encoding/json"
+	"errors"
+	"net/netip"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
-	"syscall"
 	"testing"
 	"time"
 
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/pflag"
 	"github.com/stretchr/testify/require"
+	"golang.org/x/sys/unix"
 )
 
 func TestNativeReadStdioOnlyAcceptsTypedRequests(t *testing.T) {
@@ -40,7 +45,7 @@ func TestNativeReadStdioOnlyAcceptsTypedRequests(t *testing.T) {
 func TestRemoteNativeReadUsesFixedSelectedProcessAndTypedStdin(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
-	_, err := runRemoteNativeRead(t.Context(), nativeADBTarget{serial: "chosen-device", independent: true}, nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: 3}})
+	_, err := runRemoteNativeRead(t.Context(), nativeADBTarget{serial: "chosen-device"}, nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: 3}})
 	require.Error(t, err)
 	script := `#!/bin/sh
 [ "$#" -eq 10 ] && [ "$1" = -s ] && [ "$2" = chosen-device ] && [ "$3" = shell ] && [ "$4" = -T ] && [ "$5" = -e ] && [ "$6" = none ] && [ "$7" = exec ] && [ "$8" = /data/local/tmp/binder-mcp ] && [ "$9" = --mode ] && [ "${10}" = native-read-stdio ] || exit 91
@@ -51,10 +56,10 @@ printf 'isolated diagnostic\n' >&2
 printf '%s' '{"version":1,"text":"device reply"}'
 `
 	require.NoError(t, os.WriteFile(filepath.Join(dir, "adb"), []byte(script), 0o700))
-	got, err := runRemoteNativeRead(t.Context(), nativeADBTarget{serial: "chosen-device", independent: true}, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: "/a literal;$(false)"}})
+	got, err := runRemoteNativeRead(t.Context(), nativeADBTarget{serial: "chosen-device"}, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: "/a literal;$(false)"}})
 	require.NoError(t, err)
 	require.Equal(t, "device reply", got)
-	got, err = runRemoteNativeRead(t.Context(), nativeADBTarget{serial: "wrong-device", independent: true}, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: "/a literal;$(false)"}})
+	got, err = runRemoteNativeRead(t.Context(), nativeADBTarget{serial: "wrong-device"}, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: "/a literal;$(false)"}})
 	require.ErrorContains(t, err, "exit status 91")
 	require.Empty(t, got)
 }
@@ -96,7 +101,7 @@ esac
 		require.NoError(t, err)
 		require.Equal(t, trial.want, serial)
 		s := server.NewMCPServer("test", "1")
-		registerRemoteNativeReads(s, serial, true)
+		registerRemoteNativeReads(s, serial, netip.AddrPort{})
 		if serial == "" {
 			require.Empty(t, s.ListTools())
 			continue
@@ -129,30 +134,79 @@ esac
 func TestRemoteNativeReadReapsOwnedLocalProcess(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
-	pidFile := filepath.Join(dir, "owned-pid")
-	t.Setenv("PROOF_PID_FILE", pidFile)
+	// The child announces its PID, then waits on a private FIFO without forking.
+	ready := filepath.Join(dir, "started")
+	hold := filepath.Join(dir, "hold")
+	require.NoError(t, unix.Mkfifo(ready, 0o600))
+	require.NoError(t, unix.Mkfifo(hold, 0o600))
+	reader, err := os.OpenFile(ready, os.O_RDWR|unix.O_NONBLOCK, 0)
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, reader.Close()) })
+	require.NoError(t, reader.SetReadDeadline(time.Now().Add(4*time.Second)))
+	t.Setenv("PROOF_CHILD_FIFO", ready)
+	t.Setenv("PROOF_CHILD_HOLD", hold)
+	t.Setenv("ADB_SERVER_SOCKET", "tcp:ambient.invalid:1")
+	t.Setenv("ANDROID_ADB_SERVER_ADDRESS", "ambient.invalid")
+	t.Setenv("ANDROID_ADB_SERVER_PORT", "2")
 	require.NoError(t, os.WriteFile(filepath.Join(dir, "adb"), []byte(`#!/bin/sh
-printf '%s' "$$" > "$PROOF_PID_FILE"
-printf '%s' '{"version":1,"text":""}'
+[ "$*" = '-L tcp:[::1]:5037 -s chosen-device shell -T -e none exec /data/local/tmp/binder-mcp --mode native-read-stdio' ] || exit 91
+printf '%s\n' "$$" > "$PROOF_CHILD_FIFO"
+IFS= read -r held < "$PROOF_CHILD_HOLD"
+exit 92
 `), 0o700))
-	_, err := runRemoteNativeRead(t.Context(), nativeADBTarget{serial: "chosen-device", independent: true}, nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: 1}})
+	ctx, cancel := context.WithCancel(t.Context())
+	finished := make(chan error, 1)
+	go func() {
+		_, err := runRemoteNativeRead(ctx, nativeADBTarget{serial: "chosen-device", endpoint: netip.MustParseAddrPort("[::1]:5037")}, nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: 1}})
+		finished <- err
+	}()
+	defer func() {
+		cancel()
+		if finished != nil {
+			<-finished
+		}
+	}()
+	identity, err := bufio.NewReader(reader).ReadString('\n')
+	if errors.Is(err, os.ErrDeadlineExceeded) {
+		select {
+		case childErr := <-finished:
+			finished = nil
+			t.Fatalf("child did not reach managed ready handshake: %v", childErr)
+		default:
+		}
+	}
 	require.NoError(t, err)
-	pidData, err := os.ReadFile(pidFile)
+	pid, err := strconv.Atoi(strings.TrimSpace(identity))
 	require.NoError(t, err)
-	pid, err := strconv.Atoi(string(pidData))
+	fd, err := unix.PidfdOpen(pid, 0)
 	require.NoError(t, err)
-	require.ErrorIs(t, syscall.Kill(pid, 0), syscall.ESRCH)
+	t.Cleanup(func() { require.NoError(t, unix.Close(fd)) })
+	poll := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
+	n, err := unix.Poll(poll, 0)
+	require.NoError(t, err)
+	require.Zero(t, n)
+	cancel()
+	err = <-finished
+	finished = nil
+	require.ErrorIs(t, err, context.Canceled)
+	var childExit *exec.ExitError
+	require.ErrorAs(t, err, &childExit)
+	n, err = unix.Poll(poll, 0)
+	require.NoError(t, err)
+	require.Equal(t, 1, n)
+	require.ErrorIs(t, unix.PidfdSendSignal(fd, 0, nil, 0), unix.ESRCH)
+	t.Logf("managed fixed child %d was live, retired and reaped (retained pidfd)", pid)
 }
 
 func TestLogcatPartialRemainsMCPErrorThroughNativePeer(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
 	require.NoError(t, os.WriteFile(filepath.Join(dir, "adb"), []byte(`#!/bin/sh
-[ "$1" = -H ] && [ "$2" = localhost ] && [ "$3" = -P ] && [ "$4" = 5037 ] && [ "$5" = -s ] && [ "$6" = chosen-device ] || exit 91
+[ "$1" = -L ] && [ "$2" = tcp:127.0.0.1:5037 ] && [ "$3" = -s ] && [ "$4" = chosen-device ] || exit 91
 printf '%s' "$PROOF_READ_REPLY"
 `), 0o700))
 	server := server.NewMCPServer("test", "1")
-	registerRemoteNativeReads(server, "chosen-device", false)
+	registerRemoteNativeReads(server, "chosen-device", netip.MustParseAddrPort("127.0.0.1:5037"))
 
 	for _, trial := range []struct {
 		name        string

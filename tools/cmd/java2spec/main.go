@@ -442,8 +442,9 @@ func mergeJavaWireFormats(
 	return nil
 }
 
-// convertFieldSpecs converts parcelspec.FieldSpec entries to spec.JavaWireField,
-// recursively converting Elements for repeated (loop) fields.
+// convertFieldSpecs projects extracted Java fields, retaining source bindings and nested elements.
+//
+// Example: a repeated writer retains the typed creator binding of each element.
 func convertFieldSpecs(fields []parcelspec.FieldSpec) []spec.JavaWireField {
 	if len(fields) == 0 {
 		return nil
@@ -485,11 +486,11 @@ type javaSourceFile struct {
 	src  []byte
 }
 
-// javaSourceVisitor consumes production Java files in lexical walk order.
+// javaSourceVisitor consumes Java files admitted by module discovery policy in lexical order.
 //
 // Example: one pass indexes declarations and another queues only candidate writers.
 type javaSourceVisitor interface {
-	// VisitJavaSource consumes a complete production Java file.
+	// VisitJavaSource consumes one complete admitted Java file.
 	//
 	// Example: a declaration pass sees writer-free superclass files too.
 	VisitJavaSource(file javaSourceFile)
@@ -526,9 +527,9 @@ func (q javaWriterQueue) VisitJavaSource(file javaSourceFile) {
 	}
 }
 
-// javaSourceWalk limits a filesystem walk to production Java sources.
+// javaSourceWalk applies module-specific corpus admission during filesystem traversal.
 //
-// Example: fixture and test directories are pruned before reading their files.
+// Example: Connectivity CTS is pruned without excluding every directory named test.
 type javaSourceWalk struct {
 	root    string
 	visitor javaSourceVisitor

@@ -1,6 +1,7 @@
 package codegen
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/tools/pkg/parser"
@@ -53,6 +54,18 @@ func incompleteInterfaceValue(
 	return typeIdentityName(ts), list
 }
 
+// terminalIncompleteBitmap reports a nominal Bitmap with no representable input or output.
+//
+// Example: SetUserIcon cannot supply a native Bitmap body or a typed null.
+func terminalIncompleteBitmap(
+	ts *parser.TypeSpecifier,
+	opts GenOptions,
+	identity string,
+	list bool,
+) bool {
+	return nominalBitmapValue(ts, identity, list) && !BitmapTypedNull(opts.CurrentDef, opts.methodName)
+}
+
 // emitIncompleteWrite writes only representable null and empty envelopes.
 //
 // Example: a nil ProxyInfo writes a Java null marker.
@@ -91,15 +104,21 @@ func emitIncompleteGuard(
 	condition string,
 ) {
 	f.AddImport("fmt", "")
+	if terminalIncompleteBitmap(ts, opts, identity, list) {
+		message := fmt.Sprintf("return %sfmt.Errorf(%q, parcel.ErrIncompleteCodec)", prefix, identity+" "+value+": %w")
+		if condition == "" {
+			f.P("%s%s", indent, message)
+			return
+		}
+		f.P("%sif %s { %s }", indent, condition, message)
+		return
+	}
 	guard := value + " != nil"
 	if list {
 		guard = "len(" + value + ") != 0"
 	}
 	if nominalBitmapValue(ts, identity, list) {
-		guard = "true"
-		if BitmapTypedNull(opts.CurrentDef, opts.methodName) {
-			guard = "!" + value + ".IsNull()"
-		}
+		guard = "!" + value + ".IsNull()"
 	}
 	if condition != "" {
 		guard = condition + " && " + guard
@@ -127,13 +146,13 @@ func emitIncompleteRead(
 		return false
 	}
 	f.AddImport("fmt", "")
+	if terminalIncompleteBitmap(ts, opts, identity, list) {
+		f.P("%sreturn %sfmt.Errorf(%q, %s)", indent, prefix, identity+" "+value+": %w", sentinel)
+		return true
+	}
 	goType := interfaceWireType(typeRef, ts, opts)
 	if declare {
 		f.P("%svar %s %s", indent, value, goType)
-	}
-	if nominalBitmapValue(ts, identity, list) && !BitmapTypedNull(opts.CurrentDef, opts.methodName) {
-		f.P("%sif _err := fmt.Errorf(%q, %s); _err != nil { return %s_err }", indent, identity+" "+value+": %w", sentinel, prefix)
-		return true
 	}
 	f.P("%s{", indent)
 	f.P("%s\t_marker, _err := %s.ReadInt32(); if _err != nil { return %s_err }", indent, parcelVar, prefix)

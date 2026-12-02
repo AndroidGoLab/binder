@@ -32,26 +32,73 @@ type logcatClearOutcome struct {
 // logcatClearStatus describes whether the daemon acknowledged the operation.
 //
 // Example: an explicit busy response is not an unknown submission.
-type logcatClearStatus string
+type logcatClearStatus int
 
 const (
+	// logcatClearStatusUnset marks an absent or undecoded outcome.
+	//
+	// Example: an omitted wire status does not acknowledge the operation.
+	logcatClearStatusUnset logcatClearStatus = iota
 	// logcatClearAcknowledged means the daemon sent the complete success reply.
 	//
 	// Example: acknowledgement does not disclose affected UIDs.
-	logcatClearAcknowledged logcatClearStatus = "acknowledged"
+	logcatClearAcknowledged
 	// logcatClearRejected means a known failure occurred or the daemon rejected the request.
 	//
 	// Example: failure to open the control socket did not submit a command.
-	logcatClearRejected logcatClearStatus = "failed"
+	logcatClearRejected
 	// logcatClearUnknown means submission may have succeeded but its outcome was lost.
 	//
 	// Example: EOF before a NUL delimiter leaves an unknown result.
-	logcatClearUnknown logcatClearStatus = "unknown"
+	logcatClearUnknown
 	// logcatClearSkipped means cancellation prevented starting this buffer.
 	//
 	// Example: no further sockets are opened once the request is cancelled.
-	logcatClearSkipped logcatClearStatus = "skipped"
+	logcatClearSkipped
 )
+
+// String gives an outcome's stable wire and display spelling.
+//
+// Example: a known rejection appears as "failed".
+func (s logcatClearStatus) String() string {
+	switch s {
+	case logcatClearAcknowledged:
+		return "acknowledged"
+	case logcatClearRejected:
+		return "failed"
+	case logcatClearUnknown:
+		return "unknown"
+	case logcatClearSkipped:
+		return "skipped"
+	default:
+		return "invalid"
+	}
+}
+
+// MarshalText encodes a known outcome using its existing protocol spelling.
+//
+// Example: an acknowledgement is encoded as the JSON string "acknowledged".
+func (s logcatClearStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case logcatClearAcknowledged, logcatClearRejected, logcatClearUnknown, logcatClearSkipped:
+		return []byte(s.String()), nil
+	default:
+		return nil, fmt.Errorf("invalid logcat clear status %d", s)
+	}
+}
+
+// UnmarshalText admits only a known wire outcome.
+//
+// Example: a misspelled acknowledgement is rejected, not treated as success.
+func (s *logcatClearStatus) UnmarshalText(text []byte) error {
+	for _, status := range [...]logcatClearStatus{logcatClearAcknowledged, logcatClearRejected, logcatClearUnknown, logcatClearSkipped} {
+		if string(text) == status.String() {
+			*s = status
+			return nil
+		}
+	}
+	return fmt.Errorf("unknown status %q", text)
+}
 
 // logcatControlDialer opens only a logd control connection for the production caller.
 //

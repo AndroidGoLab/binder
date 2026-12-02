@@ -9,17 +9,15 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/netip"
 	"os"
 	"os/exec"
-	"strconv"
 	"strings"
 	"time"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/pflag"
-
-	"github.com/AndroidGoLab/binder/interop/gadb/runner"
 )
 
 const (
@@ -84,18 +82,18 @@ func validADBSerial(value string) bool {
 //
 // Example: attached tools leave the independently configured ADB endpoint intact.
 type nativeADBTarget struct {
-	serial      string
-	independent bool
+	serial   string
+	endpoint netip.AddrPort
 }
 
 // selectors returns the arguments that bind the ADB client before selecting a shell.
 //
 // Example: managed mode pins the same local TCP server as its forward lookup.
 func (t nativeADBTarget) selectors() []string {
-	if t.independent {
+	if !t.endpoint.IsValid() {
 		return []string{"-s", t.serial}
 	}
-	return []string{"-H", runner.LocalADBHost, "-P", strconv.Itoa(runner.LocalADBPort), "-s", t.serial}
+	return []string{"-L", "tcp:" + t.endpoint.String(), "-s", t.serial}
 }
 
 // command opens a command handle for the fixed local native stdio client mode.
@@ -285,17 +283,17 @@ func runRemoteNativeRead(
 func registerRemoteNativeReads(
 	s *server.MCPServer,
 	serial string,
-	independent bool,
+	endpoint netip.AddrPort,
 ) {
 	if serial == "" {
 		return
 	}
 	target := fmt.Sprintf(" Reads the managed ADB device %q.", serial)
-	if independent {
+	if !endpoint.IsValid() {
 		target = fmt.Sprintf(" Reads the independently configured ADB device %q; its identity is not verified against the Binder peer.", serial)
 	}
-	selected := selectedNativeReads{target: nativeADBTarget{serial: serial, independent: independent}}
-	registerGetLogcat(s, target, selected.getLogcat)
+	selected := selectedNativeReads{target: nativeADBTarget{serial: serial, endpoint: endpoint}}
+	registerGetLogcat(s, target, selected)
 	registerListDirectory(s, target, selected.listDirectory)
 }
 
@@ -306,19 +304,14 @@ type selectedNativeReads struct {
 	target nativeADBTarget
 }
 
-// getLogcat reads a typed finite log snapshot from the selected device.
+// readLogcat reads a typed finite log snapshot from the selected device.
 //
 // Example: a tag miss is an empty success.
-func (s selectedNativeReads) getLogcat(
+func (s selectedNativeReads) readLogcat(
 	ctx context.Context,
-	request mcp.CallToolRequest,
-) (*mcp.CallToolResult, error) {
-	query, err := parseLogcatArguments(request.GetRawArguments())
-	if err != nil {
-		return mcp.NewToolResultError(err.Error()), nil
-	}
-	text, err := runRemoteNativeRead(ctx, s.target, nativeReadRequest{Logcat: &query})
-	return nativeReadToolResult("logcat", text, err), nil
+	query nativeLogcatRequest,
+) (string, error) {
+	return runRemoteNativeRead(ctx, s.target, nativeReadRequest{Logcat: &query})
 }
 
 // listDirectory lists the supplied literal path on the selected device.

@@ -392,6 +392,8 @@ func unexport(s string) string {
 }
 
 // writeStubCase writes a single case in the OnTransaction switch for a method.
+//
+// Example: validate a nominal unsupported input's prefix without dispatching the method.
 func writeStubCase(
 	f *GoFile,
 	interfaceName string,
@@ -421,6 +423,17 @@ func writeStubCase(
 	}
 	allNameMap := disambiguateParams(m.Params)
 	errDeclared := false
+	terminalInput := false
+	for _, param := range m.Params {
+		if param.Direction == parser.DirectionOut {
+			continue
+		}
+		identity, list := incompleteInterfaceValue(param.Type, opts)
+		if terminalIncompleteBitmap(param.Type, opts, identity, list) {
+			terminalInput = true
+			break
+		}
+	}
 
 	// Read the request. Out params carry no value, but AIDL clients send the
 	// requested length of an out array, which the server method receives.
@@ -428,7 +441,7 @@ func writeStubCase(
 		varName := "_arg_" + allNameMap[param]
 		if param.Direction == parser.DirectionOut {
 			if param.Type.IsArray {
-				writeStubReadOutArrayLength(f, varName+"Len")
+				writeStubReadOutArrayLength(f, varName+"Len", terminalInput)
 			}
 			continue
 		}
@@ -440,7 +453,12 @@ func writeStubCase(
 			continue
 		}
 
-		declared := writeStubReadParam(f, param, varName, opts, typeRef, errDeclared)
+		identity, list := incompleteInterfaceValue(param.Type, opts)
+		if terminalIncompleteBitmap(param.Type, opts, identity, list) {
+			emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_data", "\t\t", "nil, ", "parcel.ErrIncompleteCodec", false)
+			return
+		}
+		declared := writeStubReadParam(f, param, varName, opts, typeRef, errDeclared, terminalInput)
 		errDeclared = errDeclared || declared
 	}
 
@@ -450,8 +468,7 @@ func writeStubCase(
 	var lhs []string
 	if hasReturn {
 		result := "_result"
-		if identity, list := incompleteInterfaceValue(m.ReturnType, opts); nominalBitmapValue(m.ReturnType, identity, list) &&
-			!BitmapTypedNull(opts.CurrentDef, opts.methodName) {
+		if identity, list := incompleteInterfaceValue(m.ReturnType, opts); terminalIncompleteBitmap(m.ReturnType, opts, identity, list) {
 			// A successful return is rejected before any reply can use the value.
 			result = "_"
 		} else {
@@ -542,15 +559,18 @@ func writeStubCase(
 	}
 }
 
-// writeStubReadOutArrayLength declares varName and reads into it the
-// requested length of an out array, which the server method receives; a
-// negative length is the client asking for a null array.
+// writeStubReadOutArrayLength validates the requested length of an out array.
+//
+// Example: pass a negative length for a null array, or discard the length before rejecting the request.
 func writeStubReadOutArrayLength(
 	f *GoFile,
 	varName string,
+	discard bool,
 ) {
 	f.AddImport("fmt", "")
-	f.P("\t\tvar %s int", varName)
+	if !discard {
+		f.P("\t\tvar %s int", varName)
+	}
 	f.P("\t\t{")
 	f.P("\t\t\t_outLen, _err := _data.ReadInt32()")
 	f.P("\t\t\tif _err != nil {")
@@ -559,7 +579,9 @@ func writeStubReadOutArrayLength(
 	f.P("\t\t\tif _outLen > 1000000 {")
 	f.P("\t\t\t\treturn nil, fmt.Errorf(\"out array length too large: %%d\", _outLen)")
 	f.P("\t\t\t}")
-	f.P("\t\t\t%s = int(_outLen)", varName)
+	if !discard {
+		f.P("\t\t\t%s = int(_outLen)", varName)
+	}
 	f.P("\t\t}")
 }
 
@@ -743,10 +765,9 @@ func writeStubDiscardParam(
 	f.P("\t\t}")
 }
 
-// writeStubReadParam generates code to read a single parameter from the
-// data parcel into a local variable. errDeclared indicates whether _err
-// has already been declared in the enclosing scope. Returns true if this
-// call declares _err (via := with a read expression).
+// writeStubReadParam reads a parameter and reports whether it declared _err.
+//
+// Example: discard a validated prefix when a later argument cannot be decoded.
 func writeStubReadParam(
 	f *GoFile,
 	param *parser.ParamDecl,
@@ -754,11 +775,19 @@ func writeStubReadParam(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	errDeclared bool,
+	discard bool,
 ) bool {
 	if emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_data", "\t\t", "nil, ", "parcel.ErrIncompleteCodec", true) {
+		if discard {
+			f.P("\t\t_ = %s", varName)
+		}
 		return false
 	}
 	if requiredScannerInput(param.Type, opts) {
+		if discard {
+			f.P("\t\tif _, _err := readRequiredScannerSettings[%s](_data); _err != nil { return nil, _err }", strings.TrimPrefix(resolveTypeRef(typeRef, param.Type), "*"))
+			return false
+		}
 		base := strings.TrimPrefix(resolveTypeRef(typeRef, param.Type), "*")
 		f.P("\t\t%s, _err := readRequiredScannerSettings[%s](_data)", varName, base)
 		f.P("\t\tif _err != nil {")
@@ -768,11 +797,17 @@ func writeStubReadParam(
 	}
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeStubReadArrayParam(f, param.Type, varName, opts, typeRef)
+		if discard {
+			f.P("\t\t_ = %s", varName)
+		}
 		return false
 	}
 
 	if typeIdentityName(param.Type) == "Map" {
 		writeStubReadMapParam(f, param.Type, varName, opts, typeRef)
+		if discard {
+			f.P("\t\t_ = %s", varName)
+		}
 		return false
 	}
 
@@ -782,6 +817,9 @@ func writeStubReadParam(
 		readExpr = typedRead
 	}
 	if readExpr == "" {
+		if discard {
+			return false
+		}
 		goType := resolveTypeRef(typeRef, param.Type)
 		f.P("\t\tvar %s %s", varName, goType)
 		return false
@@ -815,6 +853,14 @@ func writeStubReadParam(
 		f.P("\t\t}")
 		// _err was declared inside a block scope, so it does not affect
 		// the outer scope.
+		return false
+	}
+
+	if discard {
+		if info.IsInterface || info.IsIBinder {
+			readExpr = "binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})"
+		}
+		f.P("\t\tif _, _err := %s; _err != nil { return nil, _err }", readExpr)
 		return false
 	}
 
@@ -1396,6 +1442,11 @@ func writeProxyMethod(
 		identity, list := incompleteInterfaceValue(param.Type, opts)
 		if identity != "" {
 			emitIncompleteGuard(f, nameMap[param], param.Type, opts, identity, "\t", string(results), list, "")
+			if terminalIncompleteBitmap(param.Type, opts, identity, list) {
+				f.P("}")
+				f.P("")
+				return
+			}
 		}
 	}
 
@@ -1531,6 +1582,12 @@ func writeProxyMethod(
 		if m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void" {
 			f.P("")
 			readReturnValue(f, m.ReturnType, opts, typeRef, results)
+			identity, list := incompleteInterfaceValue(m.ReturnType, opts)
+			if terminalIncompleteBitmap(m.ReturnType, opts, identity, list) {
+				f.P("}")
+				f.P("")
+				return
+			}
 		}
 
 		// Out/inout values are named results, so decoded values reach callers.

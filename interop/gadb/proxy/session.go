@@ -4,13 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/netip"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
 
-	"github.com/electricbubble/gadb"
 	"github.com/facebookincubator/go-belt/tool/logger"
 
 	"github.com/AndroidGoLab/binder/interop/gadb/runner"
@@ -31,9 +31,10 @@ const (
 // Session orchestrates the full remote-binder-proxy flow:
 // cross-compile and push the daemon, start it, set up port forwarding,
 // and create a RemoteTransport.
+//
+// Example: run one managed Binder transport through the device's ADB forward.
 type Session struct {
 	runner    *runner.DeviceRunner
-	device    gadb.Device
 	transport *RemoteTransport
 	localPort int
 }
@@ -91,6 +92,8 @@ func SessionOptionDaemonBin(path string) SessionOption { return sessionOptionDae
 
 // NewSession creates a Session: pushes the daemon to the device, starts it,
 // sets up port forwarding, and connects.
+//
+// Example: omit the serial to use the first device on the selected local ADB server.
 func NewSession(
 	ctx context.Context,
 	deviceSerial string,
@@ -101,19 +104,13 @@ func NewSession(
 
 	cfg := SessionOptions(opts).config()
 
-	dr, err := runner.NewDeviceRunner(deviceSerial)
+	dr, err := runner.SelectDeviceRunner(ctx, deviceSerial)
 	if err != nil {
 		return nil, fmt.Errorf("creating device runner: %w", err)
 	}
 
-	device, err := findDevice(deviceSerial)
-	if err != nil {
-		return nil, fmt.Errorf("finding device: %w", err)
-	}
-
 	s := &Session{
 		runner:    dr,
-		device:    device,
 		localPort: cfg.LocalPort,
 	}
 	defer func() {
@@ -174,7 +171,7 @@ func NewSession(
 	time.Sleep(daemonStartupDelay)
 
 	// Set up ADB port forwarding.
-	if err := device.Forward(cfg.LocalPort, cfg.RemotePort); err != nil {
+	if err := dr.Device().Forward(cfg.LocalPort, cfg.RemotePort); err != nil {
 		return nil, fmt.Errorf("port forwarding tcp:%d -> tcp:%d: %w", cfg.LocalPort, cfg.RemotePort, err)
 	}
 
@@ -193,6 +190,16 @@ func NewSession(
 func (s *Session) Transport() *RemoteTransport {
 	return s.transport
 }
+
+// ADBEndpoint returns the concrete managed ADB server address used by the session.
+//
+// Example: bind a native child to the same server as the managed forward.
+func (s *Session) ADBEndpoint() netip.AddrPort { return s.runner.ADBEndpoint() }
+
+// DeviceSerial returns the literal serial chosen for the managed session.
+//
+// Example: native reads use the same device as deployment after auto-discovery.
+func (s *Session) DeviceSerial() string { return s.runner.Device().Serial() }
 
 // Close kills the daemon, removes the binary, tears down port forwarding,
 // and closes the transport.
@@ -215,8 +222,9 @@ func (s *Session) Close(
 	return errors.Join(errs...)
 }
 
-// cleanup kills the daemon process, removes the binary, and tears down
-// port forwarding. Safe to call multiple times.
+// cleanup retires the managed daemon and its forwarded port through the bound device.
+//
+// Example: a failed setup uses the same server selected before deployment.
 func (s *Session) cleanup(ctx context.Context) {
 	// TODO: Rollback and Close should remove only resources acquired by this session.
 	// Kill daemon process.
@@ -233,30 +241,9 @@ func (s *Session) cleanup(ctx context.Context) {
 	}
 
 	// Remove port forwarding.
-	if err := s.device.ForwardKill(s.localPort); err != nil {
+	if err := s.runner.Device().ForwardKill(s.localPort); err != nil {
 		logger.Debugf(ctx, "removing port forward: %v", err)
 	}
-}
-
-// findDevice connects to the ADB server and finds the device by serial.
-func findDevice(serial string) (gadb.Device, error) {
-	client, err := runner.NewLocalADBClient()
-	if err != nil {
-		return gadb.Device{}, fmt.Errorf("connecting to ADB server: %w", err)
-	}
-
-	devices, err := client.DeviceList()
-	if err != nil {
-		return gadb.Device{}, fmt.Errorf("listing devices: %w", err)
-	}
-
-	for _, dev := range devices {
-		if dev.Serial() == serial {
-			return dev, nil
-		}
-	}
-
-	return gadb.Device{}, fmt.Errorf("device %q not found among %d connected device(s)", serial, len(devices))
 }
 
 // crossCompileDaemon builds the daemon binary for arm64 in a temp directory.

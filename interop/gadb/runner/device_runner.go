@@ -2,7 +2,10 @@ package runner
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"net"
+	"net/netip"
 	"os"
 	"strconv"
 	"strings"
@@ -13,10 +16,10 @@ import (
 )
 
 const (
-	// LocalADBHost is the host of the local ADB server used for managed devices.
+	// localADBHost names the local ADB server before its loopback address is pinned.
 	//
-	// Example: managed native children select this host independently of client environment overrides.
-	LocalADBHost = "localhost"
+	// Example: managed mode admits both IPv4 and IPv6 loopback.
+	localADBHost = "localhost"
 	// LocalADBPort is the standard port of the managed ADB server.
 	//
 	// Example: forward discovery and managed native children use the same port.
@@ -27,22 +30,76 @@ const (
 //
 // Example: the device runner and forward lookup share the same local server.
 func NewLocalADBClient() (gadb.Client, error) {
-	return gadb.NewClientWith(LocalADBHost, LocalADBPort)
+	client, _, err := connectLocalADB(context.Background())
+	return client, err
 }
 
-// DeviceRunner executes commands and transfers files on a single Android device
-// via the gadb (pure-Go ADB) client library.
+// connectLocalADB resolves only the configured local server and pins its reachable numeric address.
+//
+// Example: later device operations cannot resolve localhost again to a different server.
+func connectLocalADB(ctx context.Context) (gadb.Client, netip.AddrPort, error) {
+	addrs, err := net.DefaultResolver.LookupNetIP(ctx, "ip", localADBHost)
+	if err != nil {
+		return gadb.Client{}, netip.AddrPort{}, fmt.Errorf("resolving local ADB server: %w", err)
+	}
+	return dialLocalADB(addrs, LocalADBPort)
+}
+
+// dialLocalADB selects a reachable loopback address before looking up any device.
+//
+// Example: an IPv6-only server retains its bracketed socket identity.
+func dialLocalADB(
+	addrs []netip.Addr,
+	port uint16,
+) (gadb.Client, netip.AddrPort, error) {
+	var errs []error
+	for _, addr := range addrs {
+		addr = addr.Unmap()
+		if !addr.IsLoopback() || addr.Zone() != "" {
+			continue
+		}
+		endpoint := netip.AddrPortFrom(addr, port)
+		host := addr.String()
+		if addr.Is6() {
+			host = "[" + host + "]" // gadb appends the port without bracketing the host.
+		}
+		client, err := gadb.NewClientWith(host, int(port))
+		if err == nil {
+			return client, endpoint, nil
+		}
+		errs = append(errs, fmt.Errorf("dialing ADB at %s: %w", endpoint, err))
+	}
+	if len(errs) == 0 {
+		return gadb.Client{}, netip.AddrPort{}, fmt.Errorf("local ADB server has no numeric loopback address")
+	}
+	return gadb.Client{}, netip.AddrPort{}, errors.Join(errs...)
+}
+
+// DeviceRunner pairs a bound device with the concrete endpoint of its ADB server.
+//
+// Example: deployment and native operations select the same device without discovery at dispatch.
 type DeviceRunner struct {
-	device gadb.Device
-	serial string
+	device   gadb.Device
+	endpoint netip.AddrPort
 }
 
-// NewDeviceRunner connects to the ADB server and selects the device
-// identified by serial.
+// NewDeviceRunner connects to the local ADB server and selects the specified device.
+//
+// Example: choose the serial reported by device discovery.
 func NewDeviceRunner(
 	serial string,
 ) (*DeviceRunner, error) {
-	client, err := NewLocalADBClient()
+	return SelectDeviceRunner(context.Background(), serial)
+}
+
+// SelectDeviceRunner selects a device on one admitted local ADB server.
+//
+// Example: an omitted serial selects the first listed device for managed deployment.
+func SelectDeviceRunner(
+	ctx context.Context,
+	serial string,
+) (*DeviceRunner, error) {
+	client, endpoint, err := connectLocalADB(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("connecting to ADB server: %w", err)
 	}
@@ -53,16 +110,23 @@ func NewDeviceRunner(
 	}
 
 	for _, dev := range devices {
-		if dev.Serial() == serial {
-			return &DeviceRunner{
-				device: dev,
-				serial: serial,
-			}, nil
+		if serial == "" || dev.Serial() == serial {
+			return &DeviceRunner{device: dev, endpoint: endpoint}, nil
 		}
 	}
 
 	return nil, fmt.Errorf("device %q not found among %d connected device(s)", serial, len(devices))
 }
+
+// Device returns the device already bound to this runner's ADB client.
+//
+// Example: establish a forward without looking up the serial a second time.
+func (r *DeviceRunner) Device() gadb.Device { return r.device }
+
+// ADBEndpoint returns the numeric socket of the server that selected the device.
+//
+// Example: use the same address and port for a managed native read.
+func (r *DeviceRunner) ADBEndpoint() netip.AddrPort { return r.endpoint }
 
 // PushBinary transfers a local file to remotePath on the device and marks it
 // executable (0755).
@@ -85,7 +149,7 @@ func (r *DeviceRunner) PushBinary(
 		return fmt.Errorf("stat local file %q: %w", localPath, err)
 	}
 
-	logger.Debugf(ctx, "pushing %q (%d bytes) to %s:%s", localPath, stat.Size(), r.serial, remotePath)
+	logger.Debugf(ctx, "pushing %q (%d bytes) to %s:%s", localPath, stat.Size(), r.device.Serial(), remotePath)
 
 	if err := r.device.Push(f, remotePath, stat.ModTime(), os.FileMode(0755)); err != nil {
 		return fmt.Errorf("pushing to device: %w", err)
@@ -118,7 +182,7 @@ func (r *DeviceRunner) Run(
 	// Append exit-code probe so we can distinguish success from failure.
 	shellCmd = fmt.Sprintf("%s; echo \"\\n$?\"", shellCmd)
 
-	logger.Debugf(ctx, "running on %s: %s", r.serial, shellCmd)
+	logger.Debugf(ctx, "running on %s: %s", r.device.Serial(), shellCmd)
 
 	start := time.Now()
 	output, err := r.device.RunShellCommand(shellCmd)

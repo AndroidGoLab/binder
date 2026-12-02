@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"net/netip"
 	"os"
 	"strconv"
 	"strings"
@@ -22,7 +23,6 @@ import (
 	"github.com/AndroidGoLab/binder/binder"
 	internalOS "github.com/AndroidGoLab/binder/com/android/internal_/os"
 	"github.com/AndroidGoLab/binder/interop/gadb/proxy"
-	"github.com/AndroidGoLab/binder/interop/gadb/runner"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
@@ -78,8 +78,8 @@ func runRemoteMode(
 
 	tools.Register(mcpServer)
 	RegisterShellTools(mcpServer)
-	registerRemoteNativeReads(mcpServer, connection.serial, connection.session == nil)
-	registerRemoteNativeClear(mcpServer, connection.clearSerial, connection.session == nil)
+	registerRemoteNativeReads(mcpServer, connection.serial, connection.adbEndpoint)
+	registerRemoteNativeClear(mcpServer, connection.clearSerial, connection.adbEndpoint)
 
 	logger.Debugf(ctx, "serving MCP over stdio (remote mode)")
 
@@ -96,6 +96,7 @@ type remoteConnection struct {
 	session     *proxy.Session
 	serial      string
 	clearSerial string
+	adbEndpoint netip.AddrPort
 }
 
 // Close releases the managed session or only the attached socket.
@@ -147,38 +148,14 @@ func connectRemote(
 	if err != nil {
 		return remoteConnection{}, fmt.Errorf("reading --serial: %w", err)
 	}
-	if serial == "" {
-		serial, err = discoverDeviceSerial()
-		if err != nil {
-			return remoteConnection{}, fmt.Errorf("auto-discovering device: %w", err)
-		}
-		logger.Debugf(ctx, "auto-discovered device serial: %s", serial)
-	}
 	session, err := proxy.NewSession(ctx, serial)
 	if err != nil {
 		return remoteConnection{}, fmt.Errorf("creating proxy session: %w", err)
 	}
-	return remoteConnection{transport: session.Transport(), session: session, serial: serial, clearSerial: clearSerial}, nil
-}
-
-// discoverDeviceSerial connects to the ADB server and returns the serial
-// of the first connected device.
-func discoverDeviceSerial() (string, error) {
-	client, err := runner.NewLocalADBClient()
-	if err != nil {
-		return "", fmt.Errorf("connecting to ADB server: %w", err)
-	}
-
-	devices, err := client.DeviceList()
-	if err != nil {
-		return "", fmt.Errorf("listing devices: %w", err)
-	}
-
-	if len(devices) == 0 {
-		return "", fmt.Errorf("no devices connected")
-	}
-
-	return devices[0].Serial(), nil
+	return remoteConnection{
+		transport: session.Transport(), session: session, serial: session.DeviceSerial(),
+		clearSerial: clearSerial, adbEndpoint: session.ADBEndpoint(),
+	}, nil
 }
 
 // remoteServiceManager implements ServiceLookup by sending binder

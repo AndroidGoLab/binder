@@ -171,6 +171,8 @@ func (p *Parcel) WriteNullableString(s *string) {
 // ReadString reads a string in UTF-8 wire format (for @utf8InCpp).
 // Reads int32 byte length. If -1, returns empty string.
 // Then reads byteLen+1 bytes (including null terminator), padded to 4 bytes.
+//
+// Example: a null String8 is read as an empty Go string when nullness is immaterial.
 func (p *Parcel) ReadString() (string, error) {
 	value, _, err := p.ReadString8Value()
 	return value, err
@@ -179,6 +181,8 @@ func (p *Parcel) ReadString() (string, error) {
 // ReadNullableString reads a string in UTF-8 wire format,
 // distinguishing null from empty. Returns nil for null strings
 // (byteLen < 0) and a pointer to the string value otherwise.
+//
+// Example: a present empty String8 returns a pointer to an empty string, not nil.
 func (p *Parcel) ReadNullableString() (*string, error) {
 	value, isNull, err := p.ReadString8Value()
 	if err != nil || isNull {

@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"net/netip"
 	"os"
 	"time"
 
@@ -222,16 +223,16 @@ func runRemoteLogcatClear(
 func registerRemoteNativeClear(
 	s *server.MCPServer,
 	serial string,
-	independent bool,
+	endpoint netip.AddrPort,
 ) {
 	if serial == "" {
 		return
 	}
 	target := fmt.Sprintf(" Clears default buffers on the managed ADB device %q.", serial)
-	if independent {
+	if !endpoint.IsValid() {
 		target = fmt.Sprintf(" Clears default buffers on independently configured ADB device %q, not verified against the Binder peer.", serial)
 	}
-	selected := selectedNativeClear{target: nativeADBTarget{serial: serial, independent: independent}}
+	selected := selectedNativeClear{target: nativeADBTarget{serial: serial, endpoint: endpoint}}
 	registerClearLogcat(s, target, selected.clearLogcat)
 }
 

@@ -4,6 +4,8 @@ package parser
 // writeToParcel() method. When present on a ParcelableDecl, the codegen
 // uses this to produce marshal/unmarshal code that matches the Java wire
 // format (including conditional fields).
+//
+// Example: a declared String8 field can retain its wire null marker.
 type JavaWireField struct {
 	// Name is the PascalCase field name (matches the struct field name).
 	Name string
@@ -31,6 +33,8 @@ type JavaWireField struct {
 }
 
 // ParcelableDecl represents an AIDL parcelable declaration.
+//
+// Example: a direct Java body dependency supplies a codec but no creator registration.
 type ParcelableDecl struct {
 	// JavaBodyOnly disables creator publication for a direct dependency body.
 	JavaBodyOnly bool
