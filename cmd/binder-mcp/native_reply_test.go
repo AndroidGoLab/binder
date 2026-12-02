@@ -18,11 +18,11 @@ func TestNativeReadReplyRejectsRepeatedEffectiveFields(t *testing.T) {
 		`{"version":1,"text":null,"\u0074ext":"replacement"}`,
 		`{"version":1,"text":"partial","error":"first","Error":"second"}`,
 	} {
-		_, err := decodeNativeReadJSON[nativeReadResponse](strings.NewReader(reply), nativeReadResponseLimit)
+		_, err := decodeNativeStdioJSONFromReader[nativeReadResponse](strings.NewReader(reply), nativeReadResponseLimit)
 		assert.Error(t, err, reply)
 	}
 
-	reply, err := decodeNativeReadJSON[nativeReadResponse](strings.NewReader(`{"VERSION":1,"\u0074ext":"retained","error":"partial failure"}`), nativeReadResponseLimit)
+	reply, err := decodeNativeStdioJSONFromReader[nativeReadResponse](strings.NewReader(`{"VERSION":1,"\u0074ext":"retained","error":"partial failure"}`), nativeReadResponseLimit)
 	require.NoError(t, err)
 	require.NotNil(t, reply.Text)
 	require.Equal(t, "retained", *reply.Text)

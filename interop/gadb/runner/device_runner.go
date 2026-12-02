@@ -178,7 +178,7 @@ func (r *DeviceRunner) BorrowMCPNativeClear(explicitSerial string) (MCPNativeCle
 	if explicitSerial == "" || r.native == nil || explicitSerial != r.native.serial {
 		return MCPNativeClear{}, fmt.Errorf("managed clear serial differs from the selected device")
 	}
-	return MCPNativeClear{binding: r.native}, nil
+	return MCPNativeClear{clearBinding: r.native}, nil
 }
 
 // CloseNativeADB releases only the native continuity socket owned by this runner.

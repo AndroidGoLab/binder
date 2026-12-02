@@ -231,7 +231,7 @@ func (s *Session) BorrowMCPNativeClear(explicitSerial string) (runner.MCPNativeC
 	return s.runner.BorrowMCPNativeClear(explicitSerial)
 }
 
-// Close releases the native borrow and Binder transport, then tears down the managed deployment.
+// Close closes the runner-owned native ADB continuity socket and Binder transport, then invokes managed cleanup.
 //
 // Example: closing MCP leaves the user's ADB server running.
 func (s *Session) Close(

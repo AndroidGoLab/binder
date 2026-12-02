@@ -120,7 +120,7 @@ func serveNativeClearStdio(
 	out io.Writer,
 	dialer logcatControlDialer,
 ) error {
-	req, err := decodeNativeReadJSON[nativeClearRequest](in, nativeReadRequestLimit)
+	req, err := decodeNativeStdioJSONFromReader[nativeClearRequest](in, nativeReadRequestLimit)
 	if err != nil {
 		return fmt.Errorf("decode native clear: %w", err)
 	}
@@ -142,7 +142,7 @@ func serveNativeClearStdio(
 //
 // Example: a reply with only main cannot conceal an unknown result for other defaults.
 func decodeNativeClearResponse(in io.Reader) ([]logcatClearOutcome, error) {
-	reply, err := decodeNativeReadJSON[nativeClearResponse](in, nativeReadRequestLimit)
+	reply, err := decodeNativeStdioJSONFromReader[nativeClearResponse](in, nativeReadRequestLimit)
 	if err != nil {
 		return nil, err
 	}

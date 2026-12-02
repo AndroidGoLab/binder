@@ -36,7 +36,7 @@ func TestNativeReadStdioOnlyAcceptsTypedRequests(t *testing.T) {
 	require.NoError(t, err)
 	var stdout bytes.Buffer
 	require.NoError(t, serveNativeReadStdio(t.Context(), bytes.NewReader(req), &stdout))
-	reply, err := decodeNativeReadJSON[nativeReadResponse](&stdout, nativeReadResponseLimit)
+	reply, err := decodeNativeStdioJSONFromReader[nativeReadResponse](&stdout, nativeReadResponseLimit)
 	require.NoError(t, err)
 	require.Empty(t, reply.Error)
 	require.NotNil(t, reply.Text)

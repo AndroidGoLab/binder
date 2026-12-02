@@ -117,7 +117,7 @@ func serveNativeReadStdio(
 	in io.Reader,
 	out io.Writer,
 ) error {
-	req, err := decodeNativeReadJSON[nativeReadRequest](in, nativeReadRequestLimit)
+	req, err := decodeNativeStdioJSONFromReader[nativeReadRequest](in, nativeReadRequestLimit)
 	if err != nil {
 		return fmt.Errorf("decode native read: %w", err)
 	}

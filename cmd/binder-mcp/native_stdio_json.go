@@ -7,21 +7,23 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"reflect"
 	"strings"
-	"unicode"
 
 	"github.com/buger/jsonparser"
 )
 
-// nativeJSONContainerDepth bounds the structural depth of the fixed stdio messages.
-//
-// Example: a clear response contains an object, its outcomes array, and outcome objects.
-const nativeJSONContainerDepth = 3
+const (
+	// nativeJSONFieldMaskBits is the maximum schema width tracked by a uint64.
+	//
+	// Example: an object with 65 fields is rejected rather than leaving its last field unchecked.
+	nativeJSONFieldMaskBits = 64
+)
 
-// decodeNativeReadJSON checks one bounded stdio message before decoding its typed fields.
+// decodeNativeStdioJSONFromReader checks one bounded stdio message before decoding its typed fields.
 //
 // Example: equivalent repeat keys, unknown fields, and trailing replies are protocol failures.
-func decodeNativeReadJSON[T any](
+func decodeNativeStdioJSONFromReader[T any](
 	reader io.Reader,
 	limit int,
 ) (T, error) {
@@ -31,7 +33,7 @@ func decodeNativeReadJSON[T any](
 		return value, err
 	}
 	if len(data) > limit {
-		return value, fmt.Errorf("native read message exceeds %d bytes", limit)
+		return value, fmt.Errorf("native stdio message exceeds %d bytes", limit)
 	}
 	return decodeNativeStdioJSON[T](data)
 }
@@ -48,7 +50,7 @@ func decodeNativeStdioJSON[T any](data []byte) (T, error) {
 	}
 	data = bytes.TrimSpace(data)
 	var err error
-	scan := nativeJSONFields{remaining: nativeJSONContainerDepth}
+	scan := nativeJSONFields{shape: reflect.TypeFor[T]()}
 	switch data[0] {
 	case '{':
 		err = scan.check(data, jsonparser.Object)
@@ -66,35 +68,34 @@ func decodeNativeStdioJSON[T any](data []byte) (T, error) {
 	return value, nil
 }
 
-// nativeJSONFields tracks names within one object or the first invalid array element.
+// nativeJSONFields tracks seen schema fields in one object or the first invalid array element.
 //
 // Example: identical names in different clear outcomes do not collide.
 type nativeJSONFields struct {
-	keys      map[string]struct{}
-	err       error
-	remaining int
+	shape reflect.Type
+	seen  uint64
+	err   error
 }
 
-// check rejects duplicate effective assignments in this container and its children.
+// check rejects duplicate assignments only along the typed wire schema.
 //
 // Example: a repeated outcome status cannot turn an unknown result into an acknowledgement.
 func (f *nativeJSONFields) check(
 	data []byte,
 	kind jsonparser.ValueType,
 ) error {
-	switch kind {
-	case jsonparser.Object, jsonparser.Array:
-		if f.remaining == 0 {
-			return fmt.Errorf("native stdio JSON nesting exceeds %d containers", nativeJSONContainerDepth)
-		}
-	default:
-		return nil
+	if f.shape.Kind() == reflect.Pointer {
+		f.shape = f.shape.Elem()
 	}
-	switch kind {
-	case jsonparser.Object:
-		f.keys = make(map[string]struct{})
+
+	// Leave unknown fields and mismatched shapes to the typed decoder.
+	switch {
+	case kind == jsonparser.Object && f.shape.Kind() == reflect.Struct:
+		if f.shape.NumField() > nativeJSONFieldMaskBits {
+			return fmt.Errorf("native stdio JSON schema %v exceeds %d fields", f.shape, nativeJSONFieldMaskBits)
+		}
 		return jsonparser.ObjectEach(data, f.checkField)
-	case jsonparser.Array:
+	case kind == jsonparser.Array && f.shape.Kind() == reflect.Slice:
 		_, err := jsonparser.ArrayEach(data, f.checkElement)
 		if err != nil {
 			return err
@@ -104,7 +105,7 @@ func (f *nativeJSONFields) check(
 	return nil
 }
 
-// checkField folds an already unescaped key exactly as the typed decoder matches fields.
+// checkField matches an unescaped key against direct JSON tags and marks its schema ordinal.
 //
 // Example: "status", "STATUS", and "\u017ftatus" address the same outcome field.
 func (f *nativeJSONFields) checkField(
@@ -113,13 +114,23 @@ func (f *nativeJSONFields) checkField(
 	kind jsonparser.ValueType,
 	_ int,
 ) error {
-	folded := strings.Map(foldNativeJSONRune, string(key))
-	if _, present := f.keys[folded]; present {
-		return fmt.Errorf("repeated native stdio JSON field %q", key)
+	for i := range f.shape.NumField() {
+		field := f.shape.Field(i)
+		name, _, _ := strings.Cut(field.Tag.Get("json"), ",")
+		if name == "" || name == "-" || !bytes.EqualFold(key, []byte(name)) {
+			continue
+		}
+
+		bit := uint64(1) << i
+		if f.seen&bit != 0 {
+			return fmt.Errorf("repeated native stdio JSON field %q", key)
+		}
+
+		f.seen |= bit
+		nested := nativeJSONFields{shape: field.Type}
+		return nested.check(value, kind)
 	}
-	f.keys[folded] = struct{}{}
-	nested := nativeJSONFields{remaining: f.remaining - 1}
-	return nested.check(value, kind)
+	return nil
 }
 
 // checkElement gives each element a fresh field-name scope and records the first failure.
@@ -138,19 +149,6 @@ func (f *nativeJSONFields) checkElement(
 		f.err = err
 		return
 	}
-	nested := nativeJSONFields{remaining: f.remaining - 1}
+	nested := nativeJSONFields{shape: f.shape.Elem()}
 	f.err = nested.check(value, kind)
-}
-
-// foldNativeJSONRune returns the least rune in the encoding/json case-fold class.
-//
-// Example: ASCII S and Unicode long s fold to the same effective decoder key.
-func foldNativeJSONRune(r rune) rune {
-	for {
-		next := unicode.SimpleFold(r)
-		if next <= r {
-			return next
-		}
-		r = next
-	}
 }

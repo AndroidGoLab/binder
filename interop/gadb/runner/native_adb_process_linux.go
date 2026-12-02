@@ -65,7 +65,7 @@ func (c MCPNativeClear) ClearNativeStdio(
 	out io.Writer,
 	diagnostic io.Writer,
 ) (bool, error) {
-	return c.binding.runMCPNativeStdio(ctx, NativeADBClear, in, out, diagnostic)
+	return c.clearBinding.runMCPNativeStdio(ctx, NativeADBClear, in, out, diagnostic)
 }
 
 // runMCPNativeStdio supervises exactly one child implementing the registered fixed MCP helper.

@@ -13,6 +13,23 @@ import (
 	"github.com/AndroidGoLab/binder/interop/gadb/runner"
 )
 
+// attachedNativeOperation names an operation admitted by one of the attached routes.
+//
+// Example: attached reads cannot pass an arbitrary helper mode.
+type attachedNativeOperation int
+
+const (
+	// attachedNativeReadOperation selects the fixed read helper mode.
+	//
+	// Example: a list_directory request goes through the read route.
+	attachedNativeReadOperation attachedNativeOperation = iota + 1
+
+	// attachedNativeClearOperation selects the fixed clear helper mode.
+	//
+	// Example: only the independently admitted clear route selects this operation.
+	attachedNativeClearOperation
+)
+
 // nativeReadTarget authorizes native reads only; nil means the tools are absent.
 //
 // Example: a managed read cannot switch to an independently attached device.
@@ -86,7 +103,9 @@ func (c managedNativeClear) clearDescription() string {
 // attachedNativeRead names an independently admitted read-only endpoint.
 //
 // Example: attaching a Binder proxy does not select a native device.
-type attachedNativeRead string
+type attachedNativeRead struct {
+	readSerial string
+}
 
 // attachedReadRoute returns nil when no independent read device was configured.
 //
@@ -95,13 +114,13 @@ func attachedReadRoute(serial string) nativeReadTarget {
 	if serial == "" {
 		return nil
 	}
-	return attachedNativeRead(serial)
+	return attachedNativeRead{readSerial: serial}
 }
 
 // Serial returns the literal configured read device.
 //
 // Example: pass a network-device serial unchanged to the fixed child.
-func (r attachedNativeRead) Serial() string { return string(r) }
+func (r attachedNativeRead) Serial() string { return r.readSerial }
 
 // readDescription warns that native and Binder targets are independently selected.
 //
@@ -119,14 +138,16 @@ func (r attachedNativeRead) ReadNativeStdio(
 	out io.Writer,
 	diagnostic io.Writer,
 ) error {
-	_, err := runAttachedNativeStdio(ctx, r.Serial(), modeNativeReadStdio, in, out, diagnostic)
+	_, err := runAttachedNativeStdio(ctx, r.Serial(), attachedNativeReadOperation, in, out, diagnostic)
 	return err
 }
 
 // attachedNativeClear names a separately admitted independent clear device.
 //
-// Example: an independent read serial alone cannot produce this value.
-type attachedNativeClear string
+// Example: the clear route factory constructs this only after clear preflight.
+type attachedNativeClear struct {
+	clearSerial string
+}
 
 // attachedClearRoute returns nil when no independent clear device was explicitly configured.
 //
@@ -135,13 +156,13 @@ func attachedClearRoute(serial string) nativeClearTarget {
 	if serial == "" {
 		return nil
 	}
-	return attachedNativeClear(serial)
+	return attachedNativeClear{clearSerial: serial}
 }
 
 // Serial returns the literal independently configured clear serial.
 //
 // Example: post-start errors identify that same device without another lookup.
-func (c attachedNativeClear) Serial() string { return string(c) }
+func (c attachedNativeClear) Serial() string { return c.clearSerial }
 
 // clearDescription warns that the clear device was selected independently of the Binder peer.
 //
@@ -159,13 +180,8 @@ func (c attachedNativeClear) ClearNativeStdio(
 	out io.Writer,
 	diagnostic io.Writer,
 ) (bool, error) {
-	return runAttachedNativeStdio(ctx, c.Serial(), modeNativeClearStdio, in, out, diagnostic)
+	return runAttachedNativeStdio(ctx, c.Serial(), attachedNativeClearOperation, in, out, diagnostic)
 }
-
-// nativeStdioMode names one fixed device-side helper mode.
-//
-// Example: attached reads select modeNativeReadStdio.
-type nativeStdioMode string
 
 // runAttachedNativeStdio supervises exactly one child selected by the operation-specific route.
 //
@@ -173,12 +189,22 @@ type nativeStdioMode string
 func runAttachedNativeStdio(
 	ctx context.Context,
 	serial string,
-	mode nativeStdioMode,
+	op attachedNativeOperation,
 	in io.Reader,
 	out io.Writer,
 	diagnostic io.Writer,
 ) (bool, error) {
-	cmd := exec.CommandContext(ctx, "adb", "-s", serial, "shell", "-T", "-e", "none", "exec", deviceNativeReadPath, "--mode", string(mode))
+	var mode string
+	switch op {
+	case attachedNativeReadOperation:
+		mode = modeNativeReadStdio
+	case attachedNativeClearOperation:
+		mode = modeNativeClearStdio
+	default:
+		return false, fmt.Errorf("unknown attached native stdio operation %d", op)
+	}
+
+	cmd := exec.CommandContext(ctx, "adb", "-s", serial, "shell", "-T", "-e", "none", "exec", deviceNativeReadPath, "--mode", mode)
 	cmd.WaitDelay = time.Second
 	cmd.Stdin = in
 	cmd.Stdout = out

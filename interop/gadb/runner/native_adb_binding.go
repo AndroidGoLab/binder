@@ -69,17 +69,17 @@ func (r MCPNativeRead) Serial() string {
 //
 // Example: read registration cannot issue or exercise this independently admitted borrow.
 type MCPNativeClear struct {
-	binding *nativeADBBinding
+	clearBinding *nativeADBBinding
 }
 
 // Serial returns the managed device explicitly matched for clear, or empty when absent.
 //
 // Example: identify the device whose outcome the caller must report.
 func (c MCPNativeClear) Serial() string {
-	if c.binding == nil {
+	if c.clearBinding == nil {
 		return ""
 	}
-	return c.binding.serial
+	return c.clearBinding.serial
 }
 
 // dialNativeADB opens only a numeric loopback socket with no ambient selectors.
