@@ -14,6 +14,12 @@ type ParcelableSpec struct {
 	// Present only when java2spec has analyzed the corresponding Java class.
 	JavaWireFormat []JavaWireField `yaml:"java_wire_format,omitempty"`
 
+	// JavaBodyOnly describes an exact dependency body without a public creator.
+	JavaBodyOnly bool `yaml:"java_body_only,omitempty"`
+
+	// JavaNominalOnly retains a verified identity without projecting a Go body.
+	JavaNominalOnly bool `yaml:"java_nominal_only,omitempty"`
+
 	// ConfinedJavaCodec marks a source-verified layout that must pass coverage
 	// checks before it can implement parcel.Parcelable.
 	ConfinedJavaCodec bool     `yaml:"confined_java_codec,omitempty"`

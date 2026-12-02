@@ -24,6 +24,8 @@ type JavaExtractor struct {
 	stream       *antlr.CommonTokenStream
 	parser       *javaparser.JavaParser
 	filesInEpoch int
+	// Declarations is the read-only corpus index used to bind Java wire edges.
+	Declarations *JavaDeclarations
 }
 
 // NewJavaExtractor creates a reusable extractor.
@@ -71,7 +73,8 @@ func newPredictionDFAs(atn *antlr.ATN) []*antlr.DFA {
 // Example: an unrecognized method call makes only its own layout uncertain.
 type JavaLayout struct {
 	ParcelableSpec
-	Notes []string
+	Notes  []string
+	Writer JavaParcelWriter
 }
 
 // ExtractSpecs parses parcelable layouts using the package declared in Java.
@@ -90,24 +93,42 @@ func (e *JavaExtractor) ExtractSpecs(javaSrc string) []ParcelableSpec {
 //
 // Example: a delegated write can be flagged without changing the projected YAML.
 func (e *JavaExtractor) ExtractSpecsWithNotes(javaSrc string) []JavaLayout {
-	if e.filesInEpoch == javaPredictionEpochSize {
-		e.resetPredictionCaches()
+	var selectOwner func(string) bool
+	if e.Declarations != nil {
+		selectOwner = func(string) bool { return true }
 	}
-	e.filesInEpoch++
-	input := antlr.NewInputStream(javaSrc)
-	e.lexer.SetInputStream(input)
-	e.stream.SetTokenSource(e.lexer)
-	e.parser.SetTokenStream(e.stream)
+	return e.ExtractSelectedSpecsWithNotes(javaSrc, selectOwner)
+}
 
-	tree := e.parser.CompilationUnit()
+// ExtractSelectedSpecsWithNotes applies exact rules only to eligible canonical owners.
+//
+// Example: a selected nested body and an unselected sibling share the same source file.
+func (e *JavaExtractor) ExtractSelectedSpecsWithNotes(javaSrc string, selectOwner func(string) bool) []JavaLayout {
+	tree := e.parseCompilationUnit(javaSrc)
 	declaration := tree.PackageDeclaration()
 	if declaration == nil || declaration.QualifiedName() == nil {
 		return nil
 	}
 
 	listener := newParcelableListener(declaration.QualifiedName().GetText())
+	listener.declarations = e.Declarations
+	listener.selectExactOwner = selectOwner
 	antlr.ParseTreeWalkerDefault.Walk(listener, tree)
 	return listener.layouts
+}
+
+// parseCompilationUnit reuses the extractor's parser to parse one source unit.
+//
+// Example: index declarations before attempting to extract writer layouts.
+func (e *JavaExtractor) parseCompilationUnit(javaSrc string) javaparser.ICompilationUnitContext {
+	if e.filesInEpoch == javaPredictionEpochSize {
+		e.resetPredictionCaches()
+	}
+	e.filesInEpoch++
+	e.lexer.SetInputStream(antlr.NewInputStream(javaSrc))
+	e.stream.SetTokenSource(e.lexer)
+	e.parser.SetTokenStream(e.stream)
+	return e.parser.CompilationUnit()
 }
 
 // ExtractSpecs is a convenience function for one-shot extraction.
@@ -120,15 +141,16 @@ func ExtractSpecs(javaSrc string) []ParcelableSpec {
 // javaWriteMethodToSpecType maps Java Parcel write method names
 // to their corresponding spec type strings.
 var javaWriteMethodToSpecType = map[string]string{
-	"writeString8":           "string8",
-	"writeString":            "string16",
-	"writeString16":          "string16",
-	"writeInt":               "int32",
-	"writeLong":              "int64",
-	"writeFloat":             "float32",
-	"writeDouble":            "float64",
-	"writeBoolean":           "bool",
-	"writeBundle":            "bundle",
+	"writeString8":      "string8",
+	"writeString8Array": "string8_array",
+	"writeString":       "string16",
+	"writeString16":     "string16",
+	"writeInt":          "int32",
+	"writeLong":         "int64",
+	"writeFloat":        "float32",
+	"writeDouble":       "float64",
+	"writeBoolean":      "bool",
+	"writeBundle":       "bundle",
 	// TODO: distinguish class-named writeParcelable framing from writeTypedObject.
 	"writeParcelable":        "typed_object",
 	"writeTypedObject":       "typed_object",

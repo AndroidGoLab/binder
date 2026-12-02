@@ -9,7 +9,7 @@ type JavaWireField struct {
 	Name string
 	// WriteMethod is the spec type: bool, int32, int64, float32, float64,
 	// string8, string16, typed_object, repeated, or opaque.
-	WriteMethod string
+	WriteMethod    string
 	NullableString bool
 	// Condition, if non-empty, gates the field. Forms: a bitmask
 	// expression like "FieldsMask & 256" (serialized only when that bit
@@ -22,6 +22,8 @@ type JavaWireField struct {
 	// The codegen uses this to generate a *GoType struct field with proper
 	// nullable marshal/unmarshal instead of an opaque null marker.
 	GoType string
+	// ExactType requires the source-bound codec; it cannot become opaque.
+	ExactType bool
 	// Elements, if non-empty, describes the sub-fields of a repeated
 	// (array-of-structs) wire format group. Each element describes one
 	// field of the repeated item.
@@ -30,11 +32,13 @@ type JavaWireField struct {
 
 // ParcelableDecl represents an AIDL parcelable declaration.
 type ParcelableDecl struct {
-	Pos       Position
-	Annots    []*Annotation
-	ParcName  string
-	Fields    []*FieldDecl
-	Constants []*ConstantDecl
+	// JavaBodyOnly disables creator publication for a direct dependency body.
+	JavaBodyOnly bool
+	Pos          Position
+	Annots       []*Annotation
+	ParcName     string
+	Fields       []*FieldDecl
+	Constants    []*ConstantDecl
 	// Nested type definitions inside this parcelable.
 	NestedTypes []Definition
 	// CppHeader is set for forward-declared parcelables (cpp_header "...").

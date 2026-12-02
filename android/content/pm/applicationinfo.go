@@ -66,6 +66,207 @@ type ApplicationInfo struct {
 	CreateTimestamp                      int64
 	LocaleConfigRes                      int32
 	AllowCrossUidActivitySwitchFromBelow bool
+	Super                                PackageItemInfo
+	StorageUuid                          *parcel.UUID128
+	SplitNames                           []*string
+	SplitSourceDirs                      []*string
+	SplitPublicSourceDirs                []*string
+	SplitDependencies                    []parcel.SparseInt32ArrayEntry
+	ResourceDirs                         []*string
+	OverlayPaths                         []*string
+	SharedLibraryFiles                   []*string
+	SharedLibraryInfos                   []*SharedLibraryInfo
+	OptionalSharedLibraryInfos           []*SharedLibraryInfo
+	SplitClassLoaderNames                []*string
+	RequestRawExternalStorageAccess      *bool
+	AppClassNamesByProcess               []parcel.String16Entry
+	KnownActivityEmbeddingCerts          []*string
+	string8Nulls                         [3]uint8
+}
+
+// ApplicationInfoString8Field selects one nullable String8 field.
+//
+// Example: inspect a decoded field without changing its public string value.
+type ApplicationInfoString8Field uint8
+
+const (
+	// ApplicationInfoString8FieldTaskAffinity selects TaskAffinity.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldTaskAffinity ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldPermission selects Permission.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldPermission ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldProcessName selects ProcessName.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldProcessName ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldClassName selects ClassName.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldClassName ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldScanSourceDir selects ScanSourceDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldScanSourceDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldScanPublicSourceDir selects ScanPublicSourceDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldScanPublicSourceDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldSourceDir selects SourceDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldSourceDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldPublicSourceDir selects PublicSourceDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldPublicSourceDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldNativeLibraryDir selects NativeLibraryDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldNativeLibraryDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldSecondaryNativeLibraryDir selects SecondaryNativeLibraryDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldSecondaryNativeLibraryDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldNativeLibraryRootDir selects NativeLibraryRootDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldNativeLibraryRootDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldPrimaryCpuAbi selects PrimaryCpuAbi.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldPrimaryCpuAbi ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldSecondaryCpuAbi selects SecondaryCpuAbi.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldSecondaryCpuAbi ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldSeInfo selects SeInfo.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldSeInfo ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldSeInfoUser selects SeInfoUser.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldSeInfoUser ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldDataDir selects DataDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldDataDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldDeviceProtectedDataDir selects DeviceProtectedDataDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldDeviceProtectedDataDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldCredentialProtectedDataDir selects CredentialProtectedDataDir.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldCredentialProtectedDataDir ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldManageSpaceActivityName selects ManageSpaceActivityName.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldManageSpaceActivityName ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldBackupAgentName selects BackupAgentName.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldBackupAgentName ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldClassLoaderName selects ClassLoaderName.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldClassLoaderName ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldCompileSdkVersionCodename selects CompileSdkVersionCodename.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldCompileSdkVersionCodename ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldAppComponentFactory selects AppComponentFactory.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldAppComponentFactory ApplicationInfoString8Field = iota
+	// ApplicationInfoString8FieldZygotePreloadName selects ZygotePreloadName.
+	//
+	// Example: use the selector with SetString8Value.
+	ApplicationInfoString8FieldZygotePreloadName ApplicationInfoString8Field = iota
+)
+
+// string8Field selects the public string backing a wire slot.
+//
+// Example: a selected field can be updated by SetString8Value.
+func (s *ApplicationInfo) string8Field(field ApplicationInfoString8Field) *string {
+	switch field {
+	case ApplicationInfoString8FieldTaskAffinity:
+		return &s.TaskAffinity
+	case ApplicationInfoString8FieldPermission:
+		return &s.Permission
+	case ApplicationInfoString8FieldProcessName:
+		return &s.ProcessName
+	case ApplicationInfoString8FieldClassName:
+		return &s.ClassName
+	case ApplicationInfoString8FieldScanSourceDir:
+		return &s.ScanSourceDir
+	case ApplicationInfoString8FieldScanPublicSourceDir:
+		return &s.ScanPublicSourceDir
+	case ApplicationInfoString8FieldSourceDir:
+		return &s.SourceDir
+	case ApplicationInfoString8FieldPublicSourceDir:
+		return &s.PublicSourceDir
+	case ApplicationInfoString8FieldNativeLibraryDir:
+		return &s.NativeLibraryDir
+	case ApplicationInfoString8FieldSecondaryNativeLibraryDir:
+		return &s.SecondaryNativeLibraryDir
+	case ApplicationInfoString8FieldNativeLibraryRootDir:
+		return &s.NativeLibraryRootDir
+	case ApplicationInfoString8FieldPrimaryCpuAbi:
+		return &s.PrimaryCpuAbi
+	case ApplicationInfoString8FieldSecondaryCpuAbi:
+		return &s.SecondaryCpuAbi
+	case ApplicationInfoString8FieldSeInfo:
+		return &s.SeInfo
+	case ApplicationInfoString8FieldSeInfoUser:
+		return &s.SeInfoUser
+	case ApplicationInfoString8FieldDataDir:
+		return &s.DataDir
+	case ApplicationInfoString8FieldDeviceProtectedDataDir:
+		return &s.DeviceProtectedDataDir
+	case ApplicationInfoString8FieldCredentialProtectedDataDir:
+		return &s.CredentialProtectedDataDir
+	case ApplicationInfoString8FieldManageSpaceActivityName:
+		return &s.ManageSpaceActivityName
+	case ApplicationInfoString8FieldBackupAgentName:
+		return &s.BackupAgentName
+	case ApplicationInfoString8FieldClassLoaderName:
+		return &s.ClassLoaderName
+	case ApplicationInfoString8FieldCompileSdkVersionCodename:
+		return &s.CompileSdkVersionCodename
+	case ApplicationInfoString8FieldAppComponentFactory:
+		return &s.AppComponentFactory
+	case ApplicationInfoString8FieldZygotePreloadName:
+		return &s.ZygotePreloadName
+	default:
+		panic("invalid ApplicationInfoString8Field")
+	}
+}
+
+// IsString8Null reports effective wire nullness for the selected field.
+//
+// Example: a direct nonempty string assignment takes precedence over decoded null.
+func (s *ApplicationInfo) IsString8Null(field ApplicationInfoString8Field) bool {
+	return *s.string8Field(field) == "" && s.string8Nulls[field/8]&(1<<(field%8)) != 0
+}
+
+// SetString8Value sets the selected field and its wire null state.
+// Use this method for explicit present-empty: assigning an empty string directly
+// cannot distinguish unchanged decoded null from a request to clear it.
+//
+// Example: pass an empty string and false to write a present empty value.
+func (s *ApplicationInfo) SetString8Value(field ApplicationInfoString8Field, value string, isNull bool) {
+	dst := s.string8Field(field)
+	if isNull {
+		*dst = ""
+		s.string8Nulls[field/8] |= 1 << (field % 8)
+		return
+	}
+	*dst = value
+	s.string8Nulls[field/8] &^= 1 << (field % 8)
 }
 
 var _ parcel.Parcelable = (*ApplicationInfo)(nil)
@@ -79,11 +280,32 @@ func (s *ApplicationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteInt32(-1) // null Super
-	p.WriteString(s.TaskAffinity)
-	p.WriteString(s.Permission)
-	p.WriteString(s.ProcessName)
-	p.WriteString(s.ClassName)
+	if _repeat, _err := parcel.WriteSquashMarker(p, s); _repeat || _err != nil {
+		return _err
+	}
+	if _err := s.Super.MarshalParcel(ctx, p); _err != nil {
+		return _err
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldTaskAffinity) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.TaskAffinity)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldPermission) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.Permission)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldProcessName) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.ProcessName)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldClassName) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.ClassName)
+	}
 	p.WriteInt32(s.Theme)
 	p.WriteInt32(s.Flags)
 	p.WriteInt32(s.PrivateFlags)
@@ -91,32 +313,105 @@ func (s *ApplicationInfo) MarshalParcel(
 	p.WriteInt32(s.RequiresSmallestWidthDp)
 	p.WriteInt32(s.CompatibleWidthLimitDp)
 	p.WriteInt32(s.LargestWidthLimitDp)
-	p.WriteInt64(0) // placeholder GetMostSignificantBits()
-	p.WriteInt64(0) // placeholder GetLeastSignificantBits()
-	p.WriteString(s.ScanSourceDir)
-	p.WriteString(s.ScanPublicSourceDir)
-	p.WriteString(s.SourceDir)
-	p.WriteString(s.PublicSourceDir)
-	p.WriteInt32(-1) // null SplitNames
-	p.WriteInt32(-1) // null SplitSourceDirs
-	p.WriteInt32(-1) // null SplitPublicSourceDirs
-	p.WriteInt32(-1) // null (SparseArray)splitDependencies
-	p.WriteString(s.NativeLibraryDir)
-	p.WriteString(s.SecondaryNativeLibraryDir)
-	p.WriteString(s.NativeLibraryRootDir)
+	p.WriteNullableUUID128(s.StorageUuid)
+	if s.IsString8Null(ApplicationInfoString8FieldScanSourceDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.ScanSourceDir)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldScanPublicSourceDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.ScanPublicSourceDir)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldSourceDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.SourceDir)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldPublicSourceDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.PublicSourceDir)
+	}
+	if _err := p.WriteString8Array(s.SplitNames); _err != nil {
+		return _err
+	}
+	if _err := p.WriteString8Array(s.SplitSourceDirs); _err != nil {
+		return _err
+	}
+	if _err := p.WriteString8Array(s.SplitPublicSourceDirs); _err != nil {
+		return _err
+	}
+	if _err := p.WriteSparseInt32Arrays(ctx, s.SplitDependencies); _err != nil {
+		return _err
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldNativeLibraryDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.NativeLibraryDir)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldSecondaryNativeLibraryDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.SecondaryNativeLibraryDir)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldNativeLibraryRootDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.NativeLibraryRootDir)
+	}
 	p.WriteBool(s.NativeLibraryRootRequiresIsa)
-	p.WriteString(s.PrimaryCpuAbi)
-	p.WriteString(s.SecondaryCpuAbi)
-	p.WriteInt32(-1) // null ResourceDirs
-	p.WriteInt32(-1) // null OverlayPaths
-	p.WriteString(s.SeInfo)
-	p.WriteString(s.SeInfoUser)
-	p.WriteInt32(-1) // null SharedLibraryFiles
-	p.WriteInt32(-1) // null SharedLibraryInfos
-	p.WriteInt32(-1) // null OptionalSharedLibraryInfos
-	p.WriteString(s.DataDir)
-	p.WriteString(s.DeviceProtectedDataDir)
-	p.WriteString(s.CredentialProtectedDataDir)
+	if s.IsString8Null(ApplicationInfoString8FieldPrimaryCpuAbi) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.PrimaryCpuAbi)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldSecondaryCpuAbi) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.SecondaryCpuAbi)
+	}
+	if _err := p.WriteString8Array(s.ResourceDirs); _err != nil {
+		return _err
+	}
+	if _err := p.WriteString8Array(s.OverlayPaths); _err != nil {
+		return _err
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldSeInfo) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.SeInfo)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldSeInfoUser) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.SeInfoUser)
+	}
+	if _err := p.WriteString8Array(s.SharedLibraryFiles); _err != nil {
+		return _err
+	}
+	if _err := parcel.WriteJavaCreatorList(ctx, p, parcel.TypedCreatorList, "android.content.pm.SharedLibraryInfo", s.SharedLibraryInfos); _err != nil {
+		return _err
+	}
+	if _err := parcel.WriteJavaCreatorList(ctx, p, parcel.TypedCreatorList, "android.content.pm.SharedLibraryInfo", s.OptionalSharedLibraryInfos); _err != nil {
+		return _err
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldDataDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.DataDir)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldDeviceProtectedDataDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.DeviceProtectedDataDir)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldCredentialProtectedDataDir) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.CredentialProtectedDataDir)
+	}
 	p.WriteInt32(s.Uid)
 	p.WriteInt32(s.MinSdkVersion)
 	p.WriteInt32(s.TargetSdkVersion)
@@ -124,8 +419,16 @@ func (s *ApplicationInfo) MarshalParcel(
 	p.WriteBool(s.Enabled)
 	p.WriteInt32(s.EnabledSetting)
 	p.WriteInt32(s.InstallLocation)
-	p.WriteString(s.ManageSpaceActivityName)
-	p.WriteString(s.BackupAgentName)
+	if s.IsString8Null(ApplicationInfoString8FieldManageSpaceActivityName) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.ManageSpaceActivityName)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldBackupAgentName) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.BackupAgentName)
+	}
 	p.WriteInt32(s.DescriptionRes)
 	p.WriteInt32(s.UiOptions)
 	p.WriteInt32(s.FullBackupContent)
@@ -134,28 +437,471 @@ func (s *ApplicationInfo) MarshalParcel(
 	p.WriteInt32(s.NetworkSecurityConfigRes)
 	p.WriteInt32(s.Category)
 	p.WriteInt32(s.TargetSandboxVersion)
-	p.WriteString(s.ClassLoaderName)
-	p.WriteInt32(-1) // null SplitClassLoaderNames
+	if s.IsString8Null(ApplicationInfoString8FieldClassLoaderName) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.ClassLoaderName)
+	}
+	if _err := p.WriteString8Array(s.SplitClassLoaderNames); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.CompileSdkVersion)
-	p.WriteString(s.CompileSdkVersionCodename)
-	p.WriteString(s.AppComponentFactory)
+	if s.IsString8Null(ApplicationInfoString8FieldCompileSdkVersionCodename) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.CompileSdkVersionCodename)
+	}
+	if s.IsString8Null(ApplicationInfoString8FieldAppComponentFactory) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.AppComponentFactory)
+	}
 	p.WriteInt32(s.IconRes)
 	p.WriteInt32(s.RoundIconRes)
 	p.WriteInt32(s.HiddenApiPolicy)
 	p.WriteBool(s.HiddenUntilInstalled)
-	p.WriteString(s.ZygotePreloadName)
+	if s.IsString8Null(ApplicationInfoString8FieldZygotePreloadName) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.ZygotePreloadName)
+	}
 	p.WriteInt32(s.GwpAsanMode)
 	p.WriteInt32(s.MemtagMode)
 	p.WriteInt32(s.NativeHeapZeroInitialized)
+	p.WriteParcelledBoolean(s.RequestRawExternalStorageAccess)
 	p.WriteInt64(s.CreateTimestamp)
-	p.WriteInt32(0)
+	p.WriteString16Entries(s.AppClassNamesByProcess)
 	p.WriteInt32(s.LocaleConfigRes)
 	p.WriteBool(s.AllowCrossUidActivitySwitchFromBelow)
+	if _err := p.WriteString16Set(s.KnownActivityEmbeddingCerts); _err != nil {
+		return _err
+	}
 	return nil
 }
 
 func (s *ApplicationInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
-	return nil // opaque Super: cannot skip without known wire format
+	_value, _err := parcel.ReadSquashed(p, s, (*ApplicationInfo).unmarshalUnsquashed)
+	if _err == nil && _value != s {
+		*s = *_value
+	}
+	return _err
+}
+
+// ReadApplicationInfoBody reads an inline or already-present squashed value, keeping pointer identity.
+//
+// Example: an aggregate reads this after its own typed presence marker, if any.
+func ReadApplicationInfoBody(p *parcel.Parcel) (*ApplicationInfo, error) {
+	return parcel.ReadSquashed(p, nil, (*ApplicationInfo).unmarshalUnsquashed)
+}
+
+func (s *ApplicationInfo) unmarshalUnsquashed(p *parcel.Parcel) error {
+	var _err error
+	if _err := s.Super.UnmarshalParcel(p); _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldTaskAffinity, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldPermission, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldProcessName, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldClassName, _value, _null)
+	}
+	s.Theme, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.Flags, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.PrivateFlags, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.PrivateFlagsExt, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.RequiresSmallestWidthDp, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.CompatibleWidthLimitDp, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.LargestWidthLimitDp, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_v, _e := p.ReadNullableUUID128()
+		if _e != nil {
+			return _e
+		}
+		s.StorageUuid = _v
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldScanSourceDir, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldScanPublicSourceDir, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldSourceDir, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldPublicSourceDir, _value, _null)
+	}
+	{
+		_values, _arrayErr := p.ReadString8Array()
+		if _arrayErr != nil {
+			return _arrayErr
+		}
+		s.SplitNames = _values
+	}
+	{
+		_values, _arrayErr := p.ReadString8Array()
+		if _arrayErr != nil {
+			return _arrayErr
+		}
+		s.SplitSourceDirs = _values
+	}
+	{
+		_values, _arrayErr := p.ReadString8Array()
+		if _arrayErr != nil {
+			return _arrayErr
+		}
+		s.SplitPublicSourceDirs = _values
+	}
+	{
+		_v, _e := p.ReadSparseInt32Arrays()
+		if _e != nil {
+			return _e
+		}
+		s.SplitDependencies = _v
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldNativeLibraryDir, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldSecondaryNativeLibraryDir, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldNativeLibraryRootDir, _value, _null)
+	}
+	s.NativeLibraryRootRequiresIsa, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldPrimaryCpuAbi, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldSecondaryCpuAbi, _value, _null)
+	}
+	{
+		_values, _arrayErr := p.ReadString8Array()
+		if _arrayErr != nil {
+			return _arrayErr
+		}
+		s.ResourceDirs = _values
+	}
+	{
+		_values, _arrayErr := p.ReadString8Array()
+		if _arrayErr != nil {
+			return _arrayErr
+		}
+		s.OverlayPaths = _values
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldSeInfo, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldSeInfoUser, _value, _null)
+	}
+	{
+		_values, _arrayErr := p.ReadString8Array()
+		if _arrayErr != nil {
+			return _arrayErr
+		}
+		s.SharedLibraryFiles = _values
+	}
+	{
+		_v, _e := parcel.ReadJavaCreatorList[SharedLibraryInfo](p, parcel.TypedCreatorList, "android.content.pm.SharedLibraryInfo")
+		if _e != nil {
+			return _e
+		}
+		s.SharedLibraryInfos = _v
+	}
+	{
+		_v, _e := parcel.ReadJavaCreatorList[SharedLibraryInfo](p, parcel.TypedCreatorList, "android.content.pm.SharedLibraryInfo")
+		if _e != nil {
+			return _e
+		}
+		s.OptionalSharedLibraryInfos = _v
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldDataDir, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldDeviceProtectedDataDir, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldCredentialProtectedDataDir, _value, _null)
+	}
+	s.Uid, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.MinSdkVersion, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.TargetSdkVersion, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.LongVersionCode, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.Enabled, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	s.EnabledSetting, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.InstallLocation, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldManageSpaceActivityName, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldBackupAgentName, _value, _null)
+	}
+	s.DescriptionRes, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.UiOptions, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.FullBackupContent, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.DataExtractionRulesRes, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.CrossProfile, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	s.NetworkSecurityConfigRes, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.Category, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.TargetSandboxVersion, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldClassLoaderName, _value, _null)
+	}
+	{
+		_values, _arrayErr := p.ReadString8Array()
+		if _arrayErr != nil {
+			return _arrayErr
+		}
+		s.SplitClassLoaderNames = _values
+	}
+	s.CompileSdkVersion, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldCompileSdkVersionCodename, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldAppComponentFactory, _value, _null)
+	}
+	s.IconRes, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.RoundIconRes, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.HiddenApiPolicy, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.HiddenUntilInstalled, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ApplicationInfoString8FieldZygotePreloadName, _value, _null)
+	}
+	s.GwpAsanMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.MemtagMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.NativeHeapZeroInitialized, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_v, _e := p.ReadParcelledBoolean()
+		if _e != nil {
+			return _e
+		}
+		s.RequestRawExternalStorageAccess = _v
+	}
+	s.CreateTimestamp, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	{
+		_v, _e := p.ReadString16Entries()
+		if _e != nil {
+			return _e
+		}
+		s.AppClassNamesByProcess = _v
+	}
+	s.LocaleConfigRes, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.AllowCrossUidActivitySwitchFromBelow, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	{
+		_values, _setErr := p.ReadString16Set()
+		if _setErr != nil {
+			return _setErr
+		}
+		s.KnownActivityEmbeddingCerts = _values
+	}
+	return nil
 }

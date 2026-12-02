@@ -2,6 +2,7 @@ package wallpapereffectsgeneration
 
 import (
 	"context"
+	"fmt"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -27,7 +28,7 @@ func (s *CinematicEffectRequest) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.TaskId)
-	if _err := s.Bitmap.MarshalParcel(ctx, p); _err != nil {
+	if _err := fmt.Errorf("android.graphics.Bitmap CinematicEffectRequest.Bitmap: %w", parcel.ErrIncompleteCodec); _err != nil {
 		return _err
 	}
 	return nil
@@ -41,7 +42,7 @@ func (s *CinematicEffectRequest) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Bitmap.UnmarshalParcel(p); _err != nil {
+	if _err := fmt.Errorf("android.graphics.Bitmap CinematicEffectRequest.Bitmap: %w", parcel.ErrIncompleteCodec); _err != nil {
 		return _err
 	}
 	return nil

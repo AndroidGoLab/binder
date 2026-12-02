@@ -13146,14 +13146,8 @@ func (p *PackageManagerProxy) GetInstantAppIcon(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
+	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
 		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
-		}
 	}
 
 	return _result, nil
@@ -18300,14 +18294,8 @@ func (p *PackageManagerProxy) GetArchivedAppIcon(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
+	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
 		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
-		}
 	}
 
 	return _result, nil
@@ -23191,18 +23179,17 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		var _result graphics.Bitmap
-		_result, _err = s.Impl.GetInstantAppIcon(ctx, _arg_packageName)
+		_, _err = s.Impl.GetInstantAppIcon(ctx, _arg_packageName)
+		if _err == nil && true {
+			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
-			return nil, _err
-		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIPackageManagerIsInstantApp:
 		_arg_packageName, _err := _data.ReadString16()
@@ -24668,18 +24655,17 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _result graphics.Bitmap
-		_result, _err = s.Impl.GetArchivedAppIcon(ctx, _arg_packageName, _arg_user, _arg_callingPackageName)
+		_, _err = s.Impl.GetArchivedAppIcon(ctx, _arg_packageName, _arg_user, _arg_callingPackageName)
+		if _err == nil && true {
+			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
-			return nil, _err
-		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIPackageManagerIsAppArchivable:
 		_arg_packageName, _err := _data.ReadString16()

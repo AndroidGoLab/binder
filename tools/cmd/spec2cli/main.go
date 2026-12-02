@@ -87,6 +87,7 @@ type methodInfo struct {
 	Params              []paramInfo // excluding ctx
 	ReturnType          string      // empty if error-only
 	DisplayModePresence bool
+	BitmapPresence      bool
 }
 
 // paramInfo records the proxy's argument shape and CLI input policy.
@@ -99,6 +100,7 @@ type paramInfo struct {
 	IsOut                   bool // true for "out" params — returned as results, no CLI flag
 	IsDestination           bool // true for "out" and "inout" params — returned as results
 	RequiredScannerSettings bool
+	BitmapNullFlag          bool
 }
 
 // structField describes one field inside a known struct type.
@@ -178,7 +180,7 @@ var proxyParamImports map[string]proxyParamSignature
 //
 // Example: []types.Session2Token uses the actual proxy import, not the AIDL package name.
 type proxyParamSignature struct {
-	Types []string
+	Types   []string
 	Imports map[string]string
 }
 
@@ -349,7 +351,7 @@ func scanGoProxyMethods(
 				knownGoProxyMethods[methodKey] = paramCount
 				receiver := strings.Fields(line[:closeParen])
 				if len(receiver) == 3 {
-					key := importPath+":"+strings.TrimPrefix(receiver[2], "*")+":"+methodName
+					key := importPath + ":" + strings.TrimPrefix(receiver[2], "*") + ":" + methodName
 					proxyParamImports[key] = proxyParamSignature{Types: paramTypes, Imports: imports}
 				}
 				// Check if any param uses any or []any (or legacy equivalents).
@@ -1095,7 +1097,7 @@ func typeRefToGoType(
 		if tr.IsArray {
 			return "[]" + name
 		}
-		if tr.IsNullable || incompleteCLIParcelables[tr.Binding.Canonical] || isOptionalDisplayModeCLI(&tr) {
+		if tr.IsNullable || (incompleteCLIParcelables[tr.Binding.Canonical] && tr.Binding.Canonical != codegen.NominalBitmapIdentity) || isOptionalDisplayModeCLI(&tr) {
 			return "*" + name
 		}
 		return name
@@ -1179,6 +1181,15 @@ func convertInterfaceSpec(
 	for _, m := range iface.Methods {
 		mi := convertMethodSpec(m, aidlPackage)
 		bindScannerCLIInput(&mi, aidlPackage+"."+iface.Name, m.Name, scannerInputs)
+		if codegen.BitmapTypedNull(aidlPackage+"."+iface.Name, m.Name) {
+			mi.BitmapPresence = isIncompleteCLIScalar(&m.ReturnType) &&
+				m.ReturnType.Binding.Canonical == codegen.NominalBitmapIdentity && !strings.HasPrefix(mi.ReturnType, "*")
+			for i := range mi.Params {
+				p := &mi.Params[i]
+				p.BitmapNullFlag = isIncompleteCLIScalar(p.Ref) &&
+					p.Ref.Binding.Canonical == codegen.NominalBitmapIdentity && !strings.HasPrefix(p.Type, "*")
+			}
+		}
 		bindProxyParamPackages(&mi, ii)
 		ii.Methods = append(ii.Methods, mi)
 	}
@@ -1191,17 +1202,17 @@ func convertInterfaceSpec(
 // by the generated Go proxy and are NOT included in the Go method signature.
 // TODO: unify with codegen.identityParamNames
 var identityParamNames = map[string]string{
-	"callingPackage":  "String",
-	"opPackageName":   "String",
-	"attributionTag":  "String",
+	"callingPackage":   "String",
+	"opPackageName":    "String",
+	"attributionTag":   "String",
 	"callingFeatureId": "String",
-	"userId":          "int",
-	"userHandle":      "int",
-	"callingUserId":   "int",
-	"callingPid":      "int",
-	"appPid":          "int",
-	"callingUid":      "int",
-	"appUid":          "int",
+	"userId":           "int",
+	"userHandle":       "int",
+	"callingUserId":    "int",
+	"callingPid":       "int",
+	"appPid":           "int",
+	"callingUid":       "int",
+	"appUid":           "int",
 }
 
 // isIdentityParam returns true if the parameter is an identity parameter
@@ -1281,7 +1292,6 @@ func isIncompleteCLIScalar(ref *spec.TypeRef) bool {
 
 // ---- Type classification ----
 
-
 // normalizeCLITypeBindings resolves legacy references before CLI generation.
 //
 // Example: ambiguous Item references report all candidates instead of guessing.
@@ -1292,18 +1302,30 @@ func normalizeCLITypeBindings(specs map[string]*spec.PackageSpec) error {
 			canonical := ps.AIDLPackage + "." + name
 			definitions[canonical] = &parser.TypeBinding{Canonical: canonical, Package: ps.AIDLPackage, Type: name}
 		}
-		for _, d := range ps.Interfaces { add(d.Name) }
-		for _, d := range ps.Parcelables { add(d.Name) }
-		for _, d := range ps.Enums { add(d.Name) }
-		for _, d := range ps.Unions { add(d.Name) }
+		for _, d := range ps.Interfaces {
+			add(d.Name)
+		}
+		for _, d := range ps.Parcelables {
+			add(d.Name)
+		}
+		for _, d := range ps.Enums {
+			add(d.Name)
+		}
+		for _, d := range ps.Unions {
+			add(d.Name)
+		}
 	}
 	names := make([]string, 0, len(definitions))
-	for name := range definitions { names = append(names, name) }
+	for name := range definitions {
+		names = append(names, name)
+	}
 	sort.Strings(names)
 	var errs []error
 	var visit func(string, *spec.TypeRef, bool)
 	visit = func(owner string, ref *spec.TypeRef, parcelableField bool) {
-		for i := range ref.TypeArgs { visit(owner, &ref.TypeArgs[i], false) }
+		for i := range ref.TypeArgs {
+			visit(owner, &ref.TypeArgs[i], false)
+		}
 		name := ref.Name
 		if ref.Binding != nil {
 			if err := ref.Binding.Validate(); err != nil {
@@ -1358,7 +1380,9 @@ func normalizeCLITypeBindings(specs map[string]*spec.PackageSpec) error {
 		ref.Binding = definitions[candidates[0]]
 	}
 	keys := make([]string, 0, len(specs))
-	for key := range specs { keys = append(keys, key) }
+	for key := range specs {
+		keys = append(keys, key)
+	}
 	sort.Strings(keys)
 	for _, key := range keys {
 		ps := specs[key]
@@ -1368,16 +1392,22 @@ func normalizeCLITypeBindings(specs map[string]*spec.PackageSpec) error {
 				m := &d.Methods[j]
 				owner := ps.AIDLPackage + "." + d.Name + "." + m.Name
 				visit(owner+" return", &m.ReturnType, false)
-				for k := range m.Params { visit(owner+" parameter "+m.Params[k].Name, &m.Params[k].Type, false) }
+				for k := range m.Params {
+					visit(owner+" parameter "+m.Params[k].Name, &m.Params[k].Type, false)
+				}
 			}
 		}
 		for i := range ps.Parcelables {
 			d := &ps.Parcelables[i]
-			for j := range d.Fields { visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type, true) }
+			for j := range d.Fields {
+				visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type, true)
+			}
 		}
 		for i := range ps.Unions {
 			d := &ps.Unions[i]
-			for j := range d.Fields { visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type, false) }
+			for j := range d.Fields {
+				visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type, false)
+			}
 		}
 	}
 	return errors.Join(errs...)
@@ -2313,18 +2343,18 @@ func writeGenPackage(
 	// Each subpackage gets its own independent alias namespace.
 	importAliases := map[string]string{}
 	aliasCounts := map[string]int{
-		"context": 1,
-		"fmt":     1,
-		"os":      1,
-		"cobra":   1,
-		"binder":  1,
+		"context":   1,
+		"fmt":       1,
+		"os":        1,
+		"cobra":     1,
+		"binder":    1,
 		"conn":      1,
 		"output":    1,
 		"discovery": 1,
-		"hex":     1,
-		"json":    1,
-		"strconv": 1,
-		"strings": 1,
+		"hex":       1,
+		"json":      1,
+		"strconv":   1,
+		"strings":   1,
 	}
 
 	// Reserve the package name itself to avoid alias collisions.
@@ -2610,9 +2640,6 @@ func scanBodyNeeds(bodyStr string) needsTracker {
 	return needs
 }
 
-
-
-
 func writeInterfaceGroup(
 	buf *bytes.Buffer,
 	ci commandableIface,
@@ -2658,6 +2685,16 @@ func writeMethodCmd(
 	fmt.Fprintf(buf, "\t\tShort: %q,\n", shortDesc)
 
 	buf.WriteString("\t\tRunE: func(cmd *cobra.Command, args []string) error {\n")
+	for _, p := range m.Params {
+		if !p.BitmapNullFlag {
+			continue
+		}
+		alias := gc.ensureImport(modulePath + "/parcel")
+		flag := p.Name + "-null"
+		fmt.Fprintf(buf, "\t\t\tif explicitNull, err := cmd.Flags().GetBool(%q); err != nil {\n", flag)
+		buf.WriteString("\t\t\t\treturn err\n")
+		fmt.Fprintf(buf, "\t\t\t} else if !explicitNull { return fmt.Errorf(%q, %s.ErrIncompleteCodec) }\n", "--"+flag+" is required: %w", alias)
+	}
 	buf.WriteString("\t\t\tctx := cmd.Context()\n\n")
 	buf.WriteString("\t\t\tconn, err := conn.Open(ctx, cmd)\n")
 	buf.WriteString("\t\t\tif err != nil {\n")
@@ -2741,6 +2778,8 @@ func writeMethodCmd(
 	switch {
 	case m.DisplayModePresence:
 		buf.WriteString("\t\t\tf.Value(\"present\", result != nil)\n")
+	case m.BitmapPresence:
+		buf.WriteString("\t\t\tf.Value(\"present\", !result.IsNull())\n")
 	case len(destinations) > 0:
 		// Out and inout values are part of the reply; print them with the result.
 		buf.WriteString("\t\t\tf.Result(map[string]any{\n")
@@ -2799,6 +2838,10 @@ func writeParamFlag(
 	p paramInfo,
 	gc *genContext,
 ) {
+	if p.BitmapNullFlag {
+		fmt.Fprintf(buf, "\tcmd.Flags().Bool(%q, false, %q)\n", p.Name+"-null", "Explicitly send a null "+p.Name+"; present Bitmap values are unsupported")
+		return
+	}
 	if p.RequiredScannerSettings {
 		flagName := camelToKebab(p.Name)
 		fmt.Fprintf(buf, "\tcmd.Flags().String(%q, \"\", %q)\n", flagName, p.Name+" (required JSON object; byte arrays are base64)")
@@ -2949,6 +2992,12 @@ func writeParamExtraction(
 	p paramInfo,
 	gc *genContext,
 ) {
+	if p.BitmapNullFlag {
+		name := paramVarName(p)
+		typ := gc.resolveGoType(p.Type, p.Ref)
+		fmt.Fprintf(buf, "\t\t\t%s := %sNullBitmap()\n", name, typ[:strings.LastIndexByte(typ, '.')+1])
+		return
+	}
 	if p.RequiredScannerSettings {
 		varName := paramVarName(p)
 		flagName := camelToKebab(p.Name)

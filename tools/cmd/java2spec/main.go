@@ -10,6 +10,7 @@ package main
 import (
 	"context"
 	"crypto/sha256"
+	"encoding/hex"
 	"flag"
 	"fmt"
 	"os"
@@ -284,6 +285,53 @@ func mergeJavaWireFormats(
 			index[key] = &ps.Parcelables[i]
 		}
 	}
+	bodySpecs := make(map[parcelKey]*spec.PackageSpec)
+	var bodies []string
+	exactSources := make(map[string]map[string]string)
+	for canonical, record := range records {
+		if record.ExactWire {
+			path := filepath.Join(frameworksBase, filepath.FromSlash(record.Source))
+			if exactSources[path] == nil {
+				exactSources[path] = make(map[string]string)
+			}
+			exactSources[path][canonical] = record.SourceSHA256
+		}
+		if record.BodyPackage == "" {
+			continue
+		}
+		name, ok := strings.CutPrefix(canonical, record.BodyPackage+".")
+		var ps *spec.PackageSpec
+		for _, candidate := range specs {
+			if candidate.AIDLPackage == record.BodyPackage {
+				ps = candidate
+				break
+			}
+		}
+		if !ok || name == "" || ps == nil {
+			return fmt.Errorf("invalid Java body-only identity %s in %s", canonical, record.BodyPackage)
+		}
+		key := parcelKey{aidlPackage: record.BodyPackage, name: name}
+		if previous := index[key]; previous != nil {
+			if !previous.JavaBodyOnly {
+				return fmt.Errorf("Java body-only identity %s collides with an AIDL declaration", canonical)
+			}
+			continue
+		}
+		index[key] = &spec.ParcelableSpec{Name: name}
+		bodySpecs[key] = ps
+		bodies = append(bodies, canonical)
+	}
+	sort.Strings(bodies)
+
+	var declarations parcelspec.JavaDeclarations
+	if len(exactSources) != 0 {
+		declarationExtractor := parcelspec.NewJavaExtractor()
+		if err := walkJavaSources(frameworksBase, func(_ string, src []byte) {
+			declarationExtractor.IndexDeclarations(string(src), &declarations)
+		}); err != nil {
+			return err
+		}
+	}
 
 	// Stream candidates so source storage scales with active parsers, not the corpus.
 	type fileWork struct {
@@ -309,10 +357,16 @@ func mergeJavaWireFormats(
 		observability.Go(context.Background(), func(context.Context) {
 			defer wg.Done()
 			extractor := parcelspec.NewJavaExtractor()
+			extractor.Declarations = &declarations
 
 			for fw := range work {
-				javaSpecs := extractor.ExtractSpecsWithNotes(string(fw.src))
+				var selectOwner func(string) bool
 				digest := sha256.Sum256(fw.src)
+				if owners := exactSources[fw.path]; len(owners) != 0 {
+					sourceDigest := hex.EncodeToString(digest[:])
+					selectOwner = func(owner string) bool { return owners[owner] == sourceDigest }
+				}
+				javaSpecs := extractor.ExtractSelectedSpecsWithNotes(string(fw.src), selectOwner)
 				for _, js := range javaSpecs {
 					if len(js.Fields) == 0 {
 						continue
@@ -328,6 +382,10 @@ func mergeJavaWireFormats(
 						continue
 					}
 
+					record := records[js.Package+"."+js.Type]
+					if record.BodyPackage != "" && js.Writer != record.BodyWriter {
+						continue
+					}
 					// TODO: admit other nested Java parcelables once their layouts are verified.
 					if strings.Contains(js.Type, ".") && records[js.Package+"."+js.Type].Canonical == "" {
 						continue
@@ -342,40 +400,10 @@ func mergeJavaWireFormats(
 		})
 	}
 
-	err := filepath.Walk(frameworksBase, func(
-		path string,
-		info os.FileInfo,
-		err error,
-	) error {
-		if err != nil {
-			return err
+	err := walkJavaSources(frameworksBase, func(path string, src []byte) {
+		if strings.Contains(string(src), "writeToParcel") {
+			work <- fileWork{path: path, src: src}
 		}
-		relative, relErr := filepath.Rel(frameworksBase, path)
-		if relErr != nil {
-			return relErr
-		}
-		if !spec.ProductionSource(relative) {
-			if info.IsDir() {
-				return filepath.SkipDir
-			}
-			return nil
-		}
-
-		if info.IsDir() || !strings.HasSuffix(path, ".java") {
-			return nil
-		}
-
-		src, readErr := os.ReadFile(path)
-		if readErr != nil {
-			return fmt.Errorf("reading %s: %w", path, readErr)
-		}
-
-		if !strings.Contains(string(src), "writeToParcel") {
-			return nil
-		}
-
-		work <- fileWork{path: path, src: src}
-		return nil
 	})
 	close(work)
 	wg.Wait()
@@ -386,9 +414,11 @@ func mergeJavaWireFormats(
 	matched := make(map[string]bool)
 	for key, winner := range winners {
 		target := index[key]
-		if len(winner.Fields) >= len(target.JavaWireFormat) {
-			canonical := key.aidlPackage + "." + key.name
-			if record, ok := records[canonical]; ok {
+		canonical := key.aidlPackage + "." + key.name
+		record, selected := records[canonical]
+		// Reviewed layouts may replace a wider legacy approximation.
+		if record.ExactWire || len(winner.Fields) >= len(target.JavaWireFormat) {
+			if selected {
 				if winner.ConflictingSource {
 					return fmt.Errorf("codec %s has multiple contributing Java sources", canonical)
 				}
@@ -405,6 +435,12 @@ func mergeJavaWireFormats(
 		if !matched[canonical] {
 			return fmt.Errorf("codec confinement has no winning Java layout for %s", canonical)
 		}
+	}
+	for _, canonical := range bodies {
+		record := records[canonical]
+		key := parcelKey{aidlPackage: record.BodyPackage, name: strings.TrimPrefix(canonical, record.BodyPackage+".")}
+		ps := bodySpecs[key]
+		ps.Parcelables = append(ps.Parcelables, *index[key])
 	}
 	fmt.Fprintf(os.Stderr, "java2spec: merged wire formats for %d parcelables\n", merged)
 	return nil
@@ -423,10 +459,44 @@ func convertFieldSpecs(fields []parcelspec.FieldSpec) []spec.JavaWireField {
 			WriteMethod:  f.Type,
 			Condition:    f.Condition,
 			DelegateType: f.DelegateType,
+			Binding:      f.Binding,
 			Elements:     convertFieldSpecs(f.Elements),
 		}
 	}
 	return result
+}
+
+// walkJavaSources visits every production Java source in the corpus.
+//
+// Example: the declaration pass visits writer-free superclass files too.
+func walkJavaSources(
+	root string,
+	visit func(string, []byte),
+) error {
+	return filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		relative, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		if !spec.ProductionSource(relative) {
+			if info.IsDir() {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if info.IsDir() || !strings.HasSuffix(path, ".java") {
+			return nil
+		}
+		src, err := os.ReadFile(path)
+		if err != nil {
+			return fmt.Errorf("reading %s: %w", path, err)
+		}
+		visit(path, src)
+		return nil
+	})
 }
 
 // constantSpec describes one set of Java constants to extract.

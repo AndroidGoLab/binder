@@ -110,6 +110,9 @@ func (p *AssistDataReceiverProxy) OnHandleAssistScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,
 ) (_err error) {
+	if !screenshot.IsNull() {
+		return fmt.Errorf("android.graphics.Bitmap screenshot: %w", parcel.ErrIncompleteCodec)
+	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s: %w", DescriptorIAssistDataReceiver+"."+MethodIAssistDataReceiverOnHandleAssistScreenshot, _err)
@@ -136,10 +139,7 @@ func (p *AssistDataReceiverProxy) OnHandleAssistScreenshot(
 	}
 	_data.WriteInterfaceToken(DescriptorIAssistDataReceiver)
 	if _paramMap == nil {
-		_data.WriteInt32(1)
-		if _err := screenshot.MarshalParcel(ctx, _data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
@@ -148,10 +148,7 @@ func (p *AssistDataReceiverProxy) OnHandleAssistScreenshot(
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAssistDataReceiver+"."+MethodIAssistDataReceiverOnHandleAssistScreenshot, _di, _err)
 				}
 			case 0:
-				_data.WriteInt32(1)
-				if _err := screenshot.MarshalParcel(ctx, _data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -233,15 +230,14 @@ func (s *AssistDataReceiverStub) OnTransaction(
 	case TransactionIAssistDataReceiverOnHandleAssistScreenshot:
 		var _arg_screenshot graphics.Bitmap
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_screenshot.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.graphics.Bitmap _arg_screenshot: %w", parcel.ErrIncompleteCodec)
 			}
+			_arg_screenshot = graphics.NullBitmap()
 		}
 		var _err error
 		_err = s.Impl.OnHandleAssistScreenshot(ctx, _arg_screenshot)

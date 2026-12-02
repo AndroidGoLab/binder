@@ -141,6 +141,9 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	bitmap graphics.Bitmap,
 	imageContextRequestExtras os.Bundle,
 ) (_err error) {
+	if true {
+		return fmt.Errorf("android.graphics.Bitmap bitmap: %w", parcel.ErrIncompleteCodec)
+	}
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap)
 	if _err != nil {
@@ -169,10 +172,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
-		_data.WriteInt32(1)
-		if _err := bitmap.MarshalParcel(ctx, _data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 		_data.WriteInt32(1)
 		if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -187,10 +187,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				_data.WriteInt32(1)
-				if _err := bitmap.MarshalParcel(ctx, _data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
@@ -754,16 +751,8 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_bitmap graphics.Bitmap
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_bitmap.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
+		if _err := fmt.Errorf("android.graphics.Bitmap _arg_bitmap: %w", parcel.ErrIncompleteCodec); _err != nil {
+			return nil, _err
 		}
 		var _arg_imageContextRequestExtras os.Bundle
 		{

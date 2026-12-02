@@ -22,6 +22,8 @@ type GenOptions struct {
 	IncompleteCodecs    map[string]bool
 	NativeScannerInputs NativeScannerInputs
 	scannerInput        *parser.TypeSpecifier
+	methodName          string
+	scalarString8       map[string]bool
 	// ArrayNilAsEmpty sends a nil non-@nullable array as empty (0) rather
 	// than null (-1). True for interfaces served by NDK/C++ (server backend
 	// native, or VintfStability) and for structured parcelable and union

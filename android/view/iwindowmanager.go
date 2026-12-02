@@ -5048,14 +5048,8 @@ func (p *WindowManagerProxy) ScreenshotWallpaper(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
+	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
 		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
-		}
 	}
 
 	return _result, nil
@@ -10824,14 +10818,8 @@ func (p *WindowManagerProxy) SnapshotTaskForRecents(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
+	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
 		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
-		}
 	}
 
 	return _result, nil
@@ -13865,19 +13853,18 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerScreenshotWallpaper:
-		var _result graphics.Bitmap
 		var _err error
-		_result, _err = s.Impl.ScreenshotWallpaper(ctx)
+		_, _err = s.Impl.ScreenshotWallpaper(ctx)
+		if _err == nil && true {
+			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
-			return nil, _err
-		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIWindowManagerMirrorWallpaperSurface:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -15645,18 +15632,17 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _result graphics.Bitmap
-		_result, _err = s.Impl.SnapshotTaskForRecents(ctx, _arg_taskId)
+		_, _err = s.Impl.SnapshotTaskForRecents(ctx, _arg_taskId)
+		if _err == nil && true {
+			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
-			return nil, _err
-		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIWindowManagerSetRecentsAppBehindSystemBars:
 		_arg_behindSystemBars, _err := _data.ReadBool()

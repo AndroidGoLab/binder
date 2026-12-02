@@ -172,58 +172,152 @@ func (p *Parcel) WriteNullableString(s *string) {
 // Reads int32 byte length. If -1, returns empty string.
 // Then reads byteLen+1 bytes (including null terminator), padded to 4 bytes.
 func (p *Parcel) ReadString() (string, error) {
-	byteLen, err := p.ReadInt32()
-	if err != nil {
-		return "", err
-	}
-
-	if byteLen < 0 {
-		// Null string on the wire (byteLen < 0). Returns empty string
-		// because Go strings cannot represent null. Use ReadNullableString
-		// to distinguish null from empty.
-		return "", nil
-	}
-
-	// UTF-8 uses at most 4 bytes per character.
-	if int(byteLen) > maxStringChars*4 {
-		return "", fmt.Errorf("parcel: ReadString byteLen %d exceeds limit %d", byteLen, maxStringChars*4)
-	}
-
-	// Read byteLen+1 bytes for data plus null terminator.
-	b, err := p.read(int(byteLen) + 1)
-	if err != nil {
-		return "", err
-	}
-
-	return string(b[:byteLen]), nil
+	value, _, err := p.ReadString8Value()
+	return value, err
 }
 
 // ReadNullableString reads a string in UTF-8 wire format,
 // distinguishing null from empty. Returns nil for null strings
 // (byteLen < 0) and a pointer to the string value otherwise.
 func (p *Parcel) ReadNullableString() (*string, error) {
-	byteLen, err := p.ReadInt32()
-	if err != nil {
+	value, isNull, err := p.ReadString8Value()
+	if err != nil || isNull {
 		return nil, err
 	}
+	return &value, nil
+}
 
-	if byteLen < 0 {
-		return nil, nil
+// ReadString8Value decodes an Android UTF-8 string and reports wire nullness.
+//
+// Example: a present empty string returns "", false, nil.
+func (p *Parcel) ReadString8Value() (value string, isNull bool, err error) {
+	byteLen, err := p.ReadInt32()
+	switch {
+	case err != nil:
+		return "", false, err
+	case byteLen < 0:
+		return "", true, nil
+	case int(byteLen) > maxStringChars*4:
+		return "", false, fmt.Errorf("parcel: String8 byte length %d exceeds limit %d", byteLen, maxStringChars*4)
 	}
-
-	// UTF-8 uses at most 4 bytes per character.
-	if int(byteLen) > maxStringChars*4 {
-		return nil, fmt.Errorf("parcel: ReadNullableString byteLen %d exceeds limit %d", byteLen, maxStringChars*4)
-	}
-
-	// Read byteLen+1 bytes for data plus null terminator.
 	b, err := p.read(int(byteLen) + 1)
 	if err != nil {
-		return nil, err
+		return "", false, err
 	}
+	return string(b[:byteLen]), false, nil
+}
 
-	s := string(b[:byteLen])
-	return &s, nil
+// WriteString8Array writes a nullable array of nullable Android UTF-8 strings.
+//
+// Example: ComponentInfo attribution tags distinguish nil from an empty array.
+func (p *Parcel) WriteString8Array(values []*string) error {
+	if values == nil {
+		p.WriteInt32(-1)
+		return nil
+	}
+	if len(values) > maxStringChars {
+		return fmt.Errorf("parcel: string8 array count %d exceeds limit", len(values))
+	}
+	p.WriteInt32(int32(len(values)))
+	for _, value := range values {
+		p.WriteNullableString(value)
+	}
+	return nil
+}
+
+// ReadString8Array reads a nullable array of nullable Android UTF-8 strings.
+//
+// Example: retain a null attribution tag separately from an empty tag.
+func (p *Parcel) ReadString8Array() ([]*string, error) {
+	count, err := p.ReadInt32()
+	switch {
+	case err != nil:
+		return nil, err
+	case count == -1:
+		return nil, nil
+	case count < -1 || count > maxStringChars || int(count) > (p.Len()-p.Position())/4:
+		return nil, fmt.Errorf("parcel: invalid string8 array count %d", count)
+	}
+	values := make([]*string, count)
+	for i := range values {
+		values[i], err = p.ReadNullableString()
+		if err != nil {
+			return nil, fmt.Errorf("parcel: string8 array index %d: %w", i, err)
+		}
+	}
+	return values, nil
+}
+
+// WriteString16Set writes Android's ordered wire representation of a nullable set.
+//
+// Example: no embedding certificates write the null set marker.
+func (p *Parcel) WriteString16Set(values []*string) error {
+	if values == nil {
+		p.WriteInt32(-1)
+		return nil
+	}
+	if len(values) > maxStringChars {
+		return fmt.Errorf("parcel: string16 set count %d exceeds limit", len(values))
+	}
+	if !uniqueStringSet(values) {
+		return fmt.Errorf("parcel: duplicate string16 set value")
+	}
+	p.WriteInt32(int32(len(values)))
+	for _, value := range values {
+		p.WriteNullableString16(value)
+	}
+	return nil
+}
+
+// ReadString16Set reads the Android set framing and preserves its member order.
+//
+// Example: an explicitly empty set is distinct from a null set on the wire.
+func (p *Parcel) ReadString16Set() ([]*string, error) {
+	count, err := p.ReadInt32()
+	switch {
+	case err != nil:
+		return nil, err
+	case count == -1:
+		return nil, nil
+	case count < -1 || count > maxStringChars || int(count) > (p.Len()-p.Position())/4:
+		return nil, fmt.Errorf("parcel: invalid string16 set count %d", count)
+	}
+	values := make([]*string, count)
+	for i := range values {
+		values[i], err = p.ReadNullableString16()
+		if err != nil {
+			return nil, fmt.Errorf("parcel: string16 set index %d: %w", i, err)
+		}
+	}
+	if !uniqueStringSet(values) {
+		return nil, fmt.Errorf("parcel: duplicate string16 set value")
+	}
+	return values, nil
+}
+
+// uniqueStringSet checks value identity, including one possible null element.
+//
+// Example: separate pointers to the same certificate are duplicates.
+func uniqueStringSet(values []*string) bool {
+	if len(values) < 2 {
+		return true
+	}
+	seen := make(map[string]bool, len(values))
+	null := false
+	for _, value := range values {
+		if value == nil {
+			if null {
+				return false
+			}
+			null = true
+			continue
+		}
+		if seen[*value] {
+			return false
+		}
+		seen[*value] = true
+	}
+	return true
 }
 
 // WriteStringList writes a list of strings in the format used by Java's

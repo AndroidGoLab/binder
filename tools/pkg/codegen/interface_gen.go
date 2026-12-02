@@ -402,6 +402,7 @@ func writeStubCase(
 	typeRef *TypeRefResolver,
 ) {
 	opts = scannerInputOptions(opts, m)
+	opts.methodName = m.MethodName
 	goName := AIDLToGoName(m.MethodName)
 	constName := "Transaction" + interfaceName + goName
 	isOneway := m.Oneway || interfaceOneway
@@ -446,8 +447,15 @@ func writeStubCase(
 	callArgs := []string{"ctx"}
 	var lhs []string
 	if hasReturn {
-		f.P("\t\tvar _result %s", interfaceWireType(typeRef, m.ReturnType, opts))
-		lhs = append(lhs, "_result")
+		result := "_result"
+		if identity, list := incompleteInterfaceValue(m.ReturnType, opts); nominalBitmapValue(m.ReturnType, identity, list) &&
+			!BitmapTypedNull(opts.CurrentDef, opts.methodName) {
+			// A successful return is rejected before any reply can use the value.
+			result = "_"
+		} else {
+			f.P("\t\tvar _result %s", interfaceWireType(typeRef, m.ReturnType, opts))
+		}
+		lhs = append(lhs, result)
 	}
 	for _, param := range m.Params {
 		if !regular[param] {
@@ -479,6 +487,17 @@ func writeStubCase(
 		// stub dispatch layer can log or handle it locally.
 		f.P("\t\treturn nil, _err")
 	} else {
+		if identity, list := incompleteInterfaceValue(m.ReturnType, opts); hasReturn && identity != "" {
+			emitIncompleteGuard(f, "_result", m.ReturnType, opts, identity, "\t\t", "nil, ", list, "_err == nil")
+		}
+		for _, param := range m.Params {
+			if !regular[param] || !isOutOrInOut(param) {
+				continue
+			}
+			if identity, list := incompleteInterfaceValue(param.Type, opts); identity != "" {
+				emitIncompleteGuard(f, "_arg_"+allNameMap[param], param.Type, opts, identity, "\t\t", "nil, ", list, "_err == nil")
+			}
+		}
 		// Write the reply parcel.
 		needsContext := methodNeedsNativeContext(m, opts)
 		f.P("\t\t_reply := parcel.New()")
@@ -569,7 +588,7 @@ func writeStubOutParam(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
-	if emitIncompleteWrite(f, param.Type, opts, varName, "_reply", "\t\t", "nil, ") {
+	if emitIncompleteWrite(f, param.Type, opts, varName, "_reply", "\t\t") {
 		return
 	}
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
@@ -1073,7 +1092,7 @@ func writeStubWriteReturn(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
-	if emitIncompleteWrite(f, retType, opts, "_result", "_reply", "\t\t", "nil, ") {
+	if emitIncompleteWrite(f, retType, opts, "_result", "_reply", "\t\t") {
 		return
 	}
 	if retType.IsArray || typeIdentityName(retType) == "List" {
@@ -1337,6 +1356,7 @@ func writeProxyMethod(
 	typeRef *TypeRefResolver,
 ) {
 	opts = scannerInputOptions(opts, m)
+	opts.methodName = m.MethodName
 	goName := AIDLToGoName(m.MethodName)
 	isOneway := m.Oneway || interfaceOneway
 	methodConst := "Method" + interfaceName + goName
@@ -1381,7 +1401,7 @@ func writeProxyMethod(
 		}
 		identity, list := incompleteInterfaceValue(param.Type, opts)
 		if identity != "" {
-			emitIncompleteGuard(f, nameMap[param], identity, "\t", string(results), list)
+			emitIncompleteGuard(f, nameMap[param], param.Type, opts, identity, "\t", string(results), list, "")
 		}
 	}
 
@@ -1643,7 +1663,7 @@ func writeParamToParcelIndented(
 	indent string,
 ) {
 	varName := paramGoName(param, nameMap)
-	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", indent, string(results)) {
+	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", indent) {
 		return
 	}
 	if requiredScannerInput(param.Type, opts) {
@@ -2766,7 +2786,8 @@ func interfaceWireType(
 ) string {
 	goType := resolveTypeRef(typeRef, ts)
 	if !strings.HasPrefix(goType, "*") &&
-		(requiredScannerInput(ts, opts) || !ts.IsArray && typeIdentityName(ts) != "List" && opts.IsIncompleteParcelable(ts)) {
+		(requiredScannerInput(ts, opts) || !ts.IsArray && typeIdentityName(ts) != "List" &&
+			typeIdentityName(ts) != NominalBitmapIdentity && opts.IsIncompleteParcelable(ts)) {
 		return "*" + goType
 	}
 	return goType

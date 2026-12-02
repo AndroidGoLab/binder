@@ -74,10 +74,8 @@ func (t JavaPackageTypes) Declares(pkg, simple string) bool {
 	return t[pkg][simple]
 }
 
-// javaTypeResolver maps a type name as written in one Java compilation unit
-// to its fully qualified name in the JLS 6.4.1 shadowing order: classes
-// declared in the unit (nested ones included), single-type imports, the
-// unit's own package, then on-demand imports including the implicit java.lang.
+// javaTypeResolver resolves compilation-unit imports and package types.
+// Class-body lexical scope is owned by JavaDeclarations.
 //
 // Example: in android/content/Intent.java, "Rect" resolves to
 // "android.graphics.Rect" through its import, "ClipData" to
@@ -86,10 +84,6 @@ func (t JavaPackageTypes) Declares(pkg, simple string) bool {
 type javaTypeResolver struct {
 	packageName string
 	packages    JavaPackageTypes
-
-	// declared maps a simple class name declared in the unit to its
-	// qualified name; an empty value marks a name declared twice.
-	declared map[string]string
 
 	// imported maps a single-type import's simple name to its qualified name.
 	imported map[string]string
@@ -109,7 +103,6 @@ func newJavaTypeResolver(
 	r := &javaTypeResolver{
 		packageName: packageName,
 		packages:    packages,
-		declared:    map[string]string{},
 		imported:    map[string]string{},
 		onDemand:    []string{javaLangPackage},
 	}
@@ -124,85 +117,32 @@ func newJavaTypeResolver(
 		}
 		r.imported[name[strings.LastIndexByte(name, '.')+1:]] = name
 	}
-	for _, typeDecl := range unit.AllTypeDeclaration() {
-		r.declareClass(packageName, typeDecl.ClassDeclaration())
-	}
 	return r
 }
 
-// declareClass records a class and, recursively, its member classes.
+// resolveImportedOrPackageType resolves a simple name after lexical members.
 //
-// Example: AppOpsManager declares AppOpsManager.PackageOps and AppOpsManager.OpEntry.
-func (r *javaTypeResolver) declareClass(
-	outer string,
-	class javaparser.IClassDeclarationContext,
-) {
-	if class == nil || class.Identifier() == nil {
-		return
-	}
-	simple := class.Identifier().GetText()
-	qualified := outer + "." + simple
-	switch existing, ok := r.declared[simple]; {
-	case !ok:
-		r.declared[simple] = qualified
-	case existing != qualified:
-		r.declared[simple] = ""
-	}
-	body := class.ClassBody()
-	if body == nil {
-		return
-	}
-	for _, member := range body.AllClassBodyDeclaration() {
-		if m := member.MemberDeclaration(); m != nil {
-			r.declareClass(qualified, m.ClassDeclaration())
-		}
-	}
-}
-
-// Resolve returns the qualified name of a type written as name in the unit.
-// A dotted name resolves its first segment and keeps the rest.
-//
-// Example: "AppOpsManager.OpEntry" becomes "android.app.AppOpsManager.OpEntry".
-func (r *javaTypeResolver) Resolve(name string) (string, error) {
-	head, rest, dotted := strings.Cut(name, ".")
-	qualified, err := r.resolveSimple(head)
-	if err != nil {
-		return "", err
-	}
-	if dotted {
-		return qualified + "." + rest, nil
-	}
-	return qualified, nil
-}
-
-// resolveSimple resolves one undotted type name by JLS shadowing order.
-//
-// Example: "Rect" with "import android.graphics.Rect;" is "android.graphics.Rect".
-func (r *javaTypeResolver) resolveSimple(name string) (string, error) {
-	if qualified, ok := r.declared[name]; ok {
-		if qualified == "" {
-			return "", fmt.Errorf("java type %q is declared more than once in a unit of package %s", name, r.packageName)
-		}
-		return qualified, nil
-	}
+// Example: an explicit import takes precedence over an on-demand package.
+func (r *javaTypeResolver) resolveImportedOrPackageType(name string) (string, error) {
 	if qualified, ok := r.imported[name]; ok {
 		return qualified, nil
 	}
 	if r.packages.Declares(r.packageName, name) {
 		return r.packageName + "." + name, nil
 	}
-	var candidates []string
+	var qualified string
 	for _, pkg := range r.onDemand {
-		if r.packages.Declares(pkg, name) {
-			candidates = append(candidates, pkg+"."+name)
+		if !r.packages.Declares(pkg, name) {
+			continue
 		}
+		candidate := pkg + "." + name
+		if qualified != "" && qualified != candidate {
+			return "", fmt.Errorf("java type %q is ambiguous in a unit of package %s", name, r.packageName)
+		}
+		qualified = candidate
 	}
-	switch len(candidates) {
-	case 0:
+	if qualified == "" {
 		return "", fmt.Errorf("java type %q is not visible in a unit of package %s", name, r.packageName)
-	case 1:
-		return candidates[0], nil
-	default:
-		return "", fmt.Errorf("java type %q is ambiguous in a unit of package %s: %v", name, r.packageName, candidates)
 	}
+	return qualified, nil
 }

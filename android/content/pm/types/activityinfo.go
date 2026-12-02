@@ -2,6 +2,7 @@ package types
 
 import (
 	"context"
+	"fmt"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -34,6 +35,93 @@ type ActivityInfo struct {
 	SupportsSizeChanges                   bool
 	RequiredDisplayCategory               string
 	RequireContentUriPermissionFromCaller int32
+	Super                                 ComponentInfo
+	WindowLayout                          *ActivityInfoWindowLayout
+	KnownActivityEmbeddingCerts           []*string
+	string8Nulls                          [1]uint8
+}
+
+// ActivityInfoString8Field selects one nullable String8 field.
+//
+// Example: inspect a decoded field without changing its public string value.
+type ActivityInfoString8Field uint8
+
+const (
+	// ActivityInfoString8FieldPermission selects Permission.
+	//
+	// Example: use the selector with SetString8Value.
+	ActivityInfoString8FieldPermission ActivityInfoString8Field = iota
+	// ActivityInfoString8FieldTaskAffinity selects TaskAffinity.
+	//
+	// Example: use the selector with SetString8Value.
+	ActivityInfoString8FieldTaskAffinity ActivityInfoString8Field = iota
+	// ActivityInfoString8FieldTargetActivity selects TargetActivity.
+	//
+	// Example: use the selector with SetString8Value.
+	ActivityInfoString8FieldTargetActivity ActivityInfoString8Field = iota
+	// ActivityInfoString8FieldLaunchToken selects LaunchToken.
+	//
+	// Example: use the selector with SetString8Value.
+	ActivityInfoString8FieldLaunchToken ActivityInfoString8Field = iota
+	// ActivityInfoString8FieldParentActivityName selects ParentActivityName.
+	//
+	// Example: use the selector with SetString8Value.
+	ActivityInfoString8FieldParentActivityName ActivityInfoString8Field = iota
+	// ActivityInfoString8FieldRequestedVrComponent selects RequestedVrComponent.
+	//
+	// Example: use the selector with SetString8Value.
+	ActivityInfoString8FieldRequestedVrComponent ActivityInfoString8Field = iota
+	// ActivityInfoString8FieldRequiredDisplayCategory selects RequiredDisplayCategory.
+	//
+	// Example: use the selector with SetString8Value.
+	ActivityInfoString8FieldRequiredDisplayCategory ActivityInfoString8Field = iota
+)
+
+// string8Field selects the public string backing a wire slot.
+//
+// Example: a selected field can be updated by SetString8Value.
+func (s *ActivityInfo) string8Field(field ActivityInfoString8Field) *string {
+	switch field {
+	case ActivityInfoString8FieldPermission:
+		return &s.Permission
+	case ActivityInfoString8FieldTaskAffinity:
+		return &s.TaskAffinity
+	case ActivityInfoString8FieldTargetActivity:
+		return &s.TargetActivity
+	case ActivityInfoString8FieldLaunchToken:
+		return &s.LaunchToken
+	case ActivityInfoString8FieldParentActivityName:
+		return &s.ParentActivityName
+	case ActivityInfoString8FieldRequestedVrComponent:
+		return &s.RequestedVrComponent
+	case ActivityInfoString8FieldRequiredDisplayCategory:
+		return &s.RequiredDisplayCategory
+	default:
+		panic("invalid ActivityInfoString8Field")
+	}
+}
+
+// IsString8Null reports effective wire nullness for the selected field.
+//
+// Example: a direct nonempty string assignment takes precedence over decoded null.
+func (s *ActivityInfo) IsString8Null(field ActivityInfoString8Field) bool {
+	return *s.string8Field(field) == "" && s.string8Nulls[field/8]&(1<<(field%8)) != 0
+}
+
+// SetString8Value sets the selected field and its wire null state.
+// Use this method for explicit present-empty: assigning an empty string directly
+// cannot distinguish unchanged decoded null from a request to clear it.
+//
+// Example: pass an empty string and false to write a present empty value.
+func (s *ActivityInfo) SetString8Value(field ActivityInfoString8Field, value string, isNull bool) {
+	dst := s.string8Field(field)
+	if isNull {
+		*dst = ""
+		s.string8Nulls[field/8] |= 1 << (field % 8)
+		return
+	}
+	*dst = value
+	s.string8Nulls[field/8] &^= 1 << (field % 8)
 }
 
 var _ parcel.Parcelable = (*ActivityInfo)(nil)
@@ -42,33 +130,73 @@ func (s *ActivityInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteInt32(-1) // null Super
+	if _err := s.Super.MarshalParcel(ctx, p); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.Theme)
 	p.WriteInt32(s.LaunchMode)
 	p.WriteInt32(s.DocumentLaunchMode)
-	p.WriteString(s.Permission)
-	p.WriteString(s.TaskAffinity)
-	p.WriteString(s.TargetActivity)
-	p.WriteString(s.LaunchToken)
+	if s.IsString8Null(ActivityInfoString8FieldPermission) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.Permission)
+	}
+	if s.IsString8Null(ActivityInfoString8FieldTaskAffinity) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.TaskAffinity)
+	}
+	if s.IsString8Null(ActivityInfoString8FieldTargetActivity) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.TargetActivity)
+	}
+	if s.IsString8Null(ActivityInfoString8FieldLaunchToken) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.LaunchToken)
+	}
 	p.WriteInt32(s.Flags)
 	p.WriteInt32(s.PrivateFlags)
 	p.WriteInt32(s.ScreenOrientation)
 	p.WriteInt32(s.ConfigChanges)
 	p.WriteInt32(s.SoftInputMode)
 	p.WriteInt32(s.UiOptions)
-	p.WriteString(s.ParentActivityName)
+	if s.IsString8Null(ActivityInfoString8FieldParentActivityName) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.ParentActivityName)
+	}
 	p.WriteInt32(s.PersistableMode)
 	p.WriteInt32(s.MaxRecents)
 	p.WriteInt32(s.LockTaskLaunchMode)
-	p.WriteInt32(0) // null WindowLayout
+	if s.WindowLayout != nil {
+		p.WriteInt32(1)
+		if _err := s.WindowLayout.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
+	}
 	p.WriteInt32(s.ResizeMode)
-	p.WriteString(s.RequestedVrComponent)
+	if s.IsString8Null(ActivityInfoString8FieldRequestedVrComponent) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.RequestedVrComponent)
+	}
 	p.WriteInt32(s.RotationAnimation)
 	p.WriteInt32(s.ColorMode)
 	p.WriteFloat32(s.MaxAspectRatio)
 	p.WriteFloat32(s.MinAspectRatio)
 	p.WriteBool(s.SupportsSizeChanges)
-	p.WriteString(s.RequiredDisplayCategory)
+	if _err := p.WriteString16Set(s.KnownActivityEmbeddingCerts); _err != nil {
+		return _err
+	}
+	if s.IsString8Null(ActivityInfoString8FieldRequiredDisplayCategory) {
+		p.WriteNullString()
+	} else {
+		p.WriteString(s.RequiredDisplayCategory)
+	}
 	p.WriteInt32(s.RequireContentUriPermissionFromCaller)
 	return nil
 }
@@ -76,5 +204,158 @@ func (s *ActivityInfo) MarshalParcel(
 func (s *ActivityInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
-	return nil // opaque Super: cannot skip without known wire format
+	var _err error
+	if _err := s.Super.UnmarshalParcel(p); _err != nil {
+		return _err
+	}
+	s.Theme, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.LaunchMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.DocumentLaunchMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ActivityInfoString8FieldPermission, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ActivityInfoString8FieldTaskAffinity, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ActivityInfoString8FieldTargetActivity, _value, _null)
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ActivityInfoString8FieldLaunchToken, _value, _null)
+	}
+	s.Flags, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.PrivateFlags, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.ScreenOrientation, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.ConfigChanges, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.SoftInputMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.UiOptions, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ActivityInfoString8FieldParentActivityName, _value, _null)
+	}
+	s.PersistableMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.MaxRecents, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.LockTaskLaunchMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_flag, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _flag != 0 && _flag != 1 {
+			return fmt.Errorf("ActivityInfo.WindowLayout: invalid inline presence flag %d", _flag)
+		}
+		if _flag != 0 {
+			s.WindowLayout = &ActivityInfoWindowLayout{}
+			if _err = s.WindowLayout.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
+		} else {
+			s.WindowLayout = nil
+		}
+	}
+	s.ResizeMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ActivityInfoString8FieldRequestedVrComponent, _value, _null)
+	}
+	s.RotationAnimation, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.ColorMode, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.MaxAspectRatio, _err = p.ReadFloat32()
+	if _err != nil {
+		return _err
+	}
+	s.MinAspectRatio, _err = p.ReadFloat32()
+	if _err != nil {
+		return _err
+	}
+	s.SupportsSizeChanges, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	{
+		_values, _setErr := p.ReadString16Set()
+		if _setErr != nil {
+			return _setErr
+		}
+		s.KnownActivityEmbeddingCerts = _values
+	}
+	{
+		_value, _null, _stringErr := p.ReadString8Value()
+		if _stringErr != nil {
+			return _stringErr
+		}
+		s.SetString8Value(ActivityInfoString8FieldRequiredDisplayCategory, _value, _null)
+	}
+	s.RequireContentUriPermissionFromCaller, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	return nil
 }

@@ -72,11 +72,20 @@ func run(
 		packages = append(packages, pkg)
 	}
 	completeJava := codegen.CompleteJavaParcelables(packages)
+	binderModuleRoot, err := codegen.FindBinderModuleRoot()
+	if err != nil {
+		return err
+	}
+	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir, binderModuleRoot, outputDir)
+	if err != nil {
+		return err
+	}
+	incompleteJava := codegen.IncompleteParcelables(packages, scannerInputs)
 
 	// Convert specs to parser AST and register in a type registry.
 	registry := resolver.NewTypeRegistry()
 	for _, ps := range specs {
-		if err := registerPackageSpec(registry, ps, parcelableIndex, completeJava); err != nil {
+		if err := registerPackageSpec(registry, ps, parcelableIndex, completeJava, incompleteJava); err != nil {
 			return fmt.Errorf("registering package %s: %w", ps.AIDLPackage, err)
 		}
 	}
@@ -87,19 +96,10 @@ func run(
 	// Create a resolver wrapping the pre-populated registry.
 	r := newRegistryResolver(registry)
 
-	binderModuleRoot, err := codegen.FindBinderModuleRoot()
-	if err != nil {
-		return err
-	}
-	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir, binderModuleRoot, outputDir)
-	if err != nil {
-		return err
-	}
-
 	// Generate Go code.
 	fmt.Fprintf(os.Stderr, "Generating Go code into %s...\n", outputDir)
 	gen := codegen.NewGenerator(r, outputDir)
-	gen.IncompleteCodecs = codegen.IncompleteParcelables(packages, scannerInputs)
+	gen.IncompleteCodecs = incompleteJava
 	gen.NativeScannerInputs = scannerInputs
 	gen.NativeImplsDir = nativeImplsDir
 	gen.SetSkipErrors(true)
@@ -168,6 +168,13 @@ func buildParcelableIndex(
 		for _, parc := range ps.Parcelables {
 			shortName := parc.Name
 			qualifiedName := ps.AIDLPackage + "." + parc.Name
+			if len(parc.JavaWireFormat) > 0 || len(parc.Fields) > 0 {
+				idx[qualifiedName] = qualifiedName
+			}
+			if parc.JavaBodyOnly {
+				idx[":"+qualifiedName] = qualifiedName
+				continue
+			}
 			if existing, ok := idx[shortName]; ok {
 				if existing != qualifiedName {
 					// Ambiguous: multiple parcelables with same short name.
@@ -255,6 +262,26 @@ func mergeNullFlagPairs(fields []spec.JavaWireField) []spec.JavaWireField {
 	return result
 }
 
+// validateJavaBindings keeps an unresolved reference distinct from a missing codec.
+//
+// Example: declaring a container nominal does not make Carrier.Missing a valid type.
+func validateJavaBindings(fields []spec.JavaWireField) error {
+	for _, field := range fields {
+		if b := field.Binding; b != nil {
+			if b.Error != "" {
+				return fmt.Errorf("field %s: %s", field.Name, b.Error)
+			}
+			if b.Declaration == "" || b.Writer == "" {
+				return fmt.Errorf("field %s: incomplete Java binding", field.Name)
+			}
+		}
+		if err := validateJavaBindings(field.Elements); err != nil {
+			return fmt.Errorf("field %s: %w", field.Name, err)
+		}
+	}
+	return nil
+}
+
 // registerPackageSpec converts all definitions in a PackageSpec to parser
 // AST types and registers them in the type registry.
 func registerPackageSpec(
@@ -262,6 +289,7 @@ func registerPackageSpec(
 	ps *spec.PackageSpec,
 	parcIdx parcelableIndex,
 	completeJava map[string]bool,
+	incompleteJava map[string]bool,
 ) error {
 	for _, iface := range ps.Interfaces {
 		qualifiedName := ps.AIDLPackage + "." + iface.Name
@@ -271,6 +299,17 @@ func registerPackageSpec(
 
 	for _, parc := range ps.Parcelables {
 		qualifiedName := ps.AIDLPackage + "." + parc.Name
+		if parc.JavaNominalOnly {
+			// Bitmap has no emittable body. Other incomplete types retain the
+			// normalized layout for dependency and native-context analysis.
+			if qualifiedName != codegen.NominalBitmapIdentity || !incompleteJava[qualifiedName] {
+				return fmt.Errorf("parcelable %s: unsupported nominal Java codec disposition", qualifiedName)
+			}
+			if err := validateJavaBindings(parc.JavaWireFormat); err != nil {
+				return fmt.Errorf("parcelable %s: %w", qualifiedName, err)
+			}
+			parc.JavaWireFormat = nil
+		}
 		def, err := convertParcelableToAST(parc, ps.AIDLPackage, parcIdx, completeJava)
 		if err != nil {
 			return fmt.Errorf("parcelable %s: %w", qualifiedName, err)
@@ -486,6 +525,33 @@ func clipItemOpaqueProjection(pkg, name, field, item, identity string) bool {
 	}
 }
 
+// legacyJavaWireType resolves fields in maintained specifications without a Java binding.
+//
+// Example: existing WindowConfiguration bounds have a source-guarded Rect codec.
+func legacyJavaWireType(
+	pkg string,
+	name string,
+	field spec.JavaWireField,
+	parcIdx parcelableIndex,
+) string {
+	if pkg == "android.app" && name == "WindowConfiguration" {
+		switch field.Name {
+		case "Bounds", "AppBounds", "MaxBounds":
+			return "android.graphics.Rect"
+		}
+	}
+	if qualified := parcIdx[field.Name]; qualified != "" {
+		return qualified
+	}
+	if qualified := parcIdx[field.DelegateType]; qualified != "" {
+		return qualified
+	}
+	if field.WriteMethod == "delegate" {
+		return resolveDelegateName(field.Name, parcIdx)
+	}
+	return ""
+}
+
 // convertParcelableToAST converts a ParcelableSpec back to a parser.ParcelableDecl.
 // currentPkg is the AIDL package of the parcelable being converted.
 // parcIdx maps short parcelable names to AIDL qualified names, used
@@ -500,6 +566,7 @@ func convertParcelableToAST(
 		ParcName:         parc.Name,
 		Annots:           convertAnnotationNamesToAST(parc.Annotations),
 		NativeParcelable: parc.NativeParcelable,
+		JavaBodyOnly:     parc.JavaBodyOnly,
 	}
 
 	for _, f := range parc.Fields {
@@ -525,6 +592,21 @@ func convertParcelableToAST(
 			if cleanName != jwf.Name {
 				jwf.Name = cleanName
 			}
+			if jwf.WriteMethod == "squash_marker" {
+				if len(wireFields) != 0 {
+					return nil, fmt.Errorf("squash marker does not precede the Java body")
+				}
+				wireFields = append(wireFields, parser.JavaWireField{WriteMethod: "squash_marker"})
+				continue
+			}
+			if parc.JavaBodyOnly {
+				switch jwf.WriteMethod {
+				case "char_sequence":
+					jwf.WriteMethod = "styled_char_sequence"
+				case "bundle":
+					jwf.WriteMethod = "base_bundle"
+				}
+			}
 
 			// repeated wire field: array-of-structs with sub-elements.
 			// Handle early before typed_object/delegate or knownType checks.
@@ -532,6 +614,9 @@ func convertParcelableToAST(
 				var elems []parser.JavaWireField
 				for _, e := range jwf.Elements {
 					var identity string
+					if e.Binding != nil {
+						return nil, fmt.Errorf("repeated field %s element %s: exact Java edge is not supported in repeated layouts", jwf.Name, e.Name)
+					}
 					switch e.WriteMethod {
 					case "delegate":
 						return nil, fmt.Errorf("repeated field %s element %s: delegate identity cannot be projected", jwf.Name, e.Name)
@@ -576,19 +661,26 @@ func convertParcelableToAST(
 			// generated directly by the codegen from JavaWireField.GoType.
 			// This avoids adding import graph edges that could destabilize
 			// the cycle-breaking back-edge computation for unrelated packages.
-			if (jwf.WriteMethod == "typed_object" || jwf.WriteMethod == "delegate") && validName {
-				qualifiedName := parcIdx[jwf.Name]
-				if currentPkg == "android.app" && parc.Name == "WindowConfiguration" {
-					switch jwf.Name {
-					case "Bounds", "AppBounds", "MaxBounds":
-						qualifiedName = "android.graphics.Rect"
+			if jwf.Binding != nil || ((jwf.WriteMethod == "typed_object" || jwf.WriteMethod == "delegate") && validName) {
+				var qualifiedName string
+				if binding := jwf.Binding; binding != nil {
+					if binding.Error != "" {
+						return nil, fmt.Errorf("field %s: %s", jwf.Name, binding.Error)
 					}
-				}
-				if qualifiedName == "" && jwf.DelegateType != "" {
-					qualifiedName = parcIdx[jwf.DelegateType]
-				}
-				if qualifiedName == "" && jwf.WriteMethod == "delegate" {
-					qualifiedName = resolveDelegateName(jwf.Name, parcIdx)
+					qualifiedName = binding.Writer
+					if jwf.WriteMethod != "delegate" {
+						// A typed value uses its declared creator, not an ancestor's writer.
+						qualifiedName = binding.Declaration
+						if parcIdx[":"+qualifiedName] != "" {
+							return nil, fmt.Errorf("field %s: %s is a body-only dependency, not a typed creator", jwf.Name, qualifiedName)
+						}
+					}
+					if !validName || !resolvableCond || qualifiedName == "" ||
+						binding.Declaration == "" || binding.Writer == "" || parcIdx[qualifiedName] != qualifiedName {
+						return nil, fmt.Errorf("field %s: no exact %s codec for %s (writer %s)", jwf.Name, jwf.WriteMethod, binding.Declaration, binding.Writer)
+					}
+				} else {
+					qualifiedName = legacyJavaWireType(currentPkg, parc.Name, jwf, parcIdx)
 				}
 				if qualifiedName != "" {
 					goName := codegen.AIDLToGoName(jwf.Name)
@@ -602,6 +694,7 @@ func convertParcelableToAST(
 						Name:        dedupName,
 						WriteMethod: jwf.WriteMethod, // preserve typed_object vs delegate
 						GoType:      qualifiedName,
+						ExactType:   jwf.Binding != nil,
 						Condition:   jwf.Condition,
 					})
 					continue
@@ -678,7 +771,7 @@ func convertParcelableToAST(
 				Name:           dedupName,
 				WriteMethod:    jwf.WriteMethod,
 				Condition:      jwf.Condition,
-				NullableString: parc.ConfinedJavaCodec && (jwf.WriteMethod == "string8" || jwf.WriteMethod == "string16"),
+				NullableString: (parc.ConfinedJavaCodec || parc.JavaBodyOnly) && (jwf.WriteMethod == "string8" || jwf.WriteMethod == "string16"),
 			})
 
 			aidlType := javaWireTypeToAIDL[jwf.WriteMethod]

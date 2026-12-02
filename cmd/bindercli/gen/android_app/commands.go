@@ -40,6 +40,7 @@ import (
 	"github.com/AndroidGoLab/binder/com/android/internal_/infra"
 	os3 "github.com/AndroidGoLab/binder/com/android/internal_/os"
 	"github.com/AndroidGoLab/binder/com/android/internal_/policy"
+	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -22795,7 +22796,7 @@ func newCmdAndroidAppIActivityTaskManager_GetTaskDescriptionIcon() *cobra.Comman
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Value("present", !result.IsNull())
 			return nil
 		},
 	}
@@ -30664,6 +30665,11 @@ func newCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot() *cobra.Comma
 		Use:   "on-handle-assist-screenshot",
 		Short: "Call OnHandleAssistScreenshot(screenshot Bitmap)",
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if explicitNull, err := cmd.Flags().GetBool("screenshot-null"); err != nil {
+				return err
+			} else if !explicitNull {
+				return fmt.Errorf("--screenshot-null is required: %w", parcel.ErrIncompleteCodec)
+			}
 			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
@@ -30685,8 +30691,7 @@ func newCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot() *cobra.Comma
 
 			svcProxy := app.NewAssistDataReceiverProxy(svc)
 
-			var flagScreenshot graphics.Bitmap
-
+			flagScreenshot := graphics.NullBitmap()
 			err = svcProxy.OnHandleAssistScreenshot(ctx, flagScreenshot)
 			if err != nil {
 				return fmt.Errorf("android.app.IAssistDataReceiver.OnHandleAssistScreenshot: %w", err)
@@ -30700,6 +30705,7 @@ func newCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot() *cobra.Comma
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("screenshot-null", false, "Explicitly send a null screenshot; present Bitmap values are unsupported")
 
 	return cmd
 }

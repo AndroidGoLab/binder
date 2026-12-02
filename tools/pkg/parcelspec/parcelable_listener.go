@@ -19,7 +19,9 @@ type parcelableListener struct {
 	parcelDestination string
 	writerBindings    map[string]bool
 	javaClassFrame
-	parents []javaClassFrame
+	parents          []javaClassFrame
+	declarations     *JavaDeclarations
+	selectExactOwner func(string) bool
 }
 
 // javaClassFrame holds extraction state for the active lexical class.
@@ -27,6 +29,7 @@ type parcelableListener struct {
 // Example: Session.Info has independent fields from Session.
 type javaClassFrame struct {
 	className string
+	exactWire bool
 	notes     []string
 
 	// constants maps constant names (e.g. "HAS_ALTITUDE_MASK") to their
@@ -40,8 +43,10 @@ type javaClassFrame struct {
 	// fieldTypes maps field names (PascalCase, m-prefix stripped) to their
 	// declared Java type names. Used to resolve delegate types when the
 	// field name differs from the type name (e.g., mSmallIcon -> Icon).
-	fieldTypes     map[string]string
-	instanceFields map[string]bool
+	fieldTypes          map[string]string
+	instanceFields      map[string]bool
+	declaredFieldTypes  map[string]string
+	stringSetParcellers map[string]bool
 }
 
 func newParcelableListener(packageName string) *parcelableListener {
@@ -60,11 +65,13 @@ func (l *parcelableListener) EnterClassDeclaration(ctx *javaparser.ClassDeclarat
 		}
 	}
 	l.javaClassFrame = javaClassFrame{
-		className:      name,
-		constants:      make(map[string]int64),
-		hasMethods:     make(map[string]string),
-		fieldTypes:     make(map[string]string),
-		instanceFields: make(map[string]bool),
+		className:          name,
+		exactWire:          l.selectExactOwner != nil && l.selectExactOwner(l.packageName+"."+name),
+		constants:          make(map[string]int64),
+		hasMethods:         make(map[string]string),
+		fieldTypes:         make(map[string]string),
+		instanceFields:     make(map[string]bool),
+		declaredFieldTypes: make(map[string]string),
 	}
 	// Attribute direct values against all fields, independent of source order.
 	//
@@ -94,6 +101,9 @@ func (l *parcelableListener) collectInstanceFields(body javaparser.IClassBodyCon
 				continue
 			}
 			l.instanceFields[id.Identifier().GetText()] = true
+			if field.TypeType() != nil && len(id.AllLBRACK()) == 0 {
+				l.declaredFieldTypes[id.Identifier().GetText()] = field.TypeType().GetText()
+			}
 		}
 	}
 }
@@ -117,6 +127,20 @@ func (l *parcelableListener) EnterFieldDeclaration(ctx *javaparser.FieldDeclarat
 		return
 	}
 	rawTypeName := tt.GetText()
+	if l.exactWire && rawTypeName == "Parcelling.BuiltIn.ForStringSet" && isStaticFinal(ctx) &&
+		ctx.VariableDeclarators() != nil && l.declarations != nil {
+		entry := l.declarations.classes[l.packageName+"."+l.className]
+		if entry.unit != nil && entry.unit.imported["Parcelling"] == "com.android.internal.util.Parcelling" {
+			if l.stringSetParcellers == nil {
+				l.stringSetParcellers = make(map[string]bool)
+			}
+			for _, v := range ctx.VariableDeclarators().AllVariableDeclarator() {
+				if id := v.VariableDeclaratorId(); id != nil && id.Identifier() != nil {
+					l.stringSetParcellers[id.Identifier().GetText()] = true
+				}
+			}
+		}
+	}
 
 	// Collect field name -> type mappings for all fields.
 	simpleType := extractSimpleTypeName(rawTypeName)
@@ -242,10 +266,18 @@ func (l *parcelableListener) processWriteToParcel(
 	if len(fields) == 0 {
 		return
 	}
+	if l.exactWire && l.parcelDestination != "" && isJavaParcelableEntrypoint(ctx) {
+		statements := block.AllBlockStatement()
+		if len(statements) > 0 && statements[0].GetText() == "if("+l.parcelDestination+".maybeWriteSquashed(this)){return;}" {
+			// This call owns the first word of the body, not an outer typed marker.
+			fields = append([]FieldSpec{{Name: "Squash", Type: "squash_marker"}}, fields...)
+		}
+	}
 
 	l.layouts = append(l.layouts, JavaLayout{
 		ParcelableSpec: ParcelableSpec{Package: l.packageName, Type: l.className, Fields: fields},
 		Notes:          l.notes,
+		Writer:         javaParcelWriterSignature(ctx),
 	})
 }
 
@@ -523,6 +555,21 @@ func (l *parcelableListener) extractFieldsFromIfStatement(
 	if len(stmts) == 0 {
 		return nil
 	}
+	if l.exactWire && parentCondition == "" && l.packageName == "android.content.pm" && l.className == "ApplicationInfo" {
+		dest := l.parcelDestination
+		switch stmt.GetText() {
+		case "if(storageUuid!=null){" + dest + ".writeInt(1);" + dest + ".writeLong(storageUuid.getMostSignificantBits());" + dest + ".writeLong(storageUuid.getLeastSignificantBits());}else{" + dest + ".writeInt(0);}":
+			return []FieldSpec{{Name: "StorageUuid", Type: "nullable_uuid128"}}
+		case "if(mAppClassNamesByProcess==null){" + dest + ".writeInt(0);}else{finalintsize=mAppClassNamesByProcess.size();" + dest + ".writeInt(size);for(inti=0;i<size;i++){" + dest + ".writeString(mAppClassNamesByProcess.keyAt(i));" + dest + ".writeString(mAppClassNamesByProcess.valueAt(i));}}":
+			return []FieldSpec{{Name: "AppClassNamesByProcess", Type: "string16_entries"}}
+		}
+	}
+	if l.exactWire && parentCondition == "" && l.packageName == "android.content.pm" && l.className == "SharedLibraryInfo" {
+		dest := l.parcelDestination
+		if stmt.GetText() == "if(mCodePaths!=null){"+dest+".writeInt(1);"+dest+".writeString8Array(mCodePaths.toArray(newString[mCodePaths.size()]));}else{"+dest+".writeInt(0);}" {
+			return []FieldSpec{{Name: "CodePaths", Type: "flagged_string8_array"}}
+		}
+	}
 
 	// The body of the if-statement is the first child statement.
 	bodyStmt := stmts[0]
@@ -590,6 +637,38 @@ func (l *parcelableListener) extractFieldFromExpression(
 	}
 
 	methodName := id.GetText()
+	if l.exactWire && l.packageName == "android.content.pm" && l.className == "ApplicationInfo" {
+		switch expr.GetText() {
+		case l.parcelDestination + ".writeSparseArray((SparseArray)splitDependencies)":
+			return &FieldSpec{Name: "SplitDependencies", Type: "sparse_int32_arrays", Condition: condition}
+		case "sForBoolean.parcel(requestRawExternalStorageAccess," + l.parcelDestination + ",parcelableFlags)":
+			return &FieldSpec{Name: "RequestRawExternalStorageAccess", Type: "nullable_parcelled_bool", Condition: condition}
+		case l.parcelDestination + ".writeTypedList(sharedLibraryInfos)":
+			return l.bindDeclaredCreator("SharedLibraryInfos", "typed_list", "SharedLibraryInfo", condition)
+		case l.parcelDestination + ".writeTypedList(optionalSharedLibraryInfos)":
+			return l.bindDeclaredCreator("OptionalSharedLibraryInfos", "typed_list", "SharedLibraryInfo", condition)
+		}
+	}
+	if l.exactWire && l.packageName == "android.content.pm" && l.className == "SharedLibraryInfo" {
+		switch expr.GetText() {
+		case l.parcelDestination + ".writeParcelable(mDeclaringPackage,flags)":
+			return l.bindDeclaredCreator("DeclaringPackage", "named_parcelable", "VersionedPackage", condition)
+		case l.parcelDestination + ".writeList(mDependentPackages)":
+			return l.bindDeclaredCreator("DependentPackages", "value_parcelable_list", "VersionedPackage", condition)
+		case l.parcelDestination + ".writeTypedList(mDependencies)":
+			return l.bindDeclaredCreator("Dependencies", "typed_list", "SharedLibraryInfo", condition)
+		case l.parcelDestination + ".writeParcelableList(mOptionalDependentPackages,flags)":
+			return l.bindDeclaredCreator("OptionalDependentPackages", "named_parcelable_list", "VersionedPackage", condition)
+		}
+	}
+	if methodName == "parcel" && l.stringSetParcellers[memberRef.Expression().GetText()] && mc.Arguments() != nil {
+		if list := mc.Arguments().ExpressionList(); list != nil {
+			args := list.AllExpression()
+			if len(args) == 3 && args[1].GetText() == l.parcelDestination && l.provedJavaWriterValue(args[0], false) {
+				return &FieldSpec{Name: deriveFieldName(args[0].GetText()), Type: "string16_set", Condition: condition}
+			}
+		}
+	}
 
 	// Delegation: mFoo.writeToParcel(dest, flags) means the field mFoo
 	// is itself a Parcelable whose wire format is written inline (no
@@ -651,15 +730,17 @@ func (l *parcelableListener) extractFieldFromExpression(
 		// type when the field name differs from the type (e.g., mSmallIcon
 		// is declared as type Icon -> DelegateType = "Icon").
 		delegateType := l.fieldTypes[fieldName]
-		return &FieldSpec{
-			Name:         fieldName,
-			Type:         "delegate",
-			DelegateType: delegateType,
-			Condition:    condition,
+		field := &FieldSpec{
+			Name: fieldName, Type: "delegate", DelegateType: delegateType, Condition: condition,
 		}
+		l.bindWireValue(field, memberRef.Expression(), JavaParcelWriter(argCount))
+		return field
 	}
 
 	specType, known := javaWriteMethodToSpecType[methodName]
+	if methodName == "writeString8Array" && !l.exactWire {
+		known = false
+	}
 	if !known {
 		// Unknown write method; treat as opaque if it starts with "write".
 		if !strings.HasPrefix(methodName, "write") {
@@ -711,11 +792,11 @@ func (l *parcelableListener) extractFieldFromExpression(
 			// Nullable pass-through: cond ? value : null.
 			// The true branch is the actual field being written.
 			trueText := ternary.Expression(1).GetText()
-			return &FieldSpec{
-				Name:      deriveFieldName(trueText),
-				Type:      specType,
-				Condition: condition,
+			field := &FieldSpec{Name: deriveFieldName(trueText), Type: specType, Condition: condition}
+			if methodName == "writeTypedObject" {
+				l.bindWireValue(field, ternary.Expression(1), JavaParcelWriterWithFlags)
 			}
+			return field
 		}
 		// Literal branches (e.g., mFoo ? 1 : 0): boolean-as-int.
 		condText := ternary.Expression(0).GetText()
@@ -731,11 +812,11 @@ func (l *parcelableListener) extractFieldFromExpression(
 		l.notes = append(l.notes, "expression-derived field "+fieldName)
 	}
 
-	return &FieldSpec{
-		Name:      fieldName,
-		Type:      specType,
-		Condition: condition,
+	field := &FieldSpec{Name: fieldName, Type: specType, Condition: condition}
+	if methodName == "writeTypedObject" {
+		l.bindWireValue(field, allExprs[0], JavaParcelWriterWithFlags)
 	}
+	return field
 }
 
 // isStaticMethod checks whether a method declaration has the static modifier.
@@ -986,32 +1067,45 @@ func (l *parcelableListener) provedJavaWriterValue(
 //
 // Example: a wider writeToParcelImpl helper may win legacy projection but cannot enroll.
 func isJavaParcelableEntrypoint(method *javaparser.MethodDeclarationContext) bool {
-	if method.Identifier().GetText() != "writeToParcel" || method.TypeTypeOrVoid().GetText() != "void" {
-		return false
+	return javaParcelWriterSignature(method) == JavaParcelWriterWithFlags
+}
+
+// javaParcelWriterSignature identifies the two supported direct instance writer signatures.
+//
+// Example: WindowLayout.writeToParcel(Parcel) is a body writer, not a Parcelable entrypoint.
+func javaParcelWriterSignature(method *javaparser.MethodDeclarationContext) JavaParcelWriter {
+	if method.Identifier() == nil || method.TypeTypeOrVoid() == nil ||
+		method.Identifier().GetText() != "writeToParcel" || method.TypeTypeOrVoid().GetText() != "void" {
+		return JavaParcelWriterUnknown
 	}
 	params := method.FormalParameters()
 	if params == nil || params.ReceiverParameter() != nil {
-		return false
+		return JavaParcelWriterUnknown
 	}
 	first := params.FormalParameter()
-	if first == nil || first.TypeType() == nil || first.VariableDeclaratorId() == nil {
-		return false
+	if first == nil || first.TypeType() == nil || first.VariableDeclaratorId() == nil ||
+		first.ELLIPSIS() != nil || len(first.VariableDeclaratorId().AllLBRACK()) != 0 {
+		return JavaParcelWriterUnknown
 	}
 	switch first.TypeType().GetText() {
 	case "Parcel", "android.os.Parcel":
 	default:
-		return false
+		return JavaParcelWriterUnknown
 	}
 	lists := params.AllFormalParameterList()
+	if len(lists) == 0 {
+		return JavaParcelWriterBody
+	}
 	if len(lists) != 1 {
-		return false
+		return JavaParcelWriterUnknown
 	}
 	tail := lists[0].AllFormalParameter()
-	return len(tail) == 1 && tail[0].TypeType() != nil &&
+	if len(tail) == 1 && tail[0].TypeType() != nil &&
 		tail[0].TypeType().GetText() == "int" && tail[0].VariableDeclaratorId() != nil &&
-		first.ELLIPSIS() == nil && tail[0].ELLIPSIS() == nil &&
-		len(first.VariableDeclaratorId().AllLBRACK()) == 0 &&
-		len(tail[0].VariableDeclaratorId().AllLBRACK()) == 0
+		tail[0].ELLIPSIS() == nil && len(tail[0].VariableDeclaratorId().AllLBRACK()) == 0 {
+		return JavaParcelWriterWithFlags
+	}
+	return JavaParcelWriterUnknown
 }
 
 // isJavaParcelIntLiteral accepts only in-range wire literals Go emits as decimal int32.

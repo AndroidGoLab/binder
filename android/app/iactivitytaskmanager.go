@@ -4093,6 +4093,9 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 	description ActivityManagerTaskDescription,
 	thumbnail graphics.Bitmap,
 ) (_result int32, _err error) {
+	if true {
+		return _result, fmt.Errorf("android.graphics.Bitmap thumbnail: %w", parcel.ErrIncompleteCodec)
+	}
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask)
 	if _err != nil {
@@ -4130,10 +4133,7 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 		if _err := description.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		_data.WriteInt32(1)
-		if _err := thumbnail.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
@@ -4156,10 +4156,7 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 					return _result, _err
 				}
 			case 3:
-				_data.WriteInt32(1)
-				if _err := thumbnail.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -4397,14 +4394,15 @@ func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
 			return _result, _err
 		}
+		if _marker != 0 {
+			return _result, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult)
+		}
+		_result = graphics.NullBitmap()
 	}
 
 	return _result, nil
@@ -10266,16 +10264,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			}
 		}
 		var _arg_thumbnail graphics.Bitmap
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_thumbnail.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
+		if _err := fmt.Errorf("android.graphics.Bitmap _arg_thumbnail: %w", parcel.ErrIncompleteCodec); _err != nil {
+			return nil, _err
 		}
 		var _result int32
 		var _err error
@@ -10339,16 +10329,16 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		var _result graphics.Bitmap
 		_result, _err = s.Impl.GetTaskDescriptionIcon(ctx, _arg_filename)
+		if _err == nil && !_result.IsNull() {
+			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
-			return nil, _err
-		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIActivityTaskManagerRegisterTaskStackListener:
 		var _arg_listener ITaskStackListener

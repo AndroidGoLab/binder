@@ -1,5 +1,52 @@
 corpus_version: current
 records:
+  - canonical: android.content.pm.ActivityInfo
+    source: frameworks-base/core/java/android/content/pm/ActivityInfo.java
+    source_sha256: 57e8faf9288d5020d350e5992e2a5fa530ca1a5a1f7e6a9fc05d4515c1cc8941
+    layout_sha256: 8368ce3bcc6775408f989d9dc87f3f88b234407a625c8c9701eb76aeb1c9e4b6
+    exact_wire: true
+  - canonical: android.content.pm.ActivityInfo.WindowLayout
+    source: frameworks-base/core/java/android/content/pm/ActivityInfo.java
+    source_sha256: 57e8faf9288d5020d350e5992e2a5fa530ca1a5a1f7e6a9fc05d4515c1cc8941
+    layout_sha256: 26e50eba02298de319c68c0ffa246bc21c79e5bbb05123ddbcd08c0351f6f2c4
+    body_package: android.content.pm
+    body_writer_arity: 1
+    exact_wire: true
+  - canonical: android.content.pm.ApplicationInfo
+    source: frameworks-base/core/java/android/content/pm/ApplicationInfo.java
+    source_sha256: a47079f92be121a23ca98865aee998e0384392767739e96c3f770eb4c9720caf
+    layout_sha256: a412ebb145c574c1d3b281669c6b1d46287f35bbcf2d81cd4662d89a2fb0c9e0
+    exact_wire: true
+  - canonical: android.content.pm.ComponentInfo
+    source: frameworks-base/core/java/android/content/pm/ComponentInfo.java
+    source_sha256: 7d70235c221740f1923a650239826a5646cddbe3c9221235e6439c3da33124ea
+    layout_sha256: b53a01d5e5dc5b5506ed96cb799e38c8807e170052c8a078f756209f8edb2f82
+    body_package: android.content.pm
+    body_writer_arity: 2
+    exact_wire: true
+  - canonical: android.content.pm.PackageItemInfo
+    source: frameworks-base/core/java/android/content/pm/PackageItemInfo.java
+    source_sha256: 3d96b83ed5c9c421762618421d820ab3468467be65f292402c88a22f04169d8f
+    layout_sha256: 09eff688748ba6ba90865d84b50225d71449b01ccf91704ce62db87bbd93a18e
+    body_package: android.content.pm
+    body_writer_arity: 2
+    exact_wire: true
+  - canonical: android.content.pm.SharedLibraryInfo
+    source: frameworks-base/core/java/android/content/pm/SharedLibraryInfo.java
+    source_sha256: 1a1fbcd29ad5a1780cb4b8965bbd1264c0f32e285d86c9905d568b3b41b56408
+    layout_sha256: 8587416f5058522bca1c4c0abbd5ae94b0d0885316f96fca68075c2d51f8d892
+    exact_wire: true
+  - canonical: android.content.pm.VersionedPackage
+    source: frameworks-base/core/java/android/content/pm/VersionedPackage.java
+    source_sha256: 1fefcd33b739e66cd7ecc8e2ea9f2963f8f57e1df5d1efeb81c28dc19a518adc
+    layout_sha256: cf9454c5158656aabeb483358544f91f5a3952eb62efe7f5ce869e58bdae78ce
+    exact_wire: true
+  - canonical: android.graphics.Bitmap
+    source: frameworks-base/graphics/java/android/graphics/Bitmap.java
+    source_sha256: 31fa15444c9db7fe116c1d5c37b584c2d5c7513111f1a881c265d97e5efe5365
+    layout_sha256: 4c338a2546827e6a04d08f1ae0604e019be78521d285672f84f8a185a3b81428
+    exact_wire: true
+    nominal_only: true
   - canonical: android.media.BufferingParams
     source: packages-modules-media/apex/framework/java/android/media/BufferingParams.java
     source_sha256: b278eeb9eece9f1ff7df1121c123ab6fb4a94e30dcec58bbcb4bd69fa2a52510

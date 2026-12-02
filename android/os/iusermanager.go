@@ -1398,6 +1398,9 @@ func (p *UserManagerProxy) SetUserIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
 ) (_err error) {
+	if true {
+		return fmt.Errorf("android.graphics.Bitmap icon: %w", parcel.ErrIncompleteCodec)
+	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _err)
@@ -1426,10 +1429,7 @@ func (p *UserManagerProxy) SetUserIcon(
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
-		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
@@ -1440,10 +1440,7 @@ func (p *UserManagerProxy) SetUserIcon(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -5060,6 +5057,9 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 	accountType string,
 	accountOptions PersistableBundle,
 ) (_result UserHandle, _err error) {
+	if true {
+		return _result, fmt.Errorf("android.graphics.Bitmap userIcon: %w", parcel.ErrIncompleteCodec)
+	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _err)
@@ -5089,10 +5089,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 		_data.WriteString16(userName)
 		_data.WriteString16(userType)
 		_data.WriteInt32(flags)
-		_data.WriteInt32(1)
-		if _err := userIcon.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
-		}
+		_data.WriteInt32(0)
 		_data.WriteString16(accountName)
 		_data.WriteString16(accountType)
 		_data.WriteInt32(1)
@@ -5113,10 +5110,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 			case 2:
 				_data.WriteInt32(flags)
 			case 3:
-				_data.WriteInt32(1)
-				if _err := userIcon.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
-				}
+				_data.WriteInt32(0)
 			case 4:
 				_data.WriteString16(accountName)
 			case 5:
@@ -8537,16 +8531,8 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_icon graphics.Bitmap
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_icon.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
+		if _err := fmt.Errorf("android.graphics.Bitmap _arg_icon: %w", parcel.ErrIncompleteCodec); _err != nil {
+			return nil, _err
 		}
 		var _err error
 		_err = s.Impl.SetUserIcon(ctx, _arg_icon)
@@ -9506,16 +9492,8 @@ func (s *UserManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_userIcon graphics.Bitmap
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_userIcon.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
+		if _err := fmt.Errorf("android.graphics.Bitmap _arg_userIcon: %w", parcel.ErrIncompleteCodec); _err != nil {
+			return nil, _err
 		}
 		_arg_accountName, _err := _data.ReadString16()
 		if _err != nil {

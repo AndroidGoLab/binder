@@ -25,6 +25,7 @@ type Parcel struct {
 	readLimit              int           // when > 0, Len() returns min(len(data), readLimit)
 	interfaceTokenEnd      int           // end of a token written at byte zero, or zero if absent
 	receivedFDs            map[int]int32 // received descriptor offsets still owned by this parcel; -1 after transfer
+	squash                 parcelSquash
 }
 
 // SetTargetAPILevel sets the target Android API level; zero means unknown.
@@ -134,6 +135,7 @@ func (p *Parcel) Recycle() error {
 	p.interfaceTokenEnd = 0
 	p.targetAPILevel = 0
 	p.receivedFDs = nil
+	p.squash = parcelSquash{}
 	return err
 }
 

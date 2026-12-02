@@ -31,8 +31,23 @@ func GenerateParcelable(
 		f.P("")
 		f.P("// %s preserves the identity of %s without exposing an incomplete codec.", name, qualifiedName)
 		f.P("//")
-		f.P("// Example: a nil reference sends the Java null marker.")
-		f.P("type %s struct{}", name)
+		if qualifiedName == NominalBitmapIdentity {
+			f.P("// Example: Bitmap{} represents unsupported present data, not null.")
+			f.P("type Bitmap struct{ null bool }")
+			f.P("")
+			f.P("// NullBitmap represents a Bitmap absent from a nullable typed envelope.")
+			f.P("//")
+			f.P("// Example: send NullBitmap() to report that no screenshot was captured.")
+			f.P("func NullBitmap() Bitmap { return Bitmap{null: true} }")
+			f.P("")
+			f.P("// IsNull reports whether this value represents a typed null marker.")
+			f.P("//")
+			f.P("// Example: an absent task icon is null, while Bitmap{} is not.")
+			f.P("func (b Bitmap) IsNull() bool { return b.null }")
+		} else {
+			f.P("// Example: a nil reference sends the Java null marker.")
+			f.P("type %s struct{}", name)
+		}
 		if err := GenerateConstants(decl.Constants, f, name); err != nil {
 			return nil, fmt.Errorf("generating nominal parcelable constants: %w", err)
 		}
@@ -110,6 +125,7 @@ func GenerateParcelable(
 	// Fields whose types create recursive struct definitions also use
 	// pointer types to break the infinite-size cycle.
 	nullableStrings := make(map[string]bool)
+	opts.scalarString8 = scalarString8Fields(qualifiedName, decl.JavaWireFormat)
 	for _, wire := range decl.JavaWireFormat {
 		if wire.NullableString {
 			nullableStrings[wire.Name] = true
@@ -152,6 +168,9 @@ func GenerateParcelable(
 			}
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
+				if wf.ExactType {
+					return nil, fmt.Errorf("%s.%s has no cycle-free %s codec", opts.CurrentDef, wf.Name, wf.GoType)
+				}
 				continue // cycle can't be broken — field stays opaque
 			}
 			goName := AIDLToGoName(wf.Name)
@@ -162,7 +181,7 @@ func GenerateParcelable(
 			}
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
-				if wf.GoType == windowConfigurationIdentity {
+				if wf.ExactType || wf.GoType == windowConfigurationIdentity {
 					return nil, fmt.Errorf("%s.%s has no cycle-free %s codec", opts.CurrentDef, wf.Name, wf.GoType)
 				}
 				continue
@@ -170,11 +189,33 @@ func GenerateParcelable(
 			goName := AIDLToGoName(wf.Name)
 			// Self-references and nullable delegates use pointer types
 			// to avoid infinite-size structs and represent null.
-			if wf.Condition == "_null_flag" || goType == structName {
+			if wf.Condition == "_null_flag" || goType == structName || (wf.ExactType && wf.Condition == "" && javaSquashedType(typeRef, wf.GoType)) {
 				f.P("\t%s *%s", goName, goType)
 			} else {
 				f.P("\t%s %s", goName, goType)
 			}
+		case "nullable_uuid128":
+			f.P("\t%s *parcel.UUID128", AIDLToGoName(wf.Name))
+		case "sparse_int32_arrays":
+			f.P("\t%s []parcel.SparseInt32ArrayEntry", AIDLToGoName(wf.Name))
+		case "nullable_parcelled_bool":
+			f.P("\t%s *bool", AIDLToGoName(wf.Name))
+		case "string16_entries":
+			f.P("\t%s []parcel.String16Entry", AIDLToGoName(wf.Name))
+		case "typed_list", "named_parcelable", "named_parcelable_list", "value_parcelable_list":
+			if err := emitJavaCreatorField(f, wf, typeRef, opts); err != nil {
+				return nil, err
+			}
+		case "flagged_string8_array":
+			f.P("\t%s []*string", AIDLToGoName(wf.Name))
+		case "string8_array":
+			f.P("\t%s []*string", AIDLToGoName(wf.Name))
+		case "string16_set":
+			f.P("\t%s []*string", AIDLToGoName(wf.Name))
+		case "styled_char_sequence":
+			f.P("\t%s parcel.CharSequenceValue", AIDLToGoName(wf.Name))
+		case "base_bundle":
+			f.P("\t%s *parcel.BaseBundle", AIDLToGoName(wf.Name))
 		case "char_sequence":
 			if !isValidGoFieldName(wf.Name) {
 				continue
@@ -201,8 +242,14 @@ func GenerateParcelable(
 			f.P("\t%s []%s", goName, itemType)
 		}
 	}
+	if n := len(opts.scalarString8); n != 0 {
+		f.P("\tstring8Nulls [%d]uint8", (n+7)/8)
+	}
 	f.P("}")
 	f.P("")
+	if len(opts.scalarString8) != 0 {
+		emitScalarString8State(f, structName, decl.JavaWireFormat, opts.scalarString8)
+	}
 
 	// Constants declared inside the parcelable.
 	if len(decl.Constants) > 0 {
@@ -228,7 +275,7 @@ func GenerateParcelable(
 	// Register the Java class for Parcel.writeValue decoding, once per class:
 	// a cycle-split copy (package "types") is a second Go type for the same
 	// Java class, so only the canonical emission registers.
-	if pkg != "types" {
+	if pkg != "types" && !decl.JavaBodyOnly {
 		f.P("// init makes Parcel.writeValue values of Java class %s decode into %s.", javaParcelableClass(qualifiedName, opts.CurrentPkg), structName)
 		f.P("//")
 		f.P("// Example: a Bundle extra holding this Parcelable.")
@@ -1130,12 +1177,54 @@ func writeJavaWireMarshalParcel(
 	f.P("\tctx context.Context,")
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
+	if len(wireFields) != 0 && wireFields[0].WriteMethod == "squash_marker" {
+		f.P("\tif _repeat, _err := parcel.WriteSquashMarker(p, s); _repeat || _err != nil { return _err }")
+		wireFields = wireFields[1:]
+	}
 
 	gate := featureGate{f: f, structName: structName}
 	for _, wf := range wireFields {
 		wf = gate.enter(wf)
+		if opts.scalarString8[wf.Name] && wf.WriteMethod == "string8" {
+			field := AIDLToGoName(wf.Name)
+			f.P("\tif s.IsString8Null(%sString8Field%s) { p.WriteNullString() } else { p.WriteString(s.%s) }", structName, field, field)
+			continue
+		}
 		if wf.NullableString {
 			f.P("\tp.WriteNullableString%s(s.%s)", nullableStringSuffix(wf), AIDLToGoName(wf.Name))
+			continue
+		}
+		switch wf.WriteMethod {
+		case "nullable_uuid128":
+			f.P("\tp.WriteNullableUUID128(s.%s)", AIDLToGoName(wf.Name))
+			continue
+		case "sparse_int32_arrays":
+			f.P("\tif _err := p.WriteSparseInt32Arrays(ctx, s.%s); _err != nil { return _err }", AIDLToGoName(wf.Name))
+			continue
+		case "nullable_parcelled_bool":
+			f.P("\tp.WriteParcelledBoolean(s.%s)", AIDLToGoName(wf.Name))
+			continue
+		case "string16_entries":
+			f.P("\tp.WriteString16Entries(s.%s)", AIDLToGoName(wf.Name))
+			continue
+		case "typed_list", "named_parcelable", "named_parcelable_list", "value_parcelable_list":
+			emitJavaCreatorWrite(f, wf)
+			continue
+		case "flagged_string8_array":
+			field := AIDLToGoName(wf.Name)
+			f.P("\tp.WriteBool(s.%s != nil); if s.%s != nil { if _err := p.WriteString8Array(s.%s); _err != nil { return _err } }", field, field, field)
+			continue
+		case "string8_array":
+			f.P("\tif _err := p.WriteString8Array(s.%s); _err != nil { return _err }", AIDLToGoName(wf.Name))
+			continue
+		case "string16_set":
+			f.P("\tif _err := p.WriteString16Set(s.%s); _err != nil { return _err }", AIDLToGoName(wf.Name))
+			continue
+		case "styled_char_sequence":
+			f.P("\tp.WriteCharSequence(s.%s)", AIDLToGoName(wf.Name))
+			continue
+		case "base_bundle":
+			f.P("\tif _err := p.WriteBaseBundle(ctx, s.%s); _err != nil { return _err }", AIDLToGoName(wf.Name))
 			continue
 		}
 		// delegate field: inline marshal without nullable wrapper.
@@ -1156,6 +1245,10 @@ func writeJavaWireMarshalParcel(
 				f.AddImport("fmt", "")
 				f.P("if _err := fmt.Errorf(%q, parcel.ErrIncompleteCodec); _err != nil { return _err }", position+": %w")
 				continue
+			}
+			if wf.ExactType && wf.Condition == "" && javaSquashedType(typeRef, wf.GoType) {
+				f.AddImport("fmt", "")
+				f.P("\tif s.%s == nil { return fmt.Errorf(%q, parcel.ErrIncompleteCodec) }", goName, structName+"."+goName+": missing inline value: %w")
 			}
 			if wf.Condition == "_null_flag" || goType == structName {
 				// Nullable or self-referencing delegate: pointer field
@@ -1373,7 +1466,10 @@ func computeReachableWireFields(
 		switch wf.WriteMethod {
 		case "component_name", "string_array", "int_array", "long_array",
 			"bundle", "persistable_bundle", "write_list", "binder", "typed_array", "array_set",
-			"char_sequence", "string_list":
+			"char_sequence", "string_list", "string8_array", "string16_set", "styled_char_sequence", "base_bundle":
+			continue
+		case "nullable_uuid128", "sparse_int32_arrays", "nullable_parcelled_bool", "string16_entries",
+			"typed_list", "named_parcelable", "named_parcelable_list", "value_parcelable_list", "flagged_string8_array":
 			continue
 		case "typed_object":
 			// Conditional return (only when non-null); field after is reachable.
@@ -1406,6 +1502,22 @@ func writeJavaWireUnmarshalParcel(
 	f.P("func (s *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
+	if len(wireFields) != 0 && wireFields[0].WriteMethod == "squash_marker" {
+		f.P("\t_value, _err := parcel.ReadSquashed(p, s, (*%s).unmarshalUnsquashed)", structName)
+		f.P("\tif _err == nil && _value != s { *s = *_value }")
+		f.P("\treturn _err")
+		f.P("}")
+		f.P("")
+		f.P("// Read%sBody reads an inline or already-present squashed value, keeping pointer identity.", structName)
+		f.P("//")
+		f.P("// Example: an aggregate reads this after its own typed presence marker, if any.")
+		f.P("func Read%sBody(p *parcel.Parcel) (*%s, error) {", structName, structName)
+		f.P("\treturn parcel.ReadSquashed(p, nil, (*%s).unmarshalUnsquashed)", structName)
+		f.P("}")
+		f.P("")
+		f.P("func (s *%s) unmarshalUnsquashed(p *parcel.Parcel) error {", structName)
+		wireFields = wireFields[1:]
+	}
 
 	// Determine which fields will actually be emitted before the first
 	// opaque bail-out (unconditional return). A field bails out when its
@@ -1430,9 +1542,47 @@ func writeJavaWireUnmarshalParcel(
 fieldLoop:
 	for _, wf := range wireFields {
 		wf = gate.enter(wf)
+		if opts.scalarString8[wf.Name] && wf.WriteMethod == "string8" {
+			f.P("\t{ _value, _null, _stringErr := p.ReadString8Value(); if _stringErr != nil { return _stringErr }; s.SetString8Value(%sString8Field%s, _value, _null) }", structName, AIDLToGoName(wf.Name))
+			continue
+		}
 		if wf.NullableString {
 			f.P("\ts.%s, _err = p.ReadNullableString%s()", AIDLToGoName(wf.Name), nullableStringSuffix(wf))
 			f.P("\tif _err != nil { return _err }")
+			continue
+		}
+		switch wf.WriteMethod {
+		case "nullable_uuid128":
+			f.P("\t{ _v, _e := p.ReadNullableUUID128(); if _e != nil { return _e }; s.%s = _v }", AIDLToGoName(wf.Name))
+			continue
+		case "sparse_int32_arrays":
+			f.P("\t{ _v, _e := p.ReadSparseInt32Arrays(); if _e != nil { return _e }; s.%s = _v }", AIDLToGoName(wf.Name))
+			continue
+		case "nullable_parcelled_bool":
+			f.P("\t{ _v, _e := p.ReadParcelledBoolean(); if _e != nil { return _e }; s.%s = _v }", AIDLToGoName(wf.Name))
+			continue
+		case "string16_entries":
+			f.P("\t{ _v, _e := p.ReadString16Entries(); if _e != nil { return _e }; s.%s = _v }", AIDLToGoName(wf.Name))
+			continue
+		case "typed_list", "named_parcelable", "named_parcelable_list", "value_parcelable_list":
+			emitJavaCreatorRead(f, wf, typeRef)
+			continue
+		case "flagged_string8_array":
+			field := AIDLToGoName(wf.Name)
+			f.AddImport("fmt", "")
+			f.P("\t{ _flag, _e := p.ReadInt32(); if _e != nil { return _e }; switch _flag { case 0: s.%s = nil; case 1: s.%s, _e = p.ReadString8Array(); if _e != nil { return _e }; if s.%s == nil { return fmt.Errorf(\"parcel: null array after present flag\") }; default: return fmt.Errorf(\"parcel: invalid array flag %%d\", _flag) } }", field, field, field)
+			continue
+		case "string8_array":
+			f.P("\t{ _values, _arrayErr := p.ReadString8Array(); if _arrayErr != nil { return _arrayErr }; s.%s = _values }", AIDLToGoName(wf.Name))
+			continue
+		case "string16_set":
+			f.P("\t{ _values, _setErr := p.ReadString16Set(); if _setErr != nil { return _setErr }; s.%s = _values }", AIDLToGoName(wf.Name))
+			continue
+		case "styled_char_sequence":
+			f.P("\t{ _value, _csErr := p.ReadCharSequence(); if _csErr != nil { return _csErr }; s.%s = _value }", AIDLToGoName(wf.Name))
+			continue
+		case "base_bundle":
+			f.P("\t{ _value, _bundleErr := p.ReadBaseBundle(); if _bundleErr != nil { return _bundleErr }; s.%s = _value }", AIDLToGoName(wf.Name))
 			continue
 		}
 		// delegate field: inline unmarshal without nullable wrapper.
@@ -1455,6 +1605,10 @@ fieldLoop:
 				f.P("if _err := fmt.Errorf(%q, parcel.ErrIncompleteCodec); _err != nil { return _err }", position+": %w")
 				continue
 			}
+			if wf.ExactType && wf.Condition == "" && javaSquashedType(typeRef, wf.GoType) {
+				f.P("\t{ _value, _bodyErr := %s(p); if _bodyErr != nil { return _bodyErr }; s.%s = _value }", javaBodyReader(goType), goName)
+				continue
+			}
 			if wf.Condition == "_null_flag" || goType == structName {
 				// Nullable or self-referencing delegate: pointer field
 				// with int32 null flag.
@@ -1463,11 +1617,17 @@ fieldLoop:
 				f.P("\t\tif _err != nil {")
 				f.P("\t\t\treturn _err")
 				f.P("\t\t}")
+				if wf.ExactType {
+					f.AddImport("fmt", "")
+					f.P("\t\tif _flag != 0 && _flag != 1 { return fmt.Errorf(%q, _flag) }", structName+"."+goName+": invalid inline presence flag %d")
+				}
 				f.P("\t\tif _flag != 0 {")
 				f.P("\t\t\ts.%s = &%s{}", goName, goType)
 				f.P("\t\t\tif _err = s.%s.UnmarshalParcel(p); _err != nil {", goName)
 				f.P("\t\t\t\treturn _err")
 				f.P("\t\t\t}")
+				f.P("\t\t} else {")
+				f.P("\t\t\ts.%s = nil", goName)
 				f.P("\t\t}")
 				f.P("\t}")
 			} else {
@@ -1503,10 +1663,15 @@ fieldLoop:
 				f.P("\t\tif _flag == 0 { return fmt.Errorf(\"Configuration.LocaleList: %%w\", parcel.ErrIncompleteCodec) }")
 			}
 			f.P("\t\tif _flag != 0 {")
-			f.P("\t\t\ts.%s = &%s{}", goName, goType)
-			f.P("\t\t\tif _err = s.%s.UnmarshalParcel(p); _err != nil {", goName)
-			f.P("\t\t\t\treturn _err")
-			f.P("\t\t\t}")
+			if javaSquashedType(typeRef, wf.GoType) {
+				f.P("\t\t\ts.%s, _err = %s(p)", goName, javaBodyReader(goType))
+				f.P("\t\t\tif _err != nil { return _err }")
+			} else {
+				f.P("\t\t\ts.%s = &%s{}", goName, goType)
+				f.P("\t\t\tif _err = s.%s.UnmarshalParcel(p); _err != nil {", goName)
+				f.P("\t\t\t\treturn _err")
+				f.P("\t\t\t}")
+			}
 			if opts.CurrentDef == windowConfigurationIdentity && goName == "AppBounds" {
 				f.P("\t\t} else {")
 				f.P("\t\t\ts.AppBounds = nil")
@@ -1885,6 +2050,26 @@ func javaParcelableClass(
 ) string {
 	nested := strings.TrimPrefix(qualifiedName, pkg+".")
 	return pkg + "." + strings.ReplaceAll(nested, ".", "$")
+}
+
+// javaSquashedType reports a source-proved leading squash marker for an exact edge.
+//
+// Example: ComponentInfo calls the ApplicationInfo body without a typed marker.
+func javaSquashedType(typeRef *TypeRefResolver, identity string) bool {
+	if typeRef == nil || typeRef.Registry == nil {
+		return false
+	}
+	def, _ := typeRef.Registry.Lookup(identity)
+	body, ok := def.(*parser.ParcelableDecl)
+	return ok && len(body.JavaWireFormat) != 0 && body.JavaWireFormat[0].WriteMethod == "squash_marker"
+}
+
+// javaBodyReader names the emitted identity-preserving reader for an exact type.
+//
+// Example: pm.ApplicationInfo uses pm.ReadApplicationInfoBody.
+func javaBodyReader(goType string) string {
+	pos := strings.LastIndexByte(goType, '.') + 1
+	return goType[:pos] + "Read" + goType[pos:] + "Body"
 }
 
 // isJavaWireBundleField reports whether a Java-wire entry is modeled as a

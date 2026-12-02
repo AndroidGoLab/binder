@@ -14,6 +14,20 @@ type CharSequenceValue struct {
 	Spans []byte
 }
 
+// WriteCharSequence writes a lossless nullable Android CharSequence body.
+//
+// Example: preserve validated spans in a package label.
+func (p *Parcel) WriteCharSequence(value CharSequenceValue) {
+	p.writeCharSequence(value)
+}
+
+// ReadCharSequence reads a nullable Android CharSequence including its spans.
+//
+// Example: re-emit a styled package label without projecting it to plain text.
+func (p *Parcel) ReadCharSequence() (CharSequenceValue, error) {
+	return p.readCharSequence()
+}
+
 // WritePlainCharSequence writes a nullable, unstyled Android CharSequence.
 //
 // Example: serialize a Bluetooth route name for the destination API.

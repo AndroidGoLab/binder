@@ -213,6 +213,9 @@ func (p *PackageInstallerProxy) UpdateSessionAppIcon(
 	sessionId int32,
 	appIcon graphics.Bitmap,
 ) (_err error) {
+	if true {
+		return fmt.Errorf("android.graphics.Bitmap appIcon: %w", parcel.ErrIncompleteCodec)
+	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstaller, MethodIPackageInstallerUpdateSessionAppIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstaller+"."+MethodIPackageInstallerUpdateSessionAppIcon, _err)
@@ -240,10 +243,7 @@ func (p *PackageInstallerProxy) UpdateSessionAppIcon(
 	_data.WriteInterfaceToken(DescriptorIPackageInstaller)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
-		_data.WriteInt32(1)
-		if _err := appIcon.MarshalParcel(ctx, _data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
@@ -254,10 +254,7 @@ func (p *PackageInstallerProxy) UpdateSessionAppIcon(
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
-				_data.WriteInt32(1)
-				if _err := appIcon.MarshalParcel(ctx, _data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -2459,16 +2456,8 @@ func (s *PackageInstallerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_appIcon graphics.Bitmap
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_appIcon.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
+		if _err := fmt.Errorf("android.graphics.Bitmap _arg_appIcon: %w", parcel.ErrIncompleteCodec); _err != nil {
+			return nil, _err
 		}
 		_err = s.Impl.UpdateSessionAppIcon(ctx, _arg_sessionId, _arg_appIcon)
 		_reply := parcel.New()

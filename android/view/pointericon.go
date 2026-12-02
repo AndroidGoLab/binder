@@ -2,6 +2,7 @@ package view
 
 import (
 	"context"
+	"fmt"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -28,7 +29,7 @@ func (s *PointerIcon) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Type)
-	if _err := s.Bitmap.MarshalParcel(ctx, p); _err != nil {
+	if _err := fmt.Errorf("android.graphics.Bitmap PointerIcon.Bitmap: %w", parcel.ErrIncompleteCodec); _err != nil {
 		return _err
 	}
 	p.WriteFloat32(s.HotSpotX)
@@ -45,7 +46,7 @@ func (s *PointerIcon) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Bitmap.UnmarshalParcel(p); _err != nil {
+	if _err := fmt.Errorf("android.graphics.Bitmap PointerIcon.Bitmap: %w", parcel.ErrIncompleteCodec); _err != nil {
 		return _err
 	}
 	s.HotSpotX, _err = p.ReadFloat32()

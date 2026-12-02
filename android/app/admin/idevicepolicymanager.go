@@ -19602,6 +19602,9 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 	admin content.ComponentName,
 	icon graphics.Bitmap,
 ) (_err error) {
+	if true {
+		return fmt.Errorf("android.graphics.Bitmap icon: %w", parcel.ErrIncompleteCodec)
+	}
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, _err)
@@ -19632,10 +19635,7 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		for _di, _pi := range _paramMap {
 			switch _pi {
@@ -19649,10 +19649,7 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 					return _err
 				}
 			case 1:
-				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -40128,16 +40125,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			}
 		}
 		var _arg_icon graphics.Bitmap
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_icon.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
+		if _err := fmt.Errorf("android.graphics.Bitmap _arg_icon: %w", parcel.ErrIncompleteCodec); _err != nil {
+			return nil, _err
 		}
 		var _err error
 		_err = s.Impl.SetUserIcon(ctx, _arg_admin, _arg_icon)

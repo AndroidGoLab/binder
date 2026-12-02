@@ -49,6 +49,82 @@ func TestCodecConfinementRequiresExactSourceAndLayout(t *testing.T) {
 	require.False(t, target.ConfinedJavaCodec)
 }
 
+// TestExactJavaWirePolicyStaysInSelectedOwner exercises publication selection.
+//
+// Example: two classes in one verified source retain different projection modes.
+func TestExactJavaWirePolicyStaysInSelectedOwner(t *testing.T) {
+	t.Parallel()
+	const path = "Selected.java"
+	const source = `package fixture;
+import android.os.Parcel;
+class Body {
+  int id;
+  void writeToParcel(Parcel p, int flags) { p.writeInt(id); }
+}
+class Selected {
+  Body child;
+  String[] names;
+  void writeToParcel(Parcel p, int flags) {
+    p.writeTypedObject(child, flags);
+    p.writeString8Array(names);
+  }
+}
+class Neighbor {
+  Body child;
+  String[] names;
+  void writeToParcel(Parcel p, int flags) {
+    p.writeTypedObject(child, flags);
+    p.writeString8Array(names);
+  }
+}`
+	wantExact := []spec.JavaWireField{
+		{Name: "Child", WriteMethod: "typed_object", Binding: &spec.JavaWireBinding{Declaration: "fixture.Body", Writer: "fixture.Body"}},
+		{Name: "Names", WriteMethod: "string8_array"},
+	}
+	wantLegacy := []spec.JavaWireField{
+		{Name: "Child", WriteMethod: "typed_object"},
+		{Name: "Names", WriteMethod: "opaque"},
+	}
+	layout, err := json.Marshal(wantExact)
+	require.NoError(t, err)
+	record := codecSourceRecord{
+		Canonical: "fixture.Selected", Source: path, ExactWire: true,
+		SourceSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte(source))),
+		LayoutSHA256: fmt.Sprintf("%x", sha256.Sum256(layout)),
+	}
+	for _, trial := range []struct {
+		name, path, source, layoutSHA, wantError string
+	}{
+		{name: "verified", path: path, source: source, layoutSHA: record.LayoutSHA256},
+		{name: "source drift", path: path, source: source + "\n", layoutSHA: record.LayoutSHA256, wantError: "source or digest is stale"},
+		{name: "other source", path: "Other.java", source: source, layoutSHA: record.LayoutSHA256, wantError: "source or digest is stale"},
+		{name: "layout drift", path: path, source: source, wantError: "selected layout digest is stale"},
+	} {
+		t.Run(trial.name, func(t *testing.T) {
+			root := t.TempDir()
+			require.NoError(t, os.WriteFile(filepath.Join(root, trial.path), []byte(trial.source), 0o600))
+			pkg := &spec.PackageSpec{AIDLPackage: "fixture", Parcelables: []spec.ParcelableSpec{{Name: "Selected"}, {Name: "Neighbor"}}}
+			pkg.Parcelables[0].JavaWireFormat = []spec.JavaWireField{
+				{Name: "LegacyCount", WriteMethod: "int32"},
+				{Name: "LegacyFirst", WriteMethod: "opaque"},
+				{Name: "LegacySecond", WriteMethod: "opaque"},
+			}
+			candidate := record
+			candidate.LayoutSHA256 = trial.layoutSHA
+			err := mergeJavaWireFormats(root, map[string]*spec.PackageSpec{"fixture": pkg}, map[string]codecSourceRecord{candidate.Canonical: candidate})
+			if trial.wantError != "" {
+				require.ErrorContains(t, err, trial.wantError)
+				return
+			}
+			require.NoError(t, err)
+			require.Equal(t, wantExact, pkg.Parcelables[0].JavaWireFormat)
+			require.Equal(t, wantLegacy, pkg.Parcelables[1].JavaWireFormat)
+			require.False(t, pkg.Parcelables[0].ConfinedJavaCodec)
+			require.False(t, pkg.Parcelables[0].JavaNominalOnly)
+		})
+	}
+}
+
 // TestOriginalJavaEffectsBlockCodecEnrollment checks effects before projection.
 //
 // Example: fetch(dest).mId still projects a field but cannot prove its wire codec.

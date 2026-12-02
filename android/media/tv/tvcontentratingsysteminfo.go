@@ -55,8 +55,8 @@ func (s *TvContentRatingSystemInfo) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.ApplicationInfo = &pm.ApplicationInfo{}
-			if _err = s.ApplicationInfo.UnmarshalParcel(p); _err != nil {
+			s.ApplicationInfo, _err = pm.ReadApplicationInfoBody(p)
+			if _err != nil {
 				return _err
 			}
 		}

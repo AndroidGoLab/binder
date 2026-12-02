@@ -31,7 +31,7 @@ type ImportGraph struct {
 	Strict bool
 	// SplitImports holds the projected Go package edges during copy emission.
 	SplitImports *ImportGraph
-	SplitSource string
+	SplitSource  string
 	SplitTargets map[string]string
 }
 
@@ -129,7 +129,7 @@ func (g *ImportGraph) AddJavaWireFormatEdges(registry *resolver.TypeRegistry) {
 		}
 
 		for _, jwf := range parc.JavaWireFormat {
-			if (jwf.WriteMethod != "typed_object" && jwf.WriteMethod != "delegate") || jwf.GoType == "" {
+			if jwf.GoType == "" {
 				continue
 			}
 
@@ -584,7 +584,7 @@ func collectTypeNamesForCycleExpansion(def parser.Definition) []string {
 	names := collectTypeNames(def)
 	if d, ok := def.(*parser.ParcelableDecl); ok {
 		for _, wf := range d.JavaWireFormat {
-			if wf.GoType != "" && (wf.WriteMethod == "delegate" || wf.WriteMethod == "typed_object") {
+			if wf.GoType != "" {
 				names = append(names, wf.GoType)
 			}
 		}

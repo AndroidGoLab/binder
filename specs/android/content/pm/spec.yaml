@@ -8714,6 +8714,9 @@ parcelables:
       java_wire_format:
         - name: Super
           write_method: delegate
+          binding:
+            declaration: android.content.pm.ComponentInfo
+            writer: android.content.pm.ComponentInfo
         - name: Theme
           write_method: int32
         - name: LaunchMode
@@ -8755,6 +8758,10 @@ parcelables:
           write_method: delegate
           condition: windowLayout!=null
           delegate_type: WindowLayout
+          binding:
+            declaration: android.content.pm.ActivityInfo.WindowLayout
+            writer: android.content.pm.ActivityInfo.WindowLayout
+            body_writer: true
         - name: ResizeMode
           write_method: int32
         - name: RequestedVrComponent
@@ -8769,6 +8776,8 @@ parcelables:
           write_method: float32
         - name: SupportsSizeChanges
           write_method: bool
+        - name: KnownActivityEmbeddingCerts
+          write_method: string16_set
         - name: RequiredDisplayCategory
           write_method: string8
         - name: RequireContentUriPermissionFromCaller
@@ -8800,8 +8809,13 @@ parcelables:
           condition: mInstallerCertificate!=null
     - name: ApplicationInfo
       java_wire_format:
+        - name: Squash
+          write_method: squash_marker
         - name: Super
           write_method: delegate
+          binding:
+            declaration: android.content.pm.PackageItemInfo
+            writer: android.content.pm.PackageItemInfo
         - name: TaskAffinity
           write_method: string8
         - name: Permission
@@ -8824,15 +8838,8 @@ parcelables:
           write_method: int32
         - name: LargestWidthLimitDp
           write_method: int32
-        - name: "1"
-          write_method: int32
-          condition: storageUuid!=null
-        - name: GetMostSignificantBits()
-          write_method: int64
-          condition: storageUuid!=null
-        - name: GetLeastSignificantBits()
-          write_method: int64
-          condition: storageUuid!=null
+        - name: StorageUuid
+          write_method: nullable_uuid128
         - name: ScanSourceDir
           write_method: string8
         - name: ScanPublicSourceDir
@@ -8842,13 +8849,13 @@ parcelables:
         - name: PublicSourceDir
           write_method: string8
         - name: SplitNames
-          write_method: opaque
+          write_method: string8_array
         - name: SplitSourceDirs
-          write_method: opaque
+          write_method: string8_array
         - name: SplitPublicSourceDirs
-          write_method: opaque
-        - name: (SparseArray)splitDependencies
-          write_method: opaque
+          write_method: string8_array
+        - name: SplitDependencies
+          write_method: sparse_int32_arrays
         - name: NativeLibraryDir
           write_method: string8
         - name: SecondaryNativeLibraryDir
@@ -8862,19 +8869,25 @@ parcelables:
         - name: SecondaryCpuAbi
           write_method: string8
         - name: ResourceDirs
-          write_method: opaque
+          write_method: string8_array
         - name: OverlayPaths
-          write_method: opaque
+          write_method: string8_array
         - name: SeInfo
           write_method: string8
         - name: SeInfoUser
           write_method: string8
         - name: SharedLibraryFiles
-          write_method: opaque
+          write_method: string8_array
         - name: SharedLibraryInfos
-          write_method: opaque
+          write_method: typed_list
+          binding:
+            declaration: android.content.pm.SharedLibraryInfo
+            writer: android.content.pm.SharedLibraryInfo
         - name: OptionalSharedLibraryInfos
-          write_method: opaque
+          write_method: typed_list
+          binding:
+            declaration: android.content.pm.SharedLibraryInfo
+            writer: android.content.pm.SharedLibraryInfo
         - name: DataDir
           write_method: string8
         - name: DeviceProtectedDataDir
@@ -8918,7 +8931,7 @@ parcelables:
         - name: ClassLoaderName
           write_method: string8
         - name: SplitClassLoaderNames
-          write_method: opaque
+          write_method: string8_array
         - name: CompileSdkVersion
           write_method: int32
         - name: CompileSdkVersionCodename
@@ -8941,15 +8954,30 @@ parcelables:
           write_method: int32
         - name: NativeHeapZeroInitialized
           write_method: int32
+        - name: RequestRawExternalStorageAccess
+          write_method: nullable_parcelled_bool
         - name: CreateTimestamp
           write_method: int64
-        - name: "0"
-          write_method: int32
-          condition: mAppClassNamesByProcess==null
+        - name: AppClassNamesByProcess
+          write_method: string16_entries
         - name: LocaleConfigRes
           write_method: int32
         - name: AllowCrossUidActivitySwitchFromBelow
           write_method: bool
+        - name: KnownActivityEmbeddingCerts
+          write_method: string16_set
+      java_wire_notes:
+        - unproved condition evaluation dest.maybeWriteSquashed(this)
+        - skipped return;
+        - skipped if(dest.maybeWriteSquashed(this)){return;}
+        - unproved argument origin nativeLibraryRootRequiresIsa?1:0
+        - ternary nativeLibraryRootRequiresIsa?1:0
+        - unproved argument origin enabled?1:0
+        - ternary enabled?1:0
+        - unproved argument origin hiddenUntilInstalled?1:0
+        - ternary hiddenUntilInstalled?1:0
+        - unproved argument origin allowCrossUidActivitySwitchFromBelow?1:0
+        - ternary allowCrossUidActivitySwitchFromBelow?1:0
     - name: ArchivedActivityParcel
       fields:
         - name: title
@@ -9614,12 +9642,8 @@ parcelables:
           write_method: string8
         - name: PackageName
           write_method: string8
-        - name: "1"
-          write_method: int32
-          condition: mCodePaths!=null
-        - name: Size()])
-          write_method: opaque
-          condition: mCodePaths!=null
+        - name: CodePaths
+          write_method: flagged_string8_array
         - name: Name
           write_method: string8
         - name: Version
@@ -9627,15 +9651,27 @@ parcelables:
         - name: Type
           write_method: int32
         - name: DeclaringPackage
-          write_method: typed_object
+          write_method: named_parcelable
+          binding:
+            declaration: android.content.pm.VersionedPackage
+            writer: android.content.pm.VersionedPackage
         - name: DependentPackages
-          write_method: write_list
+          write_method: value_parcelable_list
+          binding:
+            declaration: android.content.pm.VersionedPackage
+            writer: android.content.pm.VersionedPackage
         - name: Dependencies
-          write_method: opaque
+          write_method: typed_list
+          binding:
+            declaration: android.content.pm.SharedLibraryInfo
+            writer: android.content.pm.SharedLibraryInfo
         - name: IsNative
           write_method: bool
         - name: OptionalDependentPackages
-          write_method: opaque
+          write_method: named_parcelable_list
+          binding:
+            declaration: android.content.pm.VersionedPackage
+            writer: android.content.pm.VersionedPackage
     - name: ShortcutInfo
       java_wire_format:
         - name: UserId
@@ -9893,6 +9929,86 @@ parcelables:
           write_method: string8
         - name: VersionCode
           write_method: int64
+    - name: ActivityInfo.WindowLayout
+      java_wire_format:
+        - name: Width
+          write_method: int32
+        - name: WidthFraction
+          write_method: float32
+        - name: Height
+          write_method: int32
+        - name: HeightFraction
+          write_method: float32
+        - name: Gravity
+          write_method: int32
+        - name: MinWidth
+          write_method: int32
+        - name: MinHeight
+          write_method: int32
+        - name: WindowLayoutAffinity
+          write_method: string8
+      java_body_only: true
+      java_wire_notes:
+        - layout does not originate in Parcelable.writeToParcel
+    - name: ComponentInfo
+      java_wire_format:
+        - name: Super
+          write_method: delegate
+          binding:
+            declaration: android.content.pm.PackageItemInfo
+            writer: android.content.pm.PackageItemInfo
+        - name: ApplicationInfo
+          write_method: delegate
+          delegate_type: ApplicationInfo
+          binding:
+            declaration: android.content.pm.ApplicationInfo
+            writer: android.content.pm.ApplicationInfo
+        - name: ProcessName
+          write_method: string8
+        - name: SplitName
+          write_method: string8
+        - name: AttributionTags
+          write_method: string8_array
+        - name: DescriptionRes
+          write_method: int32
+        - name: Enabled
+          write_method: bool
+        - name: Exported
+          write_method: bool
+        - name: DirectBootAware
+          write_method: bool
+      java_body_only: true
+      java_wire_notes:
+        - unproved argument origin enabled?1:0
+        - ternary enabled?1:0
+        - unproved argument origin exported?1:0
+        - ternary exported?1:0
+        - unproved argument origin directBootAware?1:0
+        - ternary directBootAware?1:0
+    - name: PackageItemInfo
+      java_wire_format:
+        - name: Name
+          write_method: string8
+        - name: PackageName
+          write_method: string8
+        - name: LabelRes
+          write_method: int32
+        - name: NonLocalizedLabel
+          write_method: char_sequence
+          delegate_type: TextUtils
+        - name: Icon
+          write_method: int32
+        - name: Logo
+          write_method: int32
+        - name: MetaData
+          write_method: bundle
+        - name: Banner
+          write_method: int32
+        - name: ShowUserIcon
+          write_method: int32
+        - name: IsArchived
+          write_method: bool
+      java_body_only: true
 enums:
     - name: DataLoaderType
       backing_type: int

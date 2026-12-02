@@ -11,6 +11,20 @@ parcelables:
         - name: Gainmap
           write_method: typed_object
           condition: hasGainmap()
+          binding:
+            declaration: android.graphics.Gainmap
+            writer: android.graphics.Gainmap
+      java_nominal_only: true
+      confined_java_codec: true
+      java_wire_notes:
+        - skipped checkRecycled("Can't parcel a recycled bitmap");
+        - skipped noteHardwareBitmapSlowCall();
+        - unproved condition evaluation !nativeWriteToParcel(mNativePtr,mDensity,p)
+        - skipped thrownewRuntimeException("native writeToParcel failed");
+        - skipped if(!nativeWriteToParcel(mNativePtr,mDensity,p)){thrownewRuntimeException("native writeToParcel failed");}
+        - unproved condition evaluation hasGainmap()
+        - unproved argument origin true
+        - unproved argument origin flags
     - name: GraphicBuffer
       java_wire_format:
         - name: Width
