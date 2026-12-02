@@ -59,12 +59,17 @@ func (p *Parcel) DecodeFDSemanticOwner(owner FDSemanticOwner) error {
 // decodeFDSemanticOwner isolates a single invocation's ownership accounting and pending children.
 //
 // Example: a discarded nested buffer does not make its parent own a descriptor.
-func (p *Parcel) decodeFDSemanticOwner(owner FDSemanticOwner, nested bool) (took, borrowedFD bool, err error) {
+func (p *Parcel) decodeFDSemanticOwner(
+	owner FDSemanticOwner,
+	nested bool,
+) (took, borrowedFD bool, err error) {
 	if !validFDDecodeOwner(owner) {
 		return false, false, fmt.Errorf("parcel: invalid semantic FD decode owner")
 	}
 	d := &p.fdDecode
 	parent := d.semanticScope
+	parentOwner := d.semanticOwner
+	d.semanticOwner = owner
 	parentChildren := d.semanticChildren
 	d.semanticChildren = nil
 	before := d.semanticTaken
@@ -83,6 +88,7 @@ func (p *Parcel) decodeFDSemanticOwner(owner FDSemanticOwner, nested bool) (took
 		}
 		children := d.semanticChildren
 		d.semanticScope = parent
+		d.semanticOwner = parentOwner
 		d.semanticChildren = parentChildren
 		d.semanticTaken = before
 		if !completed || nested {
@@ -160,17 +166,24 @@ func (r SemanticFDReader) TakeFileDescriptorWithOwnership() (int32, bool, error)
 	return fd, transferred, nil
 }
 
-// TakeParcelFileDescriptor takes an immediate PFD with its normal null/comm semantics.
+// TakeOwnedParcelFileDescriptor returns an owned primary, or the absent sentinel when framing allows null.
 //
-// Example: acquire a nullable descriptor for an explicitly self-owning Parcelable.
-func (r SemanticFDReader) TakeParcelFileDescriptor() (int32, error) {
+// Example: own the primary of a borrowed PFD without duplicating its communication channel.
+func (r SemanticFDReader) TakeOwnedParcelFileDescriptor(framing ParcelFileDescriptorFraming) (int32, error) {
 	p, err := r.activeParcel()
 	if err != nil {
 		return AbsentFileDescriptor, err
 	}
-	fd, err := p.readParcelFileDescriptor(p.strictFDReadMode(fdReadStrict))
-	if err == nil && fd != AbsentFileDescriptor && p.receivedFDs != nil {
-		p.fdDecode.semanticTaken++
+	fd, err := p.readParcelFileDescriptor(p.strictFDReadMode(fdReadStrict), framing)
+	if err != nil || fd == AbsentFileDescriptor {
+		return fd, err
 	}
-	return fd, err
+	if p.receivedFDs == nil {
+		fd, err = duplicateFileDescriptor(fd)
+		if err != nil {
+			return AbsentFileDescriptor, fmt.Errorf("parcel: duplicate borrowed PFD primary: %w", err)
+		}
+	}
+	p.fdDecode.semanticTaken++
+	return fd, nil
 }

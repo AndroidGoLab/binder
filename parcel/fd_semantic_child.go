@@ -3,14 +3,16 @@ package parcel
 import (
 	"errors"
 	"fmt"
-	"reflect"
 )
 
-// FDSemanticChildAdopter installs a completed child in its parent's owning field; the handoff must not fail or panic.
+// fdSemanticChildInstaller selects a child slot on the active semantic owner.
 //
-// Example: install a decoded graphic buffer in the capture that will release it.
-type FDSemanticChildAdopter interface {
-	AdoptFDChild(FDSemanticOwner)
+// Example: install a decoded graphic buffer in one of a capture's owned fields.
+type fdSemanticChildInstaller[Field ~uint8, Child FDSemanticOwner] interface {
+	// InstallFDChild validates the field before changing it and does no fallible work after installation.
+	//
+	// Example: reject an occupied gain map while pending custody still belongs to the decoder.
+	InstallFDChild(Field, Child) error
 }
 
 // semanticFDChild identifies an unresolved completed child of a single parent invocation.
@@ -52,22 +54,34 @@ func (r SemanticFDReader) DecodeChild(owner FDSemanticOwner) (semanticFDChild, e
 	return semanticFDChild{parent: r, pending: child}, nil
 }
 
-// Adopt installs the child in its parent's owning field, then retires the shared pending identity.
+// AdoptFDChild installs the pending child into an owning field of its exact active parent.
 //
-// Example: hand pending buffer cleanup to the capture that stores the buffer.
-func (c semanticFDChild) Adopt(destination FDSemanticChildAdopter) error {
+// Example: select a capture buffer field without passing the capture or an independent destination.
+func AdoptFDChild[Field ~uint8, Child FDSemanticOwner](
+	c semanticFDChild,
+	field Field,
+) error {
 	p, err := c.activeParcel()
 	if err != nil {
 		return err
 	}
-	v := reflect.ValueOf(destination)
-	if !v.IsValid() || (v.Kind() == reflect.Pointer && v.IsNil()) {
-		return fmt.Errorf("parcel: invalid semantic FD child destination")
+	installer, ok := p.fdDecode.semanticOwner.(fdSemanticChildInstaller[Field, Child])
+	if !ok {
+		return fmt.Errorf("parcel: active semantic owner cannot install this child field")
 	}
 	child := c.pending
+	decoded, ok := child.owner.(Child)
+	if !ok {
+		return fmt.Errorf("parcel: pending semantic child has the wrong type for this field")
+	}
 	child.adopting = true
-	defer func() { child.adopting = false }()
-	destination.AdoptFDChild(child.owner)
+	defer // Restore the pending identity when installation rejects or unwinds.
+	//
+	// Example: only pending cleanup retains authority if a field selector is rejected.
+	func() { child.adopting = false }()
+	if err := installer.InstallFDChild(field, decoded); err != nil {
+		return err
+	}
 	child.owner = nil
 	if child.took {
 		p.fdDecode.semanticTaken++

@@ -6,14 +6,24 @@ import "fmt"
 //
 // Example: a generated adapter reads an int key and a typed descriptor value.
 type TypedMapEntryReader[K comparable, V any] interface {
+	// ReadKey advances over one map key.
+	//
+	// Example: read an integer that selects which entry owns the decoded value.
 	ReadKey(*Parcel) (K, error)
+	// ReadValue advances over one map value.
+	//
+	// Example: provisionally claim a descriptor until its map entry is retained.
 	ReadValue(*Parcel) (V, error)
 }
 
 // ReadTypedMapEntries reads fresh map storage and settles displaced entries inside the active custody graph. A negative count represents a null map.
 //
 // Example: a repeated key releases its displaced descriptor unless the replacement aliases it.
-func ReadTypedMapEntries[K comparable, V any](p *Parcel, count int, codec TypedMapEntryReader[K, V]) (_ map[K]V, err error) {
+func ReadTypedMapEntries[K comparable, V any](
+	p *Parcel,
+	count int,
+	codec TypedMapEntryReader[K, V],
+) (_ map[K]V, err error) {
 	if count < 0 {
 		return nil, nil
 	}
@@ -54,13 +64,19 @@ func ReadTypedMapEntries[K comparable, V any](p *Parcel, count int, codec TypedM
 //
 // Example: a self-owning child installs a newly decoded capture without closing an aliased old fence.
 type InlineChildReplacement interface {
+	// UnmarshalParcelReplacement installs the staged result without closing the passed preimage.
+	//
+	// Example: replace a capture field while the caller still owns its old fence.
 	UnmarshalParcelReplacement(*Parcel) error
 }
 
 // ReadTypedInlineChild reads an embedded staged child while retaining ordinary codec omission behavior.
 //
 // Example: decode a field of a sized Parcelable while leaving the caller's preimage live.
-func ReadTypedInlineChild(p *Parcel, destination Parcelable) error {
+func ReadTypedInlineChild(
+	p *Parcel,
+	destination Parcelable,
+) error {
 	if replacement, ok := destination.(InlineChildReplacement); ok {
 		return replacement.UnmarshalParcelReplacement(p)
 	}

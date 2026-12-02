@@ -126,9 +126,10 @@ func TestFDCustodyRegisteredSemanticChild(t *testing.T) {
 }
 
 type custodyChildCase struct {
-	mode  string
-	child *custodyChildFD
-	owned *custodyChildFD
+	mode    string
+	child   *custodyChildFD
+	owned   *custodyChildFD
+	foreign *custodyChildCase
 }
 type custodyChildFD struct {
 	fd       int32
@@ -140,8 +141,23 @@ func (o *custodyChildFD) DecodeFDs(_ *Parcel, r SemanticFDReader) error {
 	o.fd = fd
 	return err
 }
-func (o *custodyChildFD) ReleaseFDDecode() error               { o.releases++; return closeFileDescriptor(o.fd) }
-func (o *custodyChildCase) AdoptFDChild(child FDSemanticOwner) { o.owned = child.(*custodyChildFD) }
+func (o *custodyChildFD) ReleaseFDDecode() error { o.releases++; return closeFileDescriptor(o.fd) }
+
+type custodyField uint8
+
+const custodyOwnedField custodyField = 1
+
+func (o *custodyChildCase) InstallFDChild(field custodyField, child *custodyChildFD) error {
+	if field != custodyOwnedField || o.owned != nil {
+		return errors.New("invalid or occupied owned field")
+	}
+	o.owned = child
+	return nil
+}
+
+func (o *custodyChildCase) installPending(pending semanticFDChild) error {
+	return AdoptFDChild[custodyField, *custodyChildFD](pending, custodyOwnedField)
+}
 func (o *custodyChildCase) ReleaseFDDecode() error {
 	if o.owned != nil {
 		return o.owned.ReleaseFDDecode()
@@ -169,8 +185,15 @@ func (o *custodyChildCase) DecodeFDs(p *Parcel, r SemanticFDReader) error {
 	}
 	alias := pending
 	switch o.mode {
-	case "adopt", "deliver":
-		if err := pending.Adopt(o); err != nil {
+	case "adopt", "deliver", "foreign", "bad field":
+		if o.mode == "bad field" {
+			return AdoptFDChild[custodyField, *custodyChildFD](pending, 0)
+		}
+		installer := o
+		if o.foreign != nil {
+			installer = o.foreign
+		}
+		if err := installer.installPending(pending); err != nil {
 			return err
 		}
 		if alias.Discard() == nil {
@@ -187,21 +210,33 @@ func (o *custodyChildCase) DecodeFDs(p *Parcel, r SemanticFDReader) error {
 }
 
 func TestFDCustodyExplicitSemanticChildSettlement(t *testing.T) {
-	for _, mode := range []string{"ordinary", "missing", "panic", "adopt", "discard", "deliver"} {
+	for _, mode := range []string{"ordinary", "missing", "panic", "adopt", "discard", "deliver", "foreign", "bad field"} {
 		t.Run(mode, func(t *testing.T) {
-			fd, _ := fdDecodePipe(t)
+			sender, _ := fdDecodePipe(t)
+			fd, err := duplicateFileDescriptor(sender)
+			require.NoError(t, err)
+			released := false
+			t.Cleanup(func() {
+				if !released {
+					_ = closeFileDescriptor(fd)
+				}
+			})
 			w := New()
 			w.WriteFileDescriptor(fd)
 			p := FromReceivedBytes(w.Data(), w.Objects())
 			scope := p.BeginTypedFDDecode()
 			owner := &custodyChildCase{mode: mode, child: &custodyChildFD{}}
+			foreign := &custodyChildCase{}
+			if mode == "foreign" {
+				owner.foreign = foreign
+			}
 			if mode == "panic" {
 				var final error
 				require.PanicsWithValue(t, "parent decode", func() { defer scope.Finish(&final); _ = owner.UnmarshalParcel(p) })
 				require.NoError(t, final)
 			} else {
 				err := owner.UnmarshalParcel(p)
-				if mode == "ordinary" || mode == "missing" {
+				if mode == "ordinary" || mode == "missing" || mode == "bad field" {
 					require.Error(t, err)
 				} else {
 					require.NoError(t, err)
@@ -209,10 +244,17 @@ func TestFDCustodyExplicitSemanticChildSettlement(t *testing.T) {
 				if mode == "deliver" {
 					scope.Commit()
 				} else {
+					if mode == "foreign" {
+						require.Same(t, owner.child, owner.owned)
+						requireDecodeFD(t, fd, true)
+						err = errors.New("ordinary outer rejection")
+					}
 					scope.Finish(&err)
 				}
 			}
 			require.NoError(t, p.Recycle())
+			require.Nil(t, foreign.owned)
+			requireDecodeFD(t, sender, true)
 			switch mode {
 			case "ordinary":
 				require.Zero(t, owner.child.releases)
@@ -225,6 +267,7 @@ func TestFDCustodyExplicitSemanticChildSettlement(t *testing.T) {
 				require.Equal(t, 1, owner.child.releases)
 				requireDecodeFD(t, fd, false)
 			}
+			released = true
 		})
 	}
 }

@@ -12,7 +12,6 @@ import (
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
-	"golang.org/x/sys/unix"
 )
 
 const (
@@ -161,13 +160,13 @@ type pixelAllocationDecode struct {
 func (d *pixelAllocationDecode) ReleaseFDDecode() error {
 	handles := d.handles
 	d.handles = nil
-	var err error
+	var errs []error
 	for _, h := range handles {
 		if closeErr := closeGraphicBufferFDs(h.Fds); closeErr != nil {
-			err = errors.Join(err, closeErr)
+			errs = append(errs, closeErr)
 		}
 	}
-	return err
+	return errors.Join(errs...)
 }
 
 // DecodeFDs builds the allocation and releases partial state before returning an error.
@@ -237,9 +236,11 @@ func (d *pixelAllocationDecode) readAllocation(
 			h.Fds = make([]int32, 0, nf)
 		}
 		for j := int32(0); j < nf; j++ {
-			if err := readOwnedParcelDescriptor(p, reader, h); err != nil {
+			fd, err := reader.TakeOwnedParcelFileDescriptor(parcel.PFDRequiredBinary)
+			if err != nil {
 				return err
 			}
+			h.Fds = append(h.Fds, fd)
 		}
 		ni, err := p.ReadInt32()
 		if err != nil {
@@ -276,43 +277,4 @@ func CloseBuffers(buffers []*Buffer) error {
 		}
 	}
 	return errors.Join(errs...)
-}
-
-// readOwnedParcelDescriptor transfers or duplicates a ParcelFileDescriptor.
-//
-// Example: decoded buffers remain valid after a borrowed reply is released.
-func readOwnedParcelDescriptor(
-	p *parcel.Parcel,
-	reader parcel.SemanticFDReader,
-	h *common.NativeHandle,
-) error {
-	present, err := p.ReadInt32()
-	if err != nil {
-		return err
-	}
-	if present != 1 {
-		return errors.New("null allocation descriptor")
-	}
-	hasComm, err := p.ReadInt32()
-	if err != nil {
-		return err
-	}
-	if hasComm != 0 && hasComm != 1 {
-		return errors.New("invalid communication descriptor flag")
-	}
-	fd, err := reader.TakeOwnedFileDescriptor()
-	if err != nil {
-		return err
-	}
-	h.Fds = append(h.Fds, fd)
-	if hasComm == 1 {
-		comm, err := reader.TakeOwnedFileDescriptor()
-		if err != nil {
-			return err
-		}
-		if err = unix.Close(int(comm)); err != nil {
-			return err
-		}
-	}
-	return nil
 }

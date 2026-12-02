@@ -151,5 +151,5 @@ func (p *Parcel) ReadTypedParcelFileDescriptor() (int32, error) {
 	if p.fdDecode.depth == 0 || p.fdDecode.semanticScope != 0 {
 		return AbsentFileDescriptor, fmt.Errorf("parcel: typed PFD read requires a decode scope")
 	}
-	return p.readParcelFileDescriptor(p.strictFDReadMode(fdReadProvisional))
+	return p.readParcelFileDescriptor(p.strictFDReadMode(fdReadProvisional), PFDStandard)
 }

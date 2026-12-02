@@ -31,6 +31,10 @@ func TestReadPixelAllocationOwnsBorrowedFD(t *testing.T) {
 	require.NoError(t, unix.Pipe(fds[:]))
 	defer unix.Close(fds[0])
 	defer unix.Close(fds[1])
+	var comm [2]int
+	require.NoError(t, unix.Pipe(comm[:]))
+	defer unix.Close(comm[0])
+	defer unix.Close(comm[1])
 	p := parcel.New()
 	outer := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(2)
@@ -38,7 +42,10 @@ func TestReadPixelAllocationOwnsBorrowedFD(t *testing.T) {
 	p.WriteInt32(1)
 	inner := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1)
-	p.WriteParcelFileDescriptor(int32(fds[0]))
+	p.WriteInt32(1)
+	p.WriteInt32(1)
+	p.WriteFileDescriptor(int32(fds[0]))
+	p.WriteFileDescriptor(int32(comm[0]))
 	p.WriteInt32(0)
 	parcel.WriteParcelableFooter(p, inner)
 	parcel.WriteParcelableFooter(p, outer)
@@ -48,6 +55,10 @@ func TestReadPixelAllocationOwnsBorrowedFD(t *testing.T) {
 	require.Len(t, handles, 1)
 	require.NotEqual(t, int32(fds[0]), handles[0].Fds[0])
 	require.NoError(t, unix.Close(int(handles[0].Fds[0])))
+	for _, original := range []int{fds[0], comm[0]} {
+		_, err := unix.FcntlInt(uintptr(original), unix.F_GETFD, 0)
+		require.NoError(t, err)
+	}
 }
 
 // TestPixelReplyCommAndLayout checks the actual reply-body handoff with independent receipts.

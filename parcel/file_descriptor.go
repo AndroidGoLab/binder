@@ -244,16 +244,41 @@ func (p *Parcel) ReadParcelFileDescriptor() (int32, error) {
 	if err := p.checkImmediateFDRead(); err != nil {
 		return AbsentFileDescriptor, err
 	}
-	return p.readParcelFileDescriptor(fdReadImmediate)
+	return p.readParcelFileDescriptor(fdReadImmediate, PFDStandard)
 }
 
-// readParcelFileDescriptor decodes a PFD using the selected receipt ownership mode.
+// ParcelFileDescriptorFraming determines which presence and Comm indicators a PFD may use.
+//
+// Example: an allocator supplies a required PFD with binary indicators.
+type ParcelFileDescriptorFraming uint8
+
+const (
+	// PFDStandard permits null and interprets nonzero indicators as present.
+	//
+	// Example: decode a nullable Java ParcelFileDescriptor field.
+	PFDStandard ParcelFileDescriptorFraming = iota
+	// PFDRequiredBinary requires presence 1 and a Comm indicator of 0 or 1.
+	//
+	// Example: reject a null descriptor in an allocation's descriptor list.
+	PFDRequiredBinary
+)
+
+// readParcelFileDescriptor decodes a PFD using the selected framing and receipt ownership mode.
 //
 // Example: clean up a communication FD without ever publishing it.
-func (p *Parcel) readParcelFileDescriptor(mode fdReadMode) (_fd int32, _err error) {
+func (p *Parcel) readParcelFileDescriptor(
+	mode fdReadMode,
+	framing ParcelFileDescriptorFraming,
+) (_fd int32, _err error) {
+	if framing != PFDStandard && framing != PFDRequiredBinary {
+		return AbsentFileDescriptor, fmt.Errorf("parcel: unknown ParcelFileDescriptor framing %d", framing)
+	}
 	nullInd, err := p.ReadInt32()
 	if err != nil {
 		return AbsentFileDescriptor, fmt.Errorf("parcel: reading ParcelFileDescriptor null indicator: %w", err)
+	}
+	if framing == PFDRequiredBinary && nullInd != 1 {
+		return AbsentFileDescriptor, fmt.Errorf("parcel: required ParcelFileDescriptor presence must be 1, got %d", nullInd)
 	}
 	if nullInd == 0 {
 		return AbsentFileDescriptor, nil
@@ -267,6 +292,9 @@ func (p *Parcel) readParcelFileDescriptor(mode fdReadMode) (_fd int32, _err erro
 	hasComm, err := p.ReadInt32()
 	if err != nil {
 		return AbsentFileDescriptor, fmt.Errorf("parcel: reading ParcelFileDescriptor hasComm: %w", err)
+	}
+	if framing == PFDRequiredBinary && hasComm != 0 && hasComm != 1 {
+		return AbsentFileDescriptor, fmt.Errorf("parcel: ParcelFileDescriptor hasComm must be 0 or 1, got %d", hasComm)
 	}
 
 	primaryOffset := p.Position()

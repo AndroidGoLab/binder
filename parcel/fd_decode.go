@@ -14,6 +14,7 @@ type fdDecodeJournal struct {
 	nextScope        uint64
 	activeScope      uint64
 	semanticScope    uint64
+	semanticOwner    FDSemanticOwner
 	semanticChildren *pendingFDChild
 	semanticTaken    uint64
 	borrowed         uint64

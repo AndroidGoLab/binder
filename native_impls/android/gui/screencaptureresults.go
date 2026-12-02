@@ -146,6 +146,46 @@ type screenCaptureDecode struct {
 // Example: release a completed result rejected by a later argument.
 func (d *screenCaptureDecode) ReleaseFDDecode() error { return d.result.Close() }
 
+// captureBufferField identifies the capture's two independently owned buffer fields.
+//
+// Example: adopt the gain map without changing the main buffer.
+type captureBufferField uint8
+
+const (
+	// captureMainBuffer stores the primary captured graphics frame.
+	//
+	// Example: read the main buffer with the structured profile's layout.
+	captureMainBuffer captureBufferField = iota + 1
+	// captureGainMap stores the optional portable HDR gain map.
+	//
+	// Example: adopt the gain map after the frame and fence.
+	captureGainMap
+)
+
+// InstallFDChild validates a capture-owned slot and installs its completed buffer.
+//
+// Example: reject a second gain map without claiming its pending ownership.
+func (d *screenCaptureDecode) InstallFDChild(
+	field captureBufferField,
+	child *gralloc.GraphicBufferDecode,
+) error {
+	switch field {
+	case captureMainBuffer:
+		if d.result.Buffer != nil {
+			return errors.New("capture buffer is already populated")
+		}
+		d.result.Buffer = child.Buffer()
+	case captureGainMap:
+		if d.result.GainMap != nil {
+			return errors.New("capture gain map is already populated")
+		}
+		d.result.GainMap = child.Buffer()
+	default:
+		return fmt.Errorf("unknown capture buffer field %d", field)
+	}
+	return nil
+}
+
 // DecodeFDs builds a capture using one semantic owner for all its resources.
 //
 // Example: adopt nested graphic buffers, leaving only this owner enrolled.
@@ -171,7 +211,7 @@ func (d *screenCaptureDecode) DecodeFDs(
 		return fmt.Errorf("reading hasBuffer: %w", err)
 	}
 	if hasBuffer {
-		if err := gralloc.ReadGraphicBufferChild(reader, &s.Buffer, structuredCaptureArgs(profile)); err != nil {
+		if err := gralloc.ReadGraphicBufferChild(reader, captureMainBuffer, structuredCaptureArgs(profile)); err != nil {
 			return fmt.Errorf("reading GraphicBuffer: %w", err)
 		}
 	}
@@ -232,7 +272,7 @@ func (d *screenCaptureDecode) DecodeFDs(
 		return fmt.Errorf("reading hasGainMap: %w", err)
 	}
 	if hasGainMap {
-		if err := gralloc.ReadGraphicBufferChild(reader, &s.GainMap, false); err != nil {
+		if err := gralloc.ReadGraphicBufferChild(reader, captureGainMap, false); err != nil {
 			return fmt.Errorf("reading gain map: %w", err)
 		}
 	}

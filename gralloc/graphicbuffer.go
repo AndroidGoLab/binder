@@ -45,55 +45,43 @@ func ReadOwnedNativeGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
 	return readEnrolledGraphicBuffer(p, graphicBufferNativeReadback)
 }
 
-// ReadGraphicBufferChild decodes an owned GraphicBuffer and adopts it into an empty aggregate field.
+// ReadGraphicBufferChild decodes an owned GraphicBuffer and installs it through the active owner's typed field selector.
 // The native flag selects mapper-backed handling for structured capture.
 //
 // Example: decode and adopt the gain map of a capture using the portable layout.
-func ReadGraphicBufferChild(
+func ReadGraphicBufferChild[Field ~uint8](
 	reader parcel.SemanticFDReader,
-	destination **Buffer,
+	field Field,
 	native bool,
 ) error {
-	if destination == nil || *destination != nil {
-		return errors.New("GraphicBuffer child requires an empty destination")
-	}
 	mode := graphicBufferOwnDescriptors
 	if native {
 		mode = graphicBufferNativeReadback
 	}
-	child, err := reader.DecodeChild(&graphicBufferDecode{mode: mode})
+	child, err := reader.DecodeChild(&GraphicBufferDecode{mode: mode})
 	if err != nil {
 		return err
 	}
-	return child.Adopt(graphicBufferDestination{slot: destination})
+	return parcel.AdoptFDChild[Field, *GraphicBufferDecode](child, field)
 }
 
-// graphicBufferDestination links exactly one decoded buffer to its aggregate field.
-//
-// Example: store the buffer in a capture owner before settling the nested handoff.
-type graphicBufferDestination struct {
-	slot **Buffer
-}
-
-// AdoptFDChild installs the buffer from this helper's decoder.
-//
-// Example: hand a completed graphic buffer to its enclosing result.
-func (d graphicBufferDestination) AdoptFDChild(child parcel.FDSemanticOwner) {
-	*d.slot = child.(*graphicBufferDecode).buffer
-}
-
-// graphicBufferDecode owns the result and its acquisition mode during decode.
+// GraphicBufferDecode owns the result and its acquisition mode during decode.
 //
 // Example: nested capture decoding adopts the completed buffer as its child.
-type graphicBufferDecode struct {
+type GraphicBufferDecode struct {
 	buffer *Buffer
 	mode   graphicBufferMode
 }
 
+// Buffer views the completed child for installation by its active aggregate owner.
+//
+// Example: place the buffer in the capture field that will release it after adoption.
+func (d *GraphicBufferDecode) Buffer() *Buffer { return d.buffer }
+
 // DecodeFDs builds one GraphicBuffer using the invocation-bound descriptor reader.
 //
 // Example: decode a buffer without giving its inner FDs a second owner.
-func (d *graphicBufferDecode) DecodeFDs(
+func (d *GraphicBufferDecode) DecodeFDs(
 	p *parcel.Parcel,
 	reader parcel.SemanticFDReader,
 ) error {
@@ -105,7 +93,7 @@ func (d *graphicBufferDecode) DecodeFDs(
 // ReleaseFDDecode closes the GraphicBuffer if its enclosing decode aborts.
 //
 // Example: release a valid buffer rejected by a later aggregate field.
-func (d *graphicBufferDecode) ReleaseFDDecode() error { return d.buffer.Close() }
+func (d *GraphicBufferDecode) ReleaseFDDecode() error { return d.buffer.Close() }
 
 // readEnrolledGraphicBuffer constructs and hands off a single completed owner.
 //
@@ -114,7 +102,7 @@ func readEnrolledGraphicBuffer(
 	p *parcel.Parcel,
 	mode graphicBufferMode,
 ) (*Buffer, error) {
-	d := &graphicBufferDecode{mode: mode}
+	d := &GraphicBufferDecode{mode: mode}
 	if err := p.DecodeFDSemanticOwner(d); err != nil {
 		return nil, err
 	}
